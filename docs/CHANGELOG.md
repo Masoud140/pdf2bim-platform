@@ -2,6 +2,11 @@
 
 Meaningful project changes, newest first. Details are in the linked documents and commits.
 
+## 2026-12-15 — OpenSeesPy cross-check, stage 1: closed forms, BR13A grillage, shear terms (ADR-087)
+- Euler model agrees to 6e-9 relative (nothing faked: joint offsets in the transformation, link shear distance native).
+- First independent check of the solver's shear areas: as-built grillage within 1.8e-5.
+- Finding: `ElasticTimoshenkoBeam` ignores `-jntOffset`'s rigid arms; the converter refuses that combination and a test pins it.
+
 ## 2026-11-23 — PyNite cross-check: integrated model, natural frequencies, integral links (ADR-087)
 
 ## 2026-11-23 — Plank design on the radial model (ADR-086 stage 4b-5)

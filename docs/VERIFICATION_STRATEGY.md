@@ -12,6 +12,7 @@
 | **V4 Benchmarks** | Independent solutions: textbook / worked examples, closed-form beams, MIDAS models built independently, Hambly-type grillage cases | Per module, before switching to it | Within stated tolerance |
 | **V5 Cross-implementation** | Python core against the JavaScript dashboard on the same input during migration | Per migrated module | Within tolerance; differences explained |
 | **V4b Independent engine** | The same model solved by an independent, widely used FE engine (PyNite, ADR-087): `tests/verification/test_pynite_crosscheck.py` | Per solver / builder change | Displacements and reactions within 0.01 % of the largest (Euler-Bernoulli copy; shear deformation covered by V4 closed forms) |
+| **V4c Second independent engine** | The same model solved by OpenSees (ADR-087): `tests/verification/test_opensees_crosscheck.py`. No axis remapping, joint offsets in the transformation, link shear distance native, and a shear-flexible element | Per solver / builder change | Euler model: displacements and reactions within 1e-7 of the largest. As built, shear included: within 1e-4. Covers Asy / Asz, which V4b cannot (PyNite is Euler-Bernoulli) |
 | **V6 Engineer review** | Engineer reviews results, decisions and approximations | At each stage gate | Recorded as a decision |
 
 ## 2. Model checks (V2), run on every built model

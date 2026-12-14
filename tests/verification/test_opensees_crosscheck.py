@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Independent cross-check of the grillage solver against OpenSees (ADR-087).  Run: python3 tests/verification/test_opensees_crosscheck.py
+Needs `pip install openseespy` (test-only dependency; the test reports SKIP without it). OpenSees is the University of
+California, Berkeley's: free for internal / research use, commercial redistribution needs a UC licence. It is never
+shipped and never imported by anything under pdf2bim/.
+
+Why a second engine after PyNite (tests/verification/test_pynite_crosscheck.py):
+- PyNite is Euler-Bernoulli, so the solver's shear areas (Asy / Asz) had never been checked against anything.
+- The PyNite conversion fakes rigid end offsets and link shear points with stiff dummy members, which costs it
+  1e-5 .. 7 %. OpenSees carries joint offsets inside the transformation and has a link element with a shear distance,
+  so for the Euler model nothing is faked and the agreement is ~1e-9 rather than ~1e-4.
+- No axis remapping: OpenSees is coordinate-system agnostic, so our axes go across unchanged. PyNite is Y-up and needs
+  a rotation, which is its own chance of error.
+
+1. Closed form in both engines: cantilever tip deflection, Euler and Timoshenko, with and without rigid end offsets.
+2. A known OpenSees limitation, pinned so nobody "fixes" the converter into it (see opensees_model.offset_mode).
+3. BR13A superstructure grillage as a Euler model (shear stripped), offsets through '-jntOffset'.
+4. BR13A superstructure grillage AS BUILT - shear areas included, offsets through explicit rigid arms. This is the
+   first independent check of the solver's shear terms and of shear combined with rigid end offsets."""
+import copy, json, os, sys
+import numpy as np
+R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, R); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    import openseespy.opensees as ops  # noqa: F401
+except ImportError:
+    print("SKIP openseespy not installed (pip install openseespy)"); sys.exit(0)
+from opensees_model import build, run_static
+from pdf2bim.model.solver import Model
+
+res = []
+
+
+def t(name, ok, info=""):
+    ok = bool(ok); res.append(ok)
+    print(("PASS " if ok else "FAIL ") + name + ("" if ok and not info else f"  [{info}]"))
+
+
+def euler_copy(m):
+    c = copy.deepcopy(m)
+    for b in c.beams.values():
+        b["Asy"] = b["Asz"] = None
+    return c
+
+
+# ----------------------------------------------------------------- 1. closed form
+E, nu, A, Iy, Iz, J, L, Pz = 30e6, 0.2, 0.3, 0.004, 0.009, 0.006, 8.0, 50.0
+G = E / (2 * (1 + nu))
+Asy, Asz, Py = 0.20, 0.18, 30.0
+OFF = (np.array([0.5, 0.0, 0.0]), np.array([-0.5, 0.0, 0.0]))    # element spans 7 m between rigid arms
+
+
+def cantilever(asy=None, asz=None, off=None):
+    m = Model()
+    m.node(1, 0, 0, 0); m.node(2, L, 0, 0)
+    m.beam(1, 1, 2, E, nu, A, Iy, Iz, J, Asy=asy, Asz=asz, off=off)
+    m.fix(1)
+    return m
+
+
+def rel(a, b):
+    return abs(a - b) / abs(b)
+
+
+lz, ly = {2: (0, 0, -Pz, 0, 0, 0)}, {2: (0, Py, 0, 0, 0, 0)}
+m = cantilever()
+_, uo, _ = run_static(m, loads=lz, gravity=False, system="BandGeneral")
+us = m.solve(gravity=(0, 0, 0), loads=lz)["u"][2]
+dz = -Pz * L ** 3 / (3 * E * Iy)
+t("cantilever: OpenSees and ours both give -PL^3/3EI (vertical bending uses Iy; axes need no remapping)",
+  rel(uo[2][2], dz) < 1e-9 and rel(us[2], dz) < 1e-9, f"OpenSees {uo[2][2]:.6e}, ours {us[2]:.6e}, closed form {dz:.6e}")
+_, uo, _ = run_static(m, loads=ly, gravity=False, system="BandGeneral")
+dy = Py * L ** 3 / (3 * E * Iz)
+t("cantilever: horizontal load uses Iz", rel(uo[2][1], dy) < 1e-9, f"OpenSees {uo[2][1]:.6e}, closed form {dy:.6e}")
+
+mt = cantilever(Asy, Asz)
+_, uo, _ = run_static(mt, loads=lz, gravity=False, timoshenko=True, system="BandGeneral")
+us = mt.solve(gravity=(0, 0, 0), loads=lz)["u"][2]
+dzs = -(Pz * L ** 3 / (3 * E * Iy) + Pz * L / (G * Asz))
+t("cantilever with shear: both engines give PL^3/3EI + PL/GAsz (Asz pairs with Iy)",
+  rel(uo[2][2], dzs) < 1e-9 and rel(us[2], dzs) < 1e-9, f"OpenSees {uo[2][2]:.6e}, ours {us[2]:.6e}, closed form {dzs:.6e}")
+_, uo, _ = run_static(mt, loads=ly, gravity=False, timoshenko=True, system="BandGeneral")
+us = mt.solve(gravity=(0, 0, 0), loads=ly)["u"][2]
+dys = Py * L ** 3 / (3 * E * Iz) + Py * L / (G * Asy)
+t("cantilever with shear: horizontal shear uses Asy (pairs with Iz)",
+  rel(uo[2][1], dys) < 1e-9 and rel(us[1], dys) < 1e-9, f"OpenSees {uo[2][1]:.6e}, ours {us[1]:.6e}, closed form {dys:.6e}")
+
+# rigid end offsets: the element spans 7 m, and the node displacement carries the arm rotation
+mo = cantilever(off=OFF)
+uso = mo.solve(gravity=(0, 0, 0), loads=lz)["u"][2]
+_, uo, _ = run_static(mo, loads=lz, gravity=False, system="BandGeneral")
+# the tip load reaches the 7 m element as a force Pz and a moment Pz x 0.5 (the arm), and the node then adds the
+# arm rotation: w(7) + theta(7) x 0.5, with w and theta for a cantilever under a tip force and a tip moment
+_a, _Ls = 0.5, 7.0
+_w = Pz * (_Ls ** 3 / 3 + _a * _Ls ** 2 / 2) / (E * Iy)
+_th = Pz * (_Ls ** 2 / 2 + _a * _Ls) / (E * Iy)
+arm = -(_w + _th * _a)
+t("cantilever with rigid end offsets: both engines give the 7 m span plus the arm rotation",
+  rel(uo[2][2], arm) < 1e-9 and rel(uso[2], arm) < 1e-9, f"OpenSees {uo[2][2]:.6e}, ours {uso[2]:.6e}, closed form {arm:.6e}")
+_, ua, _ = run_static(mo, loads=lz, gravity=False, system="BandGeneral", offset_mode="arms")
+t("cantilever with rigid end offsets: the explicit-arm path reaches the same answer to 1e-5",
+  rel(ua[2][2], arm) < 1e-5, f"arms {ua[2][2]:.6e}, closed form {arm:.6e}, rel {rel(ua[2][2], arm):.1e}")
+
+mto = cantilever(Asy, Asz, OFF)
+usto = mto.solve(gravity=(0, 0, 0), loads=lz)["u"][2]
+_, uto, _ = run_static(mto, loads=lz, gravity=False, timoshenko=True, system="BandGeneral", offset_mode="arms")
+t("cantilever with shear AND rigid end offsets: ours agrees with OpenSees to 1e-5 (the combination, not just each part)",
+  rel(uto[2][2], usto[2]) < 1e-5, f"OpenSees {uto[2][2]:.6e}, ours {usto[2]:.6e}, rel {rel(uto[2][2], usto[2]):.1e}")
+
+# ----------------------------------------------------------------- 2. the pinned OpenSees limitation
+try:
+    build(cantilever(Asy, Asz, OFF), loads=lz, gravity=False, timoshenko=True, offset_mode="jnt")
+    t("ElasticTimoshenkoBeam + '-jntOffset' is refused by the converter", False, "build() accepted it")
+except ValueError as ex:
+    t("ElasticTimoshenkoBeam + '-jntOffset' is refused by the converter (that element drops the rigid arms)",
+      "jntOffset" in str(ex))
+
+# ----------------------------------------------------------------- 3 and 4. BR13A superstructure grillage
+from pdf2bim.geometry.bridge import build_geometry
+from pdf2bim.sections.girder import build_sections
+from pdf2bim.model.builder import build_superstructure
+d = json.load(open(os.path.join(R, "projects", "BR13A", "BR13A.bridge.0.2.json")))
+g = build_geometry(d, allow_proposed=True); S = build_sections(d, g, allow_proposed=True)
+B = build_superstructure(d, g, S, allow_proposed=True)
+gn = sorted(x["n1"] for x in B["members"] if x["role"] == "girder")
+loads = {gn[len(gn) // 2]: (0, 0, -400.0, 0, 0, 0), gn[len(gn) // 3]: (0, 0, -250.0, 120.0, 0, 0), gn[-5]: (20.0, -15.0, -100.0, 0, 0, 0)}
+
+
+def compare(model, timo, mode, label, tol):
+    ro = model.solve(gravity=(0, 0, -1), loads=loads)
+    _, up, _ = run_static(model, loads=loads, gravity=True, timoshenko=timo, offset_mode=mode)
+    ns = sorted(up)
+    du = max(np.abs(up[n][:3] - ro["u"][n][:3]).max() for n in ns)
+    umax = max(np.abs(ro["u"][n][:3]).max() for n in ns)
+    dr = max(np.abs(up[n][3:] - ro["u"][n][3:]).max() for n in ns)
+    rmax = max(np.abs(ro["u"][n][3:]).max() for n in ns)
+    t(f"{label}: translations agree within {tol:.0e} of the largest", du < tol * umax, f"max diff {du:.3e} of {umax:.3e} m")
+    t(f"{label}: rotations agree within {tol:.0e} of the largest", dr < tol * rmax, f"max diff {dr:.3e} of {rmax:.3e} rad")
+    k = {l["n2"]: l["k"][2] for l in model.links.values()}
+    Rp = {n: -kk * up[n][2] for n, kk in k.items()}
+    Ro = {l["n2"]: ro["reactions"][l["n1"]][2] for l in model.links.values()}
+    dR = max(abs(Rp[n] - Ro[n]) for n in k); Rm = max(abs(v) for v in Ro.values())
+    t(f"{label}: bearing vertical reactions within {tol:.0e} of the largest", dR < tol * Rm, f"max diff {dR:.4f} of {Rm:.1f} kN")
+    t(f"{label}: total vertical reaction equal (statics, both engines)",
+      abs(sum(Rp.values()) - sum(Ro.values())) < 1e-3 * abs(sum(Ro.values())),
+      f"{sum(Rp.values()):.2f} vs {sum(Ro.values()):.2f} kN")
+    print(f"     max |u| {umax * 1000:.2f} mm, diff {du * 1000:.6f} mm; bearings "
+          f"{', '.join(f'{Ro[n]:.0f}/{Rp[n]:.0f}' for n in sorted(k))} kN (ours / OpenSees)")
+
+
+me = euler_copy(B["model"])
+compare(me, False, "jnt", f"BR13A grillage, Euler, joint offsets ({len(me.beams)} beams, {len(me.nodes)} nodes, {len(me.links)} bearings)", 1e-7)
+ns_ = sum(1 for b in B["model"].beams.values() if b["Asy"] or b["Asz"])
+compare(B["model"], True, "arms", f"BR13A grillage as built, shear on {ns_} of {len(B['model'].beams)} beams, offsets as arms", 1e-4)
+
+print(f"\n{sum(res)} passed, {len(res) - sum(res)} failed")
+sys.exit(0 if all(res) else 1)
