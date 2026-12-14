@@ -17,6 +17,18 @@ Runs `T1, T2` (span 1, span 2; ADR-062). INDICATIVE: missing inputs are the gene
 | Pier 1 pile SLS N max (kN) | 5,763 | 0201 table 1 / report | 8,703 | SB42 P1-01 | +51.0 % | span 1 + span 2 + wall: upper bound for traffic; blade wall 22.02 m2 (12.05 x 1.65 + π 0.825², 0406) x (6.99 m (mean top RL 8.444 - pile top 1.452) - 2 x 1.5 m sill already in the two span models) x 25 kN/m3 = 2,197 kN, 732 per pile (ULS x 1.2) |
 | Pier 1 pile ULS N max (kN) | 8,562 | 0201 table 1 / report | 12,994 | SB42 P1-01 | +51.8 % | as above |
 
+**Haunch load factor, first order (added 2026-12-15, action A04).** The haunch is carried as permanent SDL at ULS 2.0
+(owner rule ADR-054); the report probably treats it as dead load at 1.2. On 42-S1-05 the haunch line load is
+4.353 kN/m (`deck.haunch_concrete`, Calculated) over the 30.428 m chord, so its unfactored simply supported mid-span
+moment is wL^2/8 = **504 kNm** and its ULS contribution at 2.0 is **1,008 kNm** - which is the "about 1,000 kNm" the
+note below refers to. Moving it to dead load at 1.2 would take **403 kNm** off M*, so the comparison would read
+**+5.7 % instead of +8.4 %**. That accounts for about a third of the 1,265 kNm gap; the rest is still unexplained, and
+the leading candidate is the report's critical girder sitting on another bridge of the set (action A05).
+
+This is arithmetic on measured values (a load factor against a Calculated line load), not a run: the governing
+combination row can change when the factor changes, so it is a first-order figure to be confirmed by a re-run behind
+an opt-in switch, with the default left as ADR-054 says. Nothing has been changed.
+
 Whether a difference is acceptable is the engineer's call. Known limits of this run:
 
 - each span is a separate model (ADR-062): the link slab over the pier is not modelled; pier piles are the sum of the two spans' envelopes plus the wall;
