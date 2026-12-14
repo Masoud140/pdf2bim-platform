@@ -25,7 +25,7 @@ try:
     import openseespy.opensees as ops  # noqa: F401
 except ImportError:
     print("SKIP openseespy not installed (pip install openseespy)"); sys.exit(0)
-from opensees_model import build, run_static
+from opensees_model import build, run_static, spring_forces
 from pdf2bim.model.solver import Model
 
 res = []
@@ -152,6 +152,48 @@ me = euler_copy(B["model"])
 compare(me, False, "jnt", f"BR13A grillage, Euler, joint offsets ({len(me.beams)} beams, {len(me.nodes)} nodes, {len(me.links)} bearings)", 1e-7)
 ns_ = sum(1 for b in B["model"].beams.values() if b["Asy"] or b["Asz"])
 compare(B["model"], True, "arms", f"BR13A grillage as built, shear on {ns_} of {len(B['model'].beams)} beams, offsets as arms", 1e-4)
+
+# ----------------------------------------------------------------- 5. BR13A integrated model
+# bearing links with a real length (0.175 - 0.202 m) and their shear springs at mid-height, sills, rigid arms, piles,
+# soil / rock springs, pile toes. The links go across as twoNodeLink with '-shearDist' 0.5 / 0.5 and the springs as
+# zeroLength to a fixed twin, so again nothing is faked.
+from pdf2bim.model.substructure import build_integrated
+from standards.accessor import Standards
+MI = build_integrated(d, g, S, Standards(), allow_proposed=True)
+gi = sorted(x["n1"] for x in MI["members"] if x["role"] == "girder")
+li = {gi[len(gi) // 2]: (35.0, -20.0, -400.0, 0, 0, 0), gi[len(gi) // 3]: (0, 0, -250.0, 120.0, 0, 0)}   # horizontal: engages the links and the piles
+toes = [p_["toe"] for s_ in MI["supports"].values() for p_ in s_["piles"]]
+
+
+def compare_integrated(model, timo, mode, label, tol):
+    ro = model.solve(gravity=(0, 0, -1), loads=li)
+    info, up, rp = run_static(model, loads=li, gravity=True, timoshenko=timo, offset_mode=mode)
+    ns = sorted(up)
+    du = max(np.abs(up[n][:3] - ro["u"][n][:3]).max() for n in ns)
+    umax = max(np.abs(ro["u"][n][:3]).max() for n in ns)
+    t(f"{label}: translations agree within {tol:.0e} of the largest", du < tol * umax, f"max diff {du:.3e} of {umax:.3e} m")
+    dR = max(abs(rp[n][2] - ro["reactions"][n][2]) for n in toes)
+    Rm = max(abs(ro["reactions"][n][2]) for n in toes)
+    t(f"{label}: pile toe vertical reactions within {tol:.0e} of the largest", dR < tol * Rm, f"max diff {dR:.4f} of {Rm:.1f} kN")
+    # the force each soil / rock spring puts on its node, against the solver's own spring_forces
+    sp = spring_forces(model, info)
+    ds = max(np.abs(sp[n][:3] - ro["spring_forces"][n][:3]).max() for n in sp)
+    sm = max(np.abs(ro["spring_forces"][n][:3]).max() for n in sp)
+    t(f"{label}: {len(sp)} soil / rock spring forces within {tol:.0e} of the largest", ds < tol * sm, f"max diff {ds:.4f} of {sm:.1f} kN")
+    # statics: applied + toe reactions + spring forces = 0 in both engines
+    appl = np.array(ro["applied"], float)
+    Rtot = sum((rp[n][:3] for n in toes), np.zeros(3)) + sum((sp[n][:3] for n in sp), np.zeros(3))
+    t(f"{label}: OpenSees is in global equilibrium with the same applied load",
+      np.abs(appl + Rtot).max() < 1e-3 * max(np.abs(appl).max(), 1.0), f"residual {np.abs(appl + Rtot).max():.4f} kN of {np.abs(appl).max():.1f}")
+    print(f"     max |u| {umax * 1000:.2f} mm, diff {du * 1000:.6f} mm; pile toes "
+          f"{', '.join(f'{ro[chr(114) + chr(101) + chr(97) + chr(99) + chr(116) + chr(105) + chr(111) + chr(110) + chr(115)][n][2]:.0f}/{rp[n][2]:.0f}' for n in toes)} kN (ours / OpenSees)")
+
+
+mi = euler_copy(MI["model"])
+compare_integrated(mi, False, "jnt",
+                   f"BR13A integrated, Euler ({len(mi.beams)} beams, {len(mi.links)} bearing links, {len(mi.springs)} spring nodes)", 1e-6)
+compare_integrated(MI["model"], True, "arms",
+                   f"BR13A integrated as built, shear on {sum(1 for b in MI['model'].beams.values() if b['Asy'] or b['Asz'])} beams", 1e-4)
 
 print(f"\n{sum(res)} passed, {len(res) - sum(res)} failed")
 sys.exit(0 if all(res) else 1)

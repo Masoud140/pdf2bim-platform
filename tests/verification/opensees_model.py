@@ -113,19 +113,19 @@ def build(m, loads=None, gravity=True, gvec=(0.0, 0.0, -1.0), timoshenko=False, 
         raise ValueError("ElasticTimoshenkoBeam ignores -jntOffset's rigid arms: use offset_mode='arms' for a model "
                          "with rigid end offsets, or strip the offsets")
     stubs, arm_t = {}, {}
+    nxt_node = [max(tag.values())]          # one counter for every extra node: arm stubs and spring twins
     if offset_mode == "arms" and has_off:
         kmax = max([1e6] + [float(v) for l in m.links.values() for v in l["k"]]
                    + [float(v) for k_ in m.springs.values() for v in k_])
         cstiff, Er = 1e6 * kmax, 1e9
-        nxt_arm = [max(tag.values())]
 
         def arm(n_from, o):
             """A node at node + o rigidly attached to n_from by a stiff member; one stub per (node, offset)."""
             key = (n_from, tuple(np.round(np.asarray(o, float), 9)))
             if key in stubs:
                 return stubs[key]
-            nxt_arm[0] += 1
-            nid = stubs[key] = nxt_arm[0]
+            nxt_node[0] += 1
+            nid = stubs[key] = nxt_node[0]
             p = np.asarray(m.nodes[n_from], float) + np.asarray(o, float) - x0
             ops.node(nid, float(p[0]), float(p[1]), float(p[2]))
             La = float(np.linalg.norm(np.asarray(o, float)))
@@ -190,7 +190,6 @@ def build(m, loads=None, gravity=True, gvec=(0.0, 0.0, -1.0), timoshenko=False, 
         ops.element(*a)
         ele[("link", lid)] = et
     gnd = {}
-    nxt = max(tag.values())
     for n, k in m.springs.items():
         mats, dirs = [], []
         for d in range(DOF):
@@ -199,12 +198,12 @@ def build(m, loads=None, gravity=True, gvec=(0.0, 0.0, -1.0), timoshenko=False, 
                 mats.append(mt); dirs.append(d + 1)
         if not mats:
             continue
-        nxt += 1; gnd[n] = nxt
+        nxt_node[0] += 1; gnd[n] = nxt_node[0]
         p = np.asarray(m.nodes[n], float) - x0
-        ops.node(nxt, float(p[0]), float(p[1]), float(p[2]))
-        ops.fix(nxt, 1, 1, 1, 1, 1, 1)
+        ops.node(gnd[n], float(p[0]), float(p[1]), float(p[2]))
+        ops.fix(gnd[n], 1, 1, 1, 1, 1, 1)
         et = nt("e")
-        ops.element("zeroLength", et, nxt, tag[n], "-mat", *mats, "-dir", *dirs)
+        ops.element("zeroLength", et, gnd[n], tag[n], "-mat", *mats, "-dir", *dirs)
         ele[("spring", n)] = et
     for n, mm in (lumped_mass or {}).items():
         ops.mass(tag[n], float(mm), float(mm), float(mm), 0.0, 0.0, 0.0)
@@ -243,8 +242,10 @@ def run_static(m, loads=None, gravity=True, gvec=(0.0, 0.0, -1.0), timoshenko=Fa
 
 
 def spring_forces(m, info):
-    """Force each nodal spring exerts on its node (same sign as solver.solve's 'spring_forces'), after run_static."""
-    return {n: -np.array(ops.nodeReaction(gt), float) for n, gt in info["gnd"].items()}
+    """Force each nodal spring exerts on its node (same sign as solver.solve's 'spring_forces'), after run_static.
+    The twin is a fixed support, so its reaction is the force entering the structure through the spring: no sign
+    flip. (With one, the global equilibrium check fails by exactly twice the applied horizontal load.)"""
+    return {n: np.array(ops.nodeReaction(gt), float) for n, gt in info["gnd"].items()}
 
 
 def frequencies(m, n=6, g=9.80665, system="UmfPack"):

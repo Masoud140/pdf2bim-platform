@@ -6,6 +6,7 @@ Meaningful project changes, newest first. Details are in the linked documents an
 - Euler model agrees to 6e-9 relative (nothing faked: joint offsets in the transformation, link shear distance native).
 - First independent check of the solver's shear areas: as-built grillage within 1.8e-5.
 - Finding: `ElasticTimoshenkoBeam` ignores `-jntOffset`'s rigid arms; the converter refuses that combination and a test pins it.
+- Stage 2: integrated model (links with length, piles, 148 soil springs) to 1.3e-10 m; equilibrium check added.
 
 ## 2026-11-23 — PyNite cross-check: integrated model, natural frequencies, integral links (ADR-087)
 
