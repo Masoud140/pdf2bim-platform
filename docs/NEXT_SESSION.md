@@ -4,6 +4,30 @@
 
 **Standing rule (owner, 2026-11-17):** update every rule in both the repository and the Project knowledge in the same session (`DEVELOPMENT_PRINCIPLES.md` §5 item 8; index: `docs/project_knowledge/README_PROJECT_INDEX.md`).
 
+## Working mode and goal (owner 2026-12-15)
+
+**Goal.** Run the example bridges through analysis and design, compare against the engineers' results, and close the
+gaps by engineering means only. A gap closes one of four ways: the comparison is made like for like, a real input
+replaces a development placeholder, the designer settles a definition, or a modelling idealisation is corrected.
+**Never by changing a number to suit.** Nothing is tuned to hit a report figure.
+
+**How the owner wants it run.** He is on another project and has no time for long text. So:
+- the status dashboard is the deliverable, not prose: plan, progress and gaps as diagrams
+  (artifact `ed27ff3b-83d9-4947-9f95-56ab32d07c67`, https://claude.ai/artifact/WHXxHKVHBZY75WtBaVeevA);
+- the gap-closure plan lives in the dashboard's `actions` dataset, one or more actions per recurring gap, each
+  labelled by who it sits with: ours to run / like-for-like scope / needs the designer / blocked on data;
+- each working day starts with a short to-do list (the dashboard's `today` dataset, rewritten each session) and we
+  go through it together;
+- chat replies stay short and point at the diagram.
+
+**Cross-bridge roll-up of the gaps:** `claude/BENCHMARK_SUMMARY.md` in the claude.ai project knowledge.
+
+**The open question with the largest effect** is the capacity basis: against the platform's phiMu the report reads
+12-18 % low on all five bridges, but against the platform's nominal Muo on the same girders it reads +2.6 to +9.6 %
+(SB02 17,503 vs 17,057; SB42 16,660 vs 15,726; SB41 EB 14,877 vs 13,725; SB41 WB 18,936 vs 17,720). Both are measured.
+If the report's table is the nominal Mu, most of that gap is a definition, not an error. SB01's Muo has never been
+computed - do that before putting the question to the designer.
+
 ## Work queue (owner 2026-11-20: items that need no owner input first, in this order)
 
 **A. No owner input — do in order**
