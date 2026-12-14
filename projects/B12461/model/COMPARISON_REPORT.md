@@ -17,6 +17,35 @@ Runs `T1, T2` (span 1, span 2; ADR-062). INDICATIVE: missing inputs are the gene
 | Pier 1 pile SLS N max (kN) | 5,763 | 0201 table 1 / report | 8,703 | SB42 P1-01 | +51.0 % | span 1 + span 2 + wall: upper bound for traffic; blade wall 22.02 m2 (12.05 x 1.65 + π 0.825², 0406) x (6.99 m (mean top RL 8.444 - pile top 1.452) - 2 x 1.5 m sill already in the two span models) x 25 kN/m3 = 2,197 kN, 732 per pile (ULS x 1.2) |
 | Pier 1 pile ULS N max (kN) | 8,562 | 0201 table 1 / report | 12,994 | SB42 P1-01 | +51.8 % | as above |
 
+**Shear: the critical-section explanation does not survive (added 2026-12-15, action A06).** The platform's |V| on
+42-S1-05 is 2,404 kN at ch 559.988, which is the girder end (row ULS-B-0162; mid-span sits at ch 574.4, so the span is
+about 28.87 m). Against the report's 1,716 kN that is +40.1 %. If V falls linearly from the support - approximate, the
+envelope is not a uniform load - then:
+
+| Distance from the support | V (kN) | vs the report |
+|---|---|---|
+| 0 (the end) | 2,404 | +40.1 % |
+| 1.0 m | 2,237 | +30.4 % |
+| 1.4 m | 2,170 | +26.5 % |
+| 2.0 m | 2,071 | +20.7 % |
+| 4.13 m | 1,716 | 0 |
+
+So a critical section one or two effective depths from the support takes the gap from +40 % to about +21 to +30 %: it
+does not account for it. V only reaches the report's value **4.13 m from the support, 0.14 of the span**, which is no
+plausible critical section.
+
+**And SB42 is the only bridge where shear disagrees.** The same comparison on the other four reads +5.8 % (SB01),
+-7.0 % (SB02), +1.8 % (SB41 EB) and +7.4 % / -0.6 % (SB41 WB simple / continuous) - all within 7.4 %. A definitional
+difference in how shear is reported would show on all five, so this is something specific to SB42. The next
+candidates, in order: the report's value may be for a different girder or section of SB42; or the curved abutment A
+idealisation (a straight support line through the end bearings, middle bearings up to ~80 mm off it, noted below) is
+loading this girder end differently from the designer's model. The concurrent torsion at that end is large
+(T = 1,571 kNm at ch 561), so the end region is where the two models would differ most.
+
+This refines the designer query (action A07) from "which section is your shear at" to "is your 1,716 kN for this
+girder and this end, and how is the curved abutment supported in your model". Arithmetic on the platform's own run;
+nothing was changed.
+
 **Haunch load factor, first order (added 2026-12-15, action A04).** The haunch is carried as permanent SDL at ULS 2.0
 (owner rule ADR-054); the report probably treats it as dead load at 1.2. On 42-S1-05 the haunch line load is
 4.353 kN/m (`deck.haunch_concrete`, Calculated) over the 30.428 m chord, so its unfactored simply supported mid-span
