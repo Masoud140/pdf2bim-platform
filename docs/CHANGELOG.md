@@ -7,6 +7,7 @@ Meaningful project changes, newest first. Details are in the linked documents an
 - First independent check of the solver's shear areas: as-built grillage within 1.8e-5.
 - Finding: `ElasticTimoshenkoBeam` ignores `-jntOffset`'s rigid arms; the converter refuses that combination and a test pins it.
 - Stage 2: integrated model (links with length, piles, 148 soil springs) to 1.3e-10 m; equilibrium check added.
+- Stage 3a: modes. Torsional rotary inertia confirmed against a closed form (ours polar, OpenSees J); `-jntOffset` mass defect pinned; first 6 frequencies agree to 7.9e-6 / 6.0e-5 once conventions match.
 
 ## 2026-11-23 — PyNite cross-check: integrated model, natural frequencies, integral links (ADR-087)
 

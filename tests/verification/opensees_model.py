@@ -25,6 +25,8 @@ Mapping — no axis remapping. OpenSees is coordinate-system agnostic, so our (x
 Units are the solver's (kN, m). Node coordinates are shifted to the first node, because survey coordinates (~1e6 m)
 cost the solve its precision.
 """
+import copy
+
 import numpy as np
 import openseespy.opensees as ops
 
@@ -248,9 +250,31 @@ def spring_forces(m, info):
     return {n: np.array(ops.nodeReaction(gt), float) for n, gt in info["gnd"].items()}
 
 
-def frequencies(m, n=6, g=9.80665, system="UmfPack"):
-    """First n natural frequencies (Hz) with the beams' consistent mass (mu = w / g), links and springs massless."""
-    build(m, gravity=False, cmass=True, g=g)
+def polar_copy(m):
+    """A copy with J = Iy + Iz on every beam, so that OpenSees' torsional rotary inertia (which it takes from J)
+    equals ours (the polar Iy + Iz). Both the stiffness and the mass change, in both engines alike, so the models
+    stay comparable: it takes the convention difference out as a cause without hiding anything else."""
+    c = copy.deepcopy(m)
+    for b in c.beams.values():
+        b["J"] = b["Iy"] + b["Iz"]
+    return c
+
+
+def frequencies(m, n=6, g=9.80665, system="UmfPack", offset_mode="arms"):
+    """First n natural frequencies (Hz) with the beams' consistent mass (mu = w / g), links and springs massless.
+
+    offset_mode defaults to 'arms' here, unlike run_static: OpenSees' consistent mass is NOT consistent with
+    '-jntOffset' (a cantilever's frequencies move by 29 % when a perpendicular offset is added at both ends, which
+    cannot change the dynamics - a rigid arm at a fully fixed end and at a free end changes nothing, and our solver
+    and the statics in both engines agree that it does not). Explicit massless arms put the mass on the real element.
+
+    Known convention difference, not an error in either engine: OpenSees takes the torsional rotary inertia of the
+    consistent mass from J, our solver from the polar (Iy + Iz). On a fixed-free shaft with J = 0.0008 and
+    Iy + Iz = 0.054 the closed form is 6.877 Hz with the polar inertia and 56.500 Hz with J; ours gives 6.879 and
+    OpenSees 56.515. The mass's polar inertia is rho (Iy + Iz) - J is a stiffness property - so ours is the physical
+    one, which is also what the PyNite cross-check concluded. To compare whole models, give both engines the same
+    convention by setting J = Iy + Iz in a copy (see polar_copy)."""
+    build(m, gravity=False, cmass=True, g=g, offset_mode=offset_mode)
     ops.system(system)
     ops.numberer("RCM")
     ops.constraints("Transformation")

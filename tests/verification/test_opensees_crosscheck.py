@@ -25,7 +25,7 @@ try:
     import openseespy.opensees as ops  # noqa: F401
 except ImportError:
     print("SKIP openseespy not installed (pip install openseespy)"); sys.exit(0)
-from opensees_model import build, run_static, spring_forces
+from opensees_model import build, run_static, spring_forces, frequencies, polar_copy
 from pdf2bim.model.solver import Model
 
 res = []
@@ -194,6 +194,85 @@ compare_integrated(mi, False, "jnt",
                    f"BR13A integrated, Euler ({len(mi.beams)} beams, {len(mi.links)} bearing links, {len(mi.springs)} spring nodes)", 1e-6)
 compare_integrated(MI["model"], True, "arms",
                    f"BR13A integrated as built, shear on {sum(1 for b in MI['model'].beams.values() if b['Asy'] or b['Asz'])} beams", 1e-4)
+
+# ----------------------------------------------------------------- 6. modes and the mass conventions
+# A. torsional rotary inertia of the consistent mass. A fixed-free shaft whose J is far from the polar Iy + Iz: the
+#    first torsional frequency is (1 / 4L) sqrt(G J / Ip), and the two candidate Ip values are 70 Hz apart.
+Es, nus, As, Iys, Izs, Js, Ls, ws = 30e6, 0.2, 0.5, 0.05, 0.004, 0.0008, 10.0, 12.0
+Gs = Es / (2 * (1 + nus)); mus = ws / 9.80665
+f_polar = (1 / (4 * Ls)) * np.sqrt(Gs * Js / (mus * (Iys + Izs) / As))
+f_J = (1 / (4 * Ls)) * np.sqrt(Gs * Js / (mus * Js / As))
+NS = 20
+shaft = Model()
+for i in range(NS + 1):
+    shaft.node(i + 1, i * Ls / NS, 0, 0)
+for i in range(NS):
+    shaft.beam(i + 1, i + 1, i + 2, Es, nus, As, Iys, Izs, Js, w=ws)
+shaft.fix(1, "111111")
+fo_s = [md["f"] for md in shaft.modes(n=14)["modes"]]
+fp_s = frequencies(shaft, 14, system="BandGeneral")
+t("fixed-free shaft: our torsional mode matches the closed form with the POLAR inertia (Iy + Iz), the physical one",
+  min(abs(v - f_polar) for v in fo_s) < 1e-3 * f_polar, f"closest of ours {min(fo_s, key=lambda v: abs(v - f_polar)):.4f} to {f_polar:.4f} Hz")
+t("fixed-free shaft: OpenSees' torsional mode matches the closed form with J instead (a convention difference, pinned)",
+  min(abs(v - f_J) for v in fp_s) < 1e-3 * f_J and min(abs(v - f_J) for v in fo_s) > 0.03 * f_J,
+  f"OpenSees has {min(fp_s, key=lambda v: abs(v - f_J)):.4f} at the J frequency {f_J:.4f} Hz; our nearest is "
+  f"{min(fo_s, key=lambda v: abs(v - f_J)):.4f}")
+
+# B. consistent mass with rigid offsets. A rigid arm at a fully fixed end and at a free end cannot change the
+#    dynamics, and our solver and the statics of both engines agree that it does not.
+OFFZ = (np.array([0.0, 0.0, 0.4]), np.array([0.0, 0.0, 0.4]))
+
+
+def cant_mass(off):
+    mm = Model()
+    for i in range(NS + 1):
+        mm.node(i + 1, i * Ls / NS, 0, 0)
+    for i in range(NS):
+        mm.beam(i + 1, i + 1, i + 2, Es, nus, As, Iys, Izs, Js, w=ws, off=off)
+    mm.fix(1, "111111")
+    return mm
+
+
+f_plain = [md["f"] for md in cant_mass(None).modes(n=5)["modes"]]
+f_off = [md["f"] for md in cant_mass(OFFZ).modes(n=5)["modes"]]
+t("our consistent mass is unchanged by a rigid offset at both ends of a cantilever (as it must be)",
+  max(abs(a_ - b_) for a_, b_ in zip(f_plain, f_off)) < 1e-9, f"max diff {max(abs(a_ - b_) for a_, b_ in zip(f_plain, f_off)):.2e} Hz")
+def fixed_both(off):
+    """Held at both ends, so the rigid arms act as stub columns: the case where a mass that ignores the offset shows."""
+    mm = Model()
+    for i in range(NS + 1):
+        mm.node(i + 1, i * Ls / NS, 0, 0)
+    for i in range(NS):
+        mm.beam(i + 1, i + 1, i + 2, Es, nus, As, Iys, Izs, Js, w=ws, off=off)
+    mm.fix(1, "111111"); mm.fix(NS + 1, "011111")
+    return mm
+
+
+g_plain = [md["f"] for md in fixed_both(None).modes(n=4)["modes"]]
+g_off = [md["f"] for md in fixed_both(OFFZ).modes(n=4)["modes"]]
+t("held at both ends too, our consistent mass is unchanged by the offset (both end sections are fully restrained)",
+  max(abs(a_ - b_) for a_, b_ in zip(g_plain, g_off)) < 1e-9, f"max diff {max(abs(a_ - b_) for a_, b_ in zip(g_plain, g_off)):.2e} Hz")
+# OpenSees against itself on one model, so nothing else can explain the gap: the only difference is how the same
+# rigid offsets are carried. 'arms' puts the mass on the real element; '-jntOffset' does not.
+j_jnt = frequencies(fixed_both(OFFZ), 4, system="BandGeneral", offset_mode="jnt")
+j_arm = frequencies(fixed_both(OFFZ), 4, system="BandGeneral", offset_mode="arms")
+t("OpenSees' consistent mass is NOT consistent with '-jntOffset' (pinned: OpenSees against itself, over 10 % apart)",
+  abs(j_jnt[0] - j_arm[0]) > 0.1 * j_arm[0], f"jntOffset {j_jnt[0]:.4f} vs arms {j_arm[0]:.4f} Hz")
+f_ref = [md["f"] for md in polar_copy(fixed_both(OFFZ)).modes(n=4)["modes"]]
+f_arm = frequencies(polar_copy(fixed_both(OFFZ)), 4, system="BandGeneral", offset_mode="arms")
+t("with explicit massless arms OpenSees agrees with us again, so offset_mode='arms' is the one to use for modes",
+  max(abs(a_ - b_) / b_ for a_, b_ in zip(f_arm, f_ref)) < 1e-4,
+  f"max rel {max(abs(a_ - b_) / b_ for a_, b_ in zip(f_arm, f_ref)):.1e}")
+
+# C. the whole models, with both conventions made to agree (J = Iy + Iz in a copy, arms for the offsets)
+for lbl, mm in (("BR13A grillage", me), ("BR13A integrated", mi)):
+    mp = polar_copy(mm)
+    fo_ = [md["f"] for md in mp.modes(n=6)["modes"]]
+    fp_ = frequencies(mp, 6, offset_mode="arms")
+    dmax = max(abs(a_ - b_) / b_ for a_, b_ in zip(fp_, fo_))
+    t(f"{lbl}: first 6 natural frequencies agree within 1e-4 once both engines use the same torsional inertia",
+      dmax < 1e-4, f"max rel {dmax:.1e}")
+    print(f"     {lbl} (Hz, ours / OpenSees): " + ", ".join(f"{a_:.4f}/{b_:.4f}" for a_, b_ in zip(fo_, fp_)))
 
 print(f"\n{sum(res)} passed, {len(res) - sum(res)} failed")
 sys.exit(0 if all(res) else 1)
