@@ -2,6 +2,9 @@
 
 Meaningful project changes, newest first. Details are in the linked documents and commits.
 
+## 2026-12-15 — SB01 girder capacity on both bases (gap-closure action A02)
+- Muo 18,076 vs report 17,057 = +6.0 %, against phiMu -15.2 %. All five report-checked bridges now on one basis.
+
 ## 2026-12-15 — OpenSeesPy cross-check, stage 1: closed forms, BR13A grillage, shear terms (ADR-087)
 - Euler model agrees to 6e-9 relative (nothing faked: joint offsets in the transformation, link shear distance native).
 - First independent check of the solver's shear areas: as-built grillage within 1.8e-5.

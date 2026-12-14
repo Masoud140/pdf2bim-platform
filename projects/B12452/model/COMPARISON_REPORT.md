@@ -16,6 +16,14 @@ Run `runSB01h`; INDICATIVE: missing inputs are the generic proposals D-1 (ADR-05
 | Pile ULS N max, abutment B1 (kN) | 4,210 | drawing 0201 table 1 / report 5-5 | 4,590 | B01-11 | +9.0 % |
 | Pile ULS moment, abutment B1 (kNm) | 1,765 | drawing 0201 table 1 | 988 | B01-11 | -44.0 % |
 
+**Capacity on the other basis (added 2026-12-15, action A02).** `projects/B12452/model/B12452.girder_checks.md`, a fresh
+`tools/girder_checks.py --allow-proposed` run: at mid-span of the governing girder G01-02 the platform gives
+**Muo (nominal) = 18,076 kNm** against phiMu 14,470 (this run; the `runSB01h` row above recorded 14,470 as 14,486, a
+0.1 % run-to-run drift). So against the report's 17,057 the same girder reads **-15.2 % as phiMu and +6.0 % as Muo**.
+SB01 was the last of the five bridges without a recorded Muo; all five now show the same thing - compared as a nominal
+capacity the gap is +2.6 to +9.6 %, compared as a design capacity it is -12.5 to -17.9 %. Which the report's table
+means is the query to the designer (action A01). Nothing was changed to produce this.
+
 Colour-free on purpose: whether a difference is acceptable is the engineer's call. Known limits of this run:
 
 - deck widths W2 / W3 vary along the span (0701 / 0703); the platform uses the mid-length values (one carriageway width each side);
