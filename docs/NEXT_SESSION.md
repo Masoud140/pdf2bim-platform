@@ -22,6 +22,8 @@ replaces a development placeholder, the designer settles a definition, or a mode
 
 **Cross-bridge roll-up of the gaps:** `claude/BENCHMARK_SUMMARY.md` in the claude.ai project knowledge.
 
+**Queries out to the design engineer:** `docs/DESIGNER_QUERIES.md` — Q1 the capacity basis (Mu or phiMu, all five bridges), Q2 SB42 shear and the curved abutment A, Q3 the SLS combination and the 3.16 MPa basis, plus five lower-priority items. Q1 and Q3 gate four of the eight recurring gaps.
+
 **The open question with the largest effect** is the capacity basis: against the platform's phiMu the report reads
 12-18 % low on all five bridges, but against the platform's nominal Muo on the same girders it reads +2.6 to +9.6 %
 (SB02 17,503 vs 17,057; SB42 16,660 vs 15,726; SB41 EB 14,877 vs 13,725; SB41 WB 18,936 vs 17,720). Both are measured.
