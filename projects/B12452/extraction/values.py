@@ -337,6 +337,25 @@ for i, (a_, b_, sp) in enumerate(((1.5, 11.55, 150.0), (11.55, 21.891, 300.0), (
     put(T + f".fitments.rows[{i}]", tag="Calculated", cells={"from": a_, "to": b_, "diameter": 16.0, "legs": 2, "spacing": sp},
         formula="0650 / 0651 (as SB02, girder X1 33.441): 67 bundles N16 at 150 from each end after the 1500 end diaphragm (67 x 0.15 = 10.05), "
                 "the centre at 300 (remainder 10.341); 01-06 / 01-07 (33.559) not distinguished")
+# ---- girder reinforcement (ULS section) ---------------------------------------------------------------------------
+# G3 / G4 / G5 and the G7 size / spacing are Direct from DRG-0654 (girder reinforcement sections, owner screenshot 2026-12-16).
+# Every other girder bar (web heights, top flange, the 2 x D24 at 60) is the engineer's program table (SB01-14-girders-v4,
+# 'Define Pre-Tensioned Beam Reinforcement', section 16.75 m), supplied by the owner, who instructed 2026-12-16 that it be
+# assumed correct: tag Model, NOT drawing-extracted; replace with Direct values when the sheet is read. Heights from the soffit.
+BAR_DRG = dict(sheet="0654", view="girder reinforcement sections (owner screenshot)")
+GB = [(65, 28, 2, "G3 1-N28-S-EF, 65 from the soffit", None), (165, 24, 2, "G4 1-N24-S-EF, 100 above G3", None), (265, 28, 2, "G5 1-N28-S-EF, 100 above G4", None)]
+for i, (y, d, n, tx, _) in enumerate(GB):
+    put(T + f".bars.rows[{i}]", sheet="0654", view="girder reinforcement section", text=tx, cells={"y": float(y), "diameter": float(d), "number": n})
+EOWN = ("engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it "
+        "correct; not read from the drawings")
+nb = len(GB)
+for j, y in enumerate((415.0, 565.0, 715.0, 865.0, 1015.0, 1165.0, 1315.0)):
+    put(T + f".bars.rows[{nb + j}]", tag="Model", cells={"y": y, "diameter": 16.0, "number": 2},
+        note="web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the " + EOWN)
+put(T + f".bars.rows[{nb + 7}]", tag="Model", cells={"y": 1475.0, "diameter": 12.0, "number": 6}, note="top-flange bars G10 N12 (count and height from the " + EOWN + ")")
+put(T + f".bars.rows[{nb + 8}]", tag="Model", cells={"y": 1470.0, "diameter": 12.0, "number": 2}, note="top-flange bars G10 N12 (count and height from the " + EOWN + ")")
+put(T + f".bars.rows[{nb + 9}]", tag="Model", cells={"y": 60.0, "diameter": 24.0, "number": 2, "from": 10.75, "to": 22.75},
+    note="2 x D24 at +-175 mm, 10.75 to 22.75 m along the beam (not seen on the DRG-0654 crop): from the " + EOWN)
 for i, face in enumerate(("top", "bot")):
     put(T + f".deck_bars.rows[{i}]", tag="Calculated", cells={"face": face, "diameter": 16.0, "spacing": 150.0, "cover": 61.0},
         formula="D2 216-N16-S-150 NF / D3 216-N16-S-150 FF longitudinal (0750 plan bridge SB01); cover 45 to the nearest bar (0750 notes) + transverse N16 = 61",

@@ -1,5 +1,12 @@
 # Current status — 2026-11-10
 
+## 2026-12-16 — SB01 girder bars now in the description (revision 3, decision D-2)
+- `B12452.bridge.0.2.json` r3 (hash stamped; r2 kept in history/): `supert_types[ST1].bars` has 13 rows. G3 / G4 / G5 (2xN28 @65, 2xN24 @165, 2xN28 @265) are Direct, DRG-0654. The rest are tag Model, from the engineer's program table (owner screenshots): 7 web pairs N16 at 415-1315, top flange N12 (6 @1475, 2 @1470), 2xD24 @60 from 10.75 to 22.75 m. Owner instruction 2026-12-16: assume the engineer's table correct (decision D-2, by owner). Replace the Model rows with Direct values when DRG-0654 is read. `values.py` carries the same rows but a full `build.sh` rebuild is NOT safe now (adds required `setout_*` members as Missing-Flagged and breaks geometry): rows were patched into the committed r2 JSON.
+- Result G01-02 mid-span from the description: Mu 21,693, phi 0.8, phiMu 17,354 (dn 275, kuo 0.164) vs engineer 21,518.3 / 17,214.7: +0.8 %. Was 18,082 / 14,466 (-16.0 %).
+- Deck bars NOT in the ULS section: the description's deck_bars (N16 @150, from 0750, Calculated) are not used by `station_section`; the engineer's table has D12 deck bars at 1,556 / 1,669 (conflicts with N16 @150: query). Adding his deck rows would give 21,865.
+- Tests: test_stations 11/11, test_girder_flexure 8/8, test_girder_checks 8/8, test_geometry 38/38, test_format_0_2 47/1 (same single failure with this change stashed: BR13A 0.1 file check). Full suite not run (timed out); COMPARISON_REPORT.md for B12452 not regenerated.
+- SB42 and SB41 EB descriptions still have empty girder bars (what-if tools only).
+
 ## 2026-12-16 — SB01 bars checked against the drawing crop (DRG 0654 girder section, owner screenshot)
 - The crop shows G3 / G4 / G5 = 1-N28 / 1-N24 / 1-N28 at 65 / 165 / 265 mm from the soffit (100 typ), G7 = 1-N16-S-150EF in the webs, G10 'n'-N12-S in the top flange. Bottom bar sizes and heights equal the engineer's table rows 1-6 exactly.
 - Not on the crop: web G7 heights, top-flange count 'n', deck bars, the 2xD24 at 60 (10.75-22.75 m) in his table, lateral positions.

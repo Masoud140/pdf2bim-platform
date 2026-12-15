@@ -139,6 +139,12 @@
    "revision": "E",
    "kind": "report",
    "title": "Bridge design report"
+  },
+  {
+   "id": "DRG-0654",
+   "number": "SGWS1-JHSW-1000-BR-DRG-000654",
+   "revision": "-",
+   "kind": "drawing"
   }
  ],
  "library": "library/products.json",
@@ -7358,7 +7364,395 @@
      "current": "original"
     },
     "bars": {
-     "rows": []
+     "rows": [
+      {
+       "cells": {
+        "y": 65.0,
+        "diameter": 28.0,
+        "number": 2
+       },
+       "source": {
+        "doc": "DRG-0654",
+        "view": "girder reinforcement section",
+        "text": "G3 1-N28-S-EF, 65 from the soffit"
+       },
+       "tag": "Direct",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 65.0,
+         "diameter": 28.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Direct",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "doc": "DRG-0654",
+         "view": "girder reinforcement section",
+         "text": "G3 1-N28-S-EF, 65 from the soffit"
+        }
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 165.0,
+        "diameter": 24.0,
+        "number": 2
+       },
+       "source": {
+        "doc": "DRG-0654",
+        "view": "girder reinforcement section",
+        "text": "G4 1-N24-S-EF, 100 above G3"
+       },
+       "tag": "Direct",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 165.0,
+         "diameter": 24.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Direct",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "doc": "DRG-0654",
+         "view": "girder reinforcement section",
+         "text": "G4 1-N24-S-EF, 100 above G3"
+        }
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 265.0,
+        "diameter": 28.0,
+        "number": 2
+       },
+       "source": {
+        "doc": "DRG-0654",
+        "view": "girder reinforcement section",
+        "text": "G5 1-N28-S-EF, 100 above G4"
+       },
+       "tag": "Direct",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 265.0,
+         "diameter": 28.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Direct",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "doc": "DRG-0654",
+         "view": "girder reinforcement section",
+         "text": "G5 1-N28-S-EF, 100 above G4"
+        }
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 415.0,
+        "diameter": 16.0,
+        "number": 2
+       },
+       "source": {
+        "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+       },
+       "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings",
+       "tag": "Model",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 415.0,
+         "diameter": 16.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Model",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+        },
+        "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 565.0,
+        "diameter": 16.0,
+        "number": 2
+       },
+       "source": {
+        "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+       },
+       "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings",
+       "tag": "Model",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 565.0,
+         "diameter": 16.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Model",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+        },
+        "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 715.0,
+        "diameter": 16.0,
+        "number": 2
+       },
+       "source": {
+        "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+       },
+       "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings",
+       "tag": "Model",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 715.0,
+         "diameter": 16.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Model",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+        },
+        "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 865.0,
+        "diameter": 16.0,
+        "number": 2
+       },
+       "source": {
+        "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+       },
+       "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings",
+       "tag": "Model",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 865.0,
+         "diameter": 16.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Model",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+        },
+        "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 1015.0,
+        "diameter": 16.0,
+        "number": 2
+       },
+       "source": {
+        "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+       },
+       "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings",
+       "tag": "Model",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 1015.0,
+         "diameter": 16.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Model",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+        },
+        "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 1165.0,
+        "diameter": 16.0,
+        "number": 2
+       },
+       "source": {
+        "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+       },
+       "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings",
+       "tag": "Model",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 1165.0,
+         "diameter": 16.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Model",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+        },
+        "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 1315.0,
+        "diameter": 16.0,
+        "number": 2
+       },
+       "source": {
+        "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+       },
+       "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings",
+       "tag": "Model",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 1315.0,
+         "diameter": 16.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Model",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+        },
+        "note": "web bar G7 1-N16-S-150EF (size and 150 spacing Direct, DRG-0654); height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 1475.0,
+        "diameter": 12.0,
+        "number": 6
+       },
+       "source": {
+        "note": "top-flange bars G10 N12 (count and height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings)"
+       },
+       "note": "top-flange bars G10 N12 (count and height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings)",
+       "tag": "Model",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 1475.0,
+         "diameter": 12.0,
+         "number": 6
+        },
+        "unit": null,
+        "tag": "Model",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "note": "top-flange bars G10 N12 (count and height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings)"
+        },
+        "note": "top-flange bars G10 N12 (count and height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings)"
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 1470.0,
+        "diameter": 12.0,
+        "number": 2
+       },
+       "source": {
+        "note": "top-flange bars G10 N12 (count and height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings)"
+       },
+       "note": "top-flange bars G10 N12 (count and height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings)",
+       "tag": "Model",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 1470.0,
+         "diameter": 12.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Model",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "note": "top-flange bars G10 N12 (count and height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings)"
+        },
+        "note": "top-flange bars G10 N12 (count and height from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings)"
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 60.0,
+        "diameter": 24.0,
+        "number": 2,
+        "from": 10.75,
+        "to": 22.75
+       },
+       "source": {
+        "note": "2 x D24 at +-175 mm, 10.75 to 22.75 m along the beam (not seen on the DRG-0654 crop): from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+       },
+       "note": "2 x D24 at +-175 mm, 10.75 to 22.75 m along the beam (not seen on the DRG-0654 crop): from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings",
+       "tag": "Model",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 60.0,
+         "diameter": 24.0,
+         "number": 2,
+         "from": 10.75,
+         "to": 22.75
+        },
+        "unit": null,
+        "tag": "Model",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "note": "2 x D24 at +-175 mm, 10.75 to 22.75 m along the beam (not seen on the DRG-0654 crop): from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+        },
+        "note": "2 x D24 at +-175 mm, 10.75 to 22.75 m along the beam (not seen on the DRG-0654 crop): from the engineer's program table (SB01-14-girders-v4 reinforcement, section 16.75 m) supplied by the owner, who instructed 2026-12-16 to assume it correct; not read from the drawings"
+       },
+       "current": "original"
+      }
+     ]
     },
     "fitments": {
      "rows": [
@@ -29169,17 +29563,17 @@
   }
  },
  "revision": {
-  "number": 2,
-  "parent_hash": "sha256:3dd5357c0e4b1d9a3bd1444c1e3c0869198a0851c9e9b45a74095a8b36b0dc84",
-  "created": "2026-11-20T02:47:07+00:00",
+  "number": 3,
+  "parent_hash": "sha256:d9bc468b0345cc21d6fd2764d4dc7a4fa7b943b897475c3a3ac77c35839eb2d7",
+  "created": "2026-12-15T23:10:10+00:00",
   "author": "AI",
-  "note": "210 development placeholders proposed under D-1",
+  "note": "girder bars added to supert_types[ST1].bars: G3/G4/G5 Direct (DRG-0654), others Model (engineer's table, owner instruction)",
   "decision_log_sha256": null
  },
  "hash": {
   "algorithm": "sha256",
   "covers": "document-without-hash",
   "canonicalisation": "pdf2bim-c14n/1",
-  "value": "sha256:d9bc468b0345cc21d6fd2764d4dc7a4fa7b943b897475c3a3ac77c35839eb2d7"
+  "value": "sha256:7d04b89a3bfd253b6327ada76a61e7b78ff7b94aa629c874ee4f13045ab7c646"
  }
 }
