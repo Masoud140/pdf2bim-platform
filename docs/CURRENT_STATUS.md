@@ -1,5 +1,10 @@
 # Current status — 2026-11-10
 
+## 2026-12-16 — SB01 bars checked against the drawing crop (DRG 0654 girder section, owner screenshot)
+- The crop shows G3 / G4 / G5 = 1-N28 / 1-N24 / 1-N28 at 65 / 165 / 265 mm from the soffit (100 typ), G7 = 1-N16-S-150EF in the webs, G10 'n'-N12-S in the top flange. Bottom bar sizes and heights equal the engineer's table rows 1-6 exactly.
+- Not on the crop: web G7 heights, top-flange count 'n', deck bars, the 2xD24 at 60 (10.75-22.75 m) in his table, lateral positions.
+- G01-02 mid-span Mu (what-if, tool `tools/sb01_engineer_rebar_whatif.py`): no bars 18,082; drawing-confirmed bottom 6 bars 20,290; + webs (his heights) 21,046; + his D24@60 21,670; all 60 rows 21,865 (engineer 21,518.3). Description still unchanged: adopt as Direct once the sheet number and remaining bars are read.
+
 ## 2026-12-16 — SB41 EB span 3 (41A-S3-04) engineer output + reinforcement (WHAT-IF, not adopted)
 - Engineer output (user RTF + screenshots, section 12.443 m of span 24.886 m, AS 5100.5:2017 Amd 1): sagging Mu 17,156.8, phi 0.79854 (with axial -92.7 kN), phiMu 13,725.5 = report table 4-31 (13,725). dc 0.1681, kuo 0.1176. Hogging phiMu -5,328.8. 38 tendons, depth 1,715 (precast 1,515 + in situ 200, no haunch). Effective strand stress 1,144.7 MPa. Strand fpb 1,695 as SB01/SB42.
 - Reinforcement (58 rows, complete; tool `tools/sb41eb_s3_engineer_rebar_whatif.py`, bars by height above soffit; not from drawings): 12,466 mm2 total, girder 6,434.
