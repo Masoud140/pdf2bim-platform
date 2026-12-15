@@ -9,6 +9,8 @@ Every figure below is a measured platform run, recorded in the per-bridge compar
 
 Reports referred to: **RPT-000001 rev E** (SB01, SB02, SB03) and **RPT-410001 rev D** (SB41 EB, SB41 WB, SB42, SB43).
 
+**Owner decision 2026-12-16: these are not being sent to the design engineer for now — the owner is settling Q1, Q2 and Q3 from the report and drawings himself.** A self-check pack was issued to him the same day (Word document, not committed: generated output): every report-vs-platform result in the set, the arithmetic that narrows each query (implied phi, implied nominal at phi = 0.8, the report's own printed utilisation; the 3.16 / 24 MPa limits against f'cp), and the report tables and drawing sheets to open for each. Nothing in it is new engineering — it is the recorded runs plus arithmetic shown in full.
+
 ---
 
 ## Q1 — Is the girder capacity in the report tables the nominal Mu or the design capacity phiMu?
