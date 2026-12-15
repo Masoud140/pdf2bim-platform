@@ -1,5 +1,11 @@
 # Current status — 2026-11-10
 
+## 2026-12-16 — hogging capacity check (A19), tool `tools/hog_capacity_check.py` (not wired into girder_checks yet)
+- Method: top face in tension, N = 0, strands at their effective prestrain, `nm.mu_at_n(face="bot")`. Mid-span sections.
+- With the engineer's whole bar table (his deck bars included): SB01 phiMu -3,978 vs his -4,057 (-1.9 %); SB41 EB -5,348 vs -5,328.8 (+0.4 %); SB42 -4,316 vs -5,519.7 (-22 %; his rows 48+ unseen, probably deck bars). The method agrees where the bars agree.
+- With the description's deck bars (N16 @150 over beff, from 0750): SB01 -5,672 (+40 % vs his -4,057), SB41 -5,812 (+9 %), SB42 -6,934 (+26 %). SB01 is the deck bar size: his table has D12, the description N16 (A22). For hogging the deck bar size is NOT small.
+- Axial load (his -92.7 kN on SB41) not modelled. Not yet wired into the girder check output; the 14,463 in the old hogging column is still the sagging value until that is done.
+
 ## 2026-12-16 — owner accepts the residual nominal-Mu difference (ADR-088); moving to hogging capacity (A19)
 - Recorded as ADR-088: the +1 to +5 % residual is attributed to deck bars, remaining girder bars and the strand property and is not pursued. A18 (strand property), A22 (deck bar size) and the sheet citations stay open but are off the daily list.
 - Next: hogging ULS capacity of the simply supported girder section (A19).
