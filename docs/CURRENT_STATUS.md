@@ -1,5 +1,9 @@
 # Current status — 2026-11-10
 
+## 2026-12-16 — deck bar size settled from 0750 (A22 closed)
+- 0750 label: D2 216-N16-S-150 NF / D3 216-N16-S-150 FF = N16 at 150, both faces. The description (deck_bars N16 @150 cover 61) is right; the engineer's SB01 table (D12) differs from the drawing here. Platform follows the drawing. SB01 hogging phiMu with the drawing deck bars -5,672 vs his -4,057 (+40 %, his deck steel is smaller): an engineer-model difference, not a platform error; SB41 EB (his D16) +9 %.
+- Next code step: deck bars into the sagging ULS section and the hogging capacity into the girder check output (A19), with tests.
+
 ## 2026-12-16 — hogging capacity check (A19), tool `tools/hog_capacity_check.py` (not wired into girder_checks yet)
 - Method: top face in tension, N = 0, strands at their effective prestrain, `nm.mu_at_n(face="bot")`. Mid-span sections.
 - With the engineer's whole bar table (his deck bars included): SB01 phiMu -3,978 vs his -4,057 (-1.9 %); SB41 EB -5,348 vs -5,328.8 (+0.4 %); SB42 -4,316 vs -5,519.7 (-22 %; his rows 48+ unseen, probably deck bars). The method agrees where the bars agree.
