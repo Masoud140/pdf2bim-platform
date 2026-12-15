@@ -63,7 +63,7 @@ inwards:
 | 2.0 m | 2,071 | +20.7 % |
 | 4.13 m | 1,716 | 0 |
 
-(Linear fall from the support, approximate — the envelope is not a uniform load.) A critical section one or two
+(Linear fall from the support, approximate — the envelope is not a uniform load.) **Correction 2026-12-16:** the span of 42-S1-05 is 31.279 m (platform bearing chord; the engineer's model has 31.283 m), not the 28.87 m taken from the chainage difference, so the 4.13 m reads about 4.5 m; the fraction of the span (0.14) and the conclusion are unchanged. A critical section one or two
 effective depths in still leaves 21 to 30 per cent. V only reaches the report's value 4.13 m from the support,
 0.14 of the span.
 
