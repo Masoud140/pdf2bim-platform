@@ -1,5 +1,12 @@
 # Current status — 2026-11-10
 
+## 2026-12-16 — SB41 EB span 3 (41A-S3-04) engineer output + reinforcement (WHAT-IF, not adopted)
+- Engineer output (user RTF + screenshots, section 12.443 m of span 24.886 m, AS 5100.5:2017 Amd 1): sagging Mu 17,156.8, phi 0.79854 (with axial -92.7 kN), phiMu 13,725.5 = report table 4-31 (13,725). dc 0.1681, kuo 0.1176. Hogging phiMu -5,328.8. 38 tendons, depth 1,715 (precast 1,515 + in situ 200, no haunch). Effective strand stress 1,144.7 MPa. Strand fpb 1,695 as SB01/SB42.
+- Reinforcement (58 rows, complete; tool `tools/sb41eb_s3_engineer_rebar_whatif.py`, bars by height above soffit; not from drawings): 12,466 mm2 total, girder 6,434.
+- Platform mid-span: no bars Mu 14,865 (recorded 14,877) -> girder bars 17,617 -> all rows 17,820 (phiMu 14,256) vs engineer 17,156.8: +3.9 % (was -13.4 %). With his strand property 17,374 (+1.3 %). Axial -92.7 kN not modelled.
+- Open differences: platform span 25.710 m vs his 24.886 m (+3.3 %); platform depth 1,732 (haunch 17) vs 1,715; his M* total 7,916.1 (erection 1,388.7 + construction 1,049.7 + SDL 851.7 + live 4,626.0) differs from the report table 4-31 M* 9,023 and the platform's 10,304: which M* the report designs to is unresolved.
+- Third bridge showing the same cause: missing girder / deck bars in the descriptions (A17).
+
 ## 2026-12-16 — SB01 engineer reinforcement added to capacity (WHAT-IF, not adopted)
 - Source: owner's screenshots of the engineer's SB01 reinforcement table, all 60 rows (section 16.75 m of 33.5 m). NOT from the drawings; B12452 description unchanged. Tool: `tools/sb01_engineer_rebar_whatif.py`. Bars placed by height above soffit (platform depth 1,733; his deck top not read, about 1,714 from the picture).
 - Bars: 2xD28@65, 2xD24@165, 2xD28@265, 14xD16 in webs (415-1315), 2xD24@60 (debonded 10.75-22.75 m, in at mid), D12 at 1,475 / 1,470 (girder top flange) and 1,556 / 1,669 (deck). Total 11,385 mm2, girder 7,992 mm2.
