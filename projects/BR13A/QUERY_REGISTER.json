@@ -5539,6 +5539,36 @@
    "needed_from": "standards reviewer with an authorised copy"
   },
   {
+   "path": "loads.traffic_models.rows[2]",
+   "categories": [
+    "proposed"
+   ],
+   "tag": "Direct",
+   "status": "proposed",
+   "value": {
+    "model": "HLP400",
+    "on": true
+   },
+   "unit": null,
+   "proposed_value": null,
+   "note": "concurrent traffic with the HLP not stated on the cover sheet: HLP400 alone (owner query)",
+   "replace_with": null,
+   "decision": "D-49",
+   "decision_status": "proposed",
+   "decision_reason": "Cover sheet 202001 'HEAVY LOAD PLATFORM LOADING: HLP 400': one vehicle per carriageway, at the centreline of the carriageway, +-1 m positioning errors, 10 km/h. The platform places HLP400 at the carriageway centre +-1 m (default of loads.hlp_positions). Concurrent road traffic with the HLP is not stated on the cover sheet (design report M712UDC-JHGRP-M7I-BR-RPT-202001 not in the set): HLP400 alone, no half M1600 - owner query.",
+   "affects": [
+    "traffic",
+    "combinations"
+   ],
+   "outputs": [
+    "combined_actions",
+    "concurrent_traffic",
+    "girder_checks",
+    "girder_flexure"
+   ],
+   "needed_from": "engineer decision (accept / change / reject)"
+  },
+  {
    "path": "loads.design_speed",
    "categories": [
     "assumed"
@@ -11077,10 +11107,10 @@
   "missing": 51,
   "assumed": 222,
   "standard": 64,
-  "proposed": 0
+  "proposed": 1
  },
  "tag_counts": {
-  "Direct": 382,
+  "Direct": 383,
   "Model": 64,
   "Missing-Flagged": 51,
   "Standard-verify": 64,
@@ -11089,8 +11119,10 @@
   "Input-user": 24,
   "Confirmed-Engineer": 21
  },
- "values": 1024,
- "proposed_decisions": [],
+ "values": 1025,
+ "proposed_decisions": [
+  "D-49"
+ ],
  "run_record": {
   "format": "pdf2bim.run/1",
   "tool": "query_register",
@@ -11098,8 +11130,8 @@
    "extraction"
   ],
   "description": "projects/BR13A/BR13A.bridge.0.2.json",
-  "revision": 44,
-  "description_hash": "sha256:4a28521f3d8d27f085612733c4277338a7d456411d19480e1cb450f3c0d76640",
+  "revision": 45,
+  "description_hash": "sha256:8cd594926382472eb797ee60f839bb53c00cb9e6afa88390e380b3ff7b71fe4f",
   "decisions": [
    "D-1",
    "D-2",
@@ -11148,15 +11180,16 @@
    "D-45",
    "D-46",
    "D-47",
-   "D-48"
+   "D-48",
+   "D-49"
   ],
   "proposed_used": [],
   "allow_proposed": false,
-  "engine_commit": "9e8ec485128d6ab79ea60aab8cd536d4beaae6dc",
-  "engine_dirty": true,
+  "engine_commit": "e6692f275aa0f72f96df9f0f35d94f81f0f381d9",
+  "engine_dirty": false,
   "standards_hash": "sha256:cdb164fc96bff27db4226d1746b6e7c7c55e2a42cfb6d33ad25842a5c19ec832",
   "library_hash": "sha256:b8d280f4751f9c32792486c64b5441b00f63f100a11f6ac669b344f13314d156",
   "options": {},
-  "run_at": "2026-11-19T22:38:00+00:00"
+  "run_at": "2026-12-15T23:24:41+00:00"
  }
 }

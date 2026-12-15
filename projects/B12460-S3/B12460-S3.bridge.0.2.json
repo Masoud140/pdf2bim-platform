@@ -4334,7 +4334,327 @@
      "current": "original"
     },
     "bars": {
-     "rows": []
+     "rows": [
+      {
+       "cells": {
+        "y": 58.0,
+        "diameter": 24.0,
+        "number": 2
+       },
+       "source": {
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span",
+       "tag": "Model",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 58.0,
+         "diameter": 24.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Model",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+        },
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 160.0,
+        "diameter": 24.0,
+        "number": 2
+       },
+       "source": {
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span",
+       "tag": "Model",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 160.0,
+         "diameter": 24.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Model",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+        },
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 266.0,
+        "diameter": 24.0,
+        "number": 2
+       },
+       "source": {
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span",
+       "tag": "Model",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 266.0,
+         "diameter": 24.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Model",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+        },
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 380.3732,
+        "diameter": 16.0,
+        "number": 2
+       },
+       "source": {
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span",
+       "tag": "Model",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 380.3732,
+         "diameter": 16.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Model",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+        },
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 530.3732,
+        "diameter": 16.0,
+        "number": 2
+       },
+       "source": {
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span",
+       "tag": "Model",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 530.3732,
+         "diameter": 16.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Model",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+        },
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 680.3732,
+        "diameter": 16.0,
+        "number": 2
+       },
+       "source": {
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span",
+       "tag": "Model",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 680.3732,
+         "diameter": 16.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Model",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+        },
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 830.3732,
+        "diameter": 16.0,
+        "number": 2
+       },
+       "source": {
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span",
+       "tag": "Model",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 830.3732,
+         "diameter": 16.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Model",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+        },
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 980.3732,
+        "diameter": 16.0,
+        "number": 2
+       },
+       "source": {
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span",
+       "tag": "Model",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 980.3732,
+         "diameter": 16.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Model",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+        },
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 1130.3732,
+        "diameter": 16.0,
+        "number": 2
+       },
+       "source": {
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span",
+       "tag": "Model",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 1130.3732,
+         "diameter": 16.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Model",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+        },
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 1280.3732,
+        "diameter": 16.0,
+        "number": 2
+       },
+       "source": {
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span",
+       "tag": "Model",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 1280.3732,
+         "diameter": 16.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Model",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+        },
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 1462.0,
+        "diameter": 12.0,
+        "number": 8
+       },
+       "source": {
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span",
+       "tag": "Model",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 1462.0,
+         "diameter": 12.0,
+         "number": 8
+        },
+        "unit": null,
+        "tag": "Model",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+        },
+        "note": "engineer's program table (SB41 EB span 3, section 12.443 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 41A-S3-04 (internal beam), the type is shared by every girder of the span"
+       },
+       "current": "original"
+      }
+     ]
     },
     "fitments": {
      "rows": [
@@ -14048,17 +14368,17 @@
   }
  },
  "revision": {
-  "number": 2,
-  "parent_hash": "sha256:176f9b5fa5d154ff569fd432625808279cb314871be4cce440959702e44a2a76",
-  "created": "2026-11-17T20:26:47+00:00",
+  "number": 3,
+  "parent_hash": "sha256:e58c1dba3336cbeed8fb0b435f158a559debd452688637f900f523d907039048",
+  "created": "2026-12-15T23:20:53+00:00",
   "author": "AI",
-  "note": "110 development placeholders proposed under D-1",
+  "note": "girder bars added (Model, engineer's table, owner-confirmed against the drawings); decision D-2",
   "decision_log_sha256": null
  },
  "hash": {
   "algorithm": "sha256",
   "covers": "document-without-hash",
   "canonicalisation": "pdf2bim-c14n/1",
-  "value": "sha256:e58c1dba3336cbeed8fb0b435f158a559debd452688637f900f523d907039048"
+  "value": "sha256:83390fd1626f619c0cc785c462a27bddfb51887e833017dfeb606315adff91ad"
  }
 }

@@ -1,6 +1,6 @@
-# Query Register — BR13A.bridge.0.2.json revision 44
+# Query Register — BR13A.bridge.0.2.json revision 45
 
-1024 tagged values; open items: missing 51, assumed 222, standard 64, proposed 0. Decisions waiting: none.
+1025 tagged values; open items: missing 51, assumed 222, standard 64, proposed 1. Decisions waiting: D-49.
 
 Generated from the bridge description (`tools/query_register.py`); do not edit by hand.
 
@@ -60,10 +60,11 @@ Generated from the bridge description (`tools/query_register.py`); do not edit b
 | `custom.takeoff_piles.rows[70]` | {"row": 47, "group": "5", "item": "Column top level", "sy... | Column top is the sill soffit at that pile position; the soffit RLs are on the Abutments tab but the soffit RL at each PILE position has not | — | extraction | combined_actions, concurrent_traffic, export_mct, geometry, girder_checks, girder_flexure, midas_compare, sections |
 | `custom.takeoff_piles.rows[71]` | {"row": 47, "group": "5", "item": "Column top level", "sy... | As for Abutment A | — | extraction | combined_actions, concurrent_traffic, export_mct, geometry, girder_checks, girder_flexure, midas_compare, sections |
 
-## Proposed (waiting for the engineer) (0)
+## Proposed (waiting for the engineer) (1)
 
 | Path | Value | Note / replace with | Decision | Affects | Outputs |
 |---|---|---|---|---|---|
+| `loads.traffic_models.rows[2]` | {"model": "HLP400", "on": true} | concurrent traffic with the HLP not stated on the cover sheet: HLP400 alone (owner query) | D-49 | traffic, combinations | combined_actions, concurrent_traffic, girder_checks, girder_flexure |
 
 ## Assumed placeholders to replace (222)
 

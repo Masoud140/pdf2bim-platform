@@ -1,5 +1,12 @@
 # Current status — 2026-11-10
 
+## 2026-12-16 — owner confirmed the engineer's reinforcement matches the drawings (SB01, SB42, SB41 EB); bars added to SB42 and SB41 EB descriptions
+- Owner confirmation recorded as decision D-2 in `B12461-S1` and `B12460-S3` (by owner, accepted). Rows tagged Model with a note (engineer's table, owner-confirmed against the drawings, sheet number not given): upgrade to Direct when the sheet is cited. SB01 (r3) keeps its 3 Direct rows (DRG-0654) and 10 Model rows for the same reason.
+- B12461-S1 r3: 13 bar rows from table rows 1-47 (rows 48+ not seen; deck rows excluded). B12460-S3 r3: 11 rows from table rows 1-58 (deck rows excluded). Each type is shared by every girder of its span: the table is for one internal girder (42-S1-05 / 41A-S3-04), edge girders unchecked.
+- Mid-span nominal Mu from the descriptions: SB01 G01-02 21,693 (+0.8 % vs 21,518.3); SB42 42-S1-05 20,630 (+4.8 % vs 19,675.7; phiMu 16,504 vs 15,723.2); SB41 EB 41A-S3-04 17,630 (+2.8 % vs 17,156.8; phiMu 14,104 vs 13,725.5). All three were -13 to -16 % before.
+- Residual +1 to +5 % (all above him): his strand property 1,695 / 205 (about -3 %; report table 2-3 says 1,860 / 195), axial load not modelled, deck bars not in the ULS section, deck width, depth / span differences (SB42 1,745 vs 1,800; SB41 span 24.886 vs 25.710).
+- Tests: test_stations, test_girder_flexure, test_girder_checks, test_register pass (see output). COMPARISON_REPORT.md files not regenerated.
+
 ## 2026-12-16 — SB01 girder bars now in the description (revision 3, decision D-2)
 - `B12452.bridge.0.2.json` r3 (hash stamped; r2 kept in history/): `supert_types[ST1].bars` has 13 rows. G3 / G4 / G5 (2xN28 @65, 2xN24 @165, 2xN28 @265) are Direct, DRG-0654. The rest are tag Model, from the engineer's program table (owner screenshots): 7 web pairs N16 at 415-1315, top flange N12 (6 @1475, 2 @1470), 2xD24 @60 from 10.75 to 22.75 m. Owner instruction 2026-12-16: assume the engineer's table correct (decision D-2, by owner). Replace the Model rows with Direct values when DRG-0654 is read. `values.py` carries the same rows but a full `build.sh` rebuild is NOT safe now (adds required `setout_*` members as Missing-Flagged and breaks geometry): rows were patched into the committed r2 JSON.
 - Result G01-02 mid-span from the description: Mu 21,693, phi 0.8, phiMu 17,354 (dn 275, kuo 0.164) vs engineer 21,518.3 / 17,214.7: +0.8 %. Was 18,082 / 14,466 (-16.0 %).
