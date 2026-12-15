@@ -1,5 +1,9 @@
 # Current status — 2026-11-10
 
+## 2026-12-16 — owner accepts the residual nominal-Mu difference (ADR-088); moving to hogging capacity (A19)
+- Recorded as ADR-088: the +1 to +5 % residual is attributed to deck bars, remaining girder bars and the strand property and is not pursued. A18 (strand property), A22 (deck bar size) and the sheet citations stay open but are off the daily list.
+- Next: hogging ULS capacity of the simply supported girder section (A19).
+
 ## 2026-12-16 — owner confirmed the engineer's reinforcement matches the drawings (SB01, SB42, SB41 EB); bars added to SB42 and SB41 EB descriptions
 - Owner confirmation recorded as decision D-2 in `B12461-S1` and `B12460-S3` (by owner, accepted). Rows tagged Model with a note (engineer's table, owner-confirmed against the drawings, sheet number not given): upgrade to Direct when the sheet is cited. SB01 (r3) keeps its 3 Direct rows (DRG-0654) and 10 Model rows for the same reason.
 - B12461-S1 r3: 13 bar rows from table rows 1-47 (rows 48+ not seen; deck rows excluded). B12460-S3 r3: 11 rows from table rows 1-58 (deck rows excluded). Each type is shared by every girder of its span: the table is for one internal girder (42-S1-05 / 41A-S3-04), edge girders unchecked.
