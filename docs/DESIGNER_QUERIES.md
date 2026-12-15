@@ -15,6 +15,8 @@ Reports referred to: **RPT-000001 rev E** (SB01, SB02, SB03) and **RPT-410001 re
 
 ## Q1 — Is the girder capacity in the report tables the nominal Mu or the design capacity phiMu?
 
+**ANSWERED 2026-12-16 from the engineer's own SB01 program output: it is phiMu** (`0.8 x 21,518.3 = 17,214.7`; report 17,218). The remaining gap is a real nominal-capacity difference (platform 18,082 vs 21,518); likely cause the girder bottom reinforcement missing from the platform description (to be read from the drawings). See CURRENT_STATUS.md 2026-12-16.
+
 **Tables:** 4-6 (RPT-000001), 4-27, 4-29, 4-31 (RPT-410001).
 
 **Why it matters.** This is the single largest and most repeated difference across the whole set. Read as a design
