@@ -1,5 +1,11 @@
 # Current status — 2026-11-10
 
+## 2026-12-16 — SB01 engineer reinforcement added to capacity (WHAT-IF, not adopted)
+- Source: owner's screenshots of the engineer's SB01 reinforcement table, all 60 rows (section 16.75 m of 33.5 m). NOT from the drawings; B12452 description unchanged. Tool: `tools/sb01_engineer_rebar_whatif.py`. Bars placed by height above soffit (platform depth 1,733; his deck top not read, about 1,714 from the picture).
+- Bars: 2xD28@65, 2xD24@165, 2xD28@265, 14xD16 in webs (415-1315), 2xD24@60 (debonded 10.75-22.75 m, in at mid), D12 at 1,475 / 1,470 (girder top flange) and 1,556 / 1,669 (deck). Total 11,385 mm2, girder 7,992 mm2.
+- G01-02 mid-span: no bars Mu 18,082 -> girder bars 21,671 -> all 60 rows 21,865 (phiMu 17,492; dn 256, kuo 0.153) vs engineer Mu 21,518.3 / phiMu 17,214.7: +1.6 % (was -16.0 %). With his strand property 21,721 (+0.9 %).
+- Missing reinforcement is the main cause on both SB01 and SB42. Still to do: read the same bars from the drawings before they enter the description as Direct (A17).
+
 ## 2026-12-16 — SB42 engineer reinforcement added to capacity (WHAT-IF, not adopted)
 - Source: owner's screenshot of the engineer's reinforcement table (rows 1-47 of the section at 15.642 m; rows 48+ cut off). NOT from the drawings; B12461-S1 description unchanged. Tool: `tools/sb42_engineer_rebar_whatif.py`.
 - Bars: 2xD32@58, 2xD24@160, 2xD32@266, 14xD16 in webs (380-1280), 10xD12 in girder top flange (1462), 17xD16 deck (1706 = 39 below his deck top 1745); Grade 500, E 200 GPa. Girder-bar area 8,068 mm2 (my earlier 4,000 estimate was low).
