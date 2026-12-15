@@ -5,7 +5,7 @@ NOT adopted into B12461-S1.bridge.0.2.json. Rows 48+ were cut off in the screens
 Deck bars (y>=1515 from soffit) are placed by depth below the engineer's deck top (1745).
 Purpose: like-for-like test of the idealisation vs engineer Mu 19,675.7 / phiMu 15,723.2. Run: python3 tools/sb42_engineer_rebar_whatif.py
 """
-import json, sys, collections
+import json, sys, collections, math
 ROOT="/home/claude/pdf2bim-platform"; sys.path.insert(0, ROOT)
 from pdf2bim.geometry.bridge import build_geometry
 from pdf2bim.sections.girder import build_sections
