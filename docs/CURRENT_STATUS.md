@@ -1,5 +1,8 @@
 # Current status — 2026-11-10
 
+## 2026-12-16 — owner drops the SB41 EB bottom-stack / sheet question (not important)
+- Not pursued: which bottom stack applies to 41A-S3-04 (his N24 x3 vs DRG-0766 N32 / N24 / N32) and the SB41 EB sheet citation. SB41 EB bars stay Model (engineer's table). No owner items left on the daily list.
+
 ## 2026-12-16 — SB42 engineer tendon table (38 tendons) compared with the platform strand pattern
 - All 38 of his tendons match the platform's pattern for 42-S1-05 in position AND debond length (8 at 60, 12 at 110, 12 at 160, 6 at 210; checked row by row against B12461-S1 strand_pattern). The platform has 2 more: row A at +-495, 1,435 above the soffit (DRG-0724; survey: span 1 rows A 2 / C 6 / D 12 / E 12 / F 8 = 40). His section view shows those positions as '+' (unused grid positions). So his SB42 model omits the two row A strands.
 - Platform keeps 40 (Direct, 0724). Like-for-like with 38 strands + his strand + his bars (rows 1-64): sagging Mu 20,179 (+2.6 %), phiMu 16,143 (+2.7 %); hogging phiMu -5,750 vs his -5,519.7 (+4.2 %).
