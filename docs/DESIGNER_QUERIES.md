@@ -9,40 +9,13 @@ Every figure below is a measured platform run, recorded in the per-bridge compar
 
 Reports referred to: **RPT-000001 rev E** (SB01, SB02, SB03) and **RPT-410001 rev D** (SB41 EB, SB41 WB, SB42, SB43).
 
-**Owner decision 2026-12-16: these are not being sent to the design engineer for now — the owner is settling Q1, Q2 and Q3 from the report and drawings himself.** A self-check pack was issued to him the same day (Word document, not committed: generated output): every report-vs-platform result in the set, the arithmetic that narrows each query (implied phi, implied nominal at phi = 0.8, the report's own printed utilisation; the 3.16 / 24 MPa limits against f'cp), and the report tables and drawing sheets to open for each. Nothing in it is new engineering — it is the recorded runs plus arithmetic shown in full.
+**Status 2026-12-17.** **Q1 is closed** — answered from the engineer's own SB01 program output (the report column is phiMu), and the capacity gap behind it has since closed to within a few per cent on four of the five bridges by adding the girder reinforcement from the drawings. Q1 has been moved to the closed section at the foot of this file and is **not** part of what goes out. **Outstanding: Q2 and Q3** (plus the lower-priority Q4-Q8).
+
+**Owner decision 2026-12-16, still standing: these are not being sent to the design engineer for now — the owner is settling Q2 and Q3 from the report and drawings himself.** A self-check pack was issued to him on 2026-12-16 (Word document, not committed: generated output): every report-vs-platform result in the set, the arithmetic that narrows each query (implied phi, implied nominal at phi = 0.8, the report's own printed utilisation; the 3.16 / 24 MPa limits against f'cp), and the report tables and drawing sheets to open for each. Nothing in it is new engineering — it is the recorded runs plus arithmetic shown in full.
 
 ---
 
-## Q1 — Is the girder capacity in the report tables the nominal Mu or the design capacity phiMu?
-
-**ANSWERED 2026-12-16 from the engineer's own SB01 program output: it is phiMu** (`0.8 x 21,518.3 = 17,214.7`; report 17,218). The remaining gap is a real nominal-capacity difference (platform 18,082 vs 21,518); likely cause the girder bottom reinforcement missing from the platform description (to be read from the drawings). See CURRENT_STATUS.md 2026-12-16.
-
-**Tables:** 4-6 (RPT-000001), 4-27, 4-29, 4-31 (RPT-410001).
-
-**Why it matters.** This is the single largest and most repeated difference across the whole set. Read as a design
-capacity the platform is 12 to 18 per cent below the report on every bridge; read as a nominal capacity it is a few
-per cent above, on the same girders and the same runs.
-
-| Bridge | Girder | Report | Platform phiMu | vs report | Platform Muo (nominal) | vs report |
-|---|---|---|---|---|---|---|
-| SB01 | G01-02 | 17,057 | 14,470 | −15.2 % | 18,076 | **+6.0 %** |
-| SB02 | G02-02 | 17,057 | 14,002 | −17.9 % | 17,503 | **+2.6 %** |
-| SB41 EB | 41A-S3-04 | 13,725 | 11,852 | −13.6 % | 14,877 | **+8.4 %** |
-| SB42 | 42-S1-05 | 15,726 | 13,484 | −14.3 % | 16,660 | **+5.9 %** |
-| SB41 WB | 41B-S1-09 | 17,720 | 15,117 | −14.7 % | 18,936 | **+6.9 %** |
-
-All moments kNm. An independent hand check to the AS 5100.5 Cl 8.1.8 approximate method agrees with the platform's
-own figure to within 2 to 4 per cent (`tools/phimu_hand_check.py`, `projects/B12461/model/PHIMU_SLS_NOTE.md`), so the
-platform's capacity itself is not in doubt — only which quantity the table reports.
-
-**Please confirm:** (a) whether those table columns are Mu or phiMu, and (b) the capacity reduction factor used, and
-whether it varies along the girder.
-
-**What we do with the answer.** If the tables are Mu, the comparison is already close and we requantify every bridge
-on that basis. If they are phiMu, we have a real capacity discrepancy to chase and will extend the independent hand
-check to all five girders.
-
----
+## Outstanding
 
 ## Q2 — SB42, girder 42-S1-05: is the 1,716 kN shear for this girder at the abutment A end, and how is the curved abutment supported in your model?
 
@@ -113,6 +86,35 @@ printed jacking force and ages where they are given. The combination and the lim
 | Q8 | SB41 WB stress bar UTS (not on the drawings), and the report's hogging envelope 3.5–10 m from the pier, where we reach a utilisation of 1.90 | SB41 WB |
 
 ---
+
+## Closed
+
+### Q1 — Is the girder capacity in the report tables the nominal Mu or the design capacity phiMu? — CLOSED 2026-12-17
+
+**Answer (2026-12-16), from the engineer's own SB01 program output: it is phiMu** (`0.8 x 21,518.3 = 17,214.7`; report
+17,218). So the comparison basis is settled and no question goes to the designer.
+
+**What happened to the gap.** On that basis the platform read 12 to 18 per cent low on every bridge. The cause was the
+girder bottom reinforcement, absent from the platform descriptions: the drawings carry it (DRG-0654 for SB01, 0724 /
+410766 for SB42 and SB41), and with those bars Direct in the descriptions the gap closes (runs recorded in each
+`projects/<id>/model/COMPARISON_REPORT.md`, 2026-12-16):
+
+| Bridge | Girder | Report | Platform phiMu, bars in | vs report | Before the bars |
+|---|---|---|---|---|---|
+| SB01 | G01-02 | 17,057 | 17,725 | +3.9 % | −15.1 % |
+| SB42 | 42-S1-05 | 15,726 | 16,873 | +7.3 % | −14.3 % |
+| SB41 EB | 41A-S3-04 | 13,725 | 14,249 | +3.8 % | −13.6 % |
+| SB41 WB | 41B-S1-09 | 17,720 | 17,019 (simply supported) / 17,521 (continuous) | −4.0 % / −1.1 % | −14.7 % |
+| SB02 | G02-02 | 17,057 | not re-run — bars need drawing 0655 | — | −17.9 % |
+
+All moments kNm. The residual few per cent sits with the engineer's strand property (Q-item on fpb 1,695 / E 205
+against the report's 1,860 / 195), axial load, deck bars and section depth — differences in his model's inputs, not in
+the platform's capacity method. An independent hand check to the AS 5100.5 Cl 8.1.8 approximate method agrees with the
+platform's own figure to within 2 to 4 per cent (`tools/phimu_hand_check.py`,
+`projects/B12461/model/PHIMU_SLS_NOTE.md`).
+
+Nothing here was tuned to a report figure: the only change was reading reinforcement off the drawings into the
+descriptions.
 
 ## How to read our figures
 
