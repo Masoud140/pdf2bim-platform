@@ -68,3 +68,21 @@ and this row carries that flag. The headstock contributes 654 of the 941 kN, so 
 
 **Idealisation (Model, not from the drawings):** the stack weight is divided equally between that support's piles, and
 the bearing seat level is averaged along the support (the seats follow the grade and crossfall).
+
+## Update 2026-12-17 — prestress losses on SB41 EB: outside the band, unlike SB01 (action A09)
+
+Same method as the SB01 note (`tools/loss_sensitivity.py`; see `projects/B12452/model/COMPARISON_REPORT.md` for
+what is Direct and what is assumed). Girder 41A-S3-04, mean effective strand stress at mid-span, last reported time:
+
+| | MPa |
+|---|---|
+| Platform baseline (D-1 inputs as they stand) | 1,022.1 |
+| Band over the assumed inputs, one at a time | 994.2 to 1,052.2 (k4 0.7 to k4 0.5) |
+| Engineer's model | **1,144.7** |
+| Baseline against his | **−10.7 %** |
+
+**His figure is outside the band**, so on SB41 EB — unlike SB01, where he is inside it and we read +1.4 % — the
+loss difference is real and the assumed inputs cannot account for it. The candidates are a different jacking or
+strand basis (his fpb 1,695 MPa / E 205 GPa against report table 2-3's 1,860 / 195 — action A18) and the age his
+figure is quoted at (ours is 130 days after transfer). Both are questions, not corrections: no platform number was
+changed and the D-1 inputs stay Missing-Flagged.
