@@ -36,6 +36,6 @@ Girder checks of this run: sagging ULS u ≤ 1.02 (41B-S1-01, the overhang noted
 
 ## Update 2026-12-16 — re-run with the girder bottom bars in (DRG-0766, Direct), both spans continuous
 - 41B-S1-09 mid-span φMu 17,521 vs report 17,720 (−1.1 %, was −12.5 %); Muo 22,063. Hogging φMu over the pier, deck bars only, 15,450 vs 14,698 (+5.1 %).
-- M* sagging 13,650 vs 17,320 (−21.2 %); the earlier run (engine 5257ac8) gave 14,203 (−18.0 %). M* does not depend on the bars: the engine changed since then, cause not investigated. Hogging M* at the pier 12,984 (−10.6 %) is unchanged.
+- M* sagging, peak along the girder 14,128 at t = 0.4 (ULS-B-0102) vs 17,320 (−18.4 %); the earlier run gave 14,203 (−18.0 %). The first version of this note quoted the mid-span value 13,650 (−21.2 %) by mistake: mid-span is not the peak on the continuous girder. The old engine (5257ac8) and the current one give identical primitive-case moments at the girder mid-span (checked on the single-span model, all cases, difference below 0.5 kNm). Hogging M* at the pier 12,984 (−10.6 %) is unchanged.
 - Bottom bars only; web, flange and deck bars not in the description, so capacity is a lower bound. INDICATIVE.
 - Source: `projects/B12459/model/B12459-cont.girder_checks.md`.

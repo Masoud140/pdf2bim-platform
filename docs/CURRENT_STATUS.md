@@ -1,9 +1,13 @@
 # Current status — 2026-11-10
 
+## 2026-12-16 — WB continuous M* "change" investigated: no engine change
+- The −21.2 % was my misreading: mid-span 13,650, not the peak. Peak along 41B-S1-09 is 14,128 at t = 0.4 (ULS-B-0102), −18.4 % vs 17,320, against 14,203 (−18.0 %) before; the 0.5 % is station sampling.
+- Checked directly: engine 5257ac8 (git worktree) vs HEAD on the B12459-S1 model, every primitive case at the girder mid-span (DLc, SDLp, SDLs, M1600, S1600, HLP, wind): identical to 0.5 kNm. The repository clone was shallow; unshallowed to read 5257ac8.
+
 ## 2026-12-16 — D5: SB41 WB girder bottom bars added (DRG-0766, Direct), SB02 still open
 - B12459-S1 and B12459-S2 descriptions now r3: three bottom bar rows Direct from DRG-0766 (types F1 to F12; WB girders are F7 to F9). Hashes re-stamped and checked. Decision D-2 in each log.
 - 41B-S1-09 simply supported mid-span φMu 17,019 vs report 17,720: −4.0 % (was −14.7 %). Lower bound: web / flange / deck bars not added (no table).
-- Continuous run (S1 + S2, 35 min) done: 41B-S1-09 φMu 17,521 (−1.1 %, was −12.5), hogging φMu over pier 15,450 (+5.1 %), M* sagging 13,650 (−21.2 %, was −18.0: engine changed since 5257ac8, cause not investigated). Dashboard rows updated.
+- Continuous run (S1 + S2, 35 min) done: 41B-S1-09 φMu 17,521 (−1.1 %, was −12.5), hogging φMu over pier 15,450 (+5.1 %), M* sagging peak 14,128 (−18.4 %, was −18.0 %; the −21.2 % first quoted was the mid-span value, a misreading, corrected 2026-12-16). Dashboard rows updated.
 - SB02 (B12453): its girder bar sheet is DRG-0655, not 0654 (SB01). The drawing is not in this workspace and the bars are not assumed from SB01. Needs the 0655 reinforcement section from the owner.
 
 ## 2026-12-16 — D3: girder_checks re-run with bars and deck bars in (SB42, SB41 EB, SB01)
