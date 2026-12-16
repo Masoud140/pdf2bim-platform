@@ -1,5 +1,23 @@
 # Current status — 2026-11-10
 
+## 2026-12-17 — A11: the pier pile difference is in the live-load part; the permanent load path is sound
+- New `tools/pier_pile_breakdown.py`: solves each permanent case on its own and reads the axial force at the pile
+  HEAD (the largest |N| along a pile is the toe, which also carries the pile's own weight — not the right number).
+- SB41 WB P2-04, characteristic: span 1 self weight 1,596.4 + SDL 546.9, span 2 self weight 1,691.4 + SDL 542.8,
+  less one share of the shared sill (in BOTH span models, 1,178 kN / 4 = 294.6), plus the wall above the sill
+  (A12, 1,013.2) = **5,096 kN permanent**, which is **−18.1 %** against drawing 0201 table 1 (6,223). Below it.
+- The platform's SLS envelope there is 9,307 kN, so about **4,200 kN is non-permanent** where the drawing's value
+  leaves room for about 1,100. **The whole pier pile gap is in the live-load part.**
+- **A11 is therefore not the main cause either:** joining the spans was its test and the recorded continuous run
+  removes only about a third (+52.6 % → +33.3 %, +49.6 % with the wall). Two candidates now ruled out: A12 (widens
+  it) and A11 (worth a third).
+- What is left is narrow: the platform takes **5 design lanes** (carriageway 19.113 m, lane width 3.200, accompanying
+  factors 1.0 / 0.8 / 0.4 / 0.4 / 0.4 = 3.0 lane-equivalents) in both spans with independent maxima, HLP400 on.
+  Next (ours): which traffic model and how many loaded lanes govern P2-04, and whether a max-per-pile envelope is
+  the right quantity against a per-pile design action. Then (designer): how many lanes his model loads at the pier
+  and whether HLP400 is on it.
+- Details: `projects/B12459/model/COMPARISON_REPORT.md` update section. No platform number changed.
+
 ## 2026-12-17 — A04: haunch load case made selectable (opt-in, ADR-089); worth a third of SB42's M* gap, little elsewhere
 - `analysis.haunch_as_dead_load` (default FALSE, every project unchanged): the haunch concrete goes with the dead load
   at 1.2 instead of permanent SDL at 2.0 (ADR-054 stays the default). Implemented in `pdf2bim/model/loads.py`
