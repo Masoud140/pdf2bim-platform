@@ -33,3 +33,9 @@ Known limits of this run (whether a difference is acceptable is the engineer's c
 - skew above 35° at abutment B; HLP400 placed by the platform's rule, not the two-marked-lanes position.
 
 Girder checks of this run: sagging ULS u ≤ 1.02 (41B-S1-01, the overhang noted above); hogging over P1 with the stress bars at lock-off u 0.65–1.01; **span 2 open stations 3.5–10 m from the pier: hogging u up to 1.90 (41B-S2-01)** — the DA35 / DA36 N32 stay inside the pier stitch (0852 sections 6 / 7), so only the typical N16 and the 10 m DA16 N32 act there; mostly M1600 and the negative gradient restraint (uncracked stiffness). Owner query: the report's hogging envelope there. HLP400 at the three 0101 positions (ADR-084) does not govern any girder envelope. Run time 36 min (traffic-state export 13 min after the HLP speed fix).
+
+## Update 2026-12-16 — re-run with the girder bottom bars in (DRG-0766, Direct), both spans continuous
+- 41B-S1-09 mid-span φMu 17,521 vs report 17,720 (−1.1 %, was −12.5 %); Muo 22,063. Hogging φMu over the pier, deck bars only, 15,450 vs 14,698 (+5.1 %).
+- M* sagging 13,650 vs 17,320 (−21.2 %); the earlier run (engine 5257ac8) gave 14,203 (−18.0 %). M* does not depend on the bars: the engine changed since then, cause not investigated. Hogging M* at the pier 12,984 (−10.6 %) is unchanged.
+- Bottom bars only; web, flange and deck bars not in the description, so capacity is a lower bound. INDICATIVE.
+- Source: `projects/B12459/model/B12459-cont.girder_checks.md`.
