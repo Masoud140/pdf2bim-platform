@@ -68,3 +68,8 @@ Whether a difference is acceptable is the engineer's call. Known limits of this 
 - wind on the screens in the report's critical combination (PE + HLP400 + 35 m/s wind) uses generic coefficients (D-1);
 - shear / torsion is not checked: the aggregate size is not on the drawings (0700 refers to TfNSW B80);
 - the report's pier pile moments are governed by rail impact, which the platform does not model (not compared).
+
+## Update 2026-12-16 — re-run with the engineer-confirmed girder bars and deck bars in (ADR-088)
+- 42-S1-05 mid-span φMu 16,873 vs report 15,726 (+7.3 %, was −14.3 %); Muo 20,891 vs program nominal 19,676 (+6.2 %); M* 16,270 vs 15,089 (+7.8 %).
+- The +7 % is larger than the like-for-like +2.7 % (his 38 tendons, his bar table, his strand property) because the platform keeps the 2 extra row A strands from drawing 0724, uses depth 1,800 vs his 1,745 and its own losses. See docs/DESIGN_ACTIONS_COMPARISON.md for M*.
+Source: `projects/B12461/model/B12461-S1.girder_checks.md` (full girder_checks run). The table above is the earlier run without these bars; the gap it shows on capacity was the missing reinforcement. INDICATIVE: prestress losses, depth and standards values are still D-1 / unverified.

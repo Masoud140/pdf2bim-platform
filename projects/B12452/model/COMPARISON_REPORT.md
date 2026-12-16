@@ -31,3 +31,7 @@ Colour-free on purpose: whether a difference is acceptable is the engineer's cal
 - lanes per carriageway floor(width / 3.2) = 4 + 5 = 9, as the 9 design lanes on drawing 0101;
 - median barrier weight from the 0706 detail B outline with two slope-break heights scaled (not dimensioned);
 - soil springs are generic placeholders, so pile moments are not benchmarkable until Appendix J is supplied.
+
+## Update 2026-12-16 — re-run with the engineer-confirmed girder bars and deck bars in (ADR-088)
+- G01-02 mid-span φMu 17,725 vs report 17,057 (+3.9 %, was −15.1 %); Muo 22,150 vs the engineer's program nominal Mu 21,518 (+2.9 %). G01-01 M* 15,584 vs 15,924 (−2.1 %, unchanged).
+Source: `projects/B12452/model/B12452.girder_checks.md` (full girder_checks run). The table above is the earlier run without these bars; the gap it shows on capacity was the missing reinforcement. INDICATIVE: prestress losses, depth and standards values are still D-1 / unverified.

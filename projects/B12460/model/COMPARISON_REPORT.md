@@ -31,3 +31,7 @@ Whether a difference is acceptable is the engineer's call. Known limits of this 
 - safety / headlight screens and utilities are not in the SDL (Missing-Flagged); wind on screens uses generic coefficients (D-1);
 - shear / torsion is not checked: the aggregate size is not on the drawings (0700 refers to TfNSW B80) — the report's governing check for 41A-S3-04 is shear (98 %);
 - the report's pier pile moments are governed by rail impact, which the platform does not model (not compared).
+
+## Update 2026-12-16 — re-run with the engineer-confirmed girder bars and deck bars in (ADR-088)
+- 41A-S3-04 mid-span φMu 14,249 vs report 13,725 (+3.8 %, was −13.6 %); Muo 17,877 vs program nominal 17,157 (+4.2 %); M* 10,262 vs 9,023 (+13.7 %). M* is a demand-side gap, see docs/DESIGN_ACTIONS_COMPARISON.md. SB41 bars stay Model (owner parked the N32/N24 question).
+Source: `projects/B12460/model/B12460-S3.girder_checks.md` (full girder_checks run). The table above is the earlier run without these bars; the gap it shows on capacity was the missing reinforcement. INDICATIVE: prestress losses, depth and standards values are still D-1 / unverified.

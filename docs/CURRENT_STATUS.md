@@ -1,5 +1,11 @@
 # Current status — 2026-11-10
 
+## 2026-12-16 — D3: girder_checks re-run with bars and deck bars in (SB42, SB41 EB, SB01)
+- Mid-span φMu vs report: SB01 G01-02 +3.9 % (was −15.1), SB42 42-S1-05 +7.3 % (was −14.3), SB41 EB 41A-S3-04 +3.8 % (was −13.6). M*: SB42 +7.8 %, SB41 EB +13.7 %, SB01 −2.1 % (unchanged). SB01 utilisation M*/φMu G01-02 1.03 to 0.84, G01-01 1.09 to 0.89.
+- Files: `projects/B12452/model/B12452.girder_checks.md`, `projects/B12461/model/B12461-S1.girder_checks.md`, `projects/B12460/model/B12460-S3.girder_checks.md` (new) and an update section on each COMPARISON_REPORT.md. Tables in those reports above the update are the older run.
+- Not re-run: SB02 and SB41 WB (no bars in their descriptions); they still show −12 to −18 %.
+- Run time: SB42 and SB41 EB each under 10 min, SB01 about 27 min. A background job dies when the reply ends (container), so long runs must be polled inside a turn.
+
 ## 2026-12-16 — SB42 abutment A arc vs straight support line (A16): `tools/abutment_arc_offset.py`
 - Calculated from Direct values (B18 / B14 coordinates, R 154.089): sagitta 81.6 mm, so the middle bearings sit 0 / 61 / 82 / 61 / 0 mm off the straight line (girders 01 to 05).
 - Girder spans change by at most 0.27 % (about 0.5 % on moment). 42-S1-05, the compared girder, is an end bearing: offset 0.0 mm. Shear and torsion effect is of the same small order.
