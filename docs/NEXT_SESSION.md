@@ -4,7 +4,22 @@
 
 **Standing rule (owner, 2026-11-17):** update every rule in both the repository and the Project knowledge in the same session (`DEVELOPMENT_PRINCIPLES.md` §5 item 8; index: `docs/project_knowledge/README_PROJECT_INDEX.md`).
 
-## Latest (2026-12-17, daily list)
+## Latest (2026-12-17, work done)
+- **E1 / A12 done:** `tools/pier_weight.py` + `tests/model/test_pier_weight.py` 14/14; wired into the SB41 EB and WB
+  comparison scripts. The pier above the modelled sill is now in — and it WIDENS every pier pile row (EB P1 +47.8 →
+  +68.7 %, P2 +69.1 → +87.2 %, P3 +64.5 → +73.1 %, WB P1 +52.6 → +68.9 % at SLS). A12 is a completeness fix; the pier
+  pile gap is **A11** (two span envelopes added with independent traffic maxima). Commit `9e51b30`.
+- **E2 / A04 done (ADR-089):** `analysis.haunch_as_dead_load`, opt-in, default off; `tests/model/test_haunch_part.py`
+  19/19, and test_loads 25/25 / test_combinations 35/35 / test_continuous 12/12 unchanged. Exact shift via
+  `tools/haunch_factor_shift.py`: SB42 −395.5 kNm (+7.8 → +5.2 %), SB41 EB −103.6 (+13.7 → +12.6 %), SB01 −151.7
+  (−2.1 → −3.1 %). Commit `df897c2`.
+- **E3 / A08 done:** `docs/DESIGNER_QUERIES.md` trimmed — Q1 closed, outstanding pack is Q2 + Q3. Commit `51088fd`.
+- **NEXT (E5): A11** — run the pier with both spans joined (ADR-082) and compare the pier piles again. It is the only
+  candidate left for the +48 to +94 %.
+- Owner's items on the dashboard `today`: E4 (settle Q2 / Q3 himself, his 2026-12-16 decision), D4 (42-S1-05 load
+  factors screenshot), D5 (drawing 0655 for SB02, and the 0404 headstock length for SB41 EB P3).
+
+## Superseded (2026-12-17, morning list)
 - Today's list (dashboard `today`, v21): E1 pier wall / column weight on SB41 EB + WB then re-run the pier pile comparison (A12); E2 haunch-as-dead-load switch, opt-in, default off, then re-run M* on SB42 / SB41 EB / SB01 (A04); E3 trim `DESIGNER_QUERIES.md` (Q1 answered, see A01); then the owner's items — E4 send Q2 and Q3, D4 the 42-S1-05 load-factor screenshot (A20), D5 drawing 0655 for SB02 (A17).
 - Head checked against the remote this morning: both `b63aefc`, tree clean. No code was changed in this session.
 
