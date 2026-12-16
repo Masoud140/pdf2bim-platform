@@ -1,5 +1,9 @@
 # Current status — 2026-11-10
 
+## 2026-12-16 — SB42 reinforcement rows 48-64 read (second screenshot, section 14.475 m); rows 65+ still unseen
+- Rows 48-64: deck bars D16 at y 1574 (x -1050 ... 1350; 900 from 7.821 m, 1050-1350 from 7.821 to 23.462 m). With rows 1-64 (14,904 mm2) the platform gives sagging Mu 20,920 / phiMu 16,736 (platform strand) vs engineer 19,675.7 / 15,723.2; with his strand 20,293 / 16,235.
+- Dominant SB42 difference now: the 2 strands at 1,435 (row A, from 0724, 40 strands in the platform) are not in the engineer's tendon listing as read (38). With 38 strands and his strand: sagging Mu 20,179 (+2.6 %), phiMu 16,143 (+2.7 %); hogging phiMu -5,750 vs his -5,519.7 (+4.2 %, was +13 % with 40 strands: those two strands act as tension steel in hogging). Need his full SB42 tendon table to decide whether he has row A; tool `tools/sb42_engineer_rebar_whatif.py` now carries rows 1-64.
+
 ## 2026-12-16 — like-for-like comparison basis (owner): platform with the engineer's own reinforcement and strand property
 - Owner direction: compare with the same reinforcement as his model; engineers may draw more steel than the design model carries.
 - Sagging phiMu, his bars + his strand (1,695 / 205): SB01 17,377 vs 17,214.7 (+0.9 %); SB41 EB 13,899 vs 13,725.5 (+1.3 %); SB42 16,233 vs 15,723.2 (+3.2 %, rows 48+ unseen). Hogging phiMu, his full bar table: SB01 -3,978 vs -4,057; SB41 EB -5,348 vs -5,328.8; SB42 -4,316 vs -5,519.7 (rows 48+ unseen).

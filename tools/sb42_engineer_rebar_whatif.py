@@ -1,7 +1,7 @@
 """SB42 (42-S1-05) mid-span capacity WHAT-IF with the engineer's model reinforcement.
 PROVENANCE: reinforcement rows 1-47 read from a user-supplied screenshot of the engineer's
 'Define Pre-Tensioned Beam Reinforcement' table (section at 15.642 m). NOT read from the drawings,
-NOT adopted into B12461-S1.bridge.0.2.json. Rows 48+ were cut off in the screenshot (not included).
+NOT adopted into B12461-S1.bridge.0.2.json. Rows 1-64 included (rows 65+ not seen).
 Deck bars (y>=1515 from soffit) are placed by depth below the engineer's deck top (1745).
 Purpose: like-for-like test of the idealisation vs engineer Mu 19,675.7 / phiMu 15,723.2. Run: python3 tools/sb42_engineer_rebar_whatif.py
 """
@@ -42,6 +42,8 @@ xs=[362.268+15*i for i in range(7)]
 R+=[(x,y,16) for x,y in zip(xs,ys)]+[(-x,y,16) for x,y in zip(xs,ys)]
 R+=[(-1050,1462,12),(1050,1462,12),(1200,1462,12),(1350,1462,12)]
 R+=[(x,1706,16) for x in (1350,1200,1050,900,750,600,450,300,150,0,-150,-300,-450,-600,-750,-900,-1050)]
+# rows 48-64 from a second screenshot (section at 14.475 m): deck bars D16 at y 1574, rows 65+ still not seen
+R+=[(x,1574,16) for x in (-1050,-900,-750,-600,-450,-300,-150,0,150,300,450,600,750,900,1050,1200,1350)]
 print("rows",len(R))
 topd=top; DECKTOP_ENG=1745.0
 def mk(sel):
