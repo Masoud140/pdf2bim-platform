@@ -1,5 +1,10 @@
 # Current status — 2026-11-10
 
+## 2026-12-16 — SB42 abutment A arc vs straight support line (A16): `tools/abutment_arc_offset.py`
+- Calculated from Direct values (B18 / B14 coordinates, R 154.089): sagitta 81.6 mm, so the middle bearings sit 0 / 61 / 82 / 61 / 0 mm off the straight line (girders 01 to 05).
+- Girder spans change by at most 0.27 % (about 0.5 % on moment). 42-S1-05, the compared girder, is an end bearing: offset 0.0 mm. Shear and torsion effect is of the same small order.
+- So the straight line is NOT the cause of the SB42 V* +40 %. A16 closed as bounded. The +40 % stays a definition question for the designer (his shear definition is not stated). Sign of the offset (towards or away from the span) was not read from 0300; only the size is used. No model re-run was needed.
+
 ## 2026-12-16 — design actions M* by load case (A20, A21): `docs/DESIGN_ACTIONS_COMPARISON.md`
 - Bearing chord matches his span (SB41 24.884 vs 24.886 m; SB42 31.279 vs 31.283 m). The 25.710 / 32.180 m are end-to-end lengths. The earlier "span differs 3.3 %" is withdrawn.
 - His printed lines are ULS-factored staged simple-span contributions; the platform is one integrated model with factors 1.2 / 2.0 / 1.4 / 1.8. The earlier "+25 % / +27 %" against unfactored Msw / Mwet was not like for like and is withdrawn.

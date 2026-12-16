@@ -6,7 +6,7 @@
 
 ## Latest (2026-12-16, design actions step)
 - A20 / A21: see `docs/DESIGN_ACTIONS_COMPARISON.md`. Span is not the cause. Blocked on his program's load factors and live-load distribution for 42-S1-05 (one screenshot). SB41 EB is parked at the owner's request.
-- Next: D1 (SB42 span 1 abutment support line on the arc, A16), then D3 (long background re-run of girder_checks with `setsid nohup`; regenerate COMPARISON_REPORT.md and girder_checks.md).
+- D1 done (A16 bounded: arc offset 0 to 82 mm, 42-S1-05 unaffected, not the cause of V* +40 %). Next: D3 (long background re-run of girder_checks with `setsid nohup`; regenerate COMPARISON_REPORT.md and girder_checks.md).
 
 ## Working mode and goal (owner 2026-12-15)
 
