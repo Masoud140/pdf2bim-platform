@@ -976,6 +976,15 @@
 - **Effect:** Studio example girder: φMu at 4.67 m 13,519 → 12,561 kNm (−7 %), at the end 4,829 → 2,522. Mid-span values (the benchmarks) unchanged.
 - **Tests:** test_prestress_checks 15/15 (two cap tests added); test_girder_checks 8/8, test_girder_flexure 8/8, test_girder_sls 11/11, test_girder_shear 5/5, test_benchmark 4/4, standards 30/30; Studio test_engines 47/47, test_core 12/12, headless run of the published build with no page errors.
 
+## ADR-091 Agent team: roles are defined by what each agent may not decide (2026-12-17)
+
+- **Decision (provisional, target architecture):** the end state is a small team of agents — project manager, extractor, design engineer, independent checker, drafter, estimator, query keeper — recorded in `docs/AGENT_TEAM_ARCHITECTURE.md` (P9). Each role is specified by its **forbidden actions** as much as its duties: no agent states an engineering number (the deterministic engine computes every one), no agent accepts an assumption (the human engineer does, on the record), and the checker works from the description alone without sight of the designer's reasoning.
+- **Why:** the owner's vision is a design office rather than a single program. The engineering value of a team is division of labour and independent checking, not additional judgement — and judgement is exactly what an AI agent may not supply here. Writing the prohibitions into the role definitions is what keeps a team of agents auditable instead of merely fluent.
+- **Sequencing:** P9 follows P8.3. A team over an untrustworthy design engine produces confident wrong answers faster than one agent does. First build is **two** agents (design engineer + independent checker) on one bridge, because that alone tests the thesis; the manager and query keeper come last, since the dashboard and the Query Register already do coordination.
+- **Cost:** quantities are computable from the model today; **rates are not in the platform and will not be invented.** They become an owner-supplied, versioned, tagged data file, like the standards data. Cost then chooses among designs that already pass every check; a candidate that is cheaper because a check was relaxed is a defect (ADR-090 rule 4).
+- **Status:** PROVISIONAL, not started. Blocking items: a trustworthy feasible set (P8.3, itself behind the open benchmark gaps), verified standards content, rate data, Revit drawing conventions.
+- **Already in place that makes it auditable:** run records, input hashes and the Query Register (P5) — every number can be traced to its source, so the team can be audited rather than trusted.
+
 ## ADR-090 Design engine and optimisation: the example bridges are validation data, not training data (2026-12-17)
 
 - **Decision (provisional, pending owner acceptance of the plan):** the platform moves from checking a design to producing one along the staged plan in `docs/P8_DESIGN_ENGINE_PLAN.md` (P8.1 catalogue → P8.2 constraints → P8.3 forward design engine → P8.4 rule extraction → P8.5 optimisation). The eight worked bridges are the **validation set**. No engineering number is ever derived by fitting to the design reports.

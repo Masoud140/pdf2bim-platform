@@ -24,6 +24,12 @@ Three gates stand between the platform as it is and that objective. They are eng
    serviceability, constructability, drawing-fixed dimensions) are the owner's to state before any optimiser is
    built.
 
+**The end state the owner has in mind (2026-12-17):** not one program but a small design office of agents — design
+engineer, independent checker, estimator, drafter, manager — each with its own remit and its own forbidden actions,
+producing a solution shaped by that project's constraints and its cost. Recorded in `AGENT_TEAM_ARCHITECTURE.md`
+(P9). It follows the design engine; a team without a trustworthy engine underneath only produces confident wrong
+answers faster.
+
 **Consequence for how work is chosen:** work that closes a benchmark gap, or that turns an Assumed input into a real
 one, moves the objective forward. Work that adds a feature on top of an unverified check does not, however well it
 demonstrates. The Query Register gate stands throughout: the platform may not accept its own assumptions.
@@ -48,6 +54,7 @@ demonstrates. The Query Register gate stands throughout: the platform may not ac
 | **P5** Extraction + decision workflow | PDF → description → decisions in the app | Extraction writes the description and the Query Register; decision review UI; run records; stale marking | A new GA produces a valid description; every value is source-linked | R6, R9 |
 | **P6** Second-bridge pilot | Prove it is generic | A different single-span Super-T from PDFs, without code changes | Full chain runs; only data and decisions differ | R8 |
 | **P7** Productisation + planks | Web application; plank module | TypeScript front end, API, database, users; precast planks in the product library | Agreed with the owner at the time. **P7.1 web app stage 1 DONE 2026-11-02 (ADR-049)**, brought forward at the owner's request | R7 |
+| **P9** Agent team (design office) | A few agents — design engineer, independent checker, estimator, drafter, manager — producing one solution per project to cost and code | Role definitions with explicit forbidden actions, independent-checker protocol, cost from owner rate data, drafting output | The checker catches what the designer missed on a real bridge; no agent ever states an engineering number or accepts an assumption; different constraints give different answers. **Target architecture: `AGENT_TEAM_ARCHITECTURE.md` (2026-12-17, not started; follows P8.3)** | new |
 | **P8** Design engine + optimisation | Produce a design, not only check one; then optimise it | Design-decision catalogue from the 8 example bridges, constraint model, forward design engine (Super-T first), hold-out-validated rule set, optimiser returning a Pareto set | The engineers' own design lands inside the engine's feasible set on each Super-T bridge; rules validated leave-one-out; the optimiser never beats a report by relaxing a check. **Plan: `P8_DESIGN_ENGINE_PLAN.md` (2026-12-17, not started)** | new |
 
 ## P0 sub-stages
