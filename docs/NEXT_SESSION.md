@@ -4,6 +4,10 @@
 
 **Standing rule (owner, 2026-11-17):** update every rule in both the repository and the Project knowledge in the same session (`DEVELOPMENT_PRINCIPLES.md` §5 item 8; index: `docs/project_knowledge/README_PROJECT_INDEX.md`).
 
+## Latest (2026-12-16, design actions step)
+- A20 / A21: see `docs/DESIGN_ACTIONS_COMPARISON.md`. Span is not the cause. Blocked on his program's load factors and live-load distribution for 42-S1-05 (one screenshot). SB41 EB is parked at the owner's request.
+- Next: D1 (SB42 span 1 abutment support line on the arc, A16), then D3 (long background re-run of girder_checks with `setsid nohup`; regenerate COMPARISON_REPORT.md and girder_checks.md).
+
 ## Working mode and goal (owner 2026-12-15)
 
 **Goal.** Run the example bridges through analysis and design, compare against the engineers' results, and close the

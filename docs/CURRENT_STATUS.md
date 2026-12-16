@@ -1,5 +1,11 @@
 # Current status — 2026-11-10
 
+## 2026-12-16 — design actions M* by load case (A20, A21): `docs/DESIGN_ACTIONS_COMPARISON.md`
+- Bearing chord matches his span (SB41 24.884 vs 24.886 m; SB42 31.279 vs 31.283 m). The 25.710 / 32.180 m are end-to-end lengths. The earlier "span differs 3.3 %" is withdrawn.
+- His printed lines are ULS-factored staged simple-span contributions; the platform is one integrated model with factors 1.2 / 2.0 / 1.4 / 1.8. The earlier "+25 % / +27 %" against unfactored Msw / Mwet was not like for like and is withdrawn.
+- Factored platform vs his, mid-span: live +7 % (SB42) and +27 % (SB41 EB); SDL about 1.7 to 1.8 times his; self weight -17 % (SB42) and +6 % (SB41). Cause not settled: his factors and live distribution are not in the RTF. No platform number changed.
+- New: `tools/ca_pickle_build.py`, `tools/case_moments_midspan.py` (per-case girder moment at mid-span from the combined actions). Not run through pytest (tools, not library code).
+
 ## 2026-12-16 — like-for-like comparison with the engineer's snapshot inputs (`tools/engineer_like_for_like.py`)
 - Platform run with his tendons, his whole reinforcement table (deck bars included) and his strand property (1,695 / 205, elastic-plastic), mid-span, N = 0; his results as printed. Sagging Mu / phiMu, hogging phiMu: SB01 +0.9 % / +0.9 % / -1.7 %; SB41 EB +1.3 % / +1.3 % / +0.6 %; SB42 (38 tendons, no row A) +2.6 % / +2.7 % / +4.2 %.
 - Not matched: platform prestress losses (D-1 Assumed; mean effective strand stress 1,026 / 1,022 / 1,099 MPa vs his 1,011 on SB01 and 1,144.7 on SB41), his depth / deck (SB42 1,745 vs 1,800, SB41 span 24.886 vs 25.710 m), axial load (SB41 -92.7 kN).
