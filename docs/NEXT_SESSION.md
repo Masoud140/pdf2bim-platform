@@ -1,8 +1,12 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-16 (checked against the repository: branch `p4-verification`, head `ad0d16b`, working tree clean, local equals remote).
+**Last updated:** 2026-12-17 (checked against the repository: branch `p4-verification`, head `b63aefc`, working tree clean, local equals remote; the 2026-12-16 note said head `ad0d16b`, which was stale — the WB continuous M* commits followed it).
 
 **Standing rule (owner, 2026-11-17):** update every rule in both the repository and the Project knowledge in the same session (`DEVELOPMENT_PRINCIPLES.md` §5 item 8; index: `docs/project_knowledge/README_PROJECT_INDEX.md`).
+
+## Latest (2026-12-17, daily list)
+- Today's list (dashboard `today`, v21): E1 pier wall / column weight on SB41 EB + WB then re-run the pier pile comparison (A12); E2 haunch-as-dead-load switch, opt-in, default off, then re-run M* on SB42 / SB41 EB / SB01 (A04); E3 trim `DESIGNER_QUERIES.md` (Q1 answered, see A01); then the owner's items — E4 send Q2 and Q3, D4 the 42-S1-05 load-factor screenshot (A20), D5 drawing 0655 for SB02 (A17).
+- Head checked against the remote this morning: both `b63aefc`, tree clean. No code was changed in this session.
 
 ## Latest (2026-12-16, design actions step)
 - A20 / A21: see `docs/DESIGN_ACTIONS_COMPARISON.md`. Span is not the cause. Blocked on his program's load factors and live-load distribution for 42-S1-05 (one screenshot). SB41 EB is parked at the owner's request.
@@ -28,7 +32,7 @@ replaces a development placeholder, the designer settles a definition, or a mode
 
 **Cross-bridge roll-up of the gaps:** `claude/BENCHMARK_SUMMARY.md` in the claude.ai project knowledge.
 
-**Queries out to the design engineer:** written up 2026-12-15 in `docs/DESIGNER_QUERIES.md` (commit `ad0d16b`) and **not yet sent** — on the owner's list for 2026-12-16. Q1 the capacity basis (Mu or phiMu, all five bridges), Q2 SB42 shear and the curved abutment A, Q3 the SLS combination and the 3.16 MPa basis, plus five lower-priority items. Q1 and Q3 gate four of the eight recurring gaps.
+**Queries out to the design engineer:** written up 2026-12-15 in `docs/DESIGNER_QUERIES.md` (commit `ad0d16b`) and **not yet sent** — carried to the owner's list for 2026-12-17 (item E4). **Q1 (capacity basis) is now answered** from the engineer's own SB01 program output: the report column is phiMu (0.8 x 21,518.3 = 17,214.7), see action A01 — so Q1 comes out of the pack before it is sent (item E3). What goes out is Q2 (SB42 shear and the curved abutment A) and Q3 (the SLS combination and the 3.16 MPa basis), plus the five lower-priority items. Q3 gates the SLS soffit-stress gap on all five bridges.
 
 **The open question with the largest effect** is the capacity basis: against the platform's phiMu the report reads
 12-18 % low on all five bridges, but against the platform's nominal Muo on the same girders it reads +2.6 to +9.6 %
