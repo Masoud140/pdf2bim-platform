@@ -157,6 +157,12 @@
    "revision": "D",
    "kind": "report",
    "title": "Bridge design report"
+  },
+  {
+   "id": "DRG-0766",
+   "number": "SGWS1-JHSW-2000-BR-DRG-410766",
+   "revision": "-",
+   "kind": "drawing"
   }
  ],
  "library": "library/products.json",
@@ -6095,7 +6101,107 @@
      "current": "original"
     },
     "bars": {
-     "rows": []
+     "rows": [
+      {
+       "cells": {
+        "y": 65.0,
+        "diameter": 32.0,
+        "number": 2
+       },
+       "source": {
+        "doc": "DRG-0766",
+        "view": "girder reinforcement section 1 (typical, girder types F1 to F12)",
+        "text": "'Fx'G40 2-N32-S-EF and 'Fx'G2 1-N24-S-EF in three levels at 65 + 100 + 100 above the soffit (65 TYP, 100 TYP)"
+       },
+       "tag": "Direct",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 65.0,
+         "diameter": 32.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Direct",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "doc": "DRG-0766",
+         "view": "girder reinforcement section 1 (typical, girder types F1 to F12)",
+         "text": "'Fx'G40 2-N32-S-EF and 'Fx'G2 1-N24-S-EF in three levels at 65 + 100 + 100 above the soffit (65 TYP, 100 TYP)"
+        },
+        "note": "levels 65 / 165 / 265 from 65 TYP + 100 TYP; one stack of N32 / N24 / N32 each side"
+       },
+       "current": "original",
+       "note": "levels 65 / 165 / 265 from 65 TYP + 100 TYP; one stack of N32 / N24 / N32 each side"
+      },
+      {
+       "cells": {
+        "y": 165.0,
+        "diameter": 24.0,
+        "number": 2
+       },
+       "source": {
+        "doc": "DRG-0766",
+        "view": "girder reinforcement section 1 (typical, girder types F1 to F12)",
+        "text": "'Fx'G40 2-N32-S-EF and 'Fx'G2 1-N24-S-EF in three levels at 65 + 100 + 100 above the soffit (65 TYP, 100 TYP)"
+       },
+       "tag": "Direct",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 165.0,
+         "diameter": 24.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Direct",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "doc": "DRG-0766",
+         "view": "girder reinforcement section 1 (typical, girder types F1 to F12)",
+         "text": "'Fx'G40 2-N32-S-EF and 'Fx'G2 1-N24-S-EF in three levels at 65 + 100 + 100 above the soffit (65 TYP, 100 TYP)"
+        },
+        "note": "levels 65 / 165 / 265 from 65 TYP + 100 TYP; one stack of N32 / N24 / N32 each side"
+       },
+       "current": "original",
+       "note": "levels 65 / 165 / 265 from 65 TYP + 100 TYP; one stack of N32 / N24 / N32 each side"
+      },
+      {
+       "cells": {
+        "y": 265.0,
+        "diameter": 32.0,
+        "number": 2
+       },
+       "source": {
+        "doc": "DRG-0766",
+        "view": "girder reinforcement section 1 (typical, girder types F1 to F12)",
+        "text": "'Fx'G40 2-N32-S-EF and 'Fx'G2 1-N24-S-EF in three levels at 65 + 100 + 100 above the soffit (65 TYP, 100 TYP)"
+       },
+       "tag": "Direct",
+       "status": "accepted",
+       "original": {
+        "cells": {
+         "y": 265.0,
+         "diameter": 32.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Direct",
+        "recorded_by": "AI (extraction)",
+        "recorded_at": null,
+        "source": {
+         "doc": "DRG-0766",
+         "view": "girder reinforcement section 1 (typical, girder types F1 to F12)",
+         "text": "'Fx'G40 2-N32-S-EF and 'Fx'G2 1-N24-S-EF in three levels at 65 + 100 + 100 above the soffit (65 TYP, 100 TYP)"
+        },
+        "note": "levels 65 / 165 / 265 from 65 TYP + 100 TYP; one stack of N32 / N24 / N32 each side"
+       },
+       "current": "original",
+       "note": "levels 65 / 165 / 265 from 65 TYP + 100 TYP; one stack of N32 / N24 / N32 each side"
+      }
+     ]
     },
     "fitments": {
      "rows": [
@@ -20633,17 +20739,17 @@
   }
  },
  "revision": {
-  "number": 2,
-  "parent_hash": "sha256:89add70be8f34f8aded701f73f614386c26e1b29a5abeb487507b4fbf32e2779",
-  "created": "2026-11-19T22:38:34+00:00",
+  "number": 3,
+  "parent_hash": "sha256:06dc3174ac27e3e58b77a967e42ba7a253c3fa7f0a7b569d39fa7dbb5390e5df",
+  "created": "2026-12-16T21:00:00+00:00",
   "author": "AI",
-  "note": "160 development placeholders proposed under D-1",
+  "note": "bottom girder bars N32 / N24 / N32 at 65 / 165 / 265 above the soffit, Direct from DRG-0766 (girder types F1 to F12); web and flange bars not added (no table supplied)",
   "decision_log_sha256": null
  },
  "hash": {
   "algorithm": "sha256",
   "covers": "document-without-hash",
   "canonicalisation": "pdf2bim-c14n/1",
-  "value": "sha256:06dc3174ac27e3e58b77a967e42ba7a253c3fa7f0a7b569d39fa7dbb5390e5df"
+  "value": "sha256:04a00157908ba1f8964e4bf8741fe2b9b16159617c427025aee79182df6ef344"
  }
 }

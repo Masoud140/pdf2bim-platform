@@ -30,3 +30,8 @@ Known limits of this run (whether a difference is acceptable is the engineer's c
 - one Super-T type per span (strands of the 07-09 group, fitments of girder 09);
 - headstock ends of the shared abutments = end bearings ± 1 m (Model); barrier section as SB41 EB (query);
 - skew above 35° at abutment B; HLP400 placed by the platform's rule, not the two-marked-lanes position.
+
+## Update 2026-12-16 — re-run with the girder bottom bars in (DRG-0766, Direct)
+- 41B-S1-09 mid-span φMu 17,019 vs report 17,720 (−4.0 %, was −14.7 %); Muo 21,407. M* 16,776 vs 17,320 (−3.1 %).
+- Only the three bottom bar rows (N32 / N24 / N32 at 65 / 165 / 265, drawing 0766, girder types F1 to F12) were added. Web and top-flange bars and the deck bars are NOT in this description (no table supplied), so the platform figure is a lower bound on the drawn reinforcement.
+- Source: `projects/B12459/model/B12459-S1.girder_checks.md`. INDICATIVE. Continuous-span re-run pending (see CURRENT_STATUS).

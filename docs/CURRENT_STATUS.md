@@ -1,5 +1,10 @@
 # Current status — 2026-11-10
 
+## 2026-12-16 — D5: SB41 WB girder bottom bars added (DRG-0766, Direct), SB02 still open
+- B12459-S1 and B12459-S2 descriptions now r3: three bottom bar rows Direct from DRG-0766 (types F1 to F12; WB girders are F7 to F9). Hashes re-stamped and checked. Decision D-2 in each log.
+- 41B-S1-09 simply supported mid-span φMu 17,019 vs report 17,720: −4.0 % (was −14.7 %). Lower bound: web / flange / deck bars not added (no table).
+- SB02 (B12453): its girder bar sheet is DRG-0655, not 0654 (SB01). The drawing is not in this workspace and the bars are not assumed from SB01. Needs the 0655 reinforcement section from the owner.
+
 ## 2026-12-16 — D3: girder_checks re-run with bars and deck bars in (SB42, SB41 EB, SB01)
 - Mid-span φMu vs report: SB01 G01-02 +3.9 % (was −15.1), SB42 42-S1-05 +7.3 % (was −14.3), SB41 EB 41A-S3-04 +3.8 % (was −13.6). M*: SB42 +7.8 %, SB41 EB +13.7 %, SB01 −2.1 % (unchanged). SB01 utilisation M*/φMu G01-02 1.03 to 0.84, G01-01 1.09 to 0.89.
 - Files: `projects/B12452/model/B12452.girder_checks.md`, `projects/B12461/model/B12461-S1.girder_checks.md`, `projects/B12460/model/B12460-S3.girder_checks.md` (new) and an update section on each COMPARISON_REPORT.md. Tables in those reports above the update are the older run.

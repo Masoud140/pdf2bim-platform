@@ -6,6 +6,7 @@
 
 ## Latest (2026-12-16, design actions step)
 - A20 / A21: see `docs/DESIGN_ACTIONS_COMPARISON.md`. Span is not the cause. Blocked on his program's load factors and live-load distribution for 42-S1-05 (one screenshot). SB41 EB is parked at the owner's request.
+- D5: SB41 WB bottom bars in (see CURRENT_STATUS 2026-12-16); continuous run of 41B-S1-09 (S1 + S2 together) takes over 35 min, rerun it inside a turn and update COMPARISON_REPORT_CONTINUOUS.md. SB02 waits on a DRG-0655 crop from the owner.
 - D3 done (see CURRENT_STATUS 2026-12-16). Next: D5 (SB02 / SB41 WB bars: check whether drawings 0654 / 410766 cover them), D4 waits on the owner's screenshot. Long runs: poll inside the turn, do not rely on a background job after the reply.
 - D1 done (A16 bounded: arc offset 0 to 82 mm, 42-S1-05 unaffected, not the cause of V* +40 %). Next: D3 (long background re-run of girder_checks with `setsid nohup`; regenerate COMPARISON_REPORT.md and girder_checks.md).
 
