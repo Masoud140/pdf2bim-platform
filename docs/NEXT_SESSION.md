@@ -10,7 +10,12 @@
   two loaded lanes already give 94 % of it, so the lane count is ruled out. What is left is how the pier reaction was
   distributed to the piles — the platform takes the worst pile under the worst position. **Next: the concurrent live
   reaction on all four piles at the position governing P2-04, against four times the single-pile envelope.**
-  Tools: `tools/pier_pile_breakdown.py`, `tools/pier_pile_traffic.py`. Commits `504987e`, `c10ae5e`.
+  Tools: `tools/pier_pile_breakdown.py`, `tools/pier_pile_traffic.py`, `tools/pier_line_share.py`.
+  **E9 settled it (commit `76d224b`):** under the state governing P2-04 the four piles carry −167 / 346 / 1,246 /
+  1,724 kN (total 3,149) while their separate envelopes sum to 7,042 — so the per-pile envelope is an upper bound by
+  construction. With a SHARED live part the pile reads 5,883 to 6,731 against the drawing's 6,223 (−5.5 % to
+  +8.2 %); worst-pile readings give +37 to +50 %. The gap is a scope difference, and the only thing left is a yes/no
+  from the designer on which quantity his table 1 holds. **A23 is closed on our side; nothing further to run.**
 - **Owner-task report** written up as a Claude Doc for the owner (bridge by bridge, with why each item matters and
   what it unblocks): artifact `7fe26610-2320-4def-8316-98048d12fdda`.
 - **E1 / A12 done:** `tools/pier_weight.py` + `tests/model/test_pier_weight.py` 14/14; wired into the SB41 EB and WB

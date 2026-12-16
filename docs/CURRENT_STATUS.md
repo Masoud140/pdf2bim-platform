@@ -1,5 +1,27 @@
 # Current status — 2026-11-10
 
+## 2026-12-17 — A23 closed on our side: the pier pile gap is a per-pile-envelope vs shared-reaction reading
+- New `tools/pier_line_share.py` (uses `governing_state` + `concurrent`, P4.1 / ADR-029). Under the state that
+  governs SB41 WB P2-04, the four P2 piles carry **−167.2 / 346.4 / 1,246.4 / 1,723.5 kN, total 3,149.1** — while
+  their separate envelopes sum to 7,042.2. **No single load position produces that sum**, so a per-pile envelope at
+  a pier is a conservative upper bound by construction and the four cannot be added. The concurrent split is also
+  strongly unequal, including uplift on the far pile: the model computes the real distribution.
+- Reconciled against drawing 0201 table 1 (6,223 SLS), permanent 5,096:
+  | Reading of the live part | SLS N | vs drawing |
+  |---|---|---|
+  | Shared over 4 piles, one span (M1600 787.3) | 5,883 | −5.5 % |
+  | Shared over 4 piles, both spans | 6,671 | +7.2 % |
+  | Shared, both spans (HLP400 817.4) | 6,731 | +8.2 % |
+  | Worst pile, one span | 6,820 | +9.6 % |
+  | Worst pile, both spans | 8,543 | +37.3 % |
+  | **Platform reports today** | **9,307** | **+49.6 %** |
+- **The drawing's value behaves like a shared pier-line reaction, not a worst-pile value.** So the pier pile
+  difference is a like-for-like SCOPE difference, not a model error. S1600 and HLP400 agree (worst/shared ratios
+  2.10 and 1.78 against M1600's 2.19).
+- Open, and now a yes/no for the designer: is his table-1 per-pile value a shared reaction or a worst-pile value?
+  Nothing assumed either way; the rows stay on the conservative worst-pile reading until he says.
+- Run about 9 min. Details: `projects/B12459/model/COMPARISON_REPORT.md`.
+
 ## 2026-12-17 — A23: the pier pile live part attributed; the lane count is NOT the cause
 - New `tools/pier_pile_traffic.py`: per-traffic-model and per-lane-count axial force at a pile head. SB41 WB span 1,
   P2-04, characteristic (SLS traffic factor is 1.0): **M1600 1,723.5 kN** governs, HLP400 1,458.4, S1600 1,332.1.
