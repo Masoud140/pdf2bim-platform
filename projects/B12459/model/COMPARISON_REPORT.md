@@ -149,3 +149,48 @@ reaction on all four piles at the position that governs P2-04, against four time
 
 Until then the pier pile rows stay an upper bound. Lane factors and vehicle definitions come from the standards
 data (`code-extracted-unverified`). No platform number was changed.
+
+## Update 2026-12-17 — the pier pile difference is a per-pile-envelope vs shared-reaction reading (A23, closed on our side)
+
+`tools/pier_line_share.py` uses the platform's own concurrent-action machinery (P4.1, ADR-029): `governing_state`
+rebuilds the explicit load state behind P2-04's maximum, and `concurrent` then reports every pile at the support
+under **that same state** — the real simultaneous pier-line reaction, not four separate envelopes.
+
+**M1600 (governing), span 1, characteristic, pile head (kN):**
+
+| Pile | Own envelope | Concurrent, under the state governing P2-04 |
+|---|---|---|
+| P2-01 | 2,148.8 | **−167.2** (uplift: the eccentric lane load lifts the far pile) |
+| P2-02 | 1,346.4 | 346.4 |
+| P2-03 | 1,823.4 | 1,246.4 |
+| P2-04 | 1,723.5 | 1,723.5 ← governing |
+| Sum | 7,042.2 | **3,149.1** |
+
+Two things follow immediately. The per-pile envelopes sum to 7,042 kN while **no single load position produces more
+than 3,149** — a per-pile envelope at a pier is a conservative upper bound by construction, and the four cannot be
+added. And the concurrent split is strongly unequal (−167 / 346 / 1,246 / 1,724): the model is computing the real
+distribution, which an equal share would not show.
+
+**Reconciliation against drawing 0201 table 1 (P2-04, SLS N 6,223 kN).** Permanent is 5,096 kN (previous update):
+
+| Reading of the live part | SLS N (kN) | vs drawing |
+|---|---|---|
+| Shared over the 4 piles, one span (M1600 787.3) | 5,883 | **−5.5 %** |
+| Shared over the 4 piles, both spans | 6,671 | **+7.2 %** |
+| Shared over the 4 piles, both spans (HLP400 817.4) | 6,731 | +8.2 % |
+| Worst pile, one span | 6,820 | +9.6 % |
+| Worst pile, both spans | 8,543 | +37.3 % |
+| **What the platform reports today** | **9,307** | **+49.6 %** |
+
+**The drawing's value sits inside the band that a shared pier-line reaction produces (−5.5 % to +8.2 %), and far
+below the worst-pile readings (+37 to +50 %).** So the pier pile difference is a **like-for-like scope difference**
+— what a per-pile design value represents — and not an error in the model. S1600 and HLP400 give the same picture
+(worst-pile / shared ratio 2.10 and 1.78 against M1600's 2.19).
+
+**What stays open, and it is now a yes/no.** Whether drawing 0201 table 1's per-pile value is a shared pier-line
+reaction or a worst-pile value is the designer's to confirm; the platform does not assume it either way and no
+number has been changed. Until he confirms, the pier pile rows are reported as the worst-pile envelope, which is
+the conservative reading, with this update beside them.
+
+Equal sharing is itself an idealisation: the concurrent values above show the real split is nothing like equal. It
+is used here only to identify which quantity the drawing's value behaves like.
