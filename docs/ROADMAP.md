@@ -1,5 +1,34 @@
 # Roadmap (P0–P7, agreed 2026-10-23; replaces R0–R9)
 
+## Objective (owner, restated 2026-12-17)
+
+**A master platform: give it the information, and it designs the structure to the code and the engineering context,
+then optimises that design.** Everything below is a step towards that, not the thing itself. P0–P7 build the chain
+(drawings → description → geometry → sections → model → actions → checks); the objective adds two things the chain
+does not yet have — *design decisions made to the code*, and *a design improved against an objective under
+constraints*.
+
+Three gates stand between the platform as it is and that objective. They are engineering gates, not coding ones:
+
+1. **Code content is not verified.** The standards data holds 63 entries, all `code-extracted-unverified`, **none
+   approved** (P0.3, ADR-019), and the location of the licensed codes is still an owner item. Until those entries are
+   checked against the codes themselves, the platform computes *to a transcription of* the code, not *to the code*.
+   Nothing the platform produces may be described as code-compliant before that.
+2. **The checks are benchmarked, not verified.** Flexure, shear / torsion, SLS, prestress and the plank module all
+   run and are compared against the engineers' design reports, but the comparison still carries open differences
+   (the gap-closure plan: dashboard `actions`). A design engine is only as sound as the check it designs against, so
+   the gaps close first. This is the current work.
+3. **Optimisation needs a stated objective and stated constraints.** Deterministic, tested code must evaluate every
+   candidate — section, strand count, pile layout — and AI must not produce any engineering number in the loop
+   (DEVELOPMENT_PRINCIPLES §3). What is being minimised (cost, mass, depth, carbon) and what bounds it (capacity,
+   serviceability, constructability, drawing-fixed dimensions) are the owner's to state before any optimiser is
+   built.
+
+**Consequence for how work is chosen:** work that closes a benchmark gap, or that turns an Assumed input into a real
+one, moves the objective forward. Work that adds a feature on top of an unverified check does not, however well it
+demonstrates. The Query Register gate stands throughout: the platform may not accept its own assumptions.
+
+
 - **Rule:** each stage follows the 10-step process in `DEVELOPMENT_PRINCIPLES.md` §2 and stops for engineer review.
 - **Status and gaps:** `CURRENT_STATUS.md`. Verification levels V1–V6: `VERIFICATION_STRATEGY.md`.
 
