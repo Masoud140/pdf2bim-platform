@@ -99,3 +99,53 @@ both spans, with each span's maximum taken independently, and HLP400 is switched
 
 No platform number was changed. The accompanying lane factors come from the standards data
 (`AS5100.2:traffic:accompanying_lane_factors`), which is still `code-extracted-unverified`.
+
+## Update 2026-12-17 — what the live part is made of at P2-04 (action A23): the lane count is not the cause
+
+`tools/pier_pile_traffic.py`, span 1 model, pile head, characteristic (DLA and lane factors in, SLS traffic factor
+is 1.0 so these are also the SLS values). Carriageway 19.113 m → 5 design lanes, 32 swept layouts:
+
+| Traffic model | P2-04 head N (kN) |
+|---|---|
+| M1600 (governs) | 1,723.5 |
+| HLP400 | 1,458.4 |
+| S1600 | 1,332.1 |
+
+**Lane build-up, M1600** (each step adds the next worst lane with its accompanying factor 1.0 / 0.8 / 0.4 / 0.4 / 0.4):
+
+| Lanes loaded | N (kN) | added |
+|---|---|---|
+| 1 | 1,158.3 | — |
+| 2 | 1,626.0 | +468 |
+| 3 | 1,700.5 | +75 |
+| 4 | 1,715.1 | +15 |
+| 5 | 1,723.5 | +8 |
+
+**So the five-lane question is a red herring**: two lanes already give 94 % of the platform's value, and lanes 3 to 5
+together are worth 98 kN (5.7 %). Whatever the designer's lane count, it cannot explain a 50 % difference. That
+disposes of the first half of A23 without needing to ask him.
+
+**Reconciliation of the SLS envelope at P2-04** (characteristic, kN):
+
+| | |
+|---|---|
+| Permanent (both spans, shared sill once, wall in — see the A11 update) | 5,096 |
+| M1600, span 1 | 1,724 |
+| M1600, span 2, its own maximum added at the pier | ≈ 1,724 |
+| Thermal, wind, braking and the other SLS terms (remainder) | ≈ 764 |
+| **Platform SLS envelope** | **9,307** |
+| Drawing 0201 table 1, P2-04 SLS | 6,223 |
+| → the drawing's value leaves for live | **1,127** |
+
+The drawing's live allowance of 1,127 kN is close to **one span's single-lane M1600 (1,158 kN)** and well below
+**two lanes in one span (1,626)**, let alone **both spans' maxima (≈ 3,447)**.
+
+**What this makes the question.** Not "how many lanes" but **how the pier reaction was distributed to the piles**.
+The platform takes, for each pile, the worst pile under the worst load position — so an eccentric lane load puts a
+disproportionate share on the outer pile P2-04. A design value near one-lane-one-span is what you get if the pier
+line's total live reaction is shared between the four piles rather than taken at the worst one. That is a
+**like-for-like scope question**, not a platform error, and it is the next thing to test: the concurrent live
+reaction on all four piles at the position that governs P2-04, against four times the single-pile envelope.
+
+Until then the pier pile rows stay an upper bound. Lane factors and vehicle definitions come from the standards
+data (`code-extracted-unverified`). No platform number was changed.
