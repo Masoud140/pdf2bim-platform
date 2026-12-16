@@ -1,5 +1,10 @@
 # Current status — 2026-11-10
 
+## 2026-12-16 — like-for-like comparison basis (owner): platform with the engineer's own reinforcement and strand property
+- Owner direction: compare with the same reinforcement as his model; engineers may draw more steel than the design model carries.
+- Sagging phiMu, his bars + his strand (1,695 / 205): SB01 17,377 vs 17,214.7 (+0.9 %); SB41 EB 13,899 vs 13,725.5 (+1.3 %); SB42 16,233 vs 15,723.2 (+3.2 %, rows 48+ unseen). Hogging phiMu, his full bar table: SB01 -3,978 vs -4,057; SB41 EB -5,348 vs -5,328.8; SB42 -4,316 vs -5,519.7 (rows 48+ unseen).
+- SB41 EB with the DRG-0766 bottom bars (N32 / N24 / N32, 4,122 mm2 vs his 2,714): Mu 18,768 vs 17,834 with his bars (+5 %), +9.4 % vs his 17,156.8. Steel on the drawing above what his design model carries would show as a platform-above-engineer difference; to be settled by the girder type of 41A-S3-04.
+
 ## 2026-12-16 — DRG 410766 (SB41 / SB42 girder reinforcement section 1) cited
 - Drawing (owner screenshot): 'Fx'G40 2-N32 / 'Fx'G2 1-N24 in three levels at 65 + 100 + 100 above the soffit (girder types F1 to F12), G3 1-N16-S-150EF and G4 2-N16-V-150EF (webs), G7 4-N12-S-150 per side of the top flange ("4 EQUAL SPACES"), 30 cover. Section index strip lists sections 1 / 19 / 37 / 52 / 67 / 85 / 103 on 0750-0762.
 - SB42 (B12461-S1 r4, D-3): bottom bars now Direct, DRG-0766: N32 / N24 / N32 at 65 / 165 / 265 (engineer's table: 58 / 160 / 266). Mu 20,623 (was 20,630, +4.8 % vs 19,675.7 unchanged). Web and top-flange rows stay Model (heights from his table). Top flange: 4 per side matches SB01 / SB41 tables; SB42 table has extra N12 at 1,200 / 1,350 (7.821-23.462 m) not on this section.
