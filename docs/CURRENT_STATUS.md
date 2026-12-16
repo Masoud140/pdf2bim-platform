@@ -1,5 +1,11 @@
 # Current status — 2026-11-10
 
+## 2026-12-16 — SB42 engineer tendon table (38 tendons) compared with the platform strand pattern
+- All 38 of his tendons match the platform's pattern for 42-S1-05 in position AND debond length (8 at 60, 12 at 110, 12 at 160, 6 at 210; checked row by row against B12461-S1 strand_pattern). The platform has 2 more: row A at +-495, 1,435 above the soffit (DRG-0724; survey: span 1 rows A 2 / C 6 / D 12 / E 12 / F 8 = 40). His section view shows those positions as '+' (unused grid positions). So his SB42 model omits the two row A strands.
+- Platform keeps 40 (Direct, 0724). Like-for-like with 38 strands + his strand + his bars (rows 1-64): sagging Mu 20,179 (+2.6 %), phiMu 16,143 (+2.7 %); hogging phiMu -5,750 vs his -5,519.7 (+4.2 %).
+- His new moment plot (38-tendon screen) reads permissible +15,789.47, design 14,028.29, negative -5,667.401; the earlier SB42 plot read 15,730.55 / 14,778.33 / -5,519.65 (RTF phiMu 15,723.2 = report 15,726). Not reconciled which run is current; with -5,667.4 the platform hogging is +1.5 %, with 15,789.47 sagging phiMu is +2.2 %.
+- Row A: the platform follows the drawing; whether the engineer deliberately omitted them (SB41 EB table does carry its 1,435 tendon) is for the designer, not pursued (owner: do not go deep on small differences).
+
 ## 2026-12-16 — SB42 reinforcement rows 48-64 read (second screenshot, section 14.475 m); rows 65+ still unseen
 - Rows 48-64: deck bars D16 at y 1574 (x -1050 ... 1350; 900 from 7.821 m, 1050-1350 from 7.821 to 23.462 m). With rows 1-64 (14,904 mm2) the platform gives sagging Mu 20,920 / phiMu 16,736 (platform strand) vs engineer 19,675.7 / 15,723.2; with his strand 20,293 / 16,235.
 - Dominant SB42 difference now: the 2 strands at 1,435 (row A, from 0724, 40 strands in the platform) are not in the engineer's tendon listing as read (38). With 38 strands and his strand: sagging Mu 20,179 (+2.6 %), phiMu 16,143 (+2.7 %); hogging phiMu -5,750 vs his -5,519.7 (+4.2 %, was +13 % with 40 strands: those two strands act as tension steel in hogging). Need his full SB42 tendon table to decide whether he has row A; tool `tools/sb42_engineer_rebar_whatif.py` now carries rows 1-64.
