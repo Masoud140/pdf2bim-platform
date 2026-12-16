@@ -127,6 +127,12 @@
    "revision": "D",
    "kind": "report",
    "title": "Bridge design report"
+  },
+  {
+   "id": "DRG-0766",
+   "number": "SGWS1-JHSW-2000-BR-DRG-410766",
+   "revision": "-",
+   "kind": "drawing"
   }
  ],
  "library": "library/products.json",
@@ -4827,90 +4833,102 @@
      "rows": [
       {
        "cells": {
-        "y": 58.0,
+        "y": 65.0,
         "diameter": 32.0,
         "number": 2
        },
        "source": {
-        "note": "engineer's program table (SB42, section 15.642 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 42-S1-05, the type is shared by every girder of the span"
+        "doc": "DRG-0766",
+        "view": "girder reinforcement section 1 (typical, girder types F1 to F12)",
+        "text": "'Fx'G40 2-N32-S-EF and 'Fx'G2 1-N24-S-EF in three levels at 65 + 100 + 100 above the soffit (65 TYP, 100 TYP)"
        },
-       "note": "engineer's program table (SB42, section 15.642 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 42-S1-05, the type is shared by every girder of the span",
-       "tag": "Model",
+       "tag": "Direct",
        "status": "accepted",
        "original": {
         "cells": {
-         "y": 58.0,
+         "y": 65.0,
          "diameter": 32.0,
          "number": 2
         },
         "unit": null,
-        "tag": "Model",
+        "tag": "Direct",
         "recorded_by": "AI (extraction)",
         "recorded_at": null,
         "source": {
-         "note": "engineer's program table (SB42, section 15.642 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 42-S1-05, the type is shared by every girder of the span"
+         "doc": "DRG-0766",
+         "view": "girder reinforcement section 1 (typical, girder types F1 to F12)",
+         "text": "'Fx'G40 2-N32-S-EF and 'Fx'G2 1-N24-S-EF in three levels at 65 + 100 + 100 above the soffit (65 TYP, 100 TYP)"
         },
-        "note": "engineer's program table (SB42, section 15.642 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 42-S1-05, the type is shared by every girder of the span"
+        "note": "levels 65 / 165 / 265 from 65 TYP + 100 TYP; one stack of N32 / N24 / N32 each side"
        },
-       "current": "original"
+       "current": "original",
+       "note": "levels 65 / 165 / 265 from 65 TYP + 100 TYP; one stack of N32 / N24 / N32 each side"
       },
       {
        "cells": {
-        "y": 160.0,
+        "y": 165.0,
         "diameter": 24.0,
         "number": 2
        },
        "source": {
-        "note": "engineer's program table (SB42, section 15.642 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 42-S1-05, the type is shared by every girder of the span"
+        "doc": "DRG-0766",
+        "view": "girder reinforcement section 1 (typical, girder types F1 to F12)",
+        "text": "'Fx'G40 2-N32-S-EF and 'Fx'G2 1-N24-S-EF in three levels at 65 + 100 + 100 above the soffit (65 TYP, 100 TYP)"
        },
-       "note": "engineer's program table (SB42, section 15.642 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 42-S1-05, the type is shared by every girder of the span",
-       "tag": "Model",
+       "tag": "Direct",
        "status": "accepted",
        "original": {
         "cells": {
-         "y": 160.0,
+         "y": 165.0,
          "diameter": 24.0,
          "number": 2
         },
         "unit": null,
-        "tag": "Model",
+        "tag": "Direct",
         "recorded_by": "AI (extraction)",
         "recorded_at": null,
         "source": {
-         "note": "engineer's program table (SB42, section 15.642 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 42-S1-05, the type is shared by every girder of the span"
+         "doc": "DRG-0766",
+         "view": "girder reinforcement section 1 (typical, girder types F1 to F12)",
+         "text": "'Fx'G40 2-N32-S-EF and 'Fx'G2 1-N24-S-EF in three levels at 65 + 100 + 100 above the soffit (65 TYP, 100 TYP)"
         },
-        "note": "engineer's program table (SB42, section 15.642 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 42-S1-05, the type is shared by every girder of the span"
+        "note": "levels 65 / 165 / 265 from 65 TYP + 100 TYP; one stack of N32 / N24 / N32 each side"
        },
-       "current": "original"
+       "current": "original",
+       "note": "levels 65 / 165 / 265 from 65 TYP + 100 TYP; one stack of N32 / N24 / N32 each side"
       },
       {
        "cells": {
-        "y": 266.0,
+        "y": 265.0,
         "diameter": 32.0,
         "number": 2
        },
        "source": {
-        "note": "engineer's program table (SB42, section 15.642 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 42-S1-05, the type is shared by every girder of the span"
+        "doc": "DRG-0766",
+        "view": "girder reinforcement section 1 (typical, girder types F1 to F12)",
+        "text": "'Fx'G40 2-N32-S-EF and 'Fx'G2 1-N24-S-EF in three levels at 65 + 100 + 100 above the soffit (65 TYP, 100 TYP)"
        },
-       "note": "engineer's program table (SB42, section 15.642 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 42-S1-05, the type is shared by every girder of the span",
-       "tag": "Model",
+       "tag": "Direct",
        "status": "accepted",
        "original": {
         "cells": {
-         "y": 266.0,
+         "y": 265.0,
          "diameter": 32.0,
          "number": 2
         },
         "unit": null,
-        "tag": "Model",
+        "tag": "Direct",
         "recorded_by": "AI (extraction)",
         "recorded_at": null,
         "source": {
-         "note": "engineer's program table (SB42, section 15.642 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 42-S1-05, the type is shared by every girder of the span"
+         "doc": "DRG-0766",
+         "view": "girder reinforcement section 1 (typical, girder types F1 to F12)",
+         "text": "'Fx'G40 2-N32-S-EF and 'Fx'G2 1-N24-S-EF in three levels at 65 + 100 + 100 above the soffit (65 TYP, 100 TYP)"
         },
-        "note": "engineer's program table (SB42, section 15.642 m) supplied by the owner; the owner confirmed 2026-12-16 that it matches the drawings (sheet number not given) - tag Model until the sheet is cited; girder bars only (deck rows are not in the ULS section); the table is for 42-S1-05, the type is shared by every girder of the span"
+        "note": "levels 65 / 165 / 265 from 65 TYP + 100 TYP; one stack of N32 / N24 / N32 each side"
        },
-       "current": "original"
+       "current": "original",
+       "note": "levels 65 / 165 / 265 from 65 TYP + 100 TYP; one stack of N32 / N24 / N32 each side"
       },
       {
        "cells": {
@@ -16198,17 +16216,17 @@
   }
  },
  "revision": {
-  "number": 3,
-  "parent_hash": "sha256:3bc4dcf7cea8f55a646f4d90a294d505a201e3b38f46e7373b385723a147f587",
-  "created": "2026-12-15T23:20:53+00:00",
+  "number": 4,
+  "parent_hash": "sha256:b11b2510ba14f2ff11a2cc5be1cc9302283d8d01d8c79d80f0426a658b925c9f",
+  "created": "2026-12-16T00:08:57+00:00",
   "author": "AI",
-  "note": "girder bars added (Model, engineer's table, owner-confirmed against the drawings); decision D-2",
+  "note": "bottom girder bars Direct from DRG-0766 (sizes, heights 65/165/265); other rows stay Model",
   "decision_log_sha256": null
  },
  "hash": {
   "algorithm": "sha256",
   "covers": "document-without-hash",
   "canonicalisation": "pdf2bim-c14n/1",
-  "value": "sha256:b11b2510ba14f2ff11a2cc5be1cc9302283d8d01d8c79d80f0426a658b925c9f"
+  "value": "sha256:9f657122f0a7ec1e59d138d0f4188c55d0be594dc2167e9846b15cd88bd111d9"
  }
 }

@@ -1,5 +1,10 @@
 # Current status — 2026-11-10
 
+## 2026-12-16 — DRG 410766 (SB41 / SB42 girder reinforcement section 1) cited
+- Drawing (owner screenshot): 'Fx'G40 2-N32 / 'Fx'G2 1-N24 in three levels at 65 + 100 + 100 above the soffit (girder types F1 to F12), G3 1-N16-S-150EF and G4 2-N16-V-150EF (webs), G7 4-N12-S-150 per side of the top flange ("4 EQUAL SPACES"), 30 cover. Section index strip lists sections 1 / 19 / 37 / 52 / 67 / 85 / 103 on 0750-0762.
+- SB42 (B12461-S1 r4, D-3): bottom bars now Direct, DRG-0766: N32 / N24 / N32 at 65 / 165 / 265 (engineer's table: 58 / 160 / 266). Mu 20,623 (was 20,630, +4.8 % vs 19,675.7 unchanged). Web and top-flange rows stay Model (heights from his table). Top flange: 4 per side matches SB01 / SB41 tables; SB42 table has extra N12 at 1,200 / 1,350 (7.821-23.462 m) not on this section.
+- OPEN, SB41 EB 41A-S3-04: his table has N24 at all three bottom levels, the drawing shows N32 / N24 / N32 for F1-F12. With the drawing bars the bottom steel is 4,120 vs 2,714 mm2 per two stacks (+52 %); not applied. Need the girder type of 41A-S3-04 and which G2 / G40 it takes.
+
 ## 2026-12-16 — deck bar size settled from 0750 (A22 closed)
 - 0750 label: D2 216-N16-S-150 NF / D3 216-N16-S-150 FF = N16 at 150, both faces. The description (deck_bars N16 @150 cover 61) is right; the engineer's SB01 table (D12) differs from the drawing here. Platform follows the drawing. SB01 hogging phiMu with the drawing deck bars -5,672 vs his -4,057 (+40 %, his deck steel is smaller): an engineer-model difference, not a platform error; SB41 EB (his D16) +9 %.
 - Next code step: deck bars into the sagging ULS section and the hogging capacity into the girder check output (A19), with tests.
