@@ -58,3 +58,44 @@ model number moved.
 already above the drawing value and this widens it. The live cause is **A11**: both spans' envelopes are added with
 their traffic maxima taken independently. The continuous run (ADR-082) is the test; the pier rows are an upper bound
 until then.
+
+## Update 2026-12-17 — where the pier pile difference actually is (action A11): the live-load part, not the load path
+
+`tools/pier_pile_breakdown.py` solves each permanent case on its own and reads the axial force at the **head** of
+P2-04 (the topmost pile element; the largest |N| along a pile is at the toe and includes the pile's own weight, so it
+is not the right number). Characteristic, unfactored:
+
+| Part | kN |
+|---|---|
+| Span 1 model: member self weight | 1,596.4 |
+| Span 1 model: SDL, all parts | 546.9 |
+| Span 2 model: member self weight | 1,691.4 |
+| Span 2 model: SDL, all parts | 542.8 |
+| less one share of the shared sill, which is in BOTH span models (1.650 × 1.500 × 19.045 m × 25.0 = 1,178 kN over 4 piles) | −294.6 |
+| plus the blade wall above the sill (A12) | +1,013.2 |
+| **Permanent total at the head of P2-04** | **5,096** |
+
+Against drawing 0201 table 1 (P2-04, SLS N 6,223 kN) the permanent load alone is **−18.1 %** — *below* the drawing
+value, which is what one would expect of a design action that also carries some live load.
+
+The platform's SLS envelope at the same pile is 9,307 kN (continuous run + wall), so about **4,200 kN of the 9,307 is
+non-permanent**, where the drawing's value leaves room for about 1,100 kN. **The whole pier pile difference lives in
+the live-load part; the permanent load path at the pier is sound.**
+
+**So A11 as written is not the main cause either.** Joining the spans was the test, and the recorded continuous run
+removes only about a third of the overshoot (simply supported +52.6 % → continuous +33.3 %, and +49.6 % once the wall
+is in). Two candidates are now ruled out — the missing pier weight (A12, it widens the gap) and span-envelope
+summing (A11, it is worth about a third).
+
+**What is left, and it is narrow.** The platform takes **five design lanes** on this deck (carriageway 19.113 m
+measured in span 1, lane width 3.200, accompanying factors 1.0 / 0.8 / 0.4 / 0.4 / 0.4 = 3.0 lane-equivalents), in
+both spans, with each span's maximum taken independently, and HLP400 is switched on. Two questions follow:
+
+1. **Ours to measure (next step):** which traffic model and how many loaded lanes govern P2-04's envelope — M1600,
+   S1600 or HLP400 — and whether the max-per-pile envelope is the right quantity to set against a per-pile design
+   action at all.
+2. **The designer's to settle:** how many lanes his model loads on this carriageway at the pier, and whether HLP400
+   sits on it. Five lanes against two would account for the remainder on its own.
+
+No platform number was changed. The accompanying lane factors come from the standards data
+(`AS5100.2:traffic:accompanying_lane_factors`), which is still `code-extracted-unverified`.
