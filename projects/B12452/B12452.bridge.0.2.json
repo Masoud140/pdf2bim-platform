@@ -28531,6 +28531,33 @@
       "note": "design option, as BR13A / B12626 / SB02"
      },
      "current": "original"
+    },
+    {
+     "cells": {
+      "item": "deck_bars_in_uls",
+      "value": "true"
+     },
+     "source": {
+      "note": "design option (owner decision 2026-12-16): the deck longitudinal bars of the description (deck_bars) are in the ULS sagging and hogging section of every girder; default is false for other projects"
+     },
+     "note": "design option (owner decision 2026-12-16): the deck longitudinal bars of the description (deck_bars) are in the ULS sagging and hogging section of every girder; default is false for other projects",
+     "tag": "Model",
+     "status": "accepted",
+     "original": {
+      "cells": {
+       "item": "deck_bars_in_uls",
+       "value": "true"
+      },
+      "unit": null,
+      "tag": "Model",
+      "recorded_by": "AI (extraction)",
+      "recorded_at": null,
+      "source": {
+       "note": "design option (owner decision 2026-12-16): the deck longitudinal bars of the description (deck_bars) are in the ULS sagging and hogging section of every girder; default is false for other projects"
+      },
+      "note": "design option (owner decision 2026-12-16): the deck longitudinal bars of the description (deck_bars) are in the ULS sagging and hogging section of every girder; default is false for other projects"
+     },
+     "current": "original"
     }
    ]
   },
@@ -29563,17 +29590,17 @@
   }
  },
  "revision": {
-  "number": 3,
-  "parent_hash": "sha256:d9bc468b0345cc21d6fd2764d4dc7a4fa7b943b897475c3a3ac77c35839eb2d7",
-  "created": "2026-12-15T23:10:10+00:00",
+  "number": 4,
+  "parent_hash": "sha256:7d04b89a3bfd253b6327ada76a61e7b78ff7b94aa629c874ee4f13045ab7c646",
+  "created": "2026-12-16T00:43:40+00:00",
   "author": "AI",
-  "note": "girder bars added to supert_types[ST1].bars: G3/G4/G5 Direct (DRG-0654), others Model (engineer's table, owner instruction)",
+  "note": "design option deck_bars_in_uls = true (owner decision)",
   "decision_log_sha256": null
  },
  "hash": {
   "algorithm": "sha256",
   "covers": "document-without-hash",
   "canonicalisation": "pdf2bim-c14n/1",
-  "value": "sha256:7d04b89a3bfd253b6327ada76a61e7b78ff7b94aa629c874ee4f13045ab7c646"
+  "value": "sha256:dcde0e22c6c61439eca6234788215822f0f4437505f42aebb95b6012fe565802"
  }
 }

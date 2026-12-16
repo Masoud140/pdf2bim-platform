@@ -13336,6 +13336,33 @@
       "note": "0700: 'MINIMUM AGGREGATE SIZE IN ACCORDANCE WITH TfNSW SPECIFICATION D&C B80' - no number on the drawings (shear / torsion needs it)"
      },
      "current": "original"
+    },
+    {
+     "cells": {
+      "item": "deck_bars_in_uls",
+      "value": "true"
+     },
+     "source": {
+      "note": "design option (owner decision 2026-12-16): the deck longitudinal bars of the description (deck_bars) are in the ULS sagging and hogging section of every girder; default is false for other projects"
+     },
+     "note": "design option (owner decision 2026-12-16): the deck longitudinal bars of the description (deck_bars) are in the ULS sagging and hogging section of every girder; default is false for other projects",
+     "tag": "Model",
+     "status": "accepted",
+     "original": {
+      "cells": {
+       "item": "deck_bars_in_uls",
+       "value": "true"
+      },
+      "unit": null,
+      "tag": "Model",
+      "recorded_by": "AI (extraction)",
+      "recorded_at": null,
+      "source": {
+       "note": "design option (owner decision 2026-12-16): the deck longitudinal bars of the description (deck_bars) are in the ULS sagging and hogging section of every girder; default is false for other projects"
+      },
+      "note": "design option (owner decision 2026-12-16): the deck longitudinal bars of the description (deck_bars) are in the ULS sagging and hogging section of every girder; default is false for other projects"
+     },
+     "current": "original"
     }
    ]
   },
@@ -14368,17 +14395,17 @@
   }
  },
  "revision": {
-  "number": 3,
-  "parent_hash": "sha256:e58c1dba3336cbeed8fb0b435f158a559debd452688637f900f523d907039048",
-  "created": "2026-12-15T23:20:53+00:00",
+  "number": 4,
+  "parent_hash": "sha256:83390fd1626f619c0cc785c462a27bddfb51887e833017dfeb606315adff91ad",
+  "created": "2026-12-16T00:43:40+00:00",
   "author": "AI",
-  "note": "girder bars added (Model, engineer's table, owner-confirmed against the drawings); decision D-2",
+  "note": "design option deck_bars_in_uls = true (owner decision)",
   "decision_log_sha256": null
  },
  "hash": {
   "algorithm": "sha256",
   "covers": "document-without-hash",
   "canonicalisation": "pdf2bim-c14n/1",
-  "value": "sha256:83390fd1626f619c0cc785c462a27bddfb51887e833017dfeb606315adff91ad"
+  "value": "sha256:f5778497fc70fc99b04a83d013014f04868af39b676942612554481438c49ba6"
  }
 }

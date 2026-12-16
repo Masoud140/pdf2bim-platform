@@ -108,6 +108,11 @@ def main():
                 s = r["sag"]
                 L.append(f"| {r['t']:.1f} | {r['x_m']:.2f} | {f0(r['Mnc'])} | {f0(s['Ms'])} ({s['row_sls']}) | {s['soffit_sls']:.2f} | {'yes' if s['uncracked'] else 'no'} | {f0(s['Mdec'])} | {f0(s['Mal'])} | "
                          f"**{s['uS']:.2f}** | {f0(s['Mcr'])} | {f0(s['Muo'])} | {f0(s['Muo_min'])}{'' if s['okMin'] else ' **FAIL**'} | {f0(s['Mu'])} ({s['row_uls']}) | {f0(s['Nu'])} | {f0(s['phiMu'])} | **{s['uB']:.2f}** |")
+            hc = [r for r in R["rows"] if r.get("conf") != "solid" and r["hog"].get("phiMu_hog0") is not None]
+            if hc:
+                m_ = min(hc, key=lambda r: abs(r["t"] - 0.5))
+                L += ["", f"Hogging capacity (top face in tension, N = 0, whatever the demand) at t = {m_['t']:.1f}: phi Mu = **{f0(m_['hog']['phiMu_hog0'])} kNm** (Muo {f0(m_['hog']['Muo_hog0'])}, kuo {m_['hog']['kuo_hog0']:.3f}); "
+                      "deck bars included only if design.girder_options deck_bars_in_uls is true."]
             L += ["", "### Shear and torsion (general method, governing |V*| with concurrent T*, M*, N*)", ""]
             shr = [r for r in R["rows"] if "u" in r.get("shear", {})]
             if shr:

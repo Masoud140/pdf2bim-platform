@@ -1,5 +1,12 @@
 # Current status — 2026-11-10
 
+## 2026-12-16 — deck bars in the ULS section (opt-in) and hogging capacity reported (A19, A22 code step)
+- Finding on A19: the "hog" side of `girder_sls.staged` takes the face from the sign of the minimum-envelope moment (`face = top if Mu >= 0 else bot`), so a simply supported span with no hogging demand reports a SAGGING capacity in the hogging column (that was the 14,463). Not a bug in the capacity, a missing output.
+- `girder_sls.staged` now also returns `Muo_hog0`, `phiMu_hog0`, `kuo_hog0` (top face in tension, N = 0, whatever the demand); carried in `girder_design.checks_along` results; `tools/girder_checks.py` prints a hogging capacity line per girder.
+- `girder_design.checks_along`: new option `design.girder_options deck_bars_in_uls` (default false: other projects unchanged): the description's typical deck_bars go into every open station's section (pier runs as before). Set true (Model, decision D-3 / D-4, owner) in B12452 r4, B12460-S3 r4, B12461-S1 r5.
+- Mid-span check through `staged` on SB01 G01-02 (deck bars N16 @150 over the deck strip): sagging Muo 22,164, phiMu 17,731 (21,722 / 17,378 without; engineer 21,518.3 / 17,214.7); hogging phiMu -5,569 (-2,042 without; engineer -4,057, his deck steel is D12).
+- Tests: test_girder_checks 10/10 (2 new: hogging capacity sign / bounds, deck_bars helper), test_girder_flexure 8/8, test_stations 11/11, test_benchmark 4/4. test_girder_sls and test_girder_shear need `dist/BR13A_grillage_dashboard.html`, absent in this clone (they fail on the node step before and after this change).
+
 ## 2026-12-16 — owner drops the SB41 EB bottom-stack / sheet question (not important)
 - Not pursued: which bottom stack applies to 41A-S3-04 (his N24 x3 vs DRG-0766 N32 / N24 / N32) and the SB41 EB sheet citation. SB41 EB bars stay Model (engineer's table). No owner items left on the daily list.
 

@@ -179,6 +179,11 @@ def staged(sec, lv, Mnc, Ms, Ns, Mu, Nu, std, fscr, ftcr, fscrT=None, free=None,
         o["phiMu"] = o["phi"] * o["Mu_cap"]; o["uB"] = abs(Mu) / abs(o["phiMu"])
     if r0:
         o["Muo"] = r0["M"] / 1e6; o["kuo0"] = r0["kuo"]
+    # hogging capacity (top face in tension) at N = 0, reported whatever the sign of the demand: the "hog" side above takes the face from the
+    # sign of the minimum-envelope moment, so a simply supported span with no hogging demand reports a SAGGING capacity there (A19)
+    rh = mu_at_n(Su, std, 0.0, "bot", yc)
+    if rh:
+        o["Muo_hog0"] = rh["M"] / 1e6; o["kuo_hog0"] = rh["kuo"]; o["phiMu_hog0"] = K.phi(rh["kuo"]) * rh["M"] / 1e6
     o["Muo_min"] = k_min * (o["Mcr"] if face == "top" else o["McrH"])
     o["okMin"] = None if "Muo" not in o else (o["Muo"] >= o["Muo_min"] if face == "top" else o["Muo"] <= o["Muo_min"])
     o["tend_pre0"] = [t["pre0"] for t in Sg.tend]          # decompression prestrain per strand (shear: spo)

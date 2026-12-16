@@ -15184,6 +15184,33 @@
       "note": "design option, as BR13A / B12626 / SB02"
      },
      "current": "original"
+    },
+    {
+     "cells": {
+      "item": "deck_bars_in_uls",
+      "value": "true"
+     },
+     "source": {
+      "note": "design option (owner decision 2026-12-16): the deck longitudinal bars of the description (deck_bars) are in the ULS sagging and hogging section of every girder; default is false for other projects"
+     },
+     "note": "design option (owner decision 2026-12-16): the deck longitudinal bars of the description (deck_bars) are in the ULS sagging and hogging section of every girder; default is false for other projects",
+     "tag": "Model",
+     "status": "accepted",
+     "original": {
+      "cells": {
+       "item": "deck_bars_in_uls",
+       "value": "true"
+      },
+      "unit": null,
+      "tag": "Model",
+      "recorded_by": "AI (extraction)",
+      "recorded_at": null,
+      "source": {
+       "note": "design option (owner decision 2026-12-16): the deck longitudinal bars of the description (deck_bars) are in the ULS sagging and hogging section of every girder; default is false for other projects"
+      },
+      "note": "design option (owner decision 2026-12-16): the deck longitudinal bars of the description (deck_bars) are in the ULS sagging and hogging section of every girder; default is false for other projects"
+     },
+     "current": "original"
     }
    ]
   },
@@ -16216,17 +16243,17 @@
   }
  },
  "revision": {
-  "number": 4,
-  "parent_hash": "sha256:b11b2510ba14f2ff11a2cc5be1cc9302283d8d01d8c79d80f0426a658b925c9f",
-  "created": "2026-12-16T00:08:57+00:00",
+  "number": 5,
+  "parent_hash": "sha256:9f657122f0a7ec1e59d138d0f4188c55d0be594dc2167e9846b15cd88bd111d9",
+  "created": "2026-12-16T00:43:40+00:00",
   "author": "AI",
-  "note": "bottom girder bars Direct from DRG-0766 (sizes, heights 65/165/265); other rows stay Model",
+  "note": "design option deck_bars_in_uls = true (owner decision)",
   "decision_log_sha256": null
  },
  "hash": {
   "algorithm": "sha256",
   "covers": "document-without-hash",
   "canonicalisation": "pdf2bim-c14n/1",
-  "value": "sha256:9f657122f0a7ec1e59d138d0f4188c55d0be594dc2167e9846b15cd88bd111d9"
+  "value": "sha256:8a6213964a68af81f2be33309a3b66513ad92384c38a063a7716353d300aebb6"
  }
 }

@@ -55,6 +55,14 @@ keys = ("Mdec", "Mal", "Mcr", "Muo", "Muo_min", "phiMu", "uS", "uB", "soffit_sls
 o["soffit_sls"] = o["sv"]["girBot"]
 d = max(abs(o[k] - s[k]) / max(1.0, abs(s[k])) for k in keys)
 t("midspan G2: the recorded staged SLS / minimum strength / ULS result is reproduced live from its recorded actions (1e-9)", d < 1e-9, f"{d:.1e}")
+t("hogging capacity (top face in tension, N = 0) is reported whatever the demand: negative, smaller than the sagging Muo, phi between 0.6 and 0.8 (A19)",
+  o["phiMu_hog0"] < 0 and o["Muo_hog0"] < 0 and abs(o["Muo_hog0"]) < o["Muo"] and 0.6 <= o["phiMu_hog0"] / o["Muo_hog0"] <= 0.8 + 1e-12,
+  f"Muo_hog0 {o['Muo_hog0']:.0f}, phiMu_hog0 {o['phiMu_hog0']:.0f}, sagging Muo {o['Muo']:.0f}")
+from pdf2bim.design.girder_design import deck_bars as _db
+_eb, _ = _db([{"face": "top", "diameters_mm": [16.0], "spacing_mm": 150.0, "cover_mm": 61.0}, {"face": "bot", "diameters_mm": [16.0], "spacing_mm": 150.0, "cover_mm": 61.0}], 2400.0, 200.0, 200000.0, 500.0)
+t("deck_bars: N16 @150 over 2,400 mm = 17 bars per face (int(2400 / 150) + 1), centres 69 below the top / above the soffit of a 200 deck, Es / fsy carried",
+  len(_eb) == 2 and all(b["n"] == 17 and abs(b["A"] - 17 * math.pi / 4 * 256) < 1e-9 and b["E"] == 200000.0 and b["fsy"] == 500.0 for b in _eb)
+  and abs(_eb[0]["y"] - 69.0) < 1e-9 and abs(_eb[1]["y"] - 131.0) < 1e-9, f"{[b['y'] for b in _eb]}")
 w = p["rho"] * p["A"] / 1e6 + p["wd"]; a = p["a"]; L = p["L"]
 Mcl = (w * (L / 2 - a) * (L - a - L / 2) - w * a * a) / 2e6
 fS = std.get("AS5100.2:load_factor:DLc").value["sls"]

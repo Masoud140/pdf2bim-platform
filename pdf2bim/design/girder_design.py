@@ -263,7 +263,8 @@ def checks_along(doc, geo, S, CA, mdl, std, girder, allow_proposed=False, time=N
     pier = _pier_inputs(doc, geo, S, girder, rd_) if stg_ else {}
     mem = next(x for x in sup.get("members") or [] if x["id"] == girder)
     T_ = next(x for x in sup.get("supert_types") or [] if x["id"] == rd_.value(mem.get("type_ref"), "type_ref"))
-    typ_deck = [q for q in rd_.rows(T_.get("deck_bars"), "deck_bars", required=False) if q.get("diameter") is not None] if pier else []
+    dbu = _option(doc, "deck_bars_in_uls", False)     # opt-in: the typical deck longitudinal bars (description deck_bars) in the ULS / hogging section of every girder
+    typ_deck = [q for q in rd_.rows(T_.get("deck_bars"), "deck_bars", required=False) if q.get("diameter") is not None] if (pier or dbu) else []
     fits = rd_.rows(T_.get("fitments"), "fitments", required=False)
     opts = {}
     for r_ in rd_.rows((doc.get("design") or {}).get("girder_options"), "design.girder_options", required=False):
@@ -319,16 +320,22 @@ def checks_along(doc, geo, S, CA, mdl, std, girder, allow_proposed=False, time=N
         if stg is not None:   # continuous spans (ADR-082): the staged self weight of the joined model, girder-alone stage
             Mnc = fS * interp(stg, "v", lo, hi, w)
         mt = st["materials"]
-        if pier and st["conf"] == "open":   # continuous runs: deck bars act with the girder (typical rows + the long pier bars in reach)
+        if (pier or dbu) and st["conf"] == "open":   # continuous runs (or the opt-in): deck bars act with the girder (typical rows + the long pier bars in reach)
             sr_ = min(S["girders"][girder]["stations"], key=lambda r_: abs(r_["t"] - t))
             fc_ = [{"face": q["face"], "diameters_mm": [float(q["diameter"])], "spacing_mm": float(q["spacing"]), "cover_mm": float(q["cover"])} for q in typ_deck]
-            gg_ = next(g_ for g_ in geo["girders"] if g_["id"] == girder)
-            xb_ = (gg_["length_end_to_end"] - gg_["chord_length_bearings"]) / 2
-            dpier = min(abs(x0 - (xb_ if e_ == "A" else gg_["length_end_to_end"] - xb_)) for e_ in pier["ends"]) if pier["ends"] else 1e9
-            lng = (pier["deck"] or {}).get("long_bars") or {}
-            if lng and dpier <= float(lng["length_mm"]) / 2000.0:
-                fc_ += [{"face": f_, "diameters_mm": [float(lng["diameter_mm"])], "spacing_mm": float(lng["spacing_mm"]), "cover_mm": float(lng["cover_mm"])} for f_ in ("top", "bot")]
-            eb_, _ = deck_bars(fc_, sr_["deck_left"] + sr_["deck_right"], S["deck_thickness"], pier["Es"], pier["fsy"])
+            if pier:
+                gg_ = next(g_ for g_ in geo["girders"] if g_["id"] == girder)
+                xb_ = (gg_["length_end_to_end"] - gg_["chord_length_bearings"]) / 2
+                dpier = min(abs(x0 - (xb_ if e_ == "A" else gg_["length_end_to_end"] - xb_)) for e_ in pier["ends"]) if pier["ends"] else 1e9
+                lng = (pier["deck"] or {}).get("long_bars") or {}
+                if lng and dpier <= float(lng["length_mm"]) / 2000.0:
+                    fc_ += [{"face": f_, "diameters_mm": [float(lng["diameter_mm"])], "spacing_mm": float(lng["spacing_mm"]), "cover_mm": float(lng["cover_mm"])} for f_ in ("top", "bot")]
+                Es_, fsy_ = pier["Es"], pier["fsy"]
+            else:
+                if not bm:
+                    raise MissingInput("materials.reinforcement missing (deck_bars_in_uls)")
+                Es_, fsy_ = float(bm[0]["Es"]), float(bm[0]["fsy"])
+            eb_, _ = deck_bars(fc_, sr_["deck_left"] + sr_["deck_right"], S["deck_thickness"], Es_, fsy_)
             sec.bars = sec.bars + eb_
         lv = {"y_deck_bot": S["deck_thickness"], "y_gir_top": st["y_girder_top"], "Dtot": st["Dtot"], "Eg": mt["E_girder"], "Ed": mt["E_deck"], "fcg": mt["fc_girder"], "fcd": mt["fc_deck"]}
         lim = crack_limits(sec, std)
@@ -342,7 +349,7 @@ def checks_along(doc, geo, S, CA, mdl, std, girder, allow_proposed=False, time=N
                 o = staged(sec, lv, Mnc, Ms, Ns, Mu, Nu, std, lim["fscr"], lim["ftcr"], lim["fscrT"], free=fr, why=lim["why"])
                 res[side] = {"Ms": Ms, "Ns": Ns, "row_sls": gs, "Mu": Mu, "Nu": Nu, "row_uls": gu, "free": {"gradient_factors": ff, "eps_dsh": eps_sh if fr else 0.0},
                              **{k: o.get(k) for k in ("Mdec", "Mal", "MdecT", "MalT", "uS", "uST", "uncracked", "okS", "Mcr", "McrH", "Muo", "Muo_min", "okMin",
-                                                      "phiMu", "phi", "kuo", "uB", "face", "Nub")},
+                                                      "phiMu", "phi", "kuo", "uB", "face", "Nub", "Muo_hog0", "phiMu_hog0", "kuo_hog0")},
                              "soffit_sls": o["sv"]["girBot"], "deck_top_sls": o["sv"]["deckTop"], "girder_alone": {"top": o["girder_alone"]["top"], "bot": o["girder_alone"]["bot"]},
                              "dsb_at_Ms": o["inc"]["b"], "dsp_at_Ms": o["inc"]["t"], "_pre0": o["tend_pre0"]}
         else:
