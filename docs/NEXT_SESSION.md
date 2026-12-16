@@ -16,6 +16,13 @@
   construction. With a SHARED live part the pile reads 5,883 to 6,731 against the drawing's 6,223 (−5.5 % to
   +8.2 %); worst-pile readings give +37 to +50 %. The gap is a scope difference, and the only thing left is a yes/no
   from the designer on which quantity his table 1 holds. **A23 is closed on our side; nothing further to run.**
+- **A09 done (commit `f785b4d`):** loss inputs bounded with `tools/loss_sensitivity.py`. SB01 baseline 1,025.5 MPa,
+  band 999.8-1,055.0, his 1,011 inside it (+1.4 %) — the assumed inputs are NOT a material part of the SLS gap, so
+  that gap is the SLS definition (Q3). SB41 EB baseline 1,022.1, band 994.2-1,052.2, his 1,144.7 **outside** it
+  (−10.7 %) — a real difference; candidates are his strand basis (A18) and the age his figure is quoted at.
+  Two open findings: `chi` changes neither the strand stress nor the hog at any reported time (possible wiring
+  defect in the detailed method — establish before trusting any chi-dependent result), and the last reported time is
+  only 130 days after transfer, which may not be his "final".
 - **Owner-task report** written up as a Claude Doc for the owner (bridge by bridge, with why each item matters and
   what it unblocks): artifact `7fe26610-2320-4def-8316-98048d12fdda`.
 - **E1 / A12 done:** `tools/pier_weight.py` + `tests/model/test_pier_weight.py` 14/14; wired into the SB41 EB and WB

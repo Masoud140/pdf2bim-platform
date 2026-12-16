@@ -1,5 +1,28 @@
 # Current status — 2026-11-10
 
+## 2026-12-17 — A09: prestress-loss inputs bounded. Not the cause on SB01; a real gap on SB41 EB
+- Premise corrected: the **jacking force is already Calculated from the drawings** (209 / 279 = 0.7491, 0600
+  prestressing notes) and the curing regime (70 °C, 8 h) and strengths are Direct. What is generic is the **ages** —
+  and a drawing gives a transfer STRENGTH, not a transfer DAY, so they cannot be replaced by Direct values at all.
+  The answer is therefore a band, not a replacement value.
+- New `tools/loss_sensitivity.py`: varies each unknown input **at source** — in the D-1 override the Reader actually
+  uses. Patching the dictionary `hog_inputs` returns silently misses Tav (consumed there to build k8 and the
+  relaxation) and k4; both read as false zeros until this was fixed.
+- Mean effective strand stress at mid-span, last reported time:
+  | Bridge / girder | Platform baseline | Band (one input at a time) | Engineer | Verdict |
+  |---|---|---|---|---|
+  | SB01 G01-02 | 1,025.5 MPa | 999.8 to 1,055.0 | 1,011 | **inside**, baseline +1.4 % |
+  | SB41 EB 41A-S3-04 | 1,022.1 MPa | 994.2 to 1,052.2 | 1,144.7 | **outside**, baseline −10.7 % |
+- **So the assumed loss inputs are not a material part of the SLS gap on SB01** (it must be the SLS definition, Q3),
+  while **SB41 EB has a real loss difference**; candidates are his strand basis (fpb 1,695 / E 205 against report
+  table 2-3's 1,860 / 195 — A18) and the age his figure is quoted at.
+- Two findings to establish, not assume: (1) **`chi` changes nothing** — neither the strand stress nor the hog
+  (67.425 mm at chi 0.5 / 0.8 / 1.0), at any reported time including those after the deck pour where the detailed
+  method's chi terms should apply; (2) the **last reported time is 130 days after transfer** (girder age 131 d), so
+  a long-term figure of his would not be like for like. σ runs 1,243.2 / 1,067.4 / 1,017.8 / 1,021.4 / 1,025.5 MPa.
+- Nothing adopted, no description written: every D-1 loss input stays Missing-Flagged. Details in each project's
+  COMPARISON_REPORT.md.
+
 ## 2026-12-17 — A23 closed on our side: the pier pile gap is a per-pile-envelope vs shared-reaction reading
 - New `tools/pier_line_share.py` (uses `governing_state` + `concurrent`, P4.1 / ADR-029). Under the state that
   governs SB41 WB P2-04, the four P2 piles carry **−167.2 / 346.4 / 1,246.4 / 1,723.5 kN, total 3,149.1** — while
