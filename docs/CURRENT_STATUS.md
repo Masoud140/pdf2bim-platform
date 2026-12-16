@@ -1,5 +1,9 @@
 # Current status — 2026-11-10
 
+## 2026-12-16 — like-for-like comparison with the engineer's snapshot inputs (`tools/engineer_like_for_like.py`)
+- Platform run with his tendons, his whole reinforcement table (deck bars included) and his strand property (1,695 / 205, elastic-plastic), mid-span, N = 0; his results as printed. Sagging Mu / phiMu, hogging phiMu: SB01 +0.9 % / +0.9 % / -1.7 %; SB41 EB +1.3 % / +1.3 % / +0.6 %; SB42 (38 tendons, no row A) +2.6 % / +2.7 % / +4.2 %.
+- Not matched: platform prestress losses (D-1 Assumed; mean effective strand stress 1,026 / 1,022 / 1,099 MPa vs his 1,011 on SB01 and 1,144.7 on SB41), his depth / deck (SB42 1,745 vs 1,800, SB41 span 24.886 vs 25.710 m), axial load (SB41 -92.7 kN).
+
 ## 2026-12-16 — deck bars in the ULS section (opt-in) and hogging capacity reported (A19, A22 code step)
 - Finding on A19: the "hog" side of `girder_sls.staged` takes the face from the sign of the minimum-envelope moment (`face = top if Mu >= 0 else bot`), so a simply supported span with no hogging demand reports a SAGGING capacity in the hogging column (that was the 14,463). Not a bug in the capacity, a missing output.
 - `girder_sls.staged` now also returns `Muo_hog0`, `phiMu_hog0`, `kuo_hog0` (top face in tension, N = 0, whatever the demand); carried in `girder_design.checks_along` results; `tools/girder_checks.py` prints a hogging capacity line per girder.
