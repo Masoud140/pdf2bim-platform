@@ -4,11 +4,15 @@
     python3 projects/B12460/compare_report.py RUN_S1 RUN_S2 RUN_S3 RUN_S4     # -> projects/B12460/model/COMPARISON_REPORT.md
 
 Each span runs as its own description; pier piles are the sum of the two adjacent spans' envelopes (each maximised
-separately: an upper bound for traffic) without the wall / column weight above the sill. Platform values are INDICATIVE
-(generic proposed inputs D-1; standards entries unverified)."""
+separately: an upper bound for traffic) PLUS the weight of the pier above the modelled sill (A12, `tools/pier_weight.py`:
+blade wall at P1 / P2, headstock on columns at P3, each Calculated from Direct drawing values). Platform values are
+INDICATIVE (generic proposed inputs D-1; standards entries unverified)."""
 import json, os, sys
 
 H = os.path.dirname(os.path.abspath(__file__))
+R = os.path.abspath(os.path.join(H, "..", ".."))
+sys.path.insert(0, os.path.join(R, "tools"))
+from pier_weight import pier_stack          # noqa: E402  (action A12: the pier above the modelled sill)
 runs = sys.argv[1:5]
 CA = [json.load(open(os.path.join(r, "combined_actions.json")))["schedule"] for r in runs]
 GC = [json.load(open(os.path.join(r, "girder_checks.json"))) for r in runs]
@@ -46,6 +50,16 @@ for s, sls, uls, note in (("A-1", 3702, 4931, "0201 value for A-09 .. A-13"), ("
     if Q:
         k1 = max(Q, key=lambda q: Q[q]["SLS"]["N"]["max"]); add(f"Pile SLS N max, abutment {s[0]} (kN)", sls, "0201 table 1", Q[k1]["SLS"]["N"]["max"], k1, note)
         k2 = max(Q, key=lambda q: Q[q]["ULS"]["N"]["max"]); add(f"Pile ULS N max, abutment {s[0]} (kN)", uls, "0201 table 1", Q[k2]["ULS"]["N"]["max"], k2)
+# A12: the pier between the top of the modelled sill and the bearing seats is not a member in the model. Its weight
+# is added per pile here, from Direct drawing values (see tools/pier_weight.py for the derivation of each).
+# P3's headstock length is NOT separately dimensioned in this set: the pile cap length is used and the row is flagged.
+PIER_STACK = {
+    "P1-": ("B12460-S2", "P1", dict(shape="wall")),
+    "P2-": ("B12460-S3", "P2", dict(shape="wall")),
+    "P3-": ("B12460-S3", "P3", dict(shape="headstock_on_columns", columns=(2, 1.2), headstock=(1.65, 1.2, 13.22),
+                                    citation="DRG-0404 elevation; headstock length taken as the pile cap 13.220 m "
+                                             "(the headstock length is not separately dimensioned in this set) — FLAG")),
+}
 for pier, sls, uls in (("P1-", 3641, 5322), ("P2-", 6223, 9078), ("P3-", 3668, 5188)):
     acc = {}
     for d in P:
@@ -54,9 +68,20 @@ for pier, sls, uls in (("P1-", 3641, 5322), ("P2-", 6223, 9078), ("P3-", 3668, 5
                 o = acc.setdefault(kk, {"SLS": 0.0, "ULS": 0.0})
                 o["SLS"] += v["SLS"]["N"]["max"]; o["ULS"] += v["ULS"]["N"]["max"]
     if acc:
+        W = note_w = None
+        pid, sup, kw = PIER_STACK[pier]
+        try:
+            st = pier_stack(json.load(open(os.path.join(R, "projects", pid, f"{pid}.bridge.0.2.json"))), sup, **kw)
+            W, note_w = st["W_per_pile"], f"+ pier above the sill {st['W_per_pile']:,.0f} kN/pile ({st['derivation']})"
+        except Exception as e:                      # never guess: report that it is missing instead
+            W, note_w = 0.0, f"pier above the sill NOT added ({e})"
+        for k in acc:
+            acc[k]["SLS"] += W; acc[k]["ULS"] += 1.2 * W
         k1 = max(acc, key=lambda q: acc[q]["SLS"]); add(f"Pier {pier[1]} pile SLS N max (kN)", sls, "0201 table 1", acc[k1]["SLS"], k1,
-                                                       "both spans' envelopes added; wall / columns above the sill not included" + ("; P2 shared with SB41 WB (its share not included)" if pier == "P2-" else ""))
-        k2 = max(acc, key=lambda q: acc[q]["ULS"]); add(f"Pier {pier[1]} pile ULS N max (kN)", uls, "0201 table 1", acc[k2]["ULS"], k2, "as above")
+                                                       "both spans' envelopes added (independent maxima: an upper bound for traffic — see A11); "
+                                                       + note_w + ("; P2 shared with SB41 WB (its share is on its own piles P2-01..04)" if pier == "P2-" else ""))
+        k2 = max(acc, key=lambda q: acc[q]["ULS"]); add(f"Pier {pier[1]} pile ULS N max (kN)", uls, "0201 table 1", acc[k2]["ULS"], k2,
+                                                       "as above, pier weight at the 1.2 dead-load factor")
 
 L = ["# B12460 (SB41 EB) — platform vs design report RPT-410001 rev D", "",
      f"Runs `{', '.join(os.path.basename(os.path.normpath(r)) for r in runs)}` (spans 1-4; ADR-062). INDICATIVE: missing inputs are the generic proposals D-1 "
@@ -66,7 +91,8 @@ for item, ref, src, val, where, d, note in rows:
     fv = "—" if val is None else (f"{val:,.2f}" if abs(val) < 100 else f"{val:,.0f}")
     L.append(f"| {item} | {ref:,} | {src} | {fv} | {where} | {'—' if d is None else f'{d:+.1f} %'} | {note} |")
 L += ["", "Whether a difference is acceptable is the engineer's call. Known limits of this run:", "",
-      "- each span is a separate model (ADR-062): the deck joints over the piers are not modelled; pier piles add the two spans' envelopes, without the wall / column weight;",
+      "- each span is a separate model (ADR-062): the deck joints over the piers are not modelled; pier piles add the two spans' envelopes, "
+      "each maximised independently (an upper bound for traffic, action A11); the pier above the sill IS now included (A12);",
       "- skew above 35° at abutment B (report §2; BTD 2011/06 needs approval above 35°): the grillage is used as for any other skew;",
       "- span 4: the printed abutment B bearing levels (0601 table 1: 8.159 .. 7.649) put the girder tops 50 - 290 mm below the deck soffit at the skewed B end "
       "(haunch Calculated up to 286 mm on 41A-S4-04, carried as SDL): query whether a thickened deck or pedestal applies there;",

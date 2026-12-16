@@ -9,6 +9,9 @@ overstated and there is no hogging moment: the hogging rows are listed for the r
 import json, os, sys
 
 H = os.path.dirname(os.path.abspath(__file__))
+R = os.path.abspath(os.path.join(H, "..", ".."))
+sys.path.insert(0, os.path.join(R, "tools"))
+from pier_weight import pier_stack          # noqa: E402  (action A12: the pier above the modelled sill)
 runs = sys.argv[1:3]
 CONT = len(runs) == 1
 CA = [json.load(open(os.path.join(r, "combined_actions.json")))["schedule"] for r in runs]
@@ -61,9 +64,20 @@ for d in P:
         if kk.startswith("P2-"):
             o = acc.setdefault(kk, {"SLS": 0.0, "ULS": 0.0}); o["SLS"] += v["SLS"]["N"]["max"]; o["ULS"] += v["ULS"]["N"]["max"]
 if acc:
+    # A12: the shared blade wall above the modelled sill, WB part (headstock length 19.045 m, 0400 / 0403), on this
+    # bridge's own piles P2-01..04. The EB part sits on P2-05/06 and is added in projects/B12460/compare_report.py.
+    try:
+        st = pier_stack(json.load(open(os.path.join(R, "projects", "B12459-S1", "B12459-S1.bridge.0.2.json"))), "P1", shape="wall")
+        W, note_w = st["W_per_pile"], f"+ blade wall above the sill {st['W_per_pile']:,.0f} kN/pile ({st['derivation']})"
+    except Exception as e:                          # never guess: report that it is missing instead
+        W, note_w = 0.0, f"blade wall above the sill NOT added ({e})"
+    for k in acc:
+        acc[k]["SLS"] += W; acc[k]["ULS"] += 1.2 * W
+    base = "one continuous model; " if CONT else "both spans' envelopes added (independent maxima: an upper bound for traffic — see A11); "
     k1 = max(acc, key=lambda q: acc[q]["SLS"]); add("Pier 1 (EB P2) pile SLS N max (kN)", 6223, "0201 table 1 (P2-04)", acc[k1]["SLS"], k1,
-                                                    "one continuous model; wall weight and the SB41 EB share not included" if CONT else "both spans' envelopes added; wall weight and the SB41 EB share not included")
-    k2 = max(acc, key=lambda q: acc[q]["ULS"]); add("Pier 1 (EB P2) pile ULS N max (kN)", 9078, "0201 table 1 (P2-04)", acc[k2]["ULS"], k2, "as above")
+                                                    base + note_w + "; the SB41 EB share is on its own piles P2-05/06")
+    k2 = max(acc, key=lambda q: acc[q]["ULS"]); add("Pier 1 (EB P2) pile ULS N max (kN)", 9078, "0201 table 1 (P2-04)", acc[k2]["ULS"], k2,
+                                                    "as above, wall weight at the 1.2 dead-load factor")
 
 L = ["# B12459 (SB41 WB) — platform vs design report RPT-410001 rev D — INDICATIVE", ""]
 L += ([f"Run `{os.path.basename(os.path.normpath(runs[0]))}`: **both spans joined continuous over the pier (ADR-082)** — girder self weight on the simply supported spans, "

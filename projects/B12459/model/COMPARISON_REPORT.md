@@ -35,3 +35,26 @@ Known limits of this run (whether a difference is acceptable is the engineer's c
 - 41B-S1-09 mid-span φMu 17,019 vs report 17,720 (−4.0 %, was −14.7 %); Muo 21,407. M* 16,776 vs 17,320 (−3.1 %).
 - Only the three bottom bar rows (N32 / N24 / N32 at 65 / 165 / 265, drawing 0766, girder types F1 to F12) were added. Web and top-flange bars and the deck bars are NOT in this description (no table supplied), so the platform figure is a lower bound on the drawn reinforcement.
 - Source: `projects/B12459/model/B12459-S1.girder_checks.md`. INDICATIVE. Continuous-span re-run pending (see CURRENT_STATUS).
+
+## Update 2026-12-17 — shared blade wall above the modelled sill added (action A12)
+
+Pier 1 of SB41 WB is the same physical pier as SB41 EB pier 2: one blade wall, the WB part 19.045 m long on this
+bridge's own piles P2-01 … P2-04, the EB part 10.456 m long on P2-05 / P2-06 (so the two bridges' shares do not
+overlap). The wall above the modelled sill was not in the model; it is now added per pile in `compare_report.py`
+through `tools/pier_weight.py` (tested: `tests/model/test_pier_weight.py`, 14/14), from Direct values only.
+
+| Item | Value |
+|---|---|
+| Wall, WB part | 1.650 × 19.045 m × 5.159 m high = 162.11 m³ × 25.0 kN/m³ = **4,053 kN** |
+| Stack height | mean bearing seat RL 8.111 (0601 table 1 `top_rl` − 0603 `bearing_height`) − sill top RL 2.952 (pile `rl_top` 1.452 + sill depth 1.500) |
+| Per pile | 1,013 kN (4 piles, divided equally — Model) |
+| Pier 1 (EB P2) pile SLS N max | 9,498 → **10,511** vs 6,223 (0201 table 1, P2-04): +52.6 % → **+68.9 %** |
+| Pier 1 (EB P2) pile ULS N max | 14,132 → **15,348** vs 9,078: +55.7 % → **+69.1 %** |
+
+ULS adds the wall at the 1.2 dead-load factor. The addition is outside the model, so no re-run was needed and no
+model number moved.
+
+**Reading.** As on SB41 EB, the missing wall weight is not the cause of the pier pile difference — the platform was
+already above the drawing value and this widens it. The live cause is **A11**: both spans' envelopes are added with
+their traffic maxima taken independently. The continuous run (ADR-082) is the test; the pier rows are an upper bound
+until then.

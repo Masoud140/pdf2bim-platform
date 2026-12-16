@@ -1,5 +1,23 @@
 # Current status — 2026-11-10
 
+## 2026-12-17 — A12: pier above the modelled sill added on SB41 EB and WB; it widens the pier pile gap, A11 is the cause
+- New `tools/pier_weight.py` + `tests/model/test_pier_weight.py` (14/14): weight of the pier between the top of the
+  modelled sill and the bearing seats, from Direct values only (pile `rl_top` 0201, sill depth and wall size 0400 /
+  0404, seat RL = `top_rl` − `bearing_height` 0601 / 0603, density 25.0 from the concrete schedule). Refuses rather
+  than assuming when a dimension is not in the description. Wired into `projects/B12460/compare_report.py` and
+  `projects/B12459/compare_report.py`.
+- Added per pile: SB41 EB P1 762, P2 1,125, P3 314 kN; SB41 WB P1 (shared EB P2 wall, WB part) 1,013 kN.
+- **Result: every pier pile row moves further from the drawing** — EB P1 +47.8 → +68.7 % SLS, P2 +69.1 → +87.2 %,
+  P3 +64.5 → +73.1 %; WB P1 +52.6 → +68.9 %. The platform was already above 0201 table 1, so the missing weight was
+  never the cause. **A12 is a completeness fix, not a gap-closer; the pier pile gap is A11** (each span modelled on its
+  own, the two span envelopes added with traffic maxima taken independently, which double counts live load at a shared
+  pier). Next test of that: the continuous-span path (ADR-082).
+- No model re-run: the weight is added outside the model, so the arithmetic on the recorded run is exact and no
+  platform number was changed. Details in each project's COMPARISON_REPORT.md update section.
+- FLAG carried: SB41 EB P3's headstock length is not separately dimensioned in this set; the pile cap length 13.220 m
+  is used for it (654 of that pier's 941 kN), and the row says so.
+
+
 ## 2026-12-16 — WB continuous M* "change" investigated: no engine change
 - The −21.2 % was my misreading: mid-span 13,650, not the peak. Peak along 41B-S1-09 is 14,128 at t = 0.4 (ULS-B-0102), −18.4 % vs 17,320, against 14,203 (−18.0 %) before; the 0.5 % is station sampling.
 - Checked directly: engine 5257ac8 (git worktree) vs HEAD on the B12459-S1 model, every primitive case at the girder mid-span (DLc, SDLp, SDLs, M1600, S1600, HLP, wind): identical to 0.5 kNm. The repository clone was shallow; unshallowed to read 5257ac8.
