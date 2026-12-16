@@ -1,5 +1,20 @@
 # Current status — 2026-11-10
 
+## 2026-12-17 — A23: the pier pile live part attributed; the lane count is NOT the cause
+- New `tools/pier_pile_traffic.py`: per-traffic-model and per-lane-count axial force at a pile head. SB41 WB span 1,
+  P2-04, characteristic (SLS traffic factor is 1.0): **M1600 1,723.5 kN** governs, HLP400 1,458.4, S1600 1,332.1.
+- Lane build-up, M1600: 1 lane 1,158.3 | 2 lanes 1,626.0 | 3 lanes 1,700.5 | 4 lanes 1,715.1 | 5 lanes 1,723.5.
+  **Two lanes give 94 %, lanes 3 to 5 are worth 98 kN (5.7 %)** — so however many lanes his model loads, it cannot
+  explain a 50 % difference. The first half of A23 is answered without asking the designer.
+- Reconciliation at P2-04: permanent 5,096 + M1600 span 1 1,724 + span 2 about 1,724 + about 764 other SLS terms =
+  the 9,307 envelope. The drawing's 6,223 leaves **1,127 kN for live**, closest to ONE span, ONE lane (1,158).
+- So the real question is **how the pier reaction was distributed to the piles**: the platform takes the worst pile
+  under the worst load position, while a value near one-lane-one-span is what sharing the pier line's reaction
+  between the four piles gives. That is a like-for-like scope question, not a platform error.
+- Next: the concurrent live reaction on all four piles at the position that governs P2-04, against four times the
+  single-pile envelope. Details in `projects/B12459/model/COMPARISON_REPORT.md`. No platform number changed.
+- Run time about 9 min (32 swept layouts, dc 0.25). Polled inside the turn; a background job dies with the reply.
+
 ## 2026-12-17 — A11: the pier pile difference is in the live-load part; the permanent load path is sound
 - New `tools/pier_pile_breakdown.py`: solves each permanent case on its own and reads the axial force at the pile
   HEAD (the largest |N| along a pile is the toe, which also carries the pile's own weight — not the right number).

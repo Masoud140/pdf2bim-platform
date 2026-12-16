@@ -5,6 +5,14 @@
 **Standing rule (owner, 2026-11-17):** update every rule in both the repository and the Project knowledge in the same session (`DEVELOPMENT_PRINCIPLES.md` §5 item 8; index: `docs/project_knowledge/README_PROJECT_INDEX.md`).
 
 ## Latest (2026-12-17, work done)
+- **E5 / E7 — the pier pile gap is now attributed, not guessed.** Permanent load at SB41 WB P2-04 is 5,096 kN
+  (−18.1 % vs drawing 0201's 6,223): the load path is sound. M1600 governs the live part at 1,723.5 kN per span, and
+  two loaded lanes already give 94 % of it, so the lane count is ruled out. What is left is how the pier reaction was
+  distributed to the piles — the platform takes the worst pile under the worst position. **Next: the concurrent live
+  reaction on all four piles at the position governing P2-04, against four times the single-pile envelope.**
+  Tools: `tools/pier_pile_breakdown.py`, `tools/pier_pile_traffic.py`. Commits `504987e`, `c10ae5e`.
+- **Owner-task report** written up as a Claude Doc for the owner (bridge by bridge, with why each item matters and
+  what it unblocks): artifact `7fe26610-2320-4def-8316-98048d12fdda`.
 - **E1 / A12 done:** `tools/pier_weight.py` + `tests/model/test_pier_weight.py` 14/14; wired into the SB41 EB and WB
   comparison scripts. The pier above the modelled sill is now in — and it WIDENS every pier pile row (EB P1 +47.8 →
   +68.7 %, P2 +69.1 → +87.2 %, P3 +64.5 → +73.1 %, WB P1 +52.6 → +68.9 % at SLS). A12 is a completeness fix; the pier
