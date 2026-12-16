@@ -202,7 +202,7 @@ def primitives(spans, J, std, allow_proposed=False, soil_action="SOo", traffic_k
     Traffic: one envelope over the whole joined deck (lanes and carriageway of the first span's description); HLP with
     its central-gap variants, the bridge having more than two supports."""
     from .responses import ResponseSet
-    from .loads import sdl_case
+    from .loads import sdl_case, haunch_as_dead_load, HAUNCH_DEAD_PART
     from .horizontal import horizontal_cases
     from .thermal import thermal_cases
     from .wind import wind_cases
@@ -231,8 +231,17 @@ def primitives(spans, J, std, allow_proposed=False, soil_action="SOo", traffic_k
     for k, (doc, geo, S, sup) in enumerate(spans):
         RSk = ResponseSet(sup)
         parts.append((k, RSk, _gravity_part(RSk, "girder") if stg == "girder" else RSk.static(gravity=(0.0, 0.0, -1.0))))
-        C = sdl_case(doc, geo, sup, allow_proposed=allow_proposed, part="SDLp")
+        hdl_k = haunch_as_dead_load(doc)
+        if k == 0:
+            hdl = hdl_k
+        elif hdl_k != hdl:
+            raise ValueError("analysis.haunch_as_dead_load differs between the span descriptions")
+        hp = HAUNCH_DEAD_PART if hdl else "SDLp"
+        C = sdl_case(doc, geo, sup, allow_proposed=allow_proposed, part="SDLp", haunch_part=hp)
         add("SDLp", _remap_loads(J, k, C["loads"]))
+        if hdl:          # A04 opt-in: the haunch goes with the dead load, not with SDL
+            add(HAUNCH_DEAD_PART, _remap_loads(J, k, sdl_case(doc, geo, sup, allow_proposed=allow_proposed,
+                                                              part=HAUNCH_DEAD_PART, haunch_part=hp)["loads"]))
         if any(a_ == "SDLs" for a_ in C["barrier_actions"].values()):
             add("SDLs", _remap_loads(J, k, sdl_case(doc, geo, sup, allow_proposed=allow_proposed, part="SDLs")["loads"])); sdl_used.add(k)
         H = horizontal_cases(doc, geo, sup, std, allow_proposed=allow_proposed)
@@ -259,7 +268,12 @@ def primitives(spans, J, std, allow_proposed=False, soil_action="SOo", traffic_k
     ss = from_spans(J, RS, parts)
     cont = _gravity_part(RS, "rest") if stg == "girder" else np.zeros_like(ss)
     P["DLc"] = {"s": ss + cont}; src["DLc"] = "self weight: " + STAGINGS[stg]
-    P["SDLp"] = {"s": st(loads=loads["SDLp"])}; src["SDLp"] = "SDL (surfacing, other SDL, barriers not accurately known), continuous"
+    if hdl:              # A04: the haunch rides with the dead load (same factor), out of SDLp
+        P["DLc"]["s"] = P["DLc"]["s"] + st(loads=loads[HAUNCH_DEAD_PART])
+        src["DLc"] += " + haunch concrete (analysis.haunch_as_dead_load: A04 opt-in, out of SDLp)"
+    P["SDLp"] = {"s": st(loads=loads["SDLp"])}
+    src["SDLp"] = ("SDL (surfacing, other SDL, barriers not accurately known"
+                   + ("" if hdl else ", haunch concrete") + "), continuous")
     if "SDLs" in loads:
         P["SDLs"] = {"s": st(loads=loads["SDLs"])}; src["SDLs"] = "SDL special case: barriers with accurately known weight, continuous"
     P[soil_action] = {"s": st(loads=loads["EP"])}; src[soil_action] = "earth pressure on both abutment headstocks"

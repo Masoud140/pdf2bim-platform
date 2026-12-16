@@ -373,7 +373,7 @@ def primitives(doc, geo, S, mdl, std, allow_proposed=False, soil_action="SOo", t
     [(id, why)], "provisional": [...]}. soil_action: the register action that carries the earth pressure case (SOo
     other fills / SOc controlled fill) — the fill category is not in the bridge description: a provisional input."""
     from .responses import ResponseSet
-    from .loads import sdl_case
+    from .loads import sdl_case, haunch_as_dead_load, HAUNCH_DEAD_PART
     from .horizontal import horizontal_cases
     from .thermal import thermal_cases
     from .wind import wind_cases
@@ -385,11 +385,25 @@ def primitives(doc, geo, S, mdl, std, allow_proposed=False, soil_action="SOo", t
     RS = ResponseSet(mdl)
     st = lambda **kw: RS.static(**kw)
     P, src, prov, notc = {}, {}, [], []
-    P["DLc"] = {"s": st(gravity=(0.0, 0.0, -1.0))}; src["DLc"] = "self weight of every member (integrated model)"
-    C = sdl_case(doc, geo, mdl, allow_proposed=allow_proposed, part="SDLp")
+    # A04 (opt-in, default off): the haunch concrete with the dead load at 1.2 instead of permanent SDL at 2.0.
+    # Which of the two the design report uses is the designer's definition; the platform can be run either way.
+    hdl = haunch_as_dead_load(doc)
+    hp = HAUNCH_DEAD_PART if hdl else "SDLp"
+    if hdl:
+        CH = sdl_case(doc, geo, mdl, allow_proposed=allow_proposed, part=HAUNCH_DEAD_PART, haunch_part=hp)
+        P["DLc"] = {"s": st(gravity=(0.0, 0.0, -1.0), loads=CH["loads"])}
+        src["DLc"] = ("self weight of every member (integrated model) + haunch concrete "
+                      f"({CH['total_kN']:,.0f} kN, analysis.haunch_as_dead_load: A04 opt-in, out of SDLp)")
+        notc.append({"item": "haunch concrete", "note": "carried with the dead load at its dead-load factor, not as "
+                     "permanent SDL (ADR-054 default): analysis.haunch_as_dead_load is true in this description"})
+    else:
+        P["DLc"] = {"s": st(gravity=(0.0, 0.0, -1.0))}; src["DLc"] = "self weight of every member (integrated model)"
+    C = sdl_case(doc, geo, mdl, allow_proposed=allow_proposed, part="SDLp", haunch_part=hp)
     P["SDLp"] = {"s": st(loads=C["loads"])}
     known = sorted(k for k, a_ in C["barrier_actions"].items() if a_ == "SDLs")
-    src["SDLp"] = "SDL case: surfacing, other SDL and barriers whose weight is not accurately known" + (f" (barriers {', '.join(sorted(set(C['barrier_actions']) - set(known)))})" if C["barrier_actions"] else "")
+    src["SDLp"] = ("SDL case: surfacing, other SDL and barriers whose weight is not accurately known"
+                   + ("" if hdl else ", and the haunch concrete (ADR-054)")
+                   + (f" (barriers {', '.join(sorted(set(C['barrier_actions']) - set(known)))})" if C["barrier_actions"] else ""))
     if known:   # barriers with drawing weights: SDL special case permanent (owner rule, ADR-048)
         CS = sdl_case(doc, geo, mdl, allow_proposed=allow_proposed, part="SDLs")
         P["SDLs"] = {"s": st(loads=CS["loads"])}; src["SDLs"] = f"SDL special case: barriers with accurately known weight ({', '.join(known)})"

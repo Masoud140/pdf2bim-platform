@@ -1,5 +1,24 @@
 # Current status — 2026-11-10
 
+## 2026-12-17 — A04: haunch load case made selectable (opt-in, ADR-089); worth a third of SB42's M* gap, little elsewhere
+- `analysis.haunch_as_dead_load` (default FALSE, every project unchanged): the haunch concrete goes with the dead load
+  at 1.2 instead of permanent SDL at 2.0 (ADR-054 stays the default). Implemented in `pdf2bim/model/loads.py`
+  (`haunch_as_dead_load`, `sdl_case(..., haunch_part=...)`, part `DLh`) and honoured by `combinations.py` and
+  `continuous.py` (which refuses a set of spans that disagree about the option).
+- `tools/haunch_factor_shift.py`: the exact shift, from the haunch-only case SOLVED on the integrated model, without
+  a full envelope re-run. Girder ULS sagging M* at mid-span:
+  | Bridge | Girder | M_haunch | Shift | M* | vs report |
+  |---|---|---|---|---|---|
+  | SB42 | 42-S1-05 | 494.4 kNm | −395.5 | 16,270 → 15,875 | +7.8 % → **+5.2 %** |
+  | SB41 EB | 41A-S3-04 | 129.5 kNm | −103.6 | 10,262 → 10,158 | +13.7 % → **+12.6 %** |
+  | SB01 | G01-01 | 189.6 kNm | −151.7 | 15,584 → 15,432 | −2.1 % → **−3.1 %** |
+- Confirms the 2026-12-15 first-order estimate (403 / 112 / 182 kNm) by solving rather than estimating. **Reading:**
+  about a third of SB42's M* difference, little on SB41 EB, and on SB01 it moves the wrong way — the haunch factor is
+  not the explanation of the M* gap. Which factor applies is still the designer's (A04, ADR-089 provisional).
+- Tests: test_haunch_part 19/19 (new); test_loads 25/25, test_combinations 35/35, test_continuous 12/12 (unchanged).
+- Not done: the full combined-actions re-run with the switch on (tens of minutes per bridge). The shift above assumes
+  the governing combination does not change, which is sound for a permanent load but not yet shown by a run.
+
 ## 2026-12-17 — A12: pier above the modelled sill added on SB41 EB and WB; it widens the pier pile gap, A11 is the cause
 - New `tools/pier_weight.py` + `tests/model/test_pier_weight.py` (14/14): weight of the pier between the top of the
   modelled sill and the bearing seats, from Direct values only (pile `rl_top` 0201, sill depth and wall size 0400 /

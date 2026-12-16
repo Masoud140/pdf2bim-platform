@@ -135,6 +135,7 @@ class Distributor:
         self.X = np.array([[nodes[k]["ch"], nodes[k]["o"]] for k in self.ids])
         self.tri = Delaunay(self.X)
         self.pts = []
+        self.snapped, self.snap_max = 0, 0.0      # set again in nodal(); defined here so an EMPTY case still reports
 
     def add(self, ch, o, F):
         self.pts.append((ch, o, F))
@@ -189,7 +190,29 @@ def barrier_action(doc, b, rd):
     return "SDLs" if tag in KNOWN_WEIGHT else "SDLp"
 
 
-def sdl_case(doc, geo, mdl, allow_proposed=False, dc=0.2, do=0.1, part=None):
+HAUNCH_DEAD_PART = "DLh"       # the load part the haunch moves to when it is carried as dead load (A04, opt-in)
+
+
+def haunch_as_dead_load(doc):
+    """True if this description opts the haunch concrete out of SDL and into the dead-load case (A04).
+
+    `analysis.haunch_as_dead_load`, default FALSE: every project keeps ADR-054 (haunch as permanent SDL, factored
+    2.0) unless it says otherwise. The option exists because the design reports appear to carry the haunch with the
+    dead load at 1.2; which of the two is right is the designer's definition, not ours to pick, so the platform can
+    be run either way and the difference measured. Nothing is tuned: the two runs are reported side by side."""
+    a = (doc.get("analysis") or {}).get("haunch_as_dead_load")
+    val = a.get("value") if isinstance(a, dict) else a
+    if val is None:
+        return False
+    return str(val).strip().strip('"').lower() in ("true", "1", "yes")
+
+
+def sdl_case(doc, geo, mdl, allow_proposed=False, dc=0.2, do=0.1, part=None, haunch_part="SDLp"):
+    """One permanent-load case. `part` selects which permanent part to build (None = all of them).
+
+    `haunch_part` is the part the haunch concrete belongs to: "SDLp" (ADR-054, the default) or HAUNCH_DEAD_PART when
+    the description opts it into the dead-load case (A04). Call with part=HAUNCH_DEAD_PART and the same
+    `haunch_part` to get the haunch ALONE: surfacing, other SDL and barriers are all gated on their own parts."""
     rd = Reader(doc, allow_proposed)
     used = []
 
@@ -285,8 +308,9 @@ def sdl_case(doc, geo, mdl, allow_proposed=False, dc=0.2, do=0.1, part=None):
         area_load("other SDL", el, er, q, ["deck.other_sdl", "deck.edge_left", "deck.edge_right"])
     else:
         not_applied.append({"path": "deck.other_sdl", "tag": (D.get("other_sdl") or {}).get("tag"), "reason": "no value (not applied)"})
-    # haunch concrete over the girders: permanent SDL along each girder (owner rule 2026-11-05)
-    if D.get("haunch_concrete") and part in (None, "SDLp"):
+    # haunch concrete over the girders: permanent SDL along each girder (owner rule 2026-11-05, ADR-054), or the
+    # dead-load case when the description opts in (A04: analysis.haunch_as_dead_load)
+    if D.get("haunch_concrete") and part in (None, haunch_part):
         gby = {g["id"]: g for g in geo["girders"]}
         for i, r in enumerate(rd.rows(D["haunch_concrete"], "deck.haunch_concrete")):
             if r.get("w") is None:                     # Missing-Flagged row (girder listed, load not known): flagged, never assumed
