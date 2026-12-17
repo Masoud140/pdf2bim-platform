@@ -1,5 +1,31 @@
 # Current status — 2026-11-10
 
+## 2026-12-17 — P8.1 started: the design-decision catalogue (first stage of the design engine)
+- New `tools/decision_catalogue.py` + `docs/DESIGN_DECISION_CATALOGUE.md` + `docs/design_decision_catalogue.json`;
+  `tests/extract/test_decision_catalogue.py` **15/15**. Reads the descriptions only: no value is new or invented.
+- **12 span descriptions across 7 bridges, 91 decisions tracked.** The roll-up answers, for the first time, who
+  settles each decision:
+  | Verdict | Count | What it means for the design engine |
+  |---|---|---|
+  | On the drawings everywhere | 45 | The drawings only RECORD these, so the engine must DECIDE them |
+  | On the drawings or derived everywhere | 15 | Same: the engine must decide them |
+  | Sometimes on the drawings | 15 | The engine needs a default AND the flag that says it used one |
+  | **Never on the drawings in this set** | **10** | The platform must be TOLD these whatever it does |
+  | A modelling choice | 1 | The platform's own idealisation, to be declared |
+  | From the standards data | 1 | Unverified until gate 1 |
+  | Mixed sources | 4 | See the per-bridge rows |
+- The 10 that are never on the drawings include the three prestress **ages**, the bearing **elastomer thickness**
+  and **shear modulus**, and the **soil layers** — which is consistent with what the comparison work kept running
+  into, and is now written down rather than rediscovered each time.
+- **Two extraction bugs found and fixed while building it**, both pinned by the test: a table's tag sits on the
+  ROW, not inside its cells (so SB01's 13 girder bar rows read as absent); and `bearings.items` carries no row tag
+  at all, each field is tagged instead. A roll-up over a mixed table reports its WEAKEST tag — SB01's bars are
+  Direct (G3 / G4 / G5, DRG-0654) plus Model rows from the engineer's table (ADR-088), so the summary says Model.
+- **SB43 is not in the catalogue**: its description is not written, pending six owner inputs. It is the only
+  non-Super-T bridge, so the catalogue is Super-T-only — a real limit on how far anything learned from it
+  generalises, recorded in the document itself.
+- Next in P8.1: girder spacing and span-by-span geometry (derived, not stored), then P8.2 the constraint model.
+
 ## 2026-12-17 — A24: chi traced (not a defect) and pinned; long-term loss times measured
 - **chi is the AEMM ageing coefficient**, so it belongs to a one-step formulation. The detailed step-by-step method
   (`meth = 1`, which **every** example bridge runs) has no AEMM to age: chi survives there only in

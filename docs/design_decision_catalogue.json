@@ -1,0 +1,6687 @@
+{
+ "bridges": {
+  "BR13A": {
+   "ref": "B12639",
+   "path": "projects/BR13A/BR13A.bridge.0.2.json",
+   "rows": [
+    [
+     "Deck",
+     "Slab thickness",
+     200.0,
+     "mm",
+     "Direct",
+     "GA-Rev02"
+    ],
+    [
+     "Deck",
+     "Surfacing thickness",
+     75.0,
+     "mm",
+     "Direct",
+     "GA-Rev02"
+    ],
+    [
+     "Deck",
+     "Deck edge, left",
+     -4.3,
+     "m",
+     "Direct",
+     "GA-Rev02"
+    ],
+    [
+     "Deck",
+     "Deck edge, right",
+     4.9,
+     "m",
+     "Direct",
+     "GA-Rev02"
+    ],
+    [
+     "Deck",
+     "Carriageway, left",
+     -3.9,
+     "m",
+     "Direct",
+     "GA-Rev02"
+    ],
+    [
+     "Deck",
+     "Carriageway, right",
+     4.5,
+     "m",
+     "Direct",
+     "GA-Rev02"
+    ],
+    [
+     "Deck",
+     "End gap",
+     50.0,
+     "mm",
+     "Direct",
+     "GA-Rev02"
+    ],
+    [
+     "Deck",
+     "Barriers",
+     2,
+     "count",
+     "Model",
+     "deck.barriers"
+    ],
+    [
+     "Girder",
+     "Member type",
+     "Super-T",
+     "",
+     "Direct",
+     "superstructure.type"
+    ],
+    [
+     "Girder",
+     "Girder lines",
+     4,
+     "count",
+     "Direct",
+     "superstructure.members"
+    ],
+    [
+     "Girder",
+     "Girder depth",
+     1515,
+     "mm",
+     "Direct",
+     "DRG-202304"
+    ],
+    [
+     "Girder",
+     "Section / type mark",
+     "lib:supert/T4",
+     "",
+     "Standard-verify",
+     "T4 family from the product table; the dimensions that differ"
+    ],
+    [
+     "Girder",
+     "Top flange width",
+     2280.4,
+     "mm",
+     "Calculated",
+     "derived: nominal flange width = girder spacing \u2212 flange gap (members "
+    ],
+    [
+     "Girder",
+     "Haunch",
+     0,
+     "mm",
+     "Assumed",
+     ""
+    ],
+    [
+     "Girder",
+     "Flange gap",
+     30,
+     "mm",
+     "Calculated",
+     "derived: girder spacing \u2212 nominal flange width (dashboard parameters "
+    ],
+    [
+     "Girder",
+     "Edge flange setback",
+     0,
+     "mm",
+     "Input-user",
+     ""
+    ],
+    [
+     "Girder",
+     "Cross girders",
+     2,
+     "count",
+     "Direct",
+     "DRG-202011"
+    ],
+    [
+     "Prestress",
+     "Strands in the pattern",
+     48,
+     "count",
+     "Assumed",
+     "strand_pattern"
+    ],
+    [
+     "Prestress",
+     "Strands debonded",
+     0,
+     "count",
+     "Assumed",
+     "strand_pattern debond_left / right"
+    ],
+    [
+     "Prestress",
+     "Jacking ratio",
+     0.75,
+     "",
+     "Assumed",
+     ""
+    ],
+    [
+     "Prestress",
+     "f'cp at transfer",
+     40,
+     "MPa",
+     "Assumed",
+     ""
+    ],
+    [
+     "Prestress",
+     "f'c at 28 days",
+     50,
+     "MPa",
+     "Input-user",
+     ""
+    ],
+    [
+     "Prestress",
+     "Age at transfer",
+     7,
+     "days",
+     "Assumed",
+     ""
+    ],
+    [
+     "Prestress",
+     "Age at deck cast",
+     60,
+     "days",
+     "Assumed",
+     ""
+    ],
+    [
+     "Prestress",
+     "Age at erection",
+     null,
+     "days",
+     "Missing-Flagged",
+     ""
+    ],
+    [
+     "Reinforcement",
+     "Girder bar rows",
+     18,
+     "count",
+     "Assumed",
+     "supert_types[].bars"
+    ],
+    [
+     "Reinforcement",
+     "Deck bar rows",
+     2,
+     "count",
+     "Assumed",
+     "supert_types[].deck_bars"
+    ],
+    [
+     "Reinforcement",
+     "Fitment zones",
+     3,
+     "count",
+     "Assumed",
+     "supert_types[].fitments"
+    ],
+    [
+     "Materials",
+     "Concrete f'c, Super-T girders",
+     50,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, deck, headstocks, piles",
+     40,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Strand fpb, 15.2 mm",
+     null,
+     "MPa",
+     "absent",
+     ""
+    ],
+    [
+     "Bearings",
+     "Bearings",
+     8,
+     "count",
+     "Direct",
+     "GA-Rev02"
+    ],
+    [
+     "Bearings",
+     "Type",
+     "elastomeric",
+     "",
+     "Direct",
+     "GA-Rev02"
+    ],
+    [
+     "Bearings",
+     "Plan a",
+     400,
+     "mm",
+     "Assumed",
+     ""
+    ],
+    [
+     "Bearings",
+     "Plan b",
+     500,
+     "mm",
+     "Assumed",
+     ""
+    ],
+    [
+     "Bearings",
+     "Bearing height",
+     75,
+     "mm",
+     "Assumed",
+     ""
+    ],
+    [
+     "Bearings",
+     "Elastomer thickness",
+     60,
+     "mm",
+     "Assumed",
+     ""
+    ],
+    [
+     "Bearings",
+     "Shear modulus",
+     0.69,
+     "MPa",
+     "Assumed",
+     ""
+    ],
+    [
+     "Bearings",
+     "Restraint longitudinal",
+     "fixed",
+     "",
+     "Input-user",
+     ""
+    ],
+    [
+     "Bearings",
+     "Restraint transverse",
+     "fixed",
+     "",
+     "Input-user",
+     ""
+    ],
+    [
+     "Substructure",
+     "A headstock width",
+     1700,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "A headstock depth",
+     1520,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "A headstock length",
+     10.928,
+     "m",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "A pile count",
+     4,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "A pile diameter",
+     1050.0,
+     "mm",
+     "Direct",
+     "DRG-202050"
+    ],
+    [
+     "Substructure",
+     "A pile rl_top",
+     126.739,
+     "m",
+     "Calculated",
+     "derived: sill soffit at the pile position (model)"
+    ],
+    [
+     "Substructure",
+     "A pile rl_toe",
+     109.77,
+     "m",
+     "Direct",
+     "DRG-202050"
+    ],
+    [
+     "Substructure",
+     "A pile rl_rock",
+     116.27,
+     "m",
+     "Direct",
+     "DRG-202050"
+    ],
+    [
+     "Substructure",
+     "A soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ],
+    [
+     "Substructure",
+     "B headstock width",
+     1700,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "B headstock depth",
+     1520,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "B headstock length",
+     11.445,
+     "m",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "B pile count",
+     4,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "B pile diameter",
+     1050.0,
+     "mm",
+     "Direct",
+     "DRG-202050"
+    ],
+    [
+     "Substructure",
+     "B pile rl_top",
+     125.723,
+     "m",
+     "Calculated",
+     "derived: sill soffit at the pile position (model)"
+    ],
+    [
+     "Substructure",
+     "B pile rl_toe",
+     109.984,
+     "m",
+     "Direct",
+     "DRG-202050"
+    ],
+    [
+     "Substructure",
+     "B pile rl_rock",
+     116.484,
+     "m",
+     "Direct",
+     "DRG-202050"
+    ],
+    [
+     "Substructure",
+     "B soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ]
+   ]
+  },
+  "B12626": {
+   "ref": "B12626",
+   "path": "projects/B12626/B12626.bridge.0.2.json",
+   "rows": [
+    [
+     "Deck",
+     "Slab thickness",
+     200.0,
+     "mm",
+     "Direct",
+     "DRG-109301"
+    ],
+    [
+     "Deck",
+     "Surfacing thickness",
+     80.0,
+     "mm",
+     "Direct",
+     "DRG-109011"
+    ],
+    [
+     "Deck",
+     "Deck edge, left",
+     -9.9033,
+     "m",
+     "Calculated",
+     "derived: -9.9 from MC10 (carriageway_left - 0.400 (109301 section 1: "
+    ],
+    [
+     "Deck",
+     "Deck edge, right",
+     13.5167,
+     "m",
+     "Calculated",
+     "derived: 13.52 from MC10 (carriageway_right + 0.400 (109301 section 1"
+    ],
+    [
+     "Deck",
+     "Carriageway, left",
+     -9.5033,
+     "m",
+     "Calculated",
+     "derived: -9.5 from MC10 (Direct, 109051 elevation) + mean SOP offset "
+    ],
+    [
+     "Deck",
+     "Carriageway, right",
+     13.1167,
+     "m",
+     "Calculated",
+     "derived: 13.12 from MC10 (Direct, 109051 elevation) + mean SOP offset"
+    ],
+    [
+     "Deck",
+     "End gap",
+     50.0,
+     "mm",
+     "Direct",
+     "DRG-109011"
+    ],
+    [
+     "Deck",
+     "Barriers",
+     3,
+     "count",
+     "Model",
+     "deck.barriers"
+    ],
+    [
+     "Girder",
+     "Member type",
+     "Super-T",
+     "",
+     "Direct",
+     "superstructure.type"
+    ],
+    [
+     "Girder",
+     "Girder lines",
+     10,
+     "count",
+     "Direct",
+     "superstructure.members"
+    ],
+    [
+     "Girder",
+     "Girder depth",
+     1215,
+     "mm",
+     "Direct",
+     "DRG-109202"
+    ],
+    [
+     "Girder",
+     "Section / type mark",
+     "lib:supert/T3",
+     "",
+     "Standard-verify",
+     ""
+    ],
+    [
+     "Girder",
+     "Top flange width",
+     2320.0,
+     "mm",
+     "Calculated",
+     "derived: 2 x 1160 (109202-204 plan)"
+    ],
+    [
+     "Girder",
+     "Haunch",
+     0,
+     "mm",
+     "Assumed",
+     "girder top to deck soffit not dimensioned on the sheets read"
+    ],
+    [
+     "Girder",
+     "Flange gap",
+     24,
+     "mm",
+     "Calculated",
+     "1160 flanges on 2344 spacing leave 24 mm; across the median "
+    ],
+    [
+     "Girder",
+     "Edge flange setback",
+     40,
+     "mm",
+     "Assumed",
+     "flange tip to deck edge: 36 mm east (SG-01), 43 mm west (SG-"
+    ],
+    [
+     "Girder",
+     "Cross girders",
+     2,
+     "count",
+     "Calculated",
+     "superstructure.cross_girders"
+    ],
+    [
+     "Prestress",
+     "Strands in the pattern",
+     48,
+     "count",
+     "Direct",
+     "DRG-109206"
+    ],
+    [
+     "Prestress",
+     "Strands debonded",
+     22,
+     "count",
+     "Direct",
+     "strand_pattern debond_left / right"
+    ],
+    [
+     "Prestress",
+     "Jacking ratio",
+     0.728,
+     "",
+     "Calculated",
+     "derived: force in each strand after release of the jack 190 kN / mini"
+    ],
+    [
+     "Prestress",
+     "f'cp at transfer",
+     37,
+     "MPa",
+     "Direct",
+     "DRG-109201"
+    ],
+    [
+     "Prestress",
+     "f'c at 28 days",
+     60,
+     "MPa",
+     "Direct",
+     "DRG-109201"
+    ],
+    [
+     "Prestress",
+     "Age at transfer",
+     1,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at deck cast",
+     120,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at erection",
+     null,
+     "days",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Reinforcement",
+     "Girder bar rows",
+     0,
+     "count",
+     "absent",
+     "supert_types[].bars"
+    ],
+    [
+     "Reinforcement",
+     "Deck bar rows",
+     2,
+     "count",
+     "Calculated",
+     "supert_types[].deck_bars"
+    ],
+    [
+     "Reinforcement",
+     "Fitment zones",
+     5,
+     "count",
+     "Calculated",
+     "supert_types[].fitments"
+    ],
+    [
+     "Materials",
+     "Concrete f'c, Super-T girders",
+     60.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, deck",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, abutments",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, pile infill",
+     50.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, precast barriers",
+     50.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Strand fpb, 15.2 mm",
+     1830.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Bearings",
+     "Bearings",
+     20,
+     "count",
+     "Direct",
+     "DRG-109151"
+    ],
+    [
+     "Bearings",
+     "Type",
+     "elastomeric",
+     "",
+     "Direct",
+     "DRG-109151"
+    ],
+    [
+     "Bearings",
+     "Plan a",
+     380,
+     "mm",
+     "Direct",
+     "DRG-109152"
+    ],
+    [
+     "Bearings",
+     "Plan b",
+     480,
+     "mm",
+     "Direct",
+     "DRG-109152"
+    ],
+    [
+     "Bearings",
+     "Bearing height",
+     115,
+     "mm",
+     "Direct",
+     "DRG-109152"
+    ],
+    [
+     "Bearings",
+     "Elastomer thickness",
+     84,
+     "mm",
+     "Assumed",
+     "not printed; manufacturer catalogue part AS [50] 070907R (no"
+    ],
+    [
+     "Bearings",
+     "Shear modulus",
+     0.69,
+     "MPa",
+     "Assumed",
+     "not printed; manufacturer catalogue part AS [50] 070907R (no"
+    ],
+    [
+     "Bearings",
+     "Restraint longitudinal",
+     "elastic",
+     "",
+     "Assumed",
+     "laminated elastomeric; buffer bearing at the curtain wall af"
+    ],
+    [
+     "Bearings",
+     "Restraint transverse",
+     "elastic",
+     "",
+     "Assumed",
+     "laminated elastomeric \u2014 idealisation for the engineer"
+    ],
+    [
+     "Substructure",
+     "A headstock width",
+     1350.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "A headstock depth",
+     1575.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "A headstock length",
+     23.412,
+     "m",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "A pile count",
+     5,
+     "count",
+     "Calculated",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "A pile diameter",
+     932.0,
+     "mm",
+     "Calculated",
+     "derived: outside diameter = 900 internal (109035 '\u2205900 ID') + 2 x 16 "
+    ],
+    [
+     "Substructure",
+     "A pile rl_top",
+     5.977,
+     "m",
+     "Direct",
+     "DRG-109031"
+    ],
+    [
+     "Substructure",
+     "A pile rl_toe",
+     -22.5,
+     "m",
+     "Direct",
+     "DRG-109031"
+    ],
+    [
+     "Substructure",
+     "A pile rl_rock",
+     -22.5,
+     "m",
+     "Assumed",
+     "not printed; 109031 gives founding material 3C2 and 'minimum"
+    ],
+    [
+     "Substructure",
+     "A soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ],
+    [
+     "Substructure",
+     "B headstock width",
+     1350.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "B headstock depth",
+     1925.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "B headstock length",
+     23.412,
+     "m",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "B pile count",
+     5,
+     "count",
+     "Calculated",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "B pile diameter",
+     932.0,
+     "mm",
+     "Calculated",
+     "derived: outside diameter = 900 internal (109035 '\u2205900 ID') + 2 x 16 "
+    ],
+    [
+     "Substructure",
+     "B pile rl_top",
+     5.484,
+     "m",
+     "Direct",
+     "DRG-109031"
+    ],
+    [
+     "Substructure",
+     "B pile rl_toe",
+     -22.5,
+     "m",
+     "Direct",
+     "DRG-109031"
+    ],
+    [
+     "Substructure",
+     "B pile rl_rock",
+     -22.5,
+     "m",
+     "Assumed",
+     "not printed; 109031 gives founding material 3C2 and 'minimum"
+    ],
+    [
+     "Substructure",
+     "B soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ]
+   ]
+  },
+  "SB01": {
+   "ref": "B12452",
+   "path": "projects/B12452/B12452.bridge.0.2.json",
+   "rows": [
+    [
+     "Deck",
+     "Slab thickness",
+     200.0,
+     "mm",
+     "Direct",
+     "DRG-0701"
+    ],
+    [
+     "Deck",
+     "Surfacing thickness",
+     75.0,
+     "mm",
+     "Direct",
+     "DRG-0701"
+    ],
+    [
+     "Deck",
+     "Deck edge, left",
+     -15.156,
+     "m",
+     "Calculated",
+     "derived: left barrier face + 400 to the deck edge (0706 detail A)"
+    ],
+    [
+     "Deck",
+     "Deck edge, right",
+     16.991,
+     "m",
+     "Calculated",
+     "derived: right barrier face + 400 to the deck edge (0706 detail A)"
+    ],
+    [
+     "Deck",
+     "Carriageway, left",
+     -14.756,
+     "m",
+     "Calculated",
+     "derived: -(W1 + W2): left barrier inside face; 0703 table 2 at 16.000"
+    ],
+    [
+     "Deck",
+     "Carriageway, right",
+     16.591,
+     "m",
+     "Calculated",
+     "derived: W3: right barrier inside face; 0703 table 2 at 16.000 (mid-l"
+    ],
+    [
+     "Deck",
+     "End gap",
+     null,
+     "mm",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Deck",
+     "Barriers",
+     3,
+     "count",
+     "Model",
+     "deck.barriers"
+    ],
+    [
+     "Girder",
+     "Member type",
+     "Super-T",
+     "",
+     "Direct",
+     "superstructure.type"
+    ],
+    [
+     "Girder",
+     "Girder lines",
+     14,
+     "count",
+     "Direct",
+     "superstructure.members"
+    ],
+    [
+     "Girder",
+     "Girder depth",
+     1515,
+     "mm",
+     "Direct",
+     "DRG-0606"
+    ],
+    [
+     "Girder",
+     "Section / type mark",
+     "lib:supert/T4",
+     "",
+     "Standard-verify",
+     "1515 deep Super-T (TfNSW T4 family), as BR13A / SB02"
+    ],
+    [
+     "Girder",
+     "Top flange width",
+     null,
+     "mm",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Girder",
+     "Haunch",
+     18,
+     "mm",
+     "Calculated",
+     "derived: haunch = deck concrete top - 200 slab - girder top. Deck con"
+    ],
+    [
+     "Girder",
+     "Flange gap",
+     20.0,
+     "mm",
+     "Direct",
+     "DRG-0701"
+    ],
+    [
+     "Girder",
+     "Edge flange setback",
+     40,
+     "mm",
+     "Assumed",
+     "edge girder outer flange tip to deck edge not dimensioned (0"
+    ],
+    [
+     "Girder",
+     "Cross girders",
+     2,
+     "count",
+     "Calculated",
+     "superstructure.cross_girders"
+    ],
+    [
+     "Prestress",
+     "Strands in the pattern",
+     48,
+     "count",
+     "Direct",
+     "DRG-0608"
+    ],
+    [
+     "Prestress",
+     "Strands debonded",
+     20,
+     "count",
+     "Direct",
+     "strand_pattern debond_left / right"
+    ],
+    [
+     "Prestress",
+     "Jacking ratio",
+     0.7491,
+     "",
+     "Calculated",
+     "derived: force after release of the jack 209 kN / MBL 279 kN (0600 pr"
+    ],
+    [
+     "Prestress",
+     "f'cp at transfer",
+     40,
+     "MPa",
+     "Direct",
+     "DRG-0600"
+    ],
+    [
+     "Prestress",
+     "f'c at 28 days",
+     50,
+     "MPa",
+     "Direct",
+     "DRG-0600"
+    ],
+    [
+     "Prestress",
+     "Age at transfer",
+     1,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at deck cast",
+     100,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at erection",
+     null,
+     "days",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Reinforcement",
+     "Girder bar rows",
+     13,
+     "count",
+     "Model",
+     "DRG-0654"
+    ],
+    [
+     "Reinforcement",
+     "Deck bar rows",
+     2,
+     "count",
+     "Calculated",
+     "supert_types[].deck_bars"
+    ],
+    [
+     "Reinforcement",
+     "Fitment zones",
+     3,
+     "count",
+     "Calculated",
+     "supert_types[].fitments"
+    ],
+    [
+     "Materials",
+     "Concrete f'c, Super-T girders",
+     50.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, deck",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, piles",
+     50.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, abutments",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Strand fpb, 15.7 mm",
+     1860.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Bearings",
+     "Bearings",
+     28,
+     "count",
+     "Direct",
+     "DRG-0503"
+    ],
+    [
+     "Bearings",
+     "Type",
+     "elastomeric",
+     "",
+     "Direct",
+     "DRG-0503"
+    ],
+    [
+     "Bearings",
+     "Plan a",
+     380,
+     "mm",
+     "Direct",
+     "DRG-0503"
+    ],
+    [
+     "Bearings",
+     "Plan b",
+     480,
+     "mm",
+     "Direct",
+     "DRG-0503"
+    ],
+    [
+     "Bearings",
+     "Bearing height",
+     157,
+     "mm",
+     "Direct",
+     "DRG-0503"
+    ],
+    [
+     "Bearings",
+     "Elastomer thickness",
+     112,
+     "mm",
+     "Assumed",
+     "catalogue part AS [50] 070910R; layers / G not printed"
+    ],
+    [
+     "Bearings",
+     "Shear modulus",
+     0.69,
+     "MPa",
+     "Assumed",
+     "catalogue part AS [50] 070910R; layers / G not printed"
+    ],
+    [
+     "Bearings",
+     "Restraint longitudinal",
+     "elastic",
+     "",
+     "Assumed",
+     "laminated elastomeric; buffer bearings behind the girders (0"
+    ],
+    [
+     "Bearings",
+     "Restraint transverse",
+     "elastic",
+     "",
+     "Assumed",
+     "two lateral restraint blocks per abutment on SB01 (report \u00a74"
+    ],
+    [
+     "Substructure",
+     "A headstock width",
+     1350.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "A headstock depth",
+     1750.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "A headstock length",
+     31.966,
+     "m",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "A pile count",
+     11,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "A pile diameter",
+     1050.0,
+     "mm",
+     "Direct",
+     "DRG-0200"
+    ],
+    [
+     "Substructure",
+     "A pile rl_top",
+     8.199,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "A pile rl_toe",
+     -11.5,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "A pile rl_rock",
+     -9.2,
+     "m",
+     "Direct",
+     "RPT-000001"
+    ],
+    [
+     "Substructure",
+     "A soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ],
+    [
+     "Substructure",
+     "B headstock width",
+     1350.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "B headstock depth",
+     1750.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "B headstock length",
+     32.363,
+     "m",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "B pile count",
+     11,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "B pile diameter",
+     1050.0,
+     "mm",
+     "Direct",
+     "DRG-0200"
+    ],
+    [
+     "Substructure",
+     "B pile rl_top",
+     8.35,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "B pile rl_toe",
+     -14.0,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "B pile rl_rock",
+     -9.5,
+     "m",
+     "Direct",
+     "RPT-000001"
+    ],
+    [
+     "Substructure",
+     "B soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ]
+   ]
+  },
+  "SB02": {
+   "ref": "B12453",
+   "path": "projects/B12453/B12453.bridge.0.2.json",
+   "rows": [
+    [
+     "Deck",
+     "Slab thickness",
+     200.0,
+     "mm",
+     "Direct",
+     "DRG-0701"
+    ],
+    [
+     "Deck",
+     "Surfacing thickness",
+     75.0,
+     "mm",
+     "Direct",
+     "DRG-0701"
+    ],
+    [
+     "Deck",
+     "Deck edge, left",
+     -6.4,
+     "m",
+     "Calculated",
+     "derived: barrier setout 6.000 left (0701) + 400 to the deck edge (070"
+    ],
+    [
+     "Deck",
+     "Deck edge, right",
+     1.4,
+     "m",
+     "Calculated",
+     "derived: barrier setout 1.000 right (0701) + 400 (0706 detail A); dec"
+    ],
+    [
+     "Deck",
+     "Carriageway, left",
+     -6.0,
+     "m",
+     "Direct",
+     "DRG-0701"
+    ],
+    [
+     "Deck",
+     "Carriageway, right",
+     1.0,
+     "m",
+     "Direct",
+     "DRG-0701"
+    ],
+    [
+     "Deck",
+     "End gap",
+     50.0,
+     "mm",
+     "Direct",
+     "DRG-0111"
+    ],
+    [
+     "Deck",
+     "Barriers",
+     2,
+     "count",
+     "Model",
+     "deck.barriers"
+    ],
+    [
+     "Girder",
+     "Member type",
+     "Super-T",
+     "",
+     "Direct",
+     "superstructure.type"
+    ],
+    [
+     "Girder",
+     "Girder lines",
+     4,
+     "count",
+     "Direct",
+     "superstructure.members"
+    ],
+    [
+     "Girder",
+     "Girder depth",
+     1515,
+     "mm",
+     "Direct",
+     "DRG-0606"
+    ],
+    [
+     "Girder",
+     "Section / type mark",
+     "lib:supert/T4",
+     "",
+     "Standard-verify",
+     "1515 deep Super-T (TfNSW T4 family), as BR13A"
+    ],
+    [
+     "Girder",
+     "Top flange width",
+     null,
+     "mm",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Girder",
+     "Haunch",
+     0,
+     "mm",
+     "Assumed",
+     "girder top to deck soffit not dimensioned (deck '200 MIN', v"
+    ],
+    [
+     "Girder",
+     "Flange gap",
+     20.0,
+     "mm",
+     "Direct",
+     "DRG-0701"
+    ],
+    [
+     "Girder",
+     "Edge flange setback",
+     40,
+     "mm",
+     "Assumed",
+     "edge girder outer flange tip to deck edge not dimensioned (0"
+    ],
+    [
+     "Girder",
+     "Cross girders",
+     2,
+     "count",
+     "Calculated",
+     "superstructure.cross_girders"
+    ],
+    [
+     "Prestress",
+     "Strands in the pattern",
+     48,
+     "count",
+     "Direct",
+     "DRG-0608"
+    ],
+    [
+     "Prestress",
+     "Strands debonded",
+     20,
+     "count",
+     "Direct",
+     "strand_pattern debond_left / right"
+    ],
+    [
+     "Prestress",
+     "Jacking ratio",
+     0.7491,
+     "",
+     "Calculated",
+     "derived: force remaining in each strand immediately after release of "
+    ],
+    [
+     "Prestress",
+     "f'cp at transfer",
+     40,
+     "MPa",
+     "Direct",
+     "DRG-0600"
+    ],
+    [
+     "Prestress",
+     "f'c at 28 days",
+     50,
+     "MPa",
+     "Direct",
+     "DRG-0600"
+    ],
+    [
+     "Prestress",
+     "Age at transfer",
+     1,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at deck cast",
+     100,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at erection",
+     null,
+     "days",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Reinforcement",
+     "Girder bar rows",
+     0,
+     "count",
+     "absent",
+     "supert_types[].bars"
+    ],
+    [
+     "Reinforcement",
+     "Deck bar rows",
+     2,
+     "count",
+     "Calculated",
+     "supert_types[].deck_bars"
+    ],
+    [
+     "Reinforcement",
+     "Fitment zones",
+     3,
+     "count",
+     "Calculated",
+     "supert_types[].fitments"
+    ],
+    [
+     "Materials",
+     "Concrete f'c, Super-T girders",
+     50.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, deck",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, piles",
+     50.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, abutments",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Strand fpb, 15.7 mm",
+     1860.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Bearings",
+     "Bearings",
+     8,
+     "count",
+     "Direct",
+     "DRG-0503"
+    ],
+    [
+     "Bearings",
+     "Type",
+     "elastomeric",
+     "",
+     "Direct",
+     "DRG-0503"
+    ],
+    [
+     "Bearings",
+     "Plan a",
+     380,
+     "mm",
+     "Direct",
+     "DRG-0503"
+    ],
+    [
+     "Bearings",
+     "Plan b",
+     480,
+     "mm",
+     "Direct",
+     "DRG-0503"
+    ],
+    [
+     "Bearings",
+     "Bearing height",
+     157,
+     "mm",
+     "Direct",
+     "DRG-0503"
+    ],
+    [
+     "Bearings",
+     "Elastomer thickness",
+     112,
+     "mm",
+     "Assumed",
+     "catalogue part AS [50] 070910R; layers / G not printed"
+    ],
+    [
+     "Bearings",
+     "Shear modulus",
+     0.69,
+     "MPa",
+     "Assumed",
+     "catalogue part AS [50] 070910R; layers / G not printed"
+    ],
+    [
+     "Bearings",
+     "Restraint longitudinal",
+     "elastic",
+     "",
+     "Assumed",
+     "laminated elastomeric; buffer bearing behind each girder, 30"
+    ],
+    [
+     "Bearings",
+     "Restraint transverse",
+     "elastic",
+     "",
+     "Assumed",
+     "lateral restraint block at 2.454 along the support line (030"
+    ],
+    [
+     "Substructure",
+     "A headstock width",
+     1350.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "A headstock depth",
+     1220.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "A headstock length",
+     7.963,
+     "m",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "A pile count",
+     3,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "A pile diameter",
+     1050.0,
+     "mm",
+     "Direct",
+     "DRG-0200"
+    ],
+    [
+     "Substructure",
+     "A pile rl_top",
+     7.143,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "A pile rl_toe",
+     -11.5,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "A pile rl_rock",
+     -10.0,
+     "m",
+     "Direct",
+     "RPT-000001"
+    ],
+    [
+     "Substructure",
+     "A soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ],
+    [
+     "Substructure",
+     "B headstock width",
+     1350.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "B headstock depth",
+     1220.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "B headstock length",
+     8.337,
+     "m",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "B pile count",
+     3,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "B pile diameter",
+     1050.0,
+     "mm",
+     "Direct",
+     "DRG-0200"
+    ],
+    [
+     "Substructure",
+     "B pile rl_top",
+     7.374,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "B pile rl_toe",
+     -13.5,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "B pile rl_rock",
+     -10.0,
+     "m",
+     "Direct",
+     "RPT-000001"
+    ],
+    [
+     "Substructure",
+     "B soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ]
+   ]
+  },
+  "SB42 S1": {
+   "ref": "B12461",
+   "path": "projects/B12461-S1/B12461-S1.bridge.0.2.json",
+   "rows": [
+    [
+     "Deck",
+     "Slab thickness",
+     200.0,
+     "mm",
+     "Direct",
+     "DRG-0115"
+    ],
+    [
+     "Deck",
+     "Surfacing thickness",
+     75.0,
+     "mm",
+     "Direct",
+     "DRG-0804"
+    ],
+    [
+     "Deck",
+     "Deck edge, left",
+     -6.979,
+     "m",
+     "Calculated",
+     "derived: barrier inside face - 400 (0804 section 11)"
+    ],
+    [
+     "Deck",
+     "Deck edge, right",
+     4.8,
+     "m",
+     "Calculated",
+     "derived: barrier inside face + 400 (0804 section 11, symmetric)"
+    ],
+    [
+     "Deck",
+     "Carriageway, left",
+     -6.579,
+     "m",
+     "Calculated",
+     "derived: left barrier inside face = -(W1 + 2180): the footpath is beh"
+    ],
+    [
+     "Deck",
+     "Carriageway, right",
+     4.4,
+     "m",
+     "Calculated",
+     "derived: right barrier inside face = W2; 0805 table W1 / W2 (radial):"
+    ],
+    [
+     "Deck",
+     "End gap",
+     null,
+     "mm",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Deck",
+     "Barriers",
+     3,
+     "count",
+     "Model",
+     "deck.barriers"
+    ],
+    [
+     "Girder",
+     "Member type",
+     "Super-T",
+     "",
+     "Direct",
+     "superstructure.type"
+    ],
+    [
+     "Girder",
+     "Girder lines",
+     5,
+     "count",
+     "Direct",
+     "superstructure.members"
+    ],
+    [
+     "Girder",
+     "Girder depth",
+     1515,
+     "mm",
+     "Direct",
+     "DRG-0722"
+    ],
+    [
+     "Girder",
+     "Section / type mark",
+     "lib:supert/T4",
+     "",
+     "Standard-verify",
+     "1515 deep Super-T (TfNSW T4 family)"
+    ],
+    [
+     "Girder",
+     "Top flange width",
+     null,
+     "mm",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Girder",
+     "Haunch",
+     85,
+     "mm",
+     "Calculated",
+     "derived: haunch = deck concrete top - 200 slab - girder top. Deck con"
+    ],
+    [
+     "Girder",
+     "Flange gap",
+     20.0,
+     "mm",
+     "Direct",
+     "DRG-0807"
+    ],
+    [
+     "Girder",
+     "Edge flange setback",
+     40,
+     "mm",
+     "Assumed",
+     "edge girder outer flange tip to deck edge not dimensioned (r"
+    ],
+    [
+     "Girder",
+     "Cross girders",
+     2,
+     "count",
+     "Calculated",
+     "superstructure.cross_girders"
+    ],
+    [
+     "Prestress",
+     "Strands in the pattern",
+     40,
+     "count",
+     "Direct",
+     "DRG-0724"
+    ],
+    [
+     "Prestress",
+     "Strands debonded",
+     16,
+     "count",
+     "Direct",
+     "strand_pattern debond_left / right"
+    ],
+    [
+     "Prestress",
+     "Jacking ratio",
+     0.7491,
+     "",
+     "Calculated",
+     "derived: force after release of the jack 209 kN / MBL 279 kN (0700 pr"
+    ],
+    [
+     "Prestress",
+     "f'cp at transfer",
+     40,
+     "MPa",
+     "Direct",
+     "DRG-0700"
+    ],
+    [
+     "Prestress",
+     "f'c at 28 days",
+     60,
+     "MPa",
+     "Direct",
+     "DRG-0700"
+    ],
+    [
+     "Prestress",
+     "Age at transfer",
+     1,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at deck cast",
+     100,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at erection",
+     null,
+     "days",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Reinforcement",
+     "Girder bar rows",
+     13,
+     "count",
+     "Model",
+     "DRG-0766"
+    ],
+    [
+     "Reinforcement",
+     "Deck bar rows",
+     2,
+     "count",
+     "Calculated",
+     "supert_types[].deck_bars"
+    ],
+    [
+     "Reinforcement",
+     "Fitment zones",
+     3,
+     "count",
+     "Calculated",
+     "supert_types[].fitments"
+    ],
+    [
+     "Materials",
+     "Concrete f'c, Super-T girders",
+     60.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, deck",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, piles",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, abutments",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Strand fpb, 15.7 mm",
+     1860.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Bearings",
+     "Bearings",
+     10,
+     "count",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Type",
+     "elastomeric",
+     "",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Plan a",
+     380,
+     "mm",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Plan b",
+     480,
+     "mm",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Bearing height",
+     157,
+     "mm",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Elastomer thickness",
+     112,
+     "mm",
+     "Assumed",
+     "catalogue part AS070910R; layers / G not printed"
+    ],
+    [
+     "Bearings",
+     "Shear modulus",
+     0.69,
+     "MPa",
+     "Assumed",
+     "catalogue part AS070910R; layers / G not printed"
+    ],
+    [
+     "Bearings",
+     "Restraint longitudinal",
+     "elastic",
+     "",
+     "Assumed",
+     "laminated elastomeric; buffer bearings at the abutments (030"
+    ],
+    [
+     "Bearings",
+     "Restraint transverse",
+     "elastic",
+     "",
+     "Assumed",
+     "lateral restraint blocks (0300 / 0405) \u2014 idealisation for th"
+    ],
+    [
+     "Substructure",
+     "A headstock width",
+     2175.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "A headstock depth",
+     1200.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "A headstock length",
+     null,
+     "m",
+     "absent",
+     ""
+    ],
+    [
+     "Substructure",
+     "A pile count",
+     4,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "A pile diameter",
+     900.0,
+     "mm",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "A pile rl_top",
+     2.1,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "A pile rl_toe",
+     -17.2,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "A pile rl_rock",
+     -16.7,
+     "m",
+     "Calculated",
+     "derived: top of the founding material = founding level RL 'A' -17.2 +"
+    ],
+    [
+     "Substructure",
+     "A soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ],
+    [
+     "Substructure",
+     "P1 headstock width",
+     1650.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P1 headstock depth",
+     1500.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P1 headstock length",
+     13.7,
+     "m",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P1 pile count",
+     3,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "P1 pile diameter",
+     1200.0,
+     "mm",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P1 pile rl_top",
+     1.452,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P1 pile rl_toe",
+     -13.9,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P1 pile rl_rock",
+     -11.9,
+     "m",
+     "Calculated",
+     "derived: top of the founding material = founding level RL 'A' -13.9 +"
+    ],
+    [
+     "Substructure",
+     "P1 soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ]
+   ]
+  },
+  "SB42 S2": {
+   "ref": "B12461",
+   "path": "projects/B12461-S2/B12461-S2.bridge.0.2.json",
+   "rows": [
+    [
+     "Deck",
+     "Slab thickness",
+     200.0,
+     "mm",
+     "Direct",
+     "DRG-0115"
+    ],
+    [
+     "Deck",
+     "Surfacing thickness",
+     75.0,
+     "mm",
+     "Direct",
+     "DRG-0804"
+    ],
+    [
+     "Deck",
+     "Deck edge, left",
+     -6.58,
+     "m",
+     "Calculated",
+     "derived: barrier inside face - 400 (0804 section 11)"
+    ],
+    [
+     "Deck",
+     "Deck edge, right",
+     4.414,
+     "m",
+     "Calculated",
+     "derived: barrier inside face + 400 (0804 section 11, symmetric)"
+    ],
+    [
+     "Deck",
+     "Carriageway, left",
+     -6.18,
+     "m",
+     "Calculated",
+     "derived: left barrier inside face = -(W1 + 2180): the footpath is beh"
+    ],
+    [
+     "Deck",
+     "Carriageway, right",
+     4.014,
+     "m",
+     "Calculated",
+     "derived: right barrier inside face = W2; 0805 table W1 / W2 (radial):"
+    ],
+    [
+     "Deck",
+     "End gap",
+     null,
+     "mm",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Deck",
+     "Barriers",
+     3,
+     "count",
+     "Model",
+     "deck.barriers"
+    ],
+    [
+     "Girder",
+     "Member type",
+     "Super-T",
+     "",
+     "Direct",
+     "superstructure.type"
+    ],
+    [
+     "Girder",
+     "Girder lines",
+     5,
+     "count",
+     "Direct",
+     "superstructure.members"
+    ],
+    [
+     "Girder",
+     "Girder depth",
+     1515,
+     "mm",
+     "Direct",
+     "DRG-0722"
+    ],
+    [
+     "Girder",
+     "Section / type mark",
+     "lib:supert/T4",
+     "",
+     "Standard-verify",
+     "1515 deep Super-T (TfNSW T4 family)"
+    ],
+    [
+     "Girder",
+     "Top flange width",
+     null,
+     "mm",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Girder",
+     "Haunch",
+     44,
+     "mm",
+     "Calculated",
+     "derived: haunch = deck concrete top - 200 slab - girder top. Deck con"
+    ],
+    [
+     "Girder",
+     "Flange gap",
+     20.0,
+     "mm",
+     "Direct",
+     "DRG-0807"
+    ],
+    [
+     "Girder",
+     "Edge flange setback",
+     40,
+     "mm",
+     "Assumed",
+     "edge girder outer flange tip to deck edge not dimensioned (r"
+    ],
+    [
+     "Girder",
+     "Cross girders",
+     2,
+     "count",
+     "Calculated",
+     "superstructure.cross_girders"
+    ],
+    [
+     "Prestress",
+     "Strands in the pattern",
+     38,
+     "count",
+     "Direct",
+     "DRG-0724"
+    ],
+    [
+     "Prestress",
+     "Strands debonded",
+     16,
+     "count",
+     "Direct",
+     "strand_pattern debond_left / right"
+    ],
+    [
+     "Prestress",
+     "Jacking ratio",
+     0.7491,
+     "",
+     "Calculated",
+     "derived: force after release of the jack 209 kN / MBL 279 kN (0700 pr"
+    ],
+    [
+     "Prestress",
+     "f'cp at transfer",
+     40,
+     "MPa",
+     "Direct",
+     "DRG-0700"
+    ],
+    [
+     "Prestress",
+     "f'c at 28 days",
+     60,
+     "MPa",
+     "Direct",
+     "DRG-0700"
+    ],
+    [
+     "Prestress",
+     "Age at transfer",
+     1,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at deck cast",
+     100,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at erection",
+     null,
+     "days",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Reinforcement",
+     "Girder bar rows",
+     0,
+     "count",
+     "absent",
+     "supert_types[].bars"
+    ],
+    [
+     "Reinforcement",
+     "Deck bar rows",
+     2,
+     "count",
+     "Calculated",
+     "supert_types[].deck_bars"
+    ],
+    [
+     "Reinforcement",
+     "Fitment zones",
+     3,
+     "count",
+     "Calculated",
+     "supert_types[].fitments"
+    ],
+    [
+     "Materials",
+     "Concrete f'c, Super-T girders",
+     60.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, deck",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, piles",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, abutments",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Strand fpb, 15.7 mm",
+     1860.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Bearings",
+     "Bearings",
+     10,
+     "count",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Type",
+     "elastomeric",
+     "",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Plan a",
+     380,
+     "mm",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Plan b",
+     480,
+     "mm",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Bearing height",
+     157,
+     "mm",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Elastomer thickness",
+     112,
+     "mm",
+     "Assumed",
+     "catalogue part AS070910R; layers / G not printed"
+    ],
+    [
+     "Bearings",
+     "Shear modulus",
+     0.69,
+     "MPa",
+     "Assumed",
+     "catalogue part AS070910R; layers / G not printed"
+    ],
+    [
+     "Bearings",
+     "Restraint longitudinal",
+     "elastic",
+     "",
+     "Assumed",
+     "laminated elastomeric; buffer bearings at the abutments (030"
+    ],
+    [
+     "Bearings",
+     "Restraint transverse",
+     "elastic",
+     "",
+     "Assumed",
+     "lateral restraint blocks (0300 / 0405) \u2014 idealisation for th"
+    ],
+    [
+     "Substructure",
+     "P1 headstock width",
+     1650.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P1 headstock depth",
+     1500.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P1 headstock length",
+     13.7,
+     "m",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P1 pile count",
+     3,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "P1 pile diameter",
+     1200.0,
+     "mm",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P1 pile rl_top",
+     1.452,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P1 pile rl_toe",
+     -13.9,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P1 pile rl_rock",
+     -11.9,
+     "m",
+     "Calculated",
+     "derived: top of the founding material = founding level RL 'A' -13.9 +"
+    ],
+    [
+     "Substructure",
+     "P1 soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ],
+    [
+     "Substructure",
+     "B headstock width",
+     2100.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "B headstock depth",
+     1000.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "B headstock length",
+     null,
+     "m",
+     "absent",
+     ""
+    ],
+    [
+     "Substructure",
+     "B pile count",
+     3,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "B pile diameter",
+     1200.0,
+     "mm",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "B pile rl_top",
+     1.022,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "B pile rl_toe",
+     -14.0,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "B pile rl_rock",
+     -13.5,
+     "m",
+     "Calculated",
+     "derived: top of the founding material = founding level RL 'A' -14.0 +"
+    ],
+    [
+     "Substructure",
+     "B soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ]
+   ]
+  },
+  "SB41 EB S1": {
+   "ref": "B12460",
+   "path": "projects/B12460-S1/B12460-S1.bridge.0.2.json",
+   "rows": [
+    [
+     "Deck",
+     "Slab thickness",
+     200.0,
+     "mm",
+     "Direct",
+     "DRG-0113"
+    ],
+    [
+     "Deck",
+     "Surfacing thickness",
+     75.0,
+     "mm",
+     "Direct",
+     "DRG-0113"
+    ],
+    [
+     "Deck",
+     "Deck edge, left",
+     -1.4,
+     "m",
+     "Calculated",
+     "derived: barrier face - 400 (0802 section 5)"
+    ],
+    [
+     "Deck",
+     "Deck edge, right",
+     8.4,
+     "m",
+     "Calculated",
+     "derived: barrier face + 400 (0802 section 5)"
+    ],
+    [
+     "Deck",
+     "Carriageway, left",
+     -1.0,
+     "m",
+     "Direct",
+     "DRG-0802"
+    ],
+    [
+     "Deck",
+     "Carriageway, right",
+     8.0,
+     "m",
+     "Direct",
+     "DRG-0802"
+    ],
+    [
+     "Deck",
+     "End gap",
+     null,
+     "mm",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Deck",
+     "Barriers",
+     2,
+     "count",
+     "Model",
+     "deck.barriers"
+    ],
+    [
+     "Girder",
+     "Member type",
+     "Super-T",
+     "",
+     "Direct",
+     "superstructure.type"
+    ],
+    [
+     "Girder",
+     "Girder lines",
+     4,
+     "count",
+     "Direct",
+     "superstructure.members"
+    ],
+    [
+     "Girder",
+     "Girder depth",
+     1515,
+     "mm",
+     "Direct",
+     "DRG-0722"
+    ],
+    [
+     "Girder",
+     "Section / type mark",
+     "lib:supert/T4",
+     "",
+     "Standard-verify",
+     "1515 deep Super-T (TfNSW T4 family)"
+    ],
+    [
+     "Girder",
+     "Top flange width",
+     null,
+     "mm",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Girder",
+     "Haunch",
+     16,
+     "mm",
+     "Calculated",
+     "derived: haunch = deck concrete top - 200 slab - girder top. Deck con"
+    ],
+    [
+     "Girder",
+     "Flange gap",
+     20.0,
+     "mm",
+     "Direct",
+     "DRG-0807"
+    ],
+    [
+     "Girder",
+     "Edge flange setback",
+     40,
+     "mm",
+     "Assumed",
+     "edge girder outer flange tip to deck edge not dimensioned on"
+    ],
+    [
+     "Girder",
+     "Cross girders",
+     2,
+     "count",
+     "Calculated",
+     "superstructure.cross_girders"
+    ],
+    [
+     "Prestress",
+     "Strands in the pattern",
+     30,
+     "count",
+     "Direct",
+     "DRG-0724"
+    ],
+    [
+     "Prestress",
+     "Strands debonded",
+     10,
+     "count",
+     "Direct",
+     "strand_pattern debond_left / right"
+    ],
+    [
+     "Prestress",
+     "Jacking ratio",
+     0.7491,
+     "",
+     "Calculated",
+     "derived: force after release of the jack 209 kN / MBL 279 kN (0700 pr"
+    ],
+    [
+     "Prestress",
+     "f'cp at transfer",
+     35,
+     "MPa",
+     "Direct",
+     "DRG-0700"
+    ],
+    [
+     "Prestress",
+     "f'c at 28 days",
+     50,
+     "MPa",
+     "Direct",
+     "DRG-0700"
+    ],
+    [
+     "Prestress",
+     "Age at transfer",
+     1,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at deck cast",
+     100,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at erection",
+     null,
+     "days",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Reinforcement",
+     "Girder bar rows",
+     0,
+     "count",
+     "absent",
+     "supert_types[].bars"
+    ],
+    [
+     "Reinforcement",
+     "Deck bar rows",
+     2,
+     "count",
+     "Calculated",
+     "supert_types[].deck_bars"
+    ],
+    [
+     "Reinforcement",
+     "Fitment zones",
+     1,
+     "count",
+     "Calculated",
+     "supert_types[].fitments"
+    ],
+    [
+     "Materials",
+     "Concrete f'c, Super-T girders",
+     50.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, deck",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, piles",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, abutments",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Strand fpb, 15.7 mm",
+     1860.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Bearings",
+     "Bearings",
+     8,
+     "count",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Type",
+     "elastomeric",
+     "",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Plan a",
+     380,
+     "mm",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Plan b",
+     480,
+     "mm",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Bearing height",
+     157,
+     "mm",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Elastomer thickness",
+     112,
+     "mm",
+     "Assumed",
+     "catalogue part AS070910R; layers / G not printed"
+    ],
+    [
+     "Bearings",
+     "Shear modulus",
+     0.69,
+     "MPa",
+     "Assumed",
+     "catalogue part AS070910R; layers / G not printed"
+    ],
+    [
+     "Bearings",
+     "Restraint longitudinal",
+     "elastic",
+     "",
+     "Assumed",
+     "laminated elastomeric \u2014 idealisation for the engineer"
+    ],
+    [
+     "Bearings",
+     "Restraint transverse",
+     "elastic",
+     "",
+     "Assumed",
+     "lateral restraint blocks on the headstocks (0401 / 0403 / 04"
+    ],
+    [
+     "Substructure",
+     "A headstock width",
+     2175.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "A headstock depth",
+     1200.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "A headstock length",
+     null,
+     "m",
+     "absent",
+     ""
+    ],
+    [
+     "Substructure",
+     "A pile count",
+     3,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "A pile diameter",
+     900.0,
+     "mm",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "A pile rl_top",
+     2.1,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "A pile rl_toe",
+     -18.1,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "A pile rl_rock",
+     -17.6,
+     "m",
+     "Calculated",
+     "derived: founding level RL 'A' -18.1 + minimum embedment 500 mm (0201"
+    ],
+    [
+     "Substructure",
+     "A soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ],
+    [
+     "Substructure",
+     "P1 headstock width",
+     1650.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P1 headstock depth",
+     1500.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P1 headstock length",
+     10.7,
+     "m",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P1 pile count",
+     3,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "P1 pile diameter",
+     1200.0,
+     "mm",
+     "Direct",
+     "DRG-0110"
+    ],
+    [
+     "Substructure",
+     "P1 pile rl_top",
+     1.654,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P1 pile rl_toe",
+     -17.0,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P1 pile rl_rock",
+     -16.5,
+     "m",
+     "Calculated",
+     "derived: founding level RL 'A' -17.0 + minimum embedment 500 mm (0201"
+    ],
+    [
+     "Substructure",
+     "P1 soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ]
+   ]
+  },
+  "SB41 EB S2": {
+   "ref": "B12460",
+   "path": "projects/B12460-S2/B12460-S2.bridge.0.2.json",
+   "rows": [
+    [
+     "Deck",
+     "Slab thickness",
+     200.0,
+     "mm",
+     "Direct",
+     "DRG-0113"
+    ],
+    [
+     "Deck",
+     "Surfacing thickness",
+     75.0,
+     "mm",
+     "Direct",
+     "DRG-0113"
+    ],
+    [
+     "Deck",
+     "Deck edge, left",
+     -1.4,
+     "m",
+     "Calculated",
+     "derived: barrier face - 400 (0802 section 5)"
+    ],
+    [
+     "Deck",
+     "Deck edge, right",
+     8.4,
+     "m",
+     "Calculated",
+     "derived: barrier face + 400 (0802 section 5)"
+    ],
+    [
+     "Deck",
+     "Carriageway, left",
+     -1.0,
+     "m",
+     "Direct",
+     "DRG-0802"
+    ],
+    [
+     "Deck",
+     "Carriageway, right",
+     8.0,
+     "m",
+     "Direct",
+     "DRG-0802"
+    ],
+    [
+     "Deck",
+     "End gap",
+     null,
+     "mm",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Deck",
+     "Barriers",
+     2,
+     "count",
+     "Model",
+     "deck.barriers"
+    ],
+    [
+     "Girder",
+     "Member type",
+     "Super-T",
+     "",
+     "Direct",
+     "superstructure.type"
+    ],
+    [
+     "Girder",
+     "Girder lines",
+     4,
+     "count",
+     "Direct",
+     "superstructure.members"
+    ],
+    [
+     "Girder",
+     "Girder depth",
+     1515,
+     "mm",
+     "Direct",
+     "DRG-0722"
+    ],
+    [
+     "Girder",
+     "Section / type mark",
+     "lib:supert/T4",
+     "",
+     "Standard-verify",
+     "1515 deep Super-T (TfNSW T4 family)"
+    ],
+    [
+     "Girder",
+     "Top flange width",
+     null,
+     "mm",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Girder",
+     "Haunch",
+     17,
+     "mm",
+     "Calculated",
+     "derived: haunch = deck concrete top - 200 slab - girder top. Deck con"
+    ],
+    [
+     "Girder",
+     "Flange gap",
+     20.0,
+     "mm",
+     "Direct",
+     "DRG-0807"
+    ],
+    [
+     "Girder",
+     "Edge flange setback",
+     40,
+     "mm",
+     "Assumed",
+     "edge girder outer flange tip to deck edge not dimensioned on"
+    ],
+    [
+     "Girder",
+     "Cross girders",
+     2,
+     "count",
+     "Calculated",
+     "superstructure.cross_girders"
+    ],
+    [
+     "Prestress",
+     "Strands in the pattern",
+     38,
+     "count",
+     "Direct",
+     "DRG-0724"
+    ],
+    [
+     "Prestress",
+     "Strands debonded",
+     16,
+     "count",
+     "Direct",
+     "strand_pattern debond_left / right"
+    ],
+    [
+     "Prestress",
+     "Jacking ratio",
+     0.7491,
+     "",
+     "Calculated",
+     "derived: force after release of the jack 209 kN / MBL 279 kN (0700 pr"
+    ],
+    [
+     "Prestress",
+     "f'cp at transfer",
+     35,
+     "MPa",
+     "Direct",
+     "DRG-0700"
+    ],
+    [
+     "Prestress",
+     "f'c at 28 days",
+     50,
+     "MPa",
+     "Direct",
+     "DRG-0700"
+    ],
+    [
+     "Prestress",
+     "Age at transfer",
+     1,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at deck cast",
+     100,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at erection",
+     null,
+     "days",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Reinforcement",
+     "Girder bar rows",
+     0,
+     "count",
+     "absent",
+     "supert_types[].bars"
+    ],
+    [
+     "Reinforcement",
+     "Deck bar rows",
+     2,
+     "count",
+     "Calculated",
+     "supert_types[].deck_bars"
+    ],
+    [
+     "Reinforcement",
+     "Fitment zones",
+     3,
+     "count",
+     "Calculated",
+     "supert_types[].fitments"
+    ],
+    [
+     "Materials",
+     "Concrete f'c, Super-T girders",
+     50.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, deck",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, piles",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, abutments",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Strand fpb, 15.7 mm",
+     1860.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Bearings",
+     "Bearings",
+     8,
+     "count",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Type",
+     "elastomeric",
+     "",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Plan a",
+     380,
+     "mm",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Plan b",
+     480,
+     "mm",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Bearing height",
+     157,
+     "mm",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Elastomer thickness",
+     112,
+     "mm",
+     "Assumed",
+     "catalogue part AS070910R; layers / G not printed"
+    ],
+    [
+     "Bearings",
+     "Shear modulus",
+     0.69,
+     "MPa",
+     "Assumed",
+     "catalogue part AS070910R; layers / G not printed"
+    ],
+    [
+     "Bearings",
+     "Restraint longitudinal",
+     "elastic",
+     "",
+     "Assumed",
+     "laminated elastomeric \u2014 idealisation for the engineer"
+    ],
+    [
+     "Bearings",
+     "Restraint transverse",
+     "elastic",
+     "",
+     "Assumed",
+     "lateral restraint blocks on the headstocks (0401 / 0403 / 04"
+    ],
+    [
+     "Substructure",
+     "P1 headstock width",
+     1650.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P1 headstock depth",
+     1500.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P1 headstock length",
+     10.7,
+     "m",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P1 pile count",
+     3,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "P1 pile diameter",
+     1200.0,
+     "mm",
+     "Direct",
+     "DRG-0110"
+    ],
+    [
+     "Substructure",
+     "P1 pile rl_top",
+     1.654,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P1 pile rl_toe",
+     -17.0,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P1 pile rl_rock",
+     -16.5,
+     "m",
+     "Calculated",
+     "derived: founding level RL 'A' -17.0 + minimum embedment 500 mm (0201"
+    ],
+    [
+     "Substructure",
+     "P1 soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ],
+    [
+     "Substructure",
+     "P2 headstock width",
+     1650.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P2 headstock depth",
+     1500.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P2 headstock length",
+     10.456,
+     "m",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P2 pile count",
+     2,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "P2 pile diameter",
+     1200.0,
+     "mm",
+     "Direct",
+     "DRG-0110"
+    ],
+    [
+     "Substructure",
+     "P2 pile rl_top",
+     1.452,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P2 pile rl_toe",
+     -14.6,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P2 pile rl_rock",
+     -12.0,
+     "m",
+     "Calculated",
+     "derived: founding level RL 'A' -14.6 + minimum embedment 2600 mm (020"
+    ],
+    [
+     "Substructure",
+     "P2 soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ]
+   ]
+  },
+  "SB41 EB S3": {
+   "ref": "B12460",
+   "path": "projects/B12460-S3/B12460-S3.bridge.0.2.json",
+   "rows": [
+    [
+     "Deck",
+     "Slab thickness",
+     200.0,
+     "mm",
+     "Direct",
+     "DRG-0113"
+    ],
+    [
+     "Deck",
+     "Surfacing thickness",
+     75.0,
+     "mm",
+     "Direct",
+     "DRG-0113"
+    ],
+    [
+     "Deck",
+     "Deck edge, left",
+     -1.4,
+     "m",
+     "Calculated",
+     "derived: barrier face - 400 (0802 section 5)"
+    ],
+    [
+     "Deck",
+     "Deck edge, right",
+     8.4,
+     "m",
+     "Calculated",
+     "derived: barrier face + 400 (0802 section 5)"
+    ],
+    [
+     "Deck",
+     "Carriageway, left",
+     -1.0,
+     "m",
+     "Direct",
+     "DRG-0802"
+    ],
+    [
+     "Deck",
+     "Carriageway, right",
+     8.0,
+     "m",
+     "Direct",
+     "DRG-0802"
+    ],
+    [
+     "Deck",
+     "End gap",
+     null,
+     "mm",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Deck",
+     "Barriers",
+     2,
+     "count",
+     "Model",
+     "deck.barriers"
+    ],
+    [
+     "Girder",
+     "Member type",
+     "Super-T",
+     "",
+     "Direct",
+     "superstructure.type"
+    ],
+    [
+     "Girder",
+     "Girder lines",
+     4,
+     "count",
+     "Direct",
+     "superstructure.members"
+    ],
+    [
+     "Girder",
+     "Girder depth",
+     1515,
+     "mm",
+     "Direct",
+     "DRG-0722"
+    ],
+    [
+     "Girder",
+     "Section / type mark",
+     "lib:supert/T4",
+     "",
+     "Standard-verify",
+     "1515 deep Super-T (TfNSW T4 family)"
+    ],
+    [
+     "Girder",
+     "Top flange width",
+     null,
+     "mm",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Girder",
+     "Haunch",
+     17,
+     "mm",
+     "Calculated",
+     "derived: haunch = deck concrete top - 200 slab - girder top. Deck con"
+    ],
+    [
+     "Girder",
+     "Flange gap",
+     20.0,
+     "mm",
+     "Direct",
+     "DRG-0807"
+    ],
+    [
+     "Girder",
+     "Edge flange setback",
+     40,
+     "mm",
+     "Assumed",
+     "edge girder outer flange tip to deck edge not dimensioned on"
+    ],
+    [
+     "Girder",
+     "Cross girders",
+     2,
+     "count",
+     "Calculated",
+     "superstructure.cross_girders"
+    ],
+    [
+     "Prestress",
+     "Strands in the pattern",
+     38,
+     "count",
+     "Direct",
+     "DRG-0724"
+    ],
+    [
+     "Prestress",
+     "Strands debonded",
+     16,
+     "count",
+     "Direct",
+     "strand_pattern debond_left / right"
+    ],
+    [
+     "Prestress",
+     "Jacking ratio",
+     0.7491,
+     "",
+     "Calculated",
+     "derived: force after release of the jack 209 kN / MBL 279 kN (0700 pr"
+    ],
+    [
+     "Prestress",
+     "f'cp at transfer",
+     35,
+     "MPa",
+     "Direct",
+     "DRG-0700"
+    ],
+    [
+     "Prestress",
+     "f'c at 28 days",
+     50,
+     "MPa",
+     "Direct",
+     "DRG-0700"
+    ],
+    [
+     "Prestress",
+     "Age at transfer",
+     1,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at deck cast",
+     100,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at erection",
+     null,
+     "days",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Reinforcement",
+     "Girder bar rows",
+     11,
+     "count",
+     "Model",
+     "supert_types[].bars"
+    ],
+    [
+     "Reinforcement",
+     "Deck bar rows",
+     2,
+     "count",
+     "Calculated",
+     "supert_types[].deck_bars"
+    ],
+    [
+     "Reinforcement",
+     "Fitment zones",
+     3,
+     "count",
+     "Calculated",
+     "supert_types[].fitments"
+    ],
+    [
+     "Materials",
+     "Concrete f'c, Super-T girders",
+     50.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, deck",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, piles",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, abutments",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Strand fpb, 15.7 mm",
+     1860.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Bearings",
+     "Bearings",
+     8,
+     "count",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Type",
+     "elastomeric",
+     "",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Plan a",
+     380,
+     "mm",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Plan b",
+     480,
+     "mm",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Bearing height",
+     157,
+     "mm",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Elastomer thickness",
+     112,
+     "mm",
+     "Assumed",
+     "catalogue part AS070910R; layers / G not printed"
+    ],
+    [
+     "Bearings",
+     "Shear modulus",
+     0.69,
+     "MPa",
+     "Assumed",
+     "catalogue part AS070910R; layers / G not printed"
+    ],
+    [
+     "Bearings",
+     "Restraint longitudinal",
+     "elastic",
+     "",
+     "Assumed",
+     "laminated elastomeric \u2014 idealisation for the engineer"
+    ],
+    [
+     "Bearings",
+     "Restraint transverse",
+     "elastic",
+     "",
+     "Assumed",
+     "lateral restraint blocks on the headstocks (0401 / 0403 / 04"
+    ],
+    [
+     "Substructure",
+     "P2 headstock width",
+     1650.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P2 headstock depth",
+     1500.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P2 headstock length",
+     10.456,
+     "m",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P2 pile count",
+     2,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "P2 pile diameter",
+     1200.0,
+     "mm",
+     "Direct",
+     "DRG-0110"
+    ],
+    [
+     "Substructure",
+     "P2 pile rl_top",
+     1.452,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P2 pile rl_toe",
+     -14.6,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P2 pile rl_rock",
+     -12.0,
+     "m",
+     "Calculated",
+     "derived: founding level RL 'A' -14.6 + minimum embedment 2600 mm (020"
+    ],
+    [
+     "Substructure",
+     "P2 soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ],
+    [
+     "Substructure",
+     "P3 headstock width",
+     1650.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P3 headstock depth",
+     1800.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P3 headstock length",
+     13.22,
+     "m",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P3 pile count",
+     3,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "P3 pile diameter",
+     1200.0,
+     "mm",
+     "Direct",
+     "DRG-0110"
+    ],
+    [
+     "Substructure",
+     "P3 pile rl_top",
+     -0.083,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P3 pile rl_toe",
+     -11.6,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P3 pile rl_rock",
+     -10.6,
+     "m",
+     "Calculated",
+     "derived: founding level RL 'A' -11.6 + minimum embedment 1000 mm (020"
+    ],
+    [
+     "Substructure",
+     "P3 soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ]
+   ]
+  },
+  "SB41 EB S4": {
+   "ref": "B12460",
+   "path": "projects/B12460-S4/B12460-S4.bridge.0.2.json",
+   "rows": [
+    [
+     "Deck",
+     "Slab thickness",
+     200.0,
+     "mm",
+     "Direct",
+     "DRG-0113"
+    ],
+    [
+     "Deck",
+     "Surfacing thickness",
+     75.0,
+     "mm",
+     "Direct",
+     "DRG-0113"
+    ],
+    [
+     "Deck",
+     "Deck edge, left",
+     -1.4,
+     "m",
+     "Calculated",
+     "derived: barrier face - 400 (0802 section 5)"
+    ],
+    [
+     "Deck",
+     "Deck edge, right",
+     8.4,
+     "m",
+     "Calculated",
+     "derived: barrier face + 400 (0802 section 5)"
+    ],
+    [
+     "Deck",
+     "Carriageway, left",
+     -1.0,
+     "m",
+     "Direct",
+     "DRG-0802"
+    ],
+    [
+     "Deck",
+     "Carriageway, right",
+     8.0,
+     "m",
+     "Direct",
+     "DRG-0802"
+    ],
+    [
+     "Deck",
+     "End gap",
+     null,
+     "mm",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Deck",
+     "Barriers",
+     2,
+     "count",
+     "Model",
+     "deck.barriers"
+    ],
+    [
+     "Girder",
+     "Member type",
+     "Super-T",
+     "",
+     "Direct",
+     "superstructure.type"
+    ],
+    [
+     "Girder",
+     "Girder lines",
+     4,
+     "count",
+     "Direct",
+     "superstructure.members"
+    ],
+    [
+     "Girder",
+     "Girder depth",
+     1515,
+     "mm",
+     "Direct",
+     "DRG-0722"
+    ],
+    [
+     "Girder",
+     "Section / type mark",
+     "lib:supert/T4",
+     "",
+     "Standard-verify",
+     "1515 deep Super-T (TfNSW T4 family)"
+    ],
+    [
+     "Girder",
+     "Top flange width",
+     null,
+     "mm",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Girder",
+     "Haunch",
+     30,
+     "mm",
+     "Calculated",
+     "derived: haunch = deck concrete top - 200 slab - girder top. Deck con"
+    ],
+    [
+     "Girder",
+     "Flange gap",
+     20.0,
+     "mm",
+     "Direct",
+     "DRG-0807"
+    ],
+    [
+     "Girder",
+     "Edge flange setback",
+     40,
+     "mm",
+     "Assumed",
+     "edge girder outer flange tip to deck edge not dimensioned on"
+    ],
+    [
+     "Girder",
+     "Cross girders",
+     2,
+     "count",
+     "Calculated",
+     "superstructure.cross_girders"
+    ],
+    [
+     "Prestress",
+     "Strands in the pattern",
+     30,
+     "count",
+     "Direct",
+     "DRG-0724"
+    ],
+    [
+     "Prestress",
+     "Strands debonded",
+     10,
+     "count",
+     "Direct",
+     "strand_pattern debond_left / right"
+    ],
+    [
+     "Prestress",
+     "Jacking ratio",
+     0.7491,
+     "",
+     "Calculated",
+     "derived: force after release of the jack 209 kN / MBL 279 kN (0700 pr"
+    ],
+    [
+     "Prestress",
+     "f'cp at transfer",
+     35,
+     "MPa",
+     "Direct",
+     "DRG-0700"
+    ],
+    [
+     "Prestress",
+     "f'c at 28 days",
+     50,
+     "MPa",
+     "Direct",
+     "DRG-0700"
+    ],
+    [
+     "Prestress",
+     "Age at transfer",
+     1,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at deck cast",
+     100,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at erection",
+     null,
+     "days",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Reinforcement",
+     "Girder bar rows",
+     0,
+     "count",
+     "absent",
+     "supert_types[].bars"
+    ],
+    [
+     "Reinforcement",
+     "Deck bar rows",
+     2,
+     "count",
+     "Calculated",
+     "supert_types[].deck_bars"
+    ],
+    [
+     "Reinforcement",
+     "Fitment zones",
+     1,
+     "count",
+     "Calculated",
+     "supert_types[].fitments"
+    ],
+    [
+     "Materials",
+     "Concrete f'c, Super-T girders",
+     50.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, deck",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, piles",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, abutments",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Strand fpb, 15.7 mm",
+     1860.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Bearings",
+     "Bearings",
+     8,
+     "count",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Type",
+     "elastomeric",
+     "",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Plan a",
+     380,
+     "mm",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Plan b",
+     480,
+     "mm",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Bearing height",
+     157,
+     "mm",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Elastomer thickness",
+     112,
+     "mm",
+     "Assumed",
+     "catalogue part AS070910R; layers / G not printed"
+    ],
+    [
+     "Bearings",
+     "Shear modulus",
+     0.69,
+     "MPa",
+     "Assumed",
+     "catalogue part AS070910R; layers / G not printed"
+    ],
+    [
+     "Bearings",
+     "Restraint longitudinal",
+     "elastic",
+     "",
+     "Assumed",
+     "laminated elastomeric \u2014 idealisation for the engineer"
+    ],
+    [
+     "Bearings",
+     "Restraint transverse",
+     "elastic",
+     "",
+     "Assumed",
+     "lateral restraint blocks on the headstocks (0401 / 0403 / 04"
+    ],
+    [
+     "Substructure",
+     "P3 headstock width",
+     1650.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P3 headstock depth",
+     1800.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P3 headstock length",
+     13.22,
+     "m",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P3 pile count",
+     3,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "P3 pile diameter",
+     1200.0,
+     "mm",
+     "Direct",
+     "DRG-0110"
+    ],
+    [
+     "Substructure",
+     "P3 pile rl_top",
+     -0.083,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P3 pile rl_toe",
+     -11.6,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P3 pile rl_rock",
+     -10.6,
+     "m",
+     "Calculated",
+     "derived: founding level RL 'A' -11.6 + minimum embedment 1000 mm (020"
+    ],
+    [
+     "Substructure",
+     "P3 soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ],
+    [
+     "Substructure",
+     "B headstock width",
+     2100.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "B headstock depth",
+     1000.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "B headstock length",
+     null,
+     "m",
+     "absent",
+     ""
+    ],
+    [
+     "Substructure",
+     "B pile count",
+     2,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "B pile diameter",
+     1200.0,
+     "mm",
+     "Direct",
+     "DRG-0110"
+    ],
+    [
+     "Substructure",
+     "B pile rl_top",
+     1.022,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "B pile rl_toe",
+     -11.6,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "B pile rl_rock",
+     -10.6,
+     "m",
+     "Calculated",
+     "derived: founding level RL 'A' -11.6 + minimum embedment 1000 mm (020"
+    ],
+    [
+     "Substructure",
+     "B soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ]
+   ]
+  },
+  "SB41 WB S1": {
+   "ref": "B12459",
+   "path": "projects/B12459-S1/B12459-S1.bridge.0.2.json",
+   "rows": [
+    [
+     "Deck",
+     "Slab thickness",
+     200.0,
+     "mm",
+     "Direct",
+     "DRG-0113"
+    ],
+    [
+     "Deck",
+     "Surfacing thickness",
+     75.0,
+     "mm",
+     "Direct",
+     "DRG-0113"
+    ],
+    [
+     "Deck",
+     "Deck edge, left",
+     -18.513,
+     "m",
+     "Calculated",
+     "derived: barrier face - 400 (0800 section 1)"
+    ],
+    [
+     "Deck",
+     "Deck edge, right",
+     1.4,
+     "m",
+     "Calculated",
+     "derived: barrier face + 400 (0800 section 1)"
+    ],
+    [
+     "Deck",
+     "Carriageway, left",
+     -18.113,
+     "m",
+     "Calculated",
+     "derived: left barrier inside face = -(W1 + W2); 0801 table 1 W1 / W2 "
+    ],
+    [
+     "Deck",
+     "Carriageway, right",
+     1.0,
+     "m",
+     "Direct",
+     "DRG-0800"
+    ],
+    [
+     "Deck",
+     "End gap",
+     null,
+     "mm",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Deck",
+     "Barriers",
+     2,
+     "count",
+     "Model",
+     "deck.barriers"
+    ],
+    [
+     "Girder",
+     "Member type",
+     "Super-T",
+     "",
+     "Direct",
+     "superstructure.type"
+    ],
+    [
+     "Girder",
+     "Girder lines",
+     9,
+     "count",
+     "Direct",
+     "superstructure.members"
+    ],
+    [
+     "Girder",
+     "Girder depth",
+     1515,
+     "mm",
+     "Direct",
+     "DRG-0722"
+    ],
+    [
+     "Girder",
+     "Section / type mark",
+     "lib:supert/T4",
+     "",
+     "Standard-verify",
+     "1515 deep Super-T (TfNSW T4 family)"
+    ],
+    [
+     "Girder",
+     "Top flange width",
+     null,
+     "mm",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Girder",
+     "Haunch",
+     62,
+     "mm",
+     "Calculated",
+     "derived: haunch = deck concrete top - 200 slab - girder top. Deck con"
+    ],
+    [
+     "Girder",
+     "Flange gap",
+     20.0,
+     "mm",
+     "Direct",
+     "DRG-0807"
+    ],
+    [
+     "Girder",
+     "Edge flange setback",
+     40,
+     "mm",
+     "Assumed",
+     "edge girder outer flange tip to deck edge not dimensioned on"
+    ],
+    [
+     "Girder",
+     "Cross girders",
+     2,
+     "count",
+     "Calculated",
+     "superstructure.cross_girders"
+    ],
+    [
+     "Prestress",
+     "Strands in the pattern",
+     52,
+     "count",
+     "Direct",
+     "DRG-0724"
+    ],
+    [
+     "Prestress",
+     "Strands debonded",
+     20,
+     "count",
+     "Direct",
+     "strand_pattern debond_left / right"
+    ],
+    [
+     "Prestress",
+     "Jacking ratio",
+     0.7491,
+     "",
+     "Calculated",
+     "derived: force after release of the jack 209 kN / MBL 279 kN (0700 pr"
+    ],
+    [
+     "Prestress",
+     "f'cp at transfer",
+     40,
+     "MPa",
+     "Direct",
+     "DRG-0700"
+    ],
+    [
+     "Prestress",
+     "f'c at 28 days",
+     50,
+     "MPa",
+     "Direct",
+     "DRG-0700"
+    ],
+    [
+     "Prestress",
+     "Age at transfer",
+     1,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at deck cast",
+     100,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at erection",
+     null,
+     "days",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Reinforcement",
+     "Girder bar rows",
+     3,
+     "count",
+     "Direct",
+     "DRG-0766"
+    ],
+    [
+     "Reinforcement",
+     "Deck bar rows",
+     2,
+     "count",
+     "Calculated",
+     "supert_types[].deck_bars"
+    ],
+    [
+     "Reinforcement",
+     "Fitment zones",
+     3,
+     "count",
+     "Calculated",
+     "supert_types[].fitments"
+    ],
+    [
+     "Materials",
+     "Concrete f'c, Super-T girders",
+     50.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, deck",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, piles",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, abutments",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Strand fpb, 15.7 mm",
+     1860.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Bearings",
+     "Bearings",
+     18,
+     "count",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Type",
+     "elastomeric",
+     "",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Plan a",
+     380,
+     "mm",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Plan b",
+     480,
+     "mm",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Bearing height",
+     157,
+     "mm",
+     "Direct",
+     "DRG-0603"
+    ],
+    [
+     "Bearings",
+     "Elastomer thickness",
+     112,
+     "mm",
+     "Assumed",
+     "catalogue part AS070910R; layers / G not printed"
+    ],
+    [
+     "Bearings",
+     "Shear modulus",
+     0.69,
+     "MPa",
+     "Assumed",
+     "catalogue part AS070910R; layers / G not printed"
+    ],
+    [
+     "Bearings",
+     "Restraint longitudinal",
+     "elastic",
+     "",
+     "Assumed",
+     "laminated elastomeric \u2014 idealisation for the engineer"
+    ],
+    [
+     "Bearings",
+     "Restraint transverse",
+     "elastic",
+     "",
+     "Assumed",
+     "lateral restraint \u2014 idealisation for the engineer"
+    ],
+    [
+     "Substructure",
+     "A headstock width",
+     2175.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "A headstock depth",
+     1200.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "A headstock length",
+     null,
+     "m",
+     "absent",
+     ""
+    ],
+    [
+     "Substructure",
+     "A pile count",
+     6,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "A pile diameter",
+     900.0,
+     "mm",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "A pile rl_top",
+     2.1,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "A pile rl_toe",
+     -16.4,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "A pile rl_rock",
+     -15.9,
+     "m",
+     "Calculated",
+     "derived: founding level RL 'A' -16.4 + minimum embedment 500 mm (0201"
+    ],
+    [
+     "Substructure",
+     "A soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ],
+    [
+     "Substructure",
+     "P1 headstock width",
+     1650.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P1 headstock depth",
+     1500.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P1 headstock length",
+     19.045,
+     "m",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P1 pile count",
+     4,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "P1 pile diameter",
+     1200.0,
+     "mm",
+     "Direct",
+     "DRG-0110"
+    ],
+    [
+     "Substructure",
+     "P1 pile rl_top",
+     1.452,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P1 pile rl_toe",
+     -14.5,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P1 pile rl_rock",
+     -11.7,
+     "m",
+     "Calculated",
+     "derived: founding level RL 'A' -14.5 + minimum embedment 2800 mm (020"
+    ],
+    [
+     "Substructure",
+     "P1 soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ]
+   ]
+  },
+  "SB41 WB S2": {
+   "ref": "B12459",
+   "path": "projects/B12459-S2/B12459-S2.bridge.0.2.json",
+   "rows": [
+    [
+     "Deck",
+     "Slab thickness",
+     200.0,
+     "mm",
+     "Direct",
+     "DRG-0113"
+    ],
+    [
+     "Deck",
+     "Surfacing thickness",
+     75.0,
+     "mm",
+     "Direct",
+     "DRG-0113"
+    ],
+    [
+     "Deck",
+     "Deck edge, left",
+     -15.462,
+     "m",
+     "Calculated",
+     "derived: barrier face - 400 (0800 section 1)"
+    ],
+    [
+     "Deck",
+     "Deck edge, right",
+     1.4,
+     "m",
+     "Calculated",
+     "derived: barrier face + 400 (0800 section 1)"
+    ],
+    [
+     "Deck",
+     "Carriageway, left",
+     -15.062,
+     "m",
+     "Calculated",
+     "derived: left barrier inside face = -(W1 + W2); 0801 table 1 W1 / W2 "
+    ],
+    [
+     "Deck",
+     "Carriageway, right",
+     1.0,
+     "m",
+     "Direct",
+     "DRG-0800"
+    ],
+    [
+     "Deck",
+     "End gap",
+     null,
+     "mm",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Deck",
+     "Barriers",
+     2,
+     "count",
+     "Model",
+     "deck.barriers"
+    ],
+    [
+     "Girder",
+     "Member type",
+     "Super-T",
+     "",
+     "Direct",
+     "superstructure.type"
+    ],
+    [
+     "Girder",
+     "Girder lines",
+     9,
+     "count",
+     "Direct",
+     "superstructure.members"
+    ],
+    [
+     "Girder",
+     "Girder depth",
+     1515,
+     "mm",
+     "Direct",
+     "DRG-0722"
+    ],
+    [
+     "Girder",
+     "Section / type mark",
+     "lib:supert/T4",
+     "",
+     "Standard-verify",
+     "1515 deep Super-T (TfNSW T4 family)"
+    ],
+    [
+     "Girder",
+     "Top flange width",
+     null,
+     "mm",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Girder",
+     "Haunch",
+     55,
+     "mm",
+     "Calculated",
+     "derived: haunch = deck concrete top - 200 slab - girder top. Deck con"
+    ],
+    [
+     "Girder",
+     "Flange gap",
+     20.0,
+     "mm",
+     "Direct",
+     "DRG-0807"
+    ],
+    [
+     "Girder",
+     "Edge flange setback",
+     40,
+     "mm",
+     "Assumed",
+     "edge girder outer flange tip to deck edge not dimensioned on"
+    ],
+    [
+     "Girder",
+     "Cross girders",
+     2,
+     "count",
+     "Calculated",
+     "superstructure.cross_girders"
+    ],
+    [
+     "Prestress",
+     "Strands in the pattern",
+     48,
+     "count",
+     "Direct",
+     "DRG-0724"
+    ],
+    [
+     "Prestress",
+     "Strands debonded",
+     18,
+     "count",
+     "Direct",
+     "strand_pattern debond_left / right"
+    ],
+    [
+     "Prestress",
+     "Jacking ratio",
+     0.7491,
+     "",
+     "Calculated",
+     "derived: force after release of the jack 209 kN / MBL 279 kN (0700 pr"
+    ],
+    [
+     "Prestress",
+     "f'cp at transfer",
+     40,
+     "MPa",
+     "Direct",
+     "DRG-0700"
+    ],
+    [
+     "Prestress",
+     "f'c at 28 days",
+     50,
+     "MPa",
+     "Direct",
+     "DRG-0700"
+    ],
+    [
+     "Prestress",
+     "Age at transfer",
+     1,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at deck cast",
+     100,
+     "days",
+     "Assumed",
+     "not extracted"
+    ],
+    [
+     "Prestress",
+     "Age at erection",
+     null,
+     "days",
+     "Missing-Flagged",
+     "not extracted"
+    ],
+    [
+     "Reinforcement",
+     "Girder bar rows",
+     3,
+     "count",
+     "Direct",
+     "DRG-0766"
+    ],
+    [
+     "Reinforcement",
+     "Deck bar rows",
+     2,
+     "count",
+     "Calculated",
+     "supert_types[].deck_bars"
+    ],
+    [
+     "Reinforcement",
+     "Fitment zones",
+     3,
+     "count",
+     "Calculated",
+     "supert_types[].fitments"
+    ],
+    [
+     "Materials",
+     "Concrete f'c, Super-T girders",
+     50.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, deck",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, piles",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Concrete f'c, abutments",
+     40.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Materials",
+     "Strand fpb, 15.7 mm",
+     1860.0,
+     "MPa",
+     "Direct",
+     ""
+    ],
+    [
+     "Bearings",
+     "Bearings",
+     18,
+     "count",
+     "Direct",
+     "DRG-0604"
+    ],
+    [
+     "Bearings",
+     "Type",
+     "elastomeric",
+     "",
+     "Direct",
+     "DRG-0604"
+    ],
+    [
+     "Bearings",
+     "Plan a",
+     450,
+     "mm",
+     "Direct",
+     "DRG-0604"
+    ],
+    [
+     "Bearings",
+     "Plan b",
+     600,
+     "mm",
+     "Direct",
+     "DRG-0604"
+    ],
+    [
+     "Bearings",
+     "Bearing height",
+     153,
+     "mm",
+     "Direct",
+     "DRG-0604"
+    ],
+    [
+     "Bearings",
+     "Elastomer thickness",
+     112,
+     "mm",
+     "Assumed",
+     "catalogue part AS091208R; layers / G not printed"
+    ],
+    [
+     "Bearings",
+     "Shear modulus",
+     0.69,
+     "MPa",
+     "Assumed",
+     "catalogue part AS091208R; layers / G not printed"
+    ],
+    [
+     "Bearings",
+     "Restraint longitudinal",
+     "elastic",
+     "",
+     "Assumed",
+     "laminated elastomeric \u2014 idealisation for the engineer"
+    ],
+    [
+     "Bearings",
+     "Restraint transverse",
+     "elastic",
+     "",
+     "Assumed",
+     "lateral restraint \u2014 idealisation for the engineer"
+    ],
+    [
+     "Substructure",
+     "P1 headstock width",
+     1650.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P1 headstock depth",
+     1500.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P1 headstock length",
+     19.045,
+     "m",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "P1 pile count",
+     4,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "P1 pile diameter",
+     1200.0,
+     "mm",
+     "Direct",
+     "DRG-0110"
+    ],
+    [
+     "Substructure",
+     "P1 pile rl_top",
+     1.452,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P1 pile rl_toe",
+     -14.5,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "P1 pile rl_rock",
+     -11.7,
+     "m",
+     "Calculated",
+     "derived: founding level RL 'A' -14.5 + minimum embedment 2800 mm (020"
+    ],
+    [
+     "Substructure",
+     "P1 soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ],
+    [
+     "Substructure",
+     "B headstock width",
+     2100.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "B headstock depth",
+     1000.0,
+     "mm",
+     "Direct",
+     ""
+    ],
+    [
+     "Substructure",
+     "B headstock length",
+     null,
+     "m",
+     "absent",
+     ""
+    ],
+    [
+     "Substructure",
+     "B pile count",
+     4,
+     "count",
+     "Direct",
+     "supports[].piles"
+    ],
+    [
+     "Substructure",
+     "B pile diameter",
+     1200.0,
+     "mm",
+     "Direct",
+     "DRG-0110"
+    ],
+    [
+     "Substructure",
+     "B pile rl_top",
+     1.022,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "B pile rl_toe",
+     -10.8,
+     "m",
+     "Direct",
+     "DRG-0201"
+    ],
+    [
+     "Substructure",
+     "B pile rl_rock",
+     -10.3,
+     "m",
+     "Calculated",
+     "derived: founding level RL 'A' -10.8 + minimum embedment 500 mm (0201"
+    ],
+    [
+     "Substructure",
+     "B soil layers",
+     1,
+     "count",
+     "Assumed",
+     "supports[].soil_layers"
+    ]
+   ]
+  }
+ },
+ "rollup": [
+  {
+   "group": "Deck",
+   "decision": "Slab thickness",
+   "tags": {
+    "Direct": 12
+   },
+   "bridges": 12,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Deck",
+   "decision": "Surfacing thickness",
+   "tags": {
+    "Direct": 12
+   },
+   "bridges": 12,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Deck",
+   "decision": "Deck edge, left",
+   "tags": {
+    "Direct": 1,
+    "Calculated": 11
+   },
+   "bridges": 12,
+   "verdict": "On the drawings or derived from them everywhere"
+  },
+  {
+   "group": "Deck",
+   "decision": "Deck edge, right",
+   "tags": {
+    "Direct": 1,
+    "Calculated": 11
+   },
+   "bridges": 12,
+   "verdict": "On the drawings or derived from them everywhere"
+  },
+  {
+   "group": "Deck",
+   "decision": "Carriageway, left",
+   "tags": {
+    "Direct": 6,
+    "Calculated": 6
+   },
+   "bridges": 12,
+   "verdict": "On the drawings or derived from them everywhere"
+  },
+  {
+   "group": "Deck",
+   "decision": "Carriageway, right",
+   "tags": {
+    "Direct": 8,
+    "Calculated": 4
+   },
+   "bridges": 12,
+   "verdict": "On the drawings or derived from them everywhere"
+  },
+  {
+   "group": "Deck",
+   "decision": "End gap",
+   "tags": {
+    "Direct": 3,
+    "Missing-Flagged": 9
+   },
+   "bridges": 12,
+   "verdict": "Sometimes on the drawings"
+  },
+  {
+   "group": "Deck",
+   "decision": "Barriers",
+   "tags": {
+    "Model": 12
+   },
+   "bridges": 12,
+   "verdict": "A modelling choice, not a drawing value"
+  },
+  {
+   "group": "Girder",
+   "decision": "Member type",
+   "tags": {
+    "Direct": 12
+   },
+   "bridges": 12,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Girder",
+   "decision": "Girder lines",
+   "tags": {
+    "Direct": 12
+   },
+   "bridges": 12,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Girder",
+   "decision": "Girder depth",
+   "tags": {
+    "Direct": 12
+   },
+   "bridges": 12,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Girder",
+   "decision": "Section / type mark",
+   "tags": {
+    "Standard-verify": 12
+   },
+   "bridges": 12,
+   "verdict": "From the standards data"
+  },
+  {
+   "group": "Girder",
+   "decision": "Top flange width",
+   "tags": {
+    "Calculated": 2,
+    "Missing-Flagged": 10
+   },
+   "bridges": 12,
+   "verdict": "Sometimes on the drawings"
+  },
+  {
+   "group": "Girder",
+   "decision": "Haunch",
+   "tags": {
+    "Assumed": 3,
+    "Calculated": 9
+   },
+   "bridges": 12,
+   "verdict": "Sometimes on the drawings"
+  },
+  {
+   "group": "Girder",
+   "decision": "Flange gap",
+   "tags": {
+    "Calculated": 2,
+    "Direct": 10
+   },
+   "bridges": 12,
+   "verdict": "On the drawings or derived from them everywhere"
+  },
+  {
+   "group": "Girder",
+   "decision": "Edge flange setback",
+   "tags": {
+    "Input-user": 1,
+    "Assumed": 11
+   },
+   "bridges": 12,
+   "verdict": "Mixed sources"
+  },
+  {
+   "group": "Girder",
+   "decision": "Cross girders",
+   "tags": {
+    "Direct": 1,
+    "Calculated": 11
+   },
+   "bridges": 12,
+   "verdict": "On the drawings or derived from them everywhere"
+  },
+  {
+   "group": "Prestress",
+   "decision": "Strands in the pattern",
+   "tags": {
+    "Assumed": 1,
+    "Direct": 11
+   },
+   "bridges": 12,
+   "verdict": "Sometimes on the drawings"
+  },
+  {
+   "group": "Prestress",
+   "decision": "Strands debonded",
+   "tags": {
+    "Assumed": 1,
+    "Direct": 11
+   },
+   "bridges": 12,
+   "verdict": "Sometimes on the drawings"
+  },
+  {
+   "group": "Prestress",
+   "decision": "Jacking ratio",
+   "tags": {
+    "Assumed": 1,
+    "Calculated": 11
+   },
+   "bridges": 12,
+   "verdict": "Sometimes on the drawings"
+  },
+  {
+   "group": "Prestress",
+   "decision": "f'cp at transfer",
+   "tags": {
+    "Assumed": 1,
+    "Direct": 11
+   },
+   "bridges": 12,
+   "verdict": "Sometimes on the drawings"
+  },
+  {
+   "group": "Prestress",
+   "decision": "f'c at 28 days",
+   "tags": {
+    "Input-user": 1,
+    "Direct": 11
+   },
+   "bridges": 12,
+   "verdict": "Mixed sources"
+  },
+  {
+   "group": "Prestress",
+   "decision": "Age at transfer",
+   "tags": {
+    "Assumed": 12
+   },
+   "bridges": 12,
+   "verdict": "Never on the drawings in this set"
+  },
+  {
+   "group": "Prestress",
+   "decision": "Age at deck cast",
+   "tags": {
+    "Assumed": 12
+   },
+   "bridges": 12,
+   "verdict": "Never on the drawings in this set"
+  },
+  {
+   "group": "Prestress",
+   "decision": "Age at erection",
+   "tags": {
+    "Missing-Flagged": 12
+   },
+   "bridges": 12,
+   "verdict": "Never on the drawings in this set"
+  },
+  {
+   "group": "Reinforcement",
+   "decision": "Girder bar rows",
+   "tags": {
+    "Assumed": 1,
+    "absent": 6,
+    "Model": 3,
+    "Direct": 2
+   },
+   "bridges": 12,
+   "verdict": "Sometimes on the drawings"
+  },
+  {
+   "group": "Reinforcement",
+   "decision": "Deck bar rows",
+   "tags": {
+    "Assumed": 1,
+    "Calculated": 11
+   },
+   "bridges": 12,
+   "verdict": "Sometimes on the drawings"
+  },
+  {
+   "group": "Reinforcement",
+   "decision": "Fitment zones",
+   "tags": {
+    "Assumed": 1,
+    "Calculated": 11
+   },
+   "bridges": 12,
+   "verdict": "Sometimes on the drawings"
+  },
+  {
+   "group": "Materials",
+   "decision": "Concrete f'c, Super-T girders",
+   "tags": {
+    "Direct": 12
+   },
+   "bridges": 12,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Materials",
+   "decision": "Concrete f'c, deck, headstocks, piles",
+   "tags": {
+    "Direct": 1
+   },
+   "bridges": 1,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Materials",
+   "decision": "Strand fpb, 15.2 mm",
+   "tags": {
+    "absent": 1,
+    "Direct": 1
+   },
+   "bridges": 2,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Bearings",
+   "decision": "Bearings",
+   "tags": {
+    "Direct": 12
+   },
+   "bridges": 12,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Bearings",
+   "decision": "Type",
+   "tags": {
+    "Direct": 12
+   },
+   "bridges": 12,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Bearings",
+   "decision": "Plan a",
+   "tags": {
+    "Assumed": 1,
+    "Direct": 11
+   },
+   "bridges": 12,
+   "verdict": "Sometimes on the drawings"
+  },
+  {
+   "group": "Bearings",
+   "decision": "Plan b",
+   "tags": {
+    "Assumed": 1,
+    "Direct": 11
+   },
+   "bridges": 12,
+   "verdict": "Sometimes on the drawings"
+  },
+  {
+   "group": "Bearings",
+   "decision": "Bearing height",
+   "tags": {
+    "Assumed": 1,
+    "Direct": 11
+   },
+   "bridges": 12,
+   "verdict": "Sometimes on the drawings"
+  },
+  {
+   "group": "Bearings",
+   "decision": "Elastomer thickness",
+   "tags": {
+    "Assumed": 12
+   },
+   "bridges": 12,
+   "verdict": "Never on the drawings in this set"
+  },
+  {
+   "group": "Bearings",
+   "decision": "Shear modulus",
+   "tags": {
+    "Assumed": 12
+   },
+   "bridges": 12,
+   "verdict": "Never on the drawings in this set"
+  },
+  {
+   "group": "Bearings",
+   "decision": "Restraint longitudinal",
+   "tags": {
+    "Input-user": 1,
+    "Assumed": 11
+   },
+   "bridges": 12,
+   "verdict": "Mixed sources"
+  },
+  {
+   "group": "Bearings",
+   "decision": "Restraint transverse",
+   "tags": {
+    "Input-user": 1,
+    "Assumed": 11
+   },
+   "bridges": 12,
+   "verdict": "Mixed sources"
+  },
+  {
+   "group": "Substructure",
+   "decision": "A headstock width",
+   "tags": {
+    "Direct": 7
+   },
+   "bridges": 7,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "A headstock depth",
+   "tags": {
+    "Direct": 7
+   },
+   "bridges": 7,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "A headstock length",
+   "tags": {
+    "Direct": 4,
+    "absent": 3
+   },
+   "bridges": 7,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "A pile count",
+   "tags": {
+    "Direct": 6,
+    "Calculated": 1
+   },
+   "bridges": 7,
+   "verdict": "On the drawings or derived from them everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "A pile diameter",
+   "tags": {
+    "Direct": 6,
+    "Calculated": 1
+   },
+   "bridges": 7,
+   "verdict": "On the drawings or derived from them everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "A pile rl_top",
+   "tags": {
+    "Calculated": 1,
+    "Direct": 6
+   },
+   "bridges": 7,
+   "verdict": "On the drawings or derived from them everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "A pile rl_toe",
+   "tags": {
+    "Direct": 7
+   },
+   "bridges": 7,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "A pile rl_rock",
+   "tags": {
+    "Direct": 3,
+    "Assumed": 1,
+    "Calculated": 3
+   },
+   "bridges": 7,
+   "verdict": "Sometimes on the drawings"
+  },
+  {
+   "group": "Substructure",
+   "decision": "A soil layers",
+   "tags": {
+    "Assumed": 7
+   },
+   "bridges": 7,
+   "verdict": "Never on the drawings in this set"
+  },
+  {
+   "group": "Substructure",
+   "decision": "B headstock width",
+   "tags": {
+    "Direct": 7
+   },
+   "bridges": 7,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "B headstock depth",
+   "tags": {
+    "Direct": 7
+   },
+   "bridges": 7,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "B headstock length",
+   "tags": {
+    "Direct": 4,
+    "absent": 3
+   },
+   "bridges": 7,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "B pile count",
+   "tags": {
+    "Direct": 6,
+    "Calculated": 1
+   },
+   "bridges": 7,
+   "verdict": "On the drawings or derived from them everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "B pile diameter",
+   "tags": {
+    "Direct": 6,
+    "Calculated": 1
+   },
+   "bridges": 7,
+   "verdict": "On the drawings or derived from them everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "B pile rl_top",
+   "tags": {
+    "Calculated": 1,
+    "Direct": 6
+   },
+   "bridges": 7,
+   "verdict": "On the drawings or derived from them everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "B pile rl_toe",
+   "tags": {
+    "Direct": 7
+   },
+   "bridges": 7,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "B pile rl_rock",
+   "tags": {
+    "Direct": 3,
+    "Assumed": 1,
+    "Calculated": 3
+   },
+   "bridges": 7,
+   "verdict": "Sometimes on the drawings"
+  },
+  {
+   "group": "Substructure",
+   "decision": "B soil layers",
+   "tags": {
+    "Assumed": 7
+   },
+   "bridges": 7,
+   "verdict": "Never on the drawings in this set"
+  },
+  {
+   "group": "Materials",
+   "decision": "Concrete f'c, deck",
+   "tags": {
+    "Direct": 11
+   },
+   "bridges": 11,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Materials",
+   "decision": "Concrete f'c, abutments",
+   "tags": {
+    "Direct": 11
+   },
+   "bridges": 11,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Materials",
+   "decision": "Concrete f'c, pile infill",
+   "tags": {
+    "Direct": 1
+   },
+   "bridges": 1,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Materials",
+   "decision": "Concrete f'c, precast barriers",
+   "tags": {
+    "Direct": 1
+   },
+   "bridges": 1,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Materials",
+   "decision": "Concrete f'c, piles",
+   "tags": {
+    "Direct": 10
+   },
+   "bridges": 10,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Materials",
+   "decision": "Strand fpb, 15.7 mm",
+   "tags": {
+    "Direct": 10
+   },
+   "bridges": 10,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P1 headstock width",
+   "tags": {
+    "Direct": 6
+   },
+   "bridges": 6,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P1 headstock depth",
+   "tags": {
+    "Direct": 6
+   },
+   "bridges": 6,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P1 headstock length",
+   "tags": {
+    "Direct": 6
+   },
+   "bridges": 6,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P1 pile count",
+   "tags": {
+    "Direct": 6
+   },
+   "bridges": 6,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P1 pile diameter",
+   "tags": {
+    "Direct": 6
+   },
+   "bridges": 6,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P1 pile rl_top",
+   "tags": {
+    "Direct": 6
+   },
+   "bridges": 6,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P1 pile rl_toe",
+   "tags": {
+    "Direct": 6
+   },
+   "bridges": 6,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P1 pile rl_rock",
+   "tags": {
+    "Calculated": 6
+   },
+   "bridges": 6,
+   "verdict": "On the drawings or derived from them everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P1 soil layers",
+   "tags": {
+    "Assumed": 6
+   },
+   "bridges": 6,
+   "verdict": "Never on the drawings in this set"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P2 headstock width",
+   "tags": {
+    "Direct": 2
+   },
+   "bridges": 2,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P2 headstock depth",
+   "tags": {
+    "Direct": 2
+   },
+   "bridges": 2,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P2 headstock length",
+   "tags": {
+    "Direct": 2
+   },
+   "bridges": 2,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P2 pile count",
+   "tags": {
+    "Direct": 2
+   },
+   "bridges": 2,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P2 pile diameter",
+   "tags": {
+    "Direct": 2
+   },
+   "bridges": 2,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P2 pile rl_top",
+   "tags": {
+    "Direct": 2
+   },
+   "bridges": 2,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P2 pile rl_toe",
+   "tags": {
+    "Direct": 2
+   },
+   "bridges": 2,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P2 pile rl_rock",
+   "tags": {
+    "Calculated": 2
+   },
+   "bridges": 2,
+   "verdict": "On the drawings or derived from them everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P2 soil layers",
+   "tags": {
+    "Assumed": 2
+   },
+   "bridges": 2,
+   "verdict": "Never on the drawings in this set"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P3 headstock width",
+   "tags": {
+    "Direct": 2
+   },
+   "bridges": 2,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P3 headstock depth",
+   "tags": {
+    "Direct": 2
+   },
+   "bridges": 2,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P3 headstock length",
+   "tags": {
+    "Direct": 2
+   },
+   "bridges": 2,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P3 pile count",
+   "tags": {
+    "Direct": 2
+   },
+   "bridges": 2,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P3 pile diameter",
+   "tags": {
+    "Direct": 2
+   },
+   "bridges": 2,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P3 pile rl_top",
+   "tags": {
+    "Direct": 2
+   },
+   "bridges": 2,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P3 pile rl_toe",
+   "tags": {
+    "Direct": 2
+   },
+   "bridges": 2,
+   "verdict": "On the drawings everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P3 pile rl_rock",
+   "tags": {
+    "Calculated": 2
+   },
+   "bridges": 2,
+   "verdict": "On the drawings or derived from them everywhere"
+  },
+  {
+   "group": "Substructure",
+   "decision": "P3 soil layers",
+   "tags": {
+    "Assumed": 2
+   },
+   "bridges": 2,
+   "verdict": "Never on the drawings in this set"
+  }
+ ]
+}
