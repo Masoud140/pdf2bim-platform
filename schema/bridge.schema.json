@@ -3592,7 +3592,7 @@
     },
     "support_lines": {
      "type": "object",
-     "description": "Support (bearing) lines: chainage and skew — the alignment & skew diagram sheet governs",
+     "description": "Support (bearing) lines: chainage and skew — the alignment & skew diagram sheet governs. The support line is straight through the control line at ch. Its direction is the whole-circle bearing (preferred, as printed on the skew diagram); skew alone does not fix the direction (no sign convention on drawings)",
      "additionalProperties": false,
      "required": [
       "rows"
@@ -3640,6 +3640,13 @@
              "null"
             ],
             "description": "DMS"
+           },
+           "bearing": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "description": "deg"
            }
           }
          },
@@ -4610,6 +4617,234 @@
        }
       }
      ]
+    },
+    "carriageways": {
+     "type": "object",
+     "description": "Carriageways between barriers on a divided deck (offsets from the control line; empty = one carriageway between carriageway_left and carriageway_right)",
+     "additionalProperties": false,
+     "required": [
+      "rows"
+     ],
+     "properties": {
+      "rows": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "cells",
+         "tag",
+         "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "cells": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "name": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "description": ""
+           },
+           "left": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "description": "m"
+           },
+           "right": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "description": "m"
+           }
+          }
+         },
+         "tag": {
+          "enum": [
+           "Direct",
+           "Calculated",
+           "Missing-Flagged",
+           "Standard-verify",
+           "Input-user",
+           "Confirmed-Engineer",
+           "Assumed",
+           "Model"
+          ],
+          "description": "Data source category"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         },
+         "derivation": {
+          "$ref": "#/$defs/derivation"
+         },
+         "ref": {
+          "type": "string",
+          "pattern": "^(lib|std):",
+          "description": "Product library or standards key"
+         },
+         "status": {
+          "enum": [
+           "open",
+           "proposed",
+           "accepted",
+           "rejected",
+           "superseded"
+          ]
+         },
+         "decision": {
+          "type": "string",
+          "pattern": "^D-[0-9]+$",
+          "description": "Last decision-log entry that set this value"
+         },
+         "replace_with": {
+          "type": "string",
+          "description": "What the real value will come from (Assumed values)"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "allOf": [
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Direct"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "doc"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Calculated"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "derivation"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Missing-Flagged"
+            }
+           }
+          },
+          "then": {
+           "properties": {
+            "status": {
+             "enum": [
+              "open"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Standard-verify"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "ref"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Assumed"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source",
+            "replace_with"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "enum": [
+              "Input-user",
+              "Confirmed-Engineer"
+             ]
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "decision"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Model"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       }
+      },
+      "note": {
+       "type": "string"
+      }
+     }
     },
     "slab_thickness": {
      "type": "object",
@@ -8188,6 +8423,227 @@
        }
       }
      ]
+    },
+    "haunch_concrete": {
+     "type": "object",
+     "description": "Haunch concrete over each girder (precamber / vertical-profile make-up above the minimum slab), applied as permanent superimposed dead load along the girder",
+     "additionalProperties": false,
+     "required": [
+      "rows"
+     ],
+     "properties": {
+      "rows": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "cells",
+         "tag",
+         "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "cells": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "girder": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "description": ""
+           },
+           "w": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "description": "kN/m"
+           }
+          }
+         },
+         "tag": {
+          "enum": [
+           "Direct",
+           "Calculated",
+           "Missing-Flagged",
+           "Standard-verify",
+           "Input-user",
+           "Confirmed-Engineer",
+           "Assumed",
+           "Model"
+          ],
+          "description": "Data source category"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         },
+         "derivation": {
+          "$ref": "#/$defs/derivation"
+         },
+         "ref": {
+          "type": "string",
+          "pattern": "^(lib|std):",
+          "description": "Product library or standards key"
+         },
+         "status": {
+          "enum": [
+           "open",
+           "proposed",
+           "accepted",
+           "rejected",
+           "superseded"
+          ]
+         },
+         "decision": {
+          "type": "string",
+          "pattern": "^D-[0-9]+$",
+          "description": "Last decision-log entry that set this value"
+         },
+         "replace_with": {
+          "type": "string",
+          "description": "What the real value will come from (Assumed values)"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "allOf": [
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Direct"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "doc"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Calculated"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "derivation"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Missing-Flagged"
+            }
+           }
+          },
+          "then": {
+           "properties": {
+            "status": {
+             "enum": [
+              "open"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Standard-verify"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "ref"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Assumed"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source",
+            "replace_with"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "enum": [
+              "Input-user",
+              "Confirmed-Engineer"
+             ]
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "decision"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Model"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       }
+      },
+      "note": {
+       "type": "string"
+      }
+     }
     }
    }
   },
@@ -9376,6 +9832,1176 @@
          }
         ]
        },
+       "setout_ch": {
+        "type": "object",
+        "description": "Radial / fanned members (ADR-086): chainage of the member setout point on the control line (replaces line_offset_A/B) [m]",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "tag",
+         "status"
+        ],
+        "properties": {
+         "value": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "unit": {
+          "const": "m"
+         },
+         "tag": {
+          "enum": [
+           "Direct",
+           "Calculated",
+           "Missing-Flagged",
+           "Standard-verify",
+           "Input-user",
+           "Confirmed-Engineer",
+           "Assumed",
+           "Model"
+          ],
+          "description": "Data source category"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         },
+         "derivation": {
+          "$ref": "#/$defs/derivation"
+         },
+         "ref": {
+          "type": "string",
+          "pattern": "^(lib|std):",
+          "description": "Product library or standards key"
+         },
+         "status": {
+          "enum": [
+           "open",
+           "proposed",
+           "accepted",
+           "rejected",
+           "superseded"
+          ]
+         },
+         "decision": {
+          "type": "string",
+          "pattern": "^D-[0-9]+$",
+          "description": "Last decision-log entry that set this value"
+         },
+         "replace_with": {
+          "type": "string",
+          "description": "What the real value will come from (Assumed values)"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "allOf": [
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Direct"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "doc"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Calculated"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "derivation"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Missing-Flagged"
+            }
+           }
+          },
+          "then": {
+           "properties": {
+            "status": {
+             "enum": [
+              "open"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Standard-verify"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "ref"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Assumed"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source",
+            "replace_with"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "enum": [
+              "Input-user",
+              "Confirmed-Engineer"
+             ]
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "decision"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Model"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       },
+       "setout_bearing": {
+        "type": "object",
+        "description": "Radial members: member direction (bearing, decimal degrees) from end A towards end B [deg]",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "tag",
+         "status"
+        ],
+        "properties": {
+         "value": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "unit": {
+          "const": "deg"
+         },
+         "tag": {
+          "enum": [
+           "Direct",
+           "Calculated",
+           "Missing-Flagged",
+           "Standard-verify",
+           "Input-user",
+           "Confirmed-Engineer",
+           "Assumed",
+           "Model"
+          ],
+          "description": "Data source category"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         },
+         "derivation": {
+          "$ref": "#/$defs/derivation"
+         },
+         "ref": {
+          "type": "string",
+          "pattern": "^(lib|std):",
+          "description": "Product library or standards key"
+         },
+         "status": {
+          "enum": [
+           "open",
+           "proposed",
+           "accepted",
+           "rejected",
+           "superseded"
+          ]
+         },
+         "decision": {
+          "type": "string",
+          "pattern": "^D-[0-9]+$",
+          "description": "Last decision-log entry that set this value"
+         },
+         "replace_with": {
+          "type": "string",
+          "description": "What the real value will come from (Assumed values)"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "allOf": [
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Direct"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "doc"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Calculated"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "derivation"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Missing-Flagged"
+            }
+           }
+          },
+          "then": {
+           "properties": {
+            "status": {
+             "enum": [
+              "open"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Standard-verify"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "ref"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Assumed"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source",
+            "replace_with"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "enum": [
+              "Input-user",
+              "Confirmed-Engineer"
+             ]
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "decision"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Model"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       },
+       "setout_to_A": {
+        "type": "object",
+        "description": "Radial members: distance from the setout point back to the member end at A [m]",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "tag",
+         "status"
+        ],
+        "properties": {
+         "value": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "unit": {
+          "const": "m"
+         },
+         "tag": {
+          "enum": [
+           "Direct",
+           "Calculated",
+           "Missing-Flagged",
+           "Standard-verify",
+           "Input-user",
+           "Confirmed-Engineer",
+           "Assumed",
+           "Model"
+          ],
+          "description": "Data source category"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         },
+         "derivation": {
+          "$ref": "#/$defs/derivation"
+         },
+         "ref": {
+          "type": "string",
+          "pattern": "^(lib|std):",
+          "description": "Product library or standards key"
+         },
+         "status": {
+          "enum": [
+           "open",
+           "proposed",
+           "accepted",
+           "rejected",
+           "superseded"
+          ]
+         },
+         "decision": {
+          "type": "string",
+          "pattern": "^D-[0-9]+$",
+          "description": "Last decision-log entry that set this value"
+         },
+         "replace_with": {
+          "type": "string",
+          "description": "What the real value will come from (Assumed values)"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "allOf": [
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Direct"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "doc"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Calculated"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "derivation"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Missing-Flagged"
+            }
+           }
+          },
+          "then": {
+           "properties": {
+            "status": {
+             "enum": [
+              "open"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Standard-verify"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "ref"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Assumed"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source",
+            "replace_with"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "enum": [
+              "Input-user",
+              "Confirmed-Engineer"
+             ]
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "decision"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Model"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       },
+       "setout_to_B": {
+        "type": "object",
+        "description": "Radial members: distance from the setout point to the member end at B [m]",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "tag",
+         "status"
+        ],
+        "properties": {
+         "value": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "unit": {
+          "const": "m"
+         },
+         "tag": {
+          "enum": [
+           "Direct",
+           "Calculated",
+           "Missing-Flagged",
+           "Standard-verify",
+           "Input-user",
+           "Confirmed-Engineer",
+           "Assumed",
+           "Model"
+          ],
+          "description": "Data source category"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         },
+         "derivation": {
+          "$ref": "#/$defs/derivation"
+         },
+         "ref": {
+          "type": "string",
+          "pattern": "^(lib|std):",
+          "description": "Product library or standards key"
+         },
+         "status": {
+          "enum": [
+           "open",
+           "proposed",
+           "accepted",
+           "rejected",
+           "superseded"
+          ]
+         },
+         "decision": {
+          "type": "string",
+          "pattern": "^D-[0-9]+$",
+          "description": "Last decision-log entry that set this value"
+         },
+         "replace_with": {
+          "type": "string",
+          "description": "What the real value will come from (Assumed values)"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "allOf": [
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Direct"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "doc"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Calculated"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "derivation"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Missing-Flagged"
+            }
+           }
+          },
+          "then": {
+           "properties": {
+            "status": {
+             "enum": [
+              "open"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Standard-verify"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "ref"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Assumed"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source",
+            "replace_with"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "enum": [
+              "Input-user",
+              "Confirmed-Engineer"
+             ]
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "decision"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Model"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       },
+       "level_A": {
+        "type": "object",
+        "description": "Radial members: setout level at the A end (as tabulated) [m]",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "tag",
+         "status"
+        ],
+        "properties": {
+         "value": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "unit": {
+          "const": "m"
+         },
+         "tag": {
+          "enum": [
+           "Direct",
+           "Calculated",
+           "Missing-Flagged",
+           "Standard-verify",
+           "Input-user",
+           "Confirmed-Engineer",
+           "Assumed",
+           "Model"
+          ],
+          "description": "Data source category"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         },
+         "derivation": {
+          "$ref": "#/$defs/derivation"
+         },
+         "ref": {
+          "type": "string",
+          "pattern": "^(lib|std):",
+          "description": "Product library or standards key"
+         },
+         "status": {
+          "enum": [
+           "open",
+           "proposed",
+           "accepted",
+           "rejected",
+           "superseded"
+          ]
+         },
+         "decision": {
+          "type": "string",
+          "pattern": "^D-[0-9]+$",
+          "description": "Last decision-log entry that set this value"
+         },
+         "replace_with": {
+          "type": "string",
+          "description": "What the real value will come from (Assumed values)"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "allOf": [
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Direct"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "doc"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Calculated"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "derivation"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Missing-Flagged"
+            }
+           }
+          },
+          "then": {
+           "properties": {
+            "status": {
+             "enum": [
+              "open"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Standard-verify"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "ref"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Assumed"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source",
+            "replace_with"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "enum": [
+              "Input-user",
+              "Confirmed-Engineer"
+             ]
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "decision"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Model"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       },
+       "level_B": {
+        "type": "object",
+        "description": "Radial members: setout level at the B end [m]",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "tag",
+         "status"
+        ],
+        "properties": {
+         "value": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "unit": {
+          "const": "m"
+         },
+         "tag": {
+          "enum": [
+           "Direct",
+           "Calculated",
+           "Missing-Flagged",
+           "Standard-verify",
+           "Input-user",
+           "Confirmed-Engineer",
+           "Assumed",
+           "Model"
+          ],
+          "description": "Data source category"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         },
+         "derivation": {
+          "$ref": "#/$defs/derivation"
+         },
+         "ref": {
+          "type": "string",
+          "pattern": "^(lib|std):",
+          "description": "Product library or standards key"
+         },
+         "status": {
+          "enum": [
+           "open",
+           "proposed",
+           "accepted",
+           "rejected",
+           "superseded"
+          ]
+         },
+         "decision": {
+          "type": "string",
+          "pattern": "^D-[0-9]+$",
+          "description": "Last decision-log entry that set this value"
+         },
+         "replace_with": {
+          "type": "string",
+          "description": "What the real value will come from (Assumed values)"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "allOf": [
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Direct"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "doc"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Calculated"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "derivation"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Missing-Flagged"
+            }
+           }
+          },
+          "then": {
+           "properties": {
+            "status": {
+             "enum": [
+              "open"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Standard-verify"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "ref"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Assumed"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source",
+            "replace_with"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "enum": [
+              "Input-user",
+              "Confirmed-Engineer"
+             ]
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "decision"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Model"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       },
        "bearing_offset_A": {
         "type": "object",
         "description": "Bearing centre from the girder end at A [mm]",
@@ -9961,6 +11587,241 @@
          }
         ]
        },
+       "flange_edges": {
+        "type": "object",
+        "description": "Precast top flange edges from the member centreline along its length (t = 0 at bearing A, 1 at bearing B)",
+        "additionalProperties": false,
+        "required": [
+         "rows"
+        ],
+        "properties": {
+         "rows": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "required": [
+            "cells",
+            "tag",
+            "status"
+           ],
+           "additionalProperties": false,
+           "properties": {
+            "cells": {
+             "type": "object",
+             "additionalProperties": false,
+             "properties": {
+              "t": {
+               "type": [
+                "number",
+                "null"
+               ],
+               "description": ""
+              },
+              "left": {
+               "type": [
+                "number",
+                "null"
+               ],
+               "description": "mm"
+              },
+              "right": {
+               "type": [
+                "number",
+                "null"
+               ],
+               "description": "mm"
+              },
+              "deck_width": {
+               "type": [
+                "number",
+                "null"
+               ],
+               "description": "mm"
+              }
+             }
+            },
+            "tag": {
+             "enum": [
+              "Direct",
+              "Calculated",
+              "Missing-Flagged",
+              "Standard-verify",
+              "Input-user",
+              "Confirmed-Engineer",
+              "Assumed",
+              "Model"
+             ],
+             "description": "Data source category"
+            },
+            "source": {
+             "$ref": "#/$defs/source"
+            },
+            "derivation": {
+             "$ref": "#/$defs/derivation"
+            },
+            "ref": {
+             "type": "string",
+             "pattern": "^(lib|std):",
+             "description": "Product library or standards key"
+            },
+            "status": {
+             "enum": [
+              "open",
+              "proposed",
+              "accepted",
+              "rejected",
+              "superseded"
+             ]
+            },
+            "decision": {
+             "type": "string",
+             "pattern": "^D-[0-9]+$",
+             "description": "Last decision-log entry that set this value"
+            },
+            "replace_with": {
+             "type": "string",
+             "description": "What the real value will come from (Assumed values)"
+            },
+            "note": {
+             "type": "string"
+            }
+           },
+           "allOf": [
+            {
+             "if": {
+              "properties": {
+               "tag": {
+                "const": "Direct"
+               }
+              }
+             },
+             "then": {
+              "required": [
+               "source"
+              ],
+              "properties": {
+               "source": {
+                "required": [
+                 "doc"
+                ]
+               }
+              }
+             }
+            },
+            {
+             "if": {
+              "properties": {
+               "tag": {
+                "const": "Calculated"
+               }
+              }
+             },
+             "then": {
+              "required": [
+               "derivation"
+              ]
+             }
+            },
+            {
+             "if": {
+              "properties": {
+               "tag": {
+                "const": "Missing-Flagged"
+               }
+              }
+             },
+             "then": {
+              "properties": {
+               "status": {
+                "enum": [
+                 "open"
+                ]
+               }
+              }
+             }
+            },
+            {
+             "if": {
+              "properties": {
+               "tag": {
+                "const": "Standard-verify"
+               }
+              }
+             },
+             "then": {
+              "required": [
+               "ref"
+              ]
+             }
+            },
+            {
+             "if": {
+              "properties": {
+               "tag": {
+                "const": "Assumed"
+               }
+              }
+             },
+             "then": {
+              "required": [
+               "source",
+               "replace_with"
+              ],
+              "properties": {
+               "source": {
+                "required": [
+                 "note"
+                ]
+               }
+              }
+             }
+            },
+            {
+             "if": {
+              "properties": {
+               "tag": {
+                "enum": [
+                 "Input-user",
+                 "Confirmed-Engineer"
+                ]
+               }
+              }
+             },
+             "then": {
+              "required": [
+               "decision"
+              ]
+             }
+            },
+            {
+             "if": {
+              "properties": {
+               "tag": {
+                "const": "Model"
+               }
+              }
+             },
+             "then": {
+              "required": [
+               "source"
+              ],
+              "properties": {
+               "source": {
+                "required": [
+                 "note"
+                ]
+               }
+              }
+             }
+            }
+           ]
+          }
+         },
+         "note": {
+          "type": "string"
+         }
+        }
+       },
        "deck_width_override": {
         "type": "object",
         "description": "Width of deck acting with this member, overrides along its length",
@@ -10186,6 +12047,631 @@
       "required": [
        "id"
       ]
+     }
+    },
+    "flange_gap": {
+     "type": "object",
+     "description": "Gap between adjacent precast top flanges [mm]",
+     "additionalProperties": false,
+     "required": [
+      "value",
+      "tag",
+      "status"
+     ],
+     "properties": {
+      "value": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "unit": {
+       "const": "mm"
+      },
+      "tag": {
+       "enum": [
+        "Direct",
+        "Calculated",
+        "Missing-Flagged",
+        "Standard-verify",
+        "Input-user",
+        "Confirmed-Engineer",
+        "Assumed",
+        "Model"
+       ],
+       "description": "Data source category"
+      },
+      "source": {
+       "$ref": "#/$defs/source"
+      },
+      "derivation": {
+       "$ref": "#/$defs/derivation"
+      },
+      "ref": {
+       "type": "string",
+       "pattern": "^(lib|std):",
+       "description": "Product library or standards key"
+      },
+      "status": {
+       "enum": [
+        "open",
+        "proposed",
+        "accepted",
+        "rejected",
+        "superseded"
+       ]
+      },
+      "decision": {
+       "type": "string",
+       "pattern": "^D-[0-9]+$",
+       "description": "Last decision-log entry that set this value"
+      },
+      "replace_with": {
+       "type": "string",
+       "description": "What the real value will come from (Assumed values)"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "tag": {
+          "const": "Direct"
+         }
+        }
+       },
+       "then": {
+        "required": [
+         "source"
+        ],
+        "properties": {
+         "source": {
+          "required": [
+           "doc"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "properties": {
+         "tag": {
+          "const": "Calculated"
+         }
+        }
+       },
+       "then": {
+        "required": [
+         "derivation"
+        ]
+       }
+      },
+      {
+       "if": {
+        "properties": {
+         "tag": {
+          "const": "Missing-Flagged"
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "status": {
+          "enum": [
+           "open"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "properties": {
+         "tag": {
+          "const": "Standard-verify"
+         }
+        }
+       },
+       "then": {
+        "required": [
+         "ref"
+        ]
+       }
+      },
+      {
+       "if": {
+        "properties": {
+         "tag": {
+          "const": "Assumed"
+         }
+        }
+       },
+       "then": {
+        "required": [
+         "source",
+         "replace_with"
+        ],
+        "properties": {
+         "source": {
+          "required": [
+           "note"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "properties": {
+         "tag": {
+          "enum": [
+           "Input-user",
+           "Confirmed-Engineer"
+          ]
+         }
+        }
+       },
+       "then": {
+        "required": [
+         "decision"
+        ]
+       }
+      },
+      {
+       "if": {
+        "properties": {
+         "tag": {
+          "const": "Model"
+         }
+        }
+       },
+       "then": {
+        "required": [
+         "source"
+        ],
+        "properties": {
+         "source": {
+          "required": [
+           "note"
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    "edge_flange_setback": {
+     "type": "object",
+     "description": "Outer flange edge of an edge member: setback from the deck edge (0 = lines up with the deck edge) [mm]",
+     "additionalProperties": false,
+     "required": [
+      "value",
+      "tag",
+      "status"
+     ],
+     "properties": {
+      "value": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "unit": {
+       "const": "mm"
+      },
+      "tag": {
+       "enum": [
+        "Direct",
+        "Calculated",
+        "Missing-Flagged",
+        "Standard-verify",
+        "Input-user",
+        "Confirmed-Engineer",
+        "Assumed",
+        "Model"
+       ],
+       "description": "Data source category"
+      },
+      "source": {
+       "$ref": "#/$defs/source"
+      },
+      "derivation": {
+       "$ref": "#/$defs/derivation"
+      },
+      "ref": {
+       "type": "string",
+       "pattern": "^(lib|std):",
+       "description": "Product library or standards key"
+      },
+      "status": {
+       "enum": [
+        "open",
+        "proposed",
+        "accepted",
+        "rejected",
+        "superseded"
+       ]
+      },
+      "decision": {
+       "type": "string",
+       "pattern": "^D-[0-9]+$",
+       "description": "Last decision-log entry that set this value"
+      },
+      "replace_with": {
+       "type": "string",
+       "description": "What the real value will come from (Assumed values)"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "tag": {
+          "const": "Direct"
+         }
+        }
+       },
+       "then": {
+        "required": [
+         "source"
+        ],
+        "properties": {
+         "source": {
+          "required": [
+           "doc"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "properties": {
+         "tag": {
+          "const": "Calculated"
+         }
+        }
+       },
+       "then": {
+        "required": [
+         "derivation"
+        ]
+       }
+      },
+      {
+       "if": {
+        "properties": {
+         "tag": {
+          "const": "Missing-Flagged"
+         }
+        }
+       },
+       "then": {
+        "properties": {
+         "status": {
+          "enum": [
+           "open"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "properties": {
+         "tag": {
+          "const": "Standard-verify"
+         }
+        }
+       },
+       "then": {
+        "required": [
+         "ref"
+        ]
+       }
+      },
+      {
+       "if": {
+        "properties": {
+         "tag": {
+          "const": "Assumed"
+         }
+        }
+       },
+       "then": {
+        "required": [
+         "source",
+         "replace_with"
+        ],
+        "properties": {
+         "source": {
+          "required": [
+           "note"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "properties": {
+         "tag": {
+          "enum": [
+           "Input-user",
+           "Confirmed-Engineer"
+          ]
+         }
+        }
+       },
+       "then": {
+        "required": [
+         "decision"
+        ]
+       }
+      },
+      {
+       "if": {
+        "properties": {
+         "tag": {
+          "const": "Model"
+         }
+        }
+       },
+       "then": {
+        "required": [
+         "source"
+        ],
+        "properties": {
+         "source": {
+          "required": [
+           "note"
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    "cross_girders": {
+     "type": "object",
+     "description": "Cast-in-place cross girders / end diaphragms on the support lines (plan width normal to the skewed face, overall depth)",
+     "additionalProperties": false,
+     "required": [
+      "rows"
+     ],
+     "properties": {
+      "rows": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "cells",
+         "tag",
+         "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "cells": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "support": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "description": ""
+           },
+           "width": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "description": "mm"
+           },
+           "depth": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "description": "mm"
+           },
+           "concrete": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "description": ""
+           }
+          }
+         },
+         "tag": {
+          "enum": [
+           "Direct",
+           "Calculated",
+           "Missing-Flagged",
+           "Standard-verify",
+           "Input-user",
+           "Confirmed-Engineer",
+           "Assumed",
+           "Model"
+          ],
+          "description": "Data source category"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         },
+         "derivation": {
+          "$ref": "#/$defs/derivation"
+         },
+         "ref": {
+          "type": "string",
+          "pattern": "^(lib|std):",
+          "description": "Product library or standards key"
+         },
+         "status": {
+          "enum": [
+           "open",
+           "proposed",
+           "accepted",
+           "rejected",
+           "superseded"
+          ]
+         },
+         "decision": {
+          "type": "string",
+          "pattern": "^D-[0-9]+$",
+          "description": "Last decision-log entry that set this value"
+         },
+         "replace_with": {
+          "type": "string",
+          "description": "What the real value will come from (Assumed values)"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "allOf": [
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Direct"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "doc"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Calculated"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "derivation"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Missing-Flagged"
+            }
+           }
+          },
+          "then": {
+           "properties": {
+            "status": {
+             "enum": [
+              "open"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Standard-verify"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "ref"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Assumed"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source",
+            "replace_with"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "enum": [
+              "Input-user",
+              "Confirmed-Engineer"
+             ]
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "decision"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Model"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       }
+      },
+      "note": {
+       "type": "string"
+      }
      }
     },
     "supert_types": {
@@ -10592,6 +13078,436 @@
        "top_flange_width": {
         "type": "object",
         "description": "Top flange width (if trimmed from the product) [mm]",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "tag",
+         "status"
+        ],
+        "properties": {
+         "value": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "unit": {
+          "const": "mm"
+         },
+         "tag": {
+          "enum": [
+           "Direct",
+           "Calculated",
+           "Missing-Flagged",
+           "Standard-verify",
+           "Input-user",
+           "Confirmed-Engineer",
+           "Assumed",
+           "Model"
+          ],
+          "description": "Data source category"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         },
+         "derivation": {
+          "$ref": "#/$defs/derivation"
+         },
+         "ref": {
+          "type": "string",
+          "pattern": "^(lib|std):",
+          "description": "Product library or standards key"
+         },
+         "status": {
+          "enum": [
+           "open",
+           "proposed",
+           "accepted",
+           "rejected",
+           "superseded"
+          ]
+         },
+         "decision": {
+          "type": "string",
+          "pattern": "^D-[0-9]+$",
+          "description": "Last decision-log entry that set this value"
+         },
+         "replace_with": {
+          "type": "string",
+          "description": "What the real value will come from (Assumed values)"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "allOf": [
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Direct"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "doc"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Calculated"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "derivation"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Missing-Flagged"
+            }
+           }
+          },
+          "then": {
+           "properties": {
+            "status": {
+             "enum": [
+              "open"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Standard-verify"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "ref"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Assumed"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source",
+            "replace_with"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "enum": [
+              "Input-user",
+              "Confirmed-Engineer"
+             ]
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "decision"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Model"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       },
+       "shape": {
+        "type": "object",
+        "description": "Super-T shape parameters as dimensioned on the girder drawing (keys as in library/products/supert.json: D, bw, tw, d1, d2, ttf, S, fW, fD, r, ifW, ifD, ch); they override the product type",
+        "additionalProperties": false,
+        "required": [
+         "rows"
+        ],
+        "properties": {
+         "rows": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "required": [
+            "cells",
+            "tag",
+            "status"
+           ],
+           "additionalProperties": false,
+           "properties": {
+            "cells": {
+             "type": "object",
+             "additionalProperties": false,
+             "properties": {
+              "key": {
+               "type": [
+                "string",
+                "null"
+               ],
+               "description": ""
+              },
+              "name": {
+               "type": [
+                "string",
+                "null"
+               ],
+               "description": ""
+              },
+              "value": {
+               "type": [
+                "number",
+                "null"
+               ],
+               "description": ""
+              },
+              "unit": {
+               "type": [
+                "string",
+                "null"
+               ],
+               "description": ""
+              }
+             }
+            },
+            "tag": {
+             "enum": [
+              "Direct",
+              "Calculated",
+              "Missing-Flagged",
+              "Standard-verify",
+              "Input-user",
+              "Confirmed-Engineer",
+              "Assumed",
+              "Model"
+             ],
+             "description": "Data source category"
+            },
+            "source": {
+             "$ref": "#/$defs/source"
+            },
+            "derivation": {
+             "$ref": "#/$defs/derivation"
+            },
+            "ref": {
+             "type": "string",
+             "pattern": "^(lib|std):",
+             "description": "Product library or standards key"
+            },
+            "status": {
+             "enum": [
+              "open",
+              "proposed",
+              "accepted",
+              "rejected",
+              "superseded"
+             ]
+            },
+            "decision": {
+             "type": "string",
+             "pattern": "^D-[0-9]+$",
+             "description": "Last decision-log entry that set this value"
+            },
+            "replace_with": {
+             "type": "string",
+             "description": "What the real value will come from (Assumed values)"
+            },
+            "note": {
+             "type": "string"
+            }
+           },
+           "allOf": [
+            {
+             "if": {
+              "properties": {
+               "tag": {
+                "const": "Direct"
+               }
+              }
+             },
+             "then": {
+              "required": [
+               "source"
+              ],
+              "properties": {
+               "source": {
+                "required": [
+                 "doc"
+                ]
+               }
+              }
+             }
+            },
+            {
+             "if": {
+              "properties": {
+               "tag": {
+                "const": "Calculated"
+               }
+              }
+             },
+             "then": {
+              "required": [
+               "derivation"
+              ]
+             }
+            },
+            {
+             "if": {
+              "properties": {
+               "tag": {
+                "const": "Missing-Flagged"
+               }
+              }
+             },
+             "then": {
+              "properties": {
+               "status": {
+                "enum": [
+                 "open"
+                ]
+               }
+              }
+             }
+            },
+            {
+             "if": {
+              "properties": {
+               "tag": {
+                "const": "Standard-verify"
+               }
+              }
+             },
+             "then": {
+              "required": [
+               "ref"
+              ]
+             }
+            },
+            {
+             "if": {
+              "properties": {
+               "tag": {
+                "const": "Assumed"
+               }
+              }
+             },
+             "then": {
+              "required": [
+               "source",
+               "replace_with"
+              ],
+              "properties": {
+               "source": {
+                "required": [
+                 "note"
+                ]
+               }
+              }
+             }
+            },
+            {
+             "if": {
+              "properties": {
+               "tag": {
+                "enum": [
+                 "Input-user",
+                 "Confirmed-Engineer"
+                ]
+               }
+              }
+             },
+             "then": {
+              "required": [
+               "decision"
+              ]
+             }
+            },
+            {
+             "if": {
+              "properties": {
+               "tag": {
+                "const": "Model"
+               }
+              }
+             },
+             "then": {
+              "required": [
+               "source"
+              ],
+              "properties": {
+               "source": {
+                "required": [
+                 "note"
+                ]
+               }
+              }
+             }
+            }
+           ]
+          }
+         },
+         "note": {
+          "type": "string"
+         }
+        }
+       },
+       "haunch": {
+        "type": "object",
+        "description": "Gap between the girder top flange and the deck soffit [mm]",
         "additionalProperties": false,
         "required": [
          "value",
@@ -12104,7 +15020,7 @@
        },
        "zones": {
         "type": "object",
-        "description": "Solid end blocks / open section along the girder",
+        "description": "Solid end blocks / open section along the girder. kind = solid_end_A | solid_end_B (from / to measured from that girder end) or solid | open (from / to measured from end A)",
         "additionalProperties": false,
         "required": [
          "rows"
@@ -15468,6 +18384,591 @@
          }
         }
        },
+       "jacking_ratio": {
+        "type": "object",
+        "description": "Jacking stress / f_pb",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "tag",
+         "status"
+        ],
+        "properties": {
+         "value": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "unit": {
+          "type": "string"
+         },
+         "tag": {
+          "enum": [
+           "Direct",
+           "Calculated",
+           "Missing-Flagged",
+           "Standard-verify",
+           "Input-user",
+           "Confirmed-Engineer",
+           "Assumed",
+           "Model"
+          ],
+          "description": "Data source category"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         },
+         "derivation": {
+          "$ref": "#/$defs/derivation"
+         },
+         "ref": {
+          "type": "string",
+          "pattern": "^(lib|std):",
+          "description": "Product library or standards key"
+         },
+         "status": {
+          "enum": [
+           "open",
+           "proposed",
+           "accepted",
+           "rejected",
+           "superseded"
+          ]
+         },
+         "decision": {
+          "type": "string",
+          "pattern": "^D-[0-9]+$",
+          "description": "Last decision-log entry that set this value"
+         },
+         "replace_with": {
+          "type": "string",
+          "description": "What the real value will come from (Assumed values)"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "allOf": [
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Direct"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "doc"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Calculated"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "derivation"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Missing-Flagged"
+            }
+           }
+          },
+          "then": {
+           "properties": {
+            "status": {
+             "enum": [
+              "open"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Standard-verify"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "ref"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Assumed"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source",
+            "replace_with"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "enum": [
+              "Input-user",
+              "Confirmed-Engineer"
+             ]
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "decision"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Model"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       },
+       "age_at_transfer": {
+        "type": "object",
+        "description": "Age at transfer [days]",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "tag",
+         "status"
+        ],
+        "properties": {
+         "value": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "unit": {
+          "const": "days"
+         },
+         "tag": {
+          "enum": [
+           "Direct",
+           "Calculated",
+           "Missing-Flagged",
+           "Standard-verify",
+           "Input-user",
+           "Confirmed-Engineer",
+           "Assumed",
+           "Model"
+          ],
+          "description": "Data source category"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         },
+         "derivation": {
+          "$ref": "#/$defs/derivation"
+         },
+         "ref": {
+          "type": "string",
+          "pattern": "^(lib|std):",
+          "description": "Product library or standards key"
+         },
+         "status": {
+          "enum": [
+           "open",
+           "proposed",
+           "accepted",
+           "rejected",
+           "superseded"
+          ]
+         },
+         "decision": {
+          "type": "string",
+          "pattern": "^D-[0-9]+$",
+          "description": "Last decision-log entry that set this value"
+         },
+         "replace_with": {
+          "type": "string",
+          "description": "What the real value will come from (Assumed values)"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "allOf": [
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Direct"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "doc"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Calculated"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "derivation"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Missing-Flagged"
+            }
+           }
+          },
+          "then": {
+           "properties": {
+            "status": {
+             "enum": [
+              "open"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Standard-verify"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "ref"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Assumed"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source",
+            "replace_with"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "enum": [
+              "Input-user",
+              "Confirmed-Engineer"
+             ]
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "decision"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Model"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       },
+       "age_deck_cast": {
+        "type": "object",
+        "description": "Age when the topping is cast [days]",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "tag",
+         "status"
+        ],
+        "properties": {
+         "value": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "unit": {
+          "const": "days"
+         },
+         "tag": {
+          "enum": [
+           "Direct",
+           "Calculated",
+           "Missing-Flagged",
+           "Standard-verify",
+           "Input-user",
+           "Confirmed-Engineer",
+           "Assumed",
+           "Model"
+          ],
+          "description": "Data source category"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         },
+         "derivation": {
+          "$ref": "#/$defs/derivation"
+         },
+         "ref": {
+          "type": "string",
+          "pattern": "^(lib|std):",
+          "description": "Product library or standards key"
+         },
+         "status": {
+          "enum": [
+           "open",
+           "proposed",
+           "accepted",
+           "rejected",
+           "superseded"
+          ]
+         },
+         "decision": {
+          "type": "string",
+          "pattern": "^D-[0-9]+$",
+          "description": "Last decision-log entry that set this value"
+         },
+         "replace_with": {
+          "type": "string",
+          "description": "What the real value will come from (Assumed values)"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "allOf": [
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Direct"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "doc"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Calculated"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "derivation"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Missing-Flagged"
+            }
+           }
+          },
+          "then": {
+           "properties": {
+            "status": {
+             "enum": [
+              "open"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Standard-verify"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "ref"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Assumed"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source",
+            "replace_with"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "enum": [
+              "Input-user",
+              "Confirmed-Engineer"
+             ]
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "decision"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Model"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       },
        "bars": {
         "type": "object",
         "description": "Longitudinal reinforcement",
@@ -17916,6 +21417,786 @@
           }
          }
         ]
+       },
+       "seat_rl": {
+        "type": "object",
+        "description": "Bearing seat RL (top of mortar pad / plinth, underside of the bearing) [m]",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "tag",
+         "status"
+        ],
+        "properties": {
+         "value": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "unit": {
+          "const": "m"
+         },
+         "tag": {
+          "enum": [
+           "Direct",
+           "Calculated",
+           "Missing-Flagged",
+           "Standard-verify",
+           "Input-user",
+           "Confirmed-Engineer",
+           "Assumed",
+           "Model"
+          ],
+          "description": "Data source category"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         },
+         "derivation": {
+          "$ref": "#/$defs/derivation"
+         },
+         "ref": {
+          "type": "string",
+          "pattern": "^(lib|std):",
+          "description": "Product library or standards key"
+         },
+         "status": {
+          "enum": [
+           "open",
+           "proposed",
+           "accepted",
+           "rejected",
+           "superseded"
+          ]
+         },
+         "decision": {
+          "type": "string",
+          "pattern": "^D-[0-9]+$",
+          "description": "Last decision-log entry that set this value"
+         },
+         "replace_with": {
+          "type": "string",
+          "description": "What the real value will come from (Assumed values)"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "allOf": [
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Direct"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "doc"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Calculated"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "derivation"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Missing-Flagged"
+            }
+           }
+          },
+          "then": {
+           "properties": {
+            "status": {
+             "enum": [
+              "open"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Standard-verify"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "ref"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Assumed"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source",
+            "replace_with"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "enum": [
+              "Input-user",
+              "Confirmed-Engineer"
+             ]
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "decision"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Model"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       },
+       "top_rl": {
+        "type": "object",
+        "description": "Top-of-bearing RL (e.g. a bearing schedule RL X labelled top of bearing); with the bearing height it gives the seat when seat_rl is not given [m]",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "tag",
+         "status"
+        ],
+        "properties": {
+         "value": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "unit": {
+          "const": "m"
+         },
+         "tag": {
+          "enum": [
+           "Direct",
+           "Calculated",
+           "Missing-Flagged",
+           "Standard-verify",
+           "Input-user",
+           "Confirmed-Engineer",
+           "Assumed",
+           "Model"
+          ],
+          "description": "Data source category"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         },
+         "derivation": {
+          "$ref": "#/$defs/derivation"
+         },
+         "ref": {
+          "type": "string",
+          "pattern": "^(lib|std):",
+          "description": "Product library or standards key"
+         },
+         "status": {
+          "enum": [
+           "open",
+           "proposed",
+           "accepted",
+           "rejected",
+           "superseded"
+          ]
+         },
+         "decision": {
+          "type": "string",
+          "pattern": "^D-[0-9]+$",
+          "description": "Last decision-log entry that set this value"
+         },
+         "replace_with": {
+          "type": "string",
+          "description": "What the real value will come from (Assumed values)"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "allOf": [
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Direct"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "doc"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Calculated"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "derivation"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Missing-Flagged"
+            }
+           }
+          },
+          "then": {
+           "properties": {
+            "status": {
+             "enum": [
+              "open"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Standard-verify"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "ref"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Assumed"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source",
+            "replace_with"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "enum": [
+              "Input-user",
+              "Confirmed-Engineer"
+             ]
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "decision"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Model"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       },
+       "bearing_height": {
+        "type": "object",
+        "description": "Bearing unit height (elastomer, shims and cover layers), top of bearing to its underside [mm]",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "tag",
+         "status"
+        ],
+        "properties": {
+         "value": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "unit": {
+          "const": "mm"
+         },
+         "tag": {
+          "enum": [
+           "Direct",
+           "Calculated",
+           "Missing-Flagged",
+           "Standard-verify",
+           "Input-user",
+           "Confirmed-Engineer",
+           "Assumed",
+           "Model"
+          ],
+          "description": "Data source category"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         },
+         "derivation": {
+          "$ref": "#/$defs/derivation"
+         },
+         "ref": {
+          "type": "string",
+          "pattern": "^(lib|std):",
+          "description": "Product library or standards key"
+         },
+         "status": {
+          "enum": [
+           "open",
+           "proposed",
+           "accepted",
+           "rejected",
+           "superseded"
+          ]
+         },
+         "decision": {
+          "type": "string",
+          "pattern": "^D-[0-9]+$",
+          "description": "Last decision-log entry that set this value"
+         },
+         "replace_with": {
+          "type": "string",
+          "description": "What the real value will come from (Assumed values)"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "allOf": [
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Direct"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "doc"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Calculated"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "derivation"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Missing-Flagged"
+            }
+           }
+          },
+          "then": {
+           "properties": {
+            "status": {
+             "enum": [
+              "open"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Standard-verify"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "ref"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Assumed"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source",
+            "replace_with"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "enum": [
+              "Input-user",
+              "Confirmed-Engineer"
+             ]
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "decision"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Model"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       },
+       "layer_thickness": {
+        "type": "object",
+        "description": "Thickness of one internal elastomer layer (sets the shape factor and the compression stiffness) [mm]",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "tag",
+         "status"
+        ],
+        "properties": {
+         "value": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "unit": {
+          "const": "mm"
+         },
+         "tag": {
+          "enum": [
+           "Direct",
+           "Calculated",
+           "Missing-Flagged",
+           "Standard-verify",
+           "Input-user",
+           "Confirmed-Engineer",
+           "Assumed",
+           "Model"
+          ],
+          "description": "Data source category"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         },
+         "derivation": {
+          "$ref": "#/$defs/derivation"
+         },
+         "ref": {
+          "type": "string",
+          "pattern": "^(lib|std):",
+          "description": "Product library or standards key"
+         },
+         "status": {
+          "enum": [
+           "open",
+           "proposed",
+           "accepted",
+           "rejected",
+           "superseded"
+          ]
+         },
+         "decision": {
+          "type": "string",
+          "pattern": "^D-[0-9]+$",
+          "description": "Last decision-log entry that set this value"
+         },
+         "replace_with": {
+          "type": "string",
+          "description": "What the real value will come from (Assumed values)"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "allOf": [
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Direct"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "doc"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Calculated"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "derivation"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Missing-Flagged"
+            }
+           }
+          },
+          "then": {
+           "properties": {
+            "status": {
+             "enum": [
+              "open"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Standard-verify"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "ref"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Assumed"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source",
+            "replace_with"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "enum": [
+              "Input-user",
+              "Confirmed-Engineer"
+             ]
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "decision"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Model"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         }
+        ]
        }
       },
       "required": [
@@ -18190,6 +22471,227 @@
               "null"
              ],
              "description": "m"
+            }
+           }
+          },
+          "tag": {
+           "enum": [
+            "Direct",
+            "Calculated",
+            "Missing-Flagged",
+            "Standard-verify",
+            "Input-user",
+            "Confirmed-Engineer",
+            "Assumed",
+            "Model"
+           ],
+           "description": "Data source category"
+          },
+          "source": {
+           "$ref": "#/$defs/source"
+          },
+          "derivation": {
+           "$ref": "#/$defs/derivation"
+          },
+          "ref": {
+           "type": "string",
+           "pattern": "^(lib|std):",
+           "description": "Product library or standards key"
+          },
+          "status": {
+           "enum": [
+            "open",
+            "proposed",
+            "accepted",
+            "rejected",
+            "superseded"
+           ]
+          },
+          "decision": {
+           "type": "string",
+           "pattern": "^D-[0-9]+$",
+           "description": "Last decision-log entry that set this value"
+          },
+          "replace_with": {
+           "type": "string",
+           "description": "What the real value will come from (Assumed values)"
+          },
+          "note": {
+           "type": "string"
+          }
+         },
+         "allOf": [
+          {
+           "if": {
+            "properties": {
+             "tag": {
+              "const": "Direct"
+             }
+            }
+           },
+           "then": {
+            "required": [
+             "source"
+            ],
+            "properties": {
+             "source": {
+              "required": [
+               "doc"
+              ]
+             }
+            }
+           }
+          },
+          {
+           "if": {
+            "properties": {
+             "tag": {
+              "const": "Calculated"
+             }
+            }
+           },
+           "then": {
+            "required": [
+             "derivation"
+            ]
+           }
+          },
+          {
+           "if": {
+            "properties": {
+             "tag": {
+              "const": "Missing-Flagged"
+             }
+            }
+           },
+           "then": {
+            "properties": {
+             "status": {
+              "enum": [
+               "open"
+              ]
+             }
+            }
+           }
+          },
+          {
+           "if": {
+            "properties": {
+             "tag": {
+              "const": "Standard-verify"
+             }
+            }
+           },
+           "then": {
+            "required": [
+             "ref"
+            ]
+           }
+          },
+          {
+           "if": {
+            "properties": {
+             "tag": {
+              "const": "Assumed"
+             }
+            }
+           },
+           "then": {
+            "required": [
+             "source",
+             "replace_with"
+            ],
+            "properties": {
+             "source": {
+              "required": [
+               "note"
+              ]
+             }
+            }
+           }
+          },
+          {
+           "if": {
+            "properties": {
+             "tag": {
+              "enum": [
+               "Input-user",
+               "Confirmed-Engineer"
+              ]
+             }
+            }
+           },
+           "then": {
+            "required": [
+             "decision"
+            ]
+           }
+          },
+          {
+           "if": {
+            "properties": {
+             "tag": {
+              "const": "Model"
+             }
+            }
+           },
+           "then": {
+            "required": [
+             "source"
+            ],
+            "properties": {
+             "source": {
+              "required": [
+               "note"
+              ]
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       "note": {
+        "type": "string"
+       }
+      }
+     },
+     "headstock_setout": {
+      "type": "object",
+      "description": "Headstock / sill beam plan setout from the support setout point (support_lines E, N): edge = front | back = face offset square to the line of bearings (+ toward the span); edge = start | end = sill end along the line of bearings (+ in the support_lines.bearing direction)",
+      "additionalProperties": false,
+      "required": [
+       "rows"
+      ],
+      "properties": {
+       "rows": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "cells",
+          "tag",
+          "status"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "cells": {
+           "type": "object",
+           "additionalProperties": false,
+           "properties": {
+            "edge": {
+             "type": [
+              "string",
+              "null"
+             ],
+             "description": ""
+            },
+            "value": {
+             "type": [
+              "number",
+              "null"
+             ],
+             "description": "mm"
             }
            }
           },
@@ -19227,6 +23729,201 @@
         "diameter": {
          "type": "object",
          "description": "Pile diameter [mm]",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "tag",
+          "status"
+         ],
+         "properties": {
+          "value": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "unit": {
+           "const": "mm"
+          },
+          "tag": {
+           "enum": [
+            "Direct",
+            "Calculated",
+            "Missing-Flagged",
+            "Standard-verify",
+            "Input-user",
+            "Confirmed-Engineer",
+            "Assumed",
+            "Model"
+           ],
+           "description": "Data source category"
+          },
+          "source": {
+           "$ref": "#/$defs/source"
+          },
+          "derivation": {
+           "$ref": "#/$defs/derivation"
+          },
+          "ref": {
+           "type": "string",
+           "pattern": "^(lib|std):",
+           "description": "Product library or standards key"
+          },
+          "status": {
+           "enum": [
+            "open",
+            "proposed",
+            "accepted",
+            "rejected",
+            "superseded"
+           ]
+          },
+          "decision": {
+           "type": "string",
+           "pattern": "^D-[0-9]+$",
+           "description": "Last decision-log entry that set this value"
+          },
+          "replace_with": {
+           "type": "string",
+           "description": "What the real value will come from (Assumed values)"
+          },
+          "note": {
+           "type": "string"
+          }
+         },
+         "allOf": [
+          {
+           "if": {
+            "properties": {
+             "tag": {
+              "const": "Direct"
+             }
+            }
+           },
+           "then": {
+            "required": [
+             "source"
+            ],
+            "properties": {
+             "source": {
+              "required": [
+               "doc"
+              ]
+             }
+            }
+           }
+          },
+          {
+           "if": {
+            "properties": {
+             "tag": {
+              "const": "Calculated"
+             }
+            }
+           },
+           "then": {
+            "required": [
+             "derivation"
+            ]
+           }
+          },
+          {
+           "if": {
+            "properties": {
+             "tag": {
+              "const": "Missing-Flagged"
+             }
+            }
+           },
+           "then": {
+            "properties": {
+             "status": {
+              "enum": [
+               "open"
+              ]
+             }
+            }
+           }
+          },
+          {
+           "if": {
+            "properties": {
+             "tag": {
+              "const": "Standard-verify"
+             }
+            }
+           },
+           "then": {
+            "required": [
+             "ref"
+            ]
+           }
+          },
+          {
+           "if": {
+            "properties": {
+             "tag": {
+              "const": "Assumed"
+             }
+            }
+           },
+           "then": {
+            "required": [
+             "source",
+             "replace_with"
+            ],
+            "properties": {
+             "source": {
+              "required": [
+               "note"
+              ]
+             }
+            }
+           }
+          },
+          {
+           "if": {
+            "properties": {
+             "tag": {
+              "enum": [
+               "Input-user",
+               "Confirmed-Engineer"
+              ]
+             }
+            }
+           },
+           "then": {
+            "required": [
+             "decision"
+            ]
+           }
+          },
+          {
+           "if": {
+            "properties": {
+             "tag": {
+              "const": "Model"
+             }
+            }
+           },
+           "then": {
+            "required": [
+             "source"
+            ],
+            "properties": {
+             "source": {
+              "required": [
+               "note"
+              ]
+             }
+            }
+           }
+          }
+         ]
+        },
+        "wall_thickness": {
+         "type": "object",
+         "description": "Steel tube wall thickness for a concrete-filled steel tube pile (empty = solid concrete pile) [mm]",
          "additionalProperties": false,
          "required": [
           "value",
@@ -20877,6 +25574,201 @@
        }
       ]
      },
+     "abutment_spring": {
+      "type": "object",
+      "description": "Integral abutment only: horizontal backfill stiffness behind the abutment per metre of abutment length (e.g. from PD6694-1 K* in the geotechnical report), acting square to the support line [kN/m/m]",
+      "additionalProperties": false,
+      "required": [
+       "value",
+       "tag",
+       "status"
+      ],
+      "properties": {
+       "value": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "unit": {
+        "const": "kN/m/m"
+       },
+       "tag": {
+        "enum": [
+         "Direct",
+         "Calculated",
+         "Missing-Flagged",
+         "Standard-verify",
+         "Input-user",
+         "Confirmed-Engineer",
+         "Assumed",
+         "Model"
+        ],
+        "description": "Data source category"
+       },
+       "source": {
+        "$ref": "#/$defs/source"
+       },
+       "derivation": {
+        "$ref": "#/$defs/derivation"
+       },
+       "ref": {
+        "type": "string",
+        "pattern": "^(lib|std):",
+        "description": "Product library or standards key"
+       },
+       "status": {
+        "enum": [
+         "open",
+         "proposed",
+         "accepted",
+         "rejected",
+         "superseded"
+        ]
+       },
+       "decision": {
+        "type": "string",
+        "pattern": "^D-[0-9]+$",
+        "description": "Last decision-log entry that set this value"
+       },
+       "replace_with": {
+        "type": "string",
+        "description": "What the real value will come from (Assumed values)"
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "allOf": [
+       {
+        "if": {
+         "properties": {
+          "tag": {
+           "const": "Direct"
+          }
+         }
+        },
+        "then": {
+         "required": [
+          "source"
+         ],
+         "properties": {
+          "source": {
+           "required": [
+            "doc"
+           ]
+          }
+         }
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "tag": {
+           "const": "Calculated"
+          }
+         }
+        },
+        "then": {
+         "required": [
+          "derivation"
+         ]
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "tag": {
+           "const": "Missing-Flagged"
+          }
+         }
+        },
+        "then": {
+         "properties": {
+          "status": {
+           "enum": [
+            "open"
+           ]
+          }
+         }
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "tag": {
+           "const": "Standard-verify"
+          }
+         }
+        },
+        "then": {
+         "required": [
+          "ref"
+         ]
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "tag": {
+           "const": "Assumed"
+          }
+         }
+        },
+        "then": {
+         "required": [
+          "source",
+          "replace_with"
+         ],
+         "properties": {
+          "source": {
+           "required": [
+            "note"
+           ]
+          }
+         }
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "tag": {
+           "enum": [
+            "Input-user",
+            "Confirmed-Engineer"
+           ]
+          }
+         }
+        },
+        "then": {
+         "required": [
+          "decision"
+         ]
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "tag": {
+           "const": "Model"
+          }
+         }
+        },
+        "then": {
+         "required": [
+          "source"
+         ],
+         "properties": {
+          "source": {
+           "required": [
+            "note"
+           ]
+          }
+         }
+        }
+       }
+      ]
+     },
      "backfill": {
       "type": "object",
       "description": "Fill retained by the headstock",
@@ -21840,6 +26732,248 @@
        "type": "string"
       }
      }
+    },
+    "steel": {
+     "type": "object",
+     "description": "Structural steel by element (e.g. steel tube piles)",
+     "additionalProperties": false,
+     "required": [
+      "rows"
+     ],
+     "properties": {
+      "rows": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "cells",
+         "tag",
+         "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "cells": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "element": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "description": ""
+           },
+           "grade": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "description": ""
+           },
+           "fy": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "description": "MPa"
+           },
+           "Es": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "description": "MPa"
+           },
+           "density": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "description": "kN/m3"
+           }
+          }
+         },
+         "tag": {
+          "enum": [
+           "Direct",
+           "Calculated",
+           "Missing-Flagged",
+           "Standard-verify",
+           "Input-user",
+           "Confirmed-Engineer",
+           "Assumed",
+           "Model"
+          ],
+          "description": "Data source category"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         },
+         "derivation": {
+          "$ref": "#/$defs/derivation"
+         },
+         "ref": {
+          "type": "string",
+          "pattern": "^(lib|std):",
+          "description": "Product library or standards key"
+         },
+         "status": {
+          "enum": [
+           "open",
+           "proposed",
+           "accepted",
+           "rejected",
+           "superseded"
+          ]
+         },
+         "decision": {
+          "type": "string",
+          "pattern": "^D-[0-9]+$",
+          "description": "Last decision-log entry that set this value"
+         },
+         "replace_with": {
+          "type": "string",
+          "description": "What the real value will come from (Assumed values)"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "allOf": [
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Direct"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "doc"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Calculated"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "derivation"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Missing-Flagged"
+            }
+           }
+          },
+          "then": {
+           "properties": {
+            "status": {
+             "enum": [
+              "open"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Standard-verify"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "ref"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Assumed"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source",
+            "replace_with"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "enum": [
+              "Input-user",
+              "Confirmed-Engineer"
+             ]
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "decision"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Model"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       }
+      },
+      "note": {
+       "type": "string"
+      }
+     }
     }
    }
   },
@@ -21883,6 +27017,455 @@
              "null"
             ],
             "description": ""
+           }
+          }
+         },
+         "tag": {
+          "enum": [
+           "Direct",
+           "Calculated",
+           "Missing-Flagged",
+           "Standard-verify",
+           "Input-user",
+           "Confirmed-Engineer",
+           "Assumed",
+           "Model"
+          ],
+          "description": "Data source category"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         },
+         "derivation": {
+          "$ref": "#/$defs/derivation"
+         },
+         "ref": {
+          "type": "string",
+          "pattern": "^(lib|std):",
+          "description": "Product library or standards key"
+         },
+         "status": {
+          "enum": [
+           "open",
+           "proposed",
+           "accepted",
+           "rejected",
+           "superseded"
+          ]
+         },
+         "decision": {
+          "type": "string",
+          "pattern": "^D-[0-9]+$",
+          "description": "Last decision-log entry that set this value"
+         },
+         "replace_with": {
+          "type": "string",
+          "description": "What the real value will come from (Assumed values)"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "allOf": [
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Direct"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "doc"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Calculated"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "derivation"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Missing-Flagged"
+            }
+           }
+          },
+          "then": {
+           "properties": {
+            "status": {
+             "enum": [
+              "open"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Standard-verify"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "ref"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Assumed"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source",
+            "replace_with"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "enum": [
+              "Input-user",
+              "Confirmed-Engineer"
+             ]
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "decision"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Model"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       }
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    },
+    "lane_layouts": {
+     "type": "object",
+     "description": "Engineer-defined moving-load lane layouts (one row per layout; lanes = left edges in m, carriageway frame). Empty: AS 5100.2 lanes swept across the carriageway",
+     "additionalProperties": false,
+     "required": [
+      "rows"
+     ],
+     "properties": {
+      "rows": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "cells",
+         "tag",
+         "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "cells": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "name": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "description": ""
+           },
+           "lanes": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "description": "m"
+           }
+          }
+         },
+         "tag": {
+          "enum": [
+           "Direct",
+           "Calculated",
+           "Missing-Flagged",
+           "Standard-verify",
+           "Input-user",
+           "Confirmed-Engineer",
+           "Assumed",
+           "Model"
+          ],
+          "description": "Data source category"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         },
+         "derivation": {
+          "$ref": "#/$defs/derivation"
+         },
+         "ref": {
+          "type": "string",
+          "pattern": "^(lib|std):",
+          "description": "Product library or standards key"
+         },
+         "status": {
+          "enum": [
+           "open",
+           "proposed",
+           "accepted",
+           "rejected",
+           "superseded"
+          ]
+         },
+         "decision": {
+          "type": "string",
+          "pattern": "^D-[0-9]+$",
+          "description": "Last decision-log entry that set this value"
+         },
+         "replace_with": {
+          "type": "string",
+          "description": "What the real value will come from (Assumed values)"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "allOf": [
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Direct"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "doc"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Calculated"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "derivation"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Missing-Flagged"
+            }
+           }
+          },
+          "then": {
+           "properties": {
+            "status": {
+             "enum": [
+              "open"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Standard-verify"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "ref"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Assumed"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source",
+            "replace_with"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "enum": [
+              "Input-user",
+              "Confirmed-Engineer"
+             ]
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "decision"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Model"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       }
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    },
+    "hlp_positions": {
+     "type": "object",
+     "description": "Heavy load platform centreline positions, usually on the cover sheet diagram (offsets from the control line; each shifted ±range). Empty: the centre of each carriageway, ±the vehicle lateral range",
+     "additionalProperties": false,
+     "required": [
+      "rows"
+     ],
+     "properties": {
+      "rows": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "cells",
+         "tag",
+         "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "cells": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "name": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "description": ""
+           },
+           "offset": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "description": "m"
+           },
+           "range": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "description": "m"
            }
           }
          },
@@ -26690,6 +32273,234 @@
              "null"
             ],
             "description": "m"
+           }
+          }
+         },
+         "tag": {
+          "enum": [
+           "Direct",
+           "Calculated",
+           "Missing-Flagged",
+           "Standard-verify",
+           "Input-user",
+           "Confirmed-Engineer",
+           "Assumed",
+           "Model"
+          ],
+          "description": "Data source category"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         },
+         "derivation": {
+          "$ref": "#/$defs/derivation"
+         },
+         "ref": {
+          "type": "string",
+          "pattern": "^(lib|std):",
+          "description": "Product library or standards key"
+         },
+         "status": {
+          "enum": [
+           "open",
+           "proposed",
+           "accepted",
+           "rejected",
+           "superseded"
+          ]
+         },
+         "decision": {
+          "type": "string",
+          "pattern": "^D-[0-9]+$",
+          "description": "Last decision-log entry that set this value"
+         },
+         "replace_with": {
+          "type": "string",
+          "description": "What the real value will come from (Assumed values)"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "allOf": [
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Direct"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "doc"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Calculated"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "derivation"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Missing-Flagged"
+            }
+           }
+          },
+          "then": {
+           "properties": {
+            "status": {
+             "enum": [
+              "open"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Standard-verify"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "ref"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Assumed"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source",
+            "replace_with"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "enum": [
+              "Input-user",
+              "Confirmed-Engineer"
+             ]
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "decision"
+           ]
+          }
+         },
+         {
+          "if": {
+           "properties": {
+            "tag": {
+             "const": "Model"
+            }
+           }
+          },
+          "then": {
+           "required": [
+            "source"
+           ],
+           "properties": {
+            "source": {
+             "required": [
+              "note"
+             ]
+            }
+           }
+          }
+         }
+        ]
+       }
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    },
+    "prestress_losses": {
+     "type": "object",
+     "description": "Prestress-loss / camber analysis inputs not held elsewhere (environment k4, basic drying shrinkage eb, ageing chi, transmission length, relaxation Rb / k7 / k8, strand MBL, ages, loads on the girder, ...): item = the input name of pdf2bim.design.prestress",
+     "additionalProperties": false,
+     "required": [
+      "rows"
+     ],
+     "properties": {
+      "rows": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "cells",
+         "tag",
+         "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "cells": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "item": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "description": ""
+           },
+           "value": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "description": ""
+           },
+           "unit": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "description": ""
            }
           }
          },

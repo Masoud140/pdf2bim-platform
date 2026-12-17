@@ -4,3 +4,12 @@ src/dsg3_ui.js
 src/dsg5_ui.js
 dist/*.html
 !dist/README.md
+__pycache__/
+*.pyc
+tests/xlout/
+app_data/
+.venv/
+
+# Bridge Studio build output (rebuild: python3 studio/build.py)
+studio/dist/
+projects/*/model/*.traffic.json

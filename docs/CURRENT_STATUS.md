@@ -1,0 +1,607 @@
+# Current status — 2026-11-10
+
+## 2026-12-17 — the owner answered the item list: four gaps settled or re-based, SB43 out of scope, merge authorised
+Full record, with what each answer changes: `docs/OWNER_ANSWERS_2026-12-17.md`. Evidence filed with provenance in
+`docs/owner_supplied/2026-12-17/`.
+- **A08 / Q3 the SLS limit is now DERIVED, not asked:** AS 5100.5:2017 Cl 8.6.2.1 (clause supplied) gives the
+  tensile limit as 0.25√f'c / 0.25√f'cp, or **0.5√** with reinforcement at ≤ 200 mm spacing. The report's **3.16
+  MPa = 0.5√40** and its **3.06 MPa = 0.5√37.5** — both fall straight out, and the limit varies girder by girder
+  with f'c / f'cp. SLS combination confirmed as **PE + Transient + 0.7 Thermal**. Ours now: implement
+  0.5√min(f'c, f'cp) with the clause cited and re-run the SLS comparison on all five bridges.
+- **A07 / Q2 SB42 shear re-based:** his design file gives **1,923.8 kN** at the girder end for span 1, and he says
+  the report's 1,716 is probably not current. The platform's 2,404 kN is **+25.0 %**, not +40.1 %.
+- **A20 / D4 the SDL difference is a FACTOR difference:** his ASBD export factors the **barrier at 1.2** and the
+  **asphalt at 2.0** at ULS (SLS 1.0 / 1.3), while the platform puts barriers, surfacing and haunch all in SDLp at
+  2.0 — exactly the "his SDL is 1.7 to 1.8 × ours" pattern. And **his girder ULS live load is HLP400 alone**
+  (4,000 kN, 1.8 m bogie, DLA 0.1) at γ 1.8 × 1.1 = **1.98**, with the "Service Live Load" being a 2.2 kN walkway
+  point load — not the M1600 / S1600 envelope the platform runs. Note the platform's HLP ULS factor is 1.5 against
+  his 1.8: worth about 32 % on that line, to check against the clause.
+- **A23 pier:** HLP400 **is** on the pier in his model, so the platform including it is right. Soil springs: assume
+  reasonable values for now (owner-approved, still flagged), real geotechnical data later. Still unanswered: is
+  0201 table 1's per-pile value shared or worst-pile.
+- **A09 / A25 losses:** use the current AS 5100.5 for relaxation regardless of what the engineer's model did. His
+  figures are no longer the target, so A25 does not gate anything.
+- **A17 SB02 bars supplied** (G3 1-N28 at 65, G4 1-N24 at 165, G5 1-N28 at 265, G7 N16-150EF webs, G8 2-N16-V-150).
+  Sheet number not legible in the crop — recorded as provenance. Using the same section on other bridges is an
+  owner decision, tagged Model, not Direct.
+- **SB43 removed from scope** at the owner's request. Consequence recorded: the example set is now Super-T only, so
+  nothing learned from it is yet shown to generalise to another member type.
+- **Codes coming** in a folder (gate 1 still open until they arrive). **Optimisation objective and cost basis
+  deferred** — P8.5 and the estimating side stay gated.
+
+## 2026-12-17 — P8.1 started: the design-decision catalogue (first stage of the design engine)
+- New `tools/decision_catalogue.py` + `docs/DESIGN_DECISION_CATALOGUE.md` + `docs/design_decision_catalogue.json`;
+  `tests/extract/test_decision_catalogue.py` **15/15**. Reads the descriptions only: no value is new or invented.
+- **12 span descriptions across 7 bridges, 91 decisions tracked.** The roll-up answers, for the first time, who
+  settles each decision:
+  | Verdict | Count | What it means for the design engine |
+  |---|---|---|
+  | On the drawings everywhere | 45 | The drawings only RECORD these, so the engine must DECIDE them |
+  | On the drawings or derived everywhere | 15 | Same: the engine must decide them |
+  | Sometimes on the drawings | 15 | The engine needs a default AND the flag that says it used one |
+  | **Never on the drawings in this set** | **10** | The platform must be TOLD these whatever it does |
+  | A modelling choice | 1 | The platform's own idealisation, to be declared |
+  | From the standards data | 1 | Unverified until gate 1 |
+  | Mixed sources | 4 | See the per-bridge rows |
+- The 10 that are never on the drawings include the three prestress **ages**, the bearing **elastomer thickness**
+  and **shear modulus**, and the **soil layers** — which is consistent with what the comparison work kept running
+  into, and is now written down rather than rediscovered each time.
+- **Two extraction bugs found and fixed while building it**, both pinned by the test: a table's tag sits on the
+  ROW, not inside its cells (so SB01's 13 girder bar rows read as absent); and `bearings.items` carries no row tag
+  at all, each field is tagged instead. A roll-up over a mixed table reports its WEAKEST tag — SB01's bars are
+  Direct (G3 / G4 / G5, DRG-0654) plus Model rows from the engineer's table (ADR-088), so the summary says Model.
+- **SB43 is not in the catalogue**: its description is not written, pending six owner inputs. It is the only
+  non-Super-T bridge, so the catalogue is Super-T-only — a real limit on how far anything learned from it
+  generalises, recorded in the document itself.
+- Next in P8.1: girder spacing and span-by-span geometry (derived, not stored), then P8.2 the constraint model.
+
+## 2026-12-17 — A24: chi traced (not a defect) and pinned; long-term loss times measured
+- **chi is the AEMM ageing coefficient**, so it belongs to a one-step formulation. The detailed step-by-step method
+  (`meth = 1`, which **every** example bridge runs) has no AEMM to age: chi survives there only in
+  `differential_shrinkage`. The simplified method does use it. Pinned by `tests/design/test_loss_chi.py` **8/8**:
+  | Method | chi on strand stress | chi on hog |
+  |---|---|---|
+  | Detailed (`meth = 1`) | none, 1,025.53 MPa at chi 0.5 / 0.8 / 1.0 | none, 67.425 mm at all three |
+  | Simplified (`meth = 0`) | none, 871.53 MPa at all three | **51 % spread**: 100.645 / 76.923 / 61.111 mm |
+  So the Assumed chi = 0.8 is not material to anything the platform reports today — but it would be, on the hog, if
+  a bridge were switched to the simplified method. The two methods also differ by more than 10 % on the losses
+  themselves (1,025.5 vs 871.5 MPa), so the method choice is itself an input that matters.
+- **Long-term times** (what-if rows; no description changed). Mean effective strand stress at mid-span:
+  | Last reported time | SB01 G01-02 | vs his 1,011 | SB41 EB 41A-S3-04 | vs his 1,144.7 |
+  |---|---|---|---|---|
+  | 130 d (as described) | 1,025.5 | +1.4 % | 1,022.1 | −10.7 % |
+  | 3,650 d | 971.5 | −3.9 % | 961.8 | −16.0 % |
+  | 10,000 d | 966.6 | −4.4 % | 956.6 | −16.4 % |
+- **SB01 agrees on either basis** (+1.4 % to −4.4 %), so the age question is not material there. **SB41 EB's figure
+  is above ours at every age**, so it is not a time basis at all. Both bridges carry the same strand (15.7 mm,
+  150 mm², fpb 1,860) and the same jacking ratio 0.7491 — each Calculated from its OWN sheet (0600 for SB01, 0700
+  for SB41, both printing 209 / 279 kN; checked for cross-project copying, there is none) — giving 1,393 MPa at the
+  jack. On that basis his SB01 figure is 27 % total loss and his SB41 EB figure 18 %: **his two bridges differ from
+  each other by more than either differs from the platform.** That is the line to put to him, and where A18 (his fpb
+  1,695 / E 205) would show up if it applies to one bridge and not the other.
+- Details: `projects/B12452/model/COMPARISON_REPORT.md` second update of 2026-12-17.
+
+## 2026-12-17 — A09: prestress-loss inputs bounded. Not the cause on SB01; a real gap on SB41 EB
+- Premise corrected: the **jacking force is already Calculated from the drawings** (209 / 279 = 0.7491, 0600
+  prestressing notes) and the curing regime (70 °C, 8 h) and strengths are Direct. What is generic is the **ages** —
+  and a drawing gives a transfer STRENGTH, not a transfer DAY, so they cannot be replaced by Direct values at all.
+  The answer is therefore a band, not a replacement value.
+- New `tools/loss_sensitivity.py`: varies each unknown input **at source** — in the D-1 override the Reader actually
+  uses. Patching the dictionary `hog_inputs` returns silently misses Tav (consumed there to build k8 and the
+  relaxation) and k4; both read as false zeros until this was fixed.
+- Mean effective strand stress at mid-span, last reported time:
+  | Bridge / girder | Platform baseline | Band (one input at a time) | Engineer | Verdict |
+  |---|---|---|---|---|
+  | SB01 G01-02 | 1,025.5 MPa | 999.8 to 1,055.0 | 1,011 | **inside**, baseline +1.4 % |
+  | SB41 EB 41A-S3-04 | 1,022.1 MPa | 994.2 to 1,052.2 | 1,144.7 | **outside**, baseline −10.7 % |
+- **So the assumed loss inputs are not a material part of the SLS gap on SB01** (it must be the SLS definition, Q3),
+  while **SB41 EB has a real loss difference**; candidates are his strand basis (fpb 1,695 / E 205 against report
+  table 2-3's 1,860 / 195 — A18) and the age his figure is quoted at.
+- Two findings to establish, not assume: (1) **`chi` changes nothing** — neither the strand stress nor the hog
+  (67.425 mm at chi 0.5 / 0.8 / 1.0), at any reported time including those after the deck pour where the detailed
+  method's chi terms should apply; (2) the **last reported time is 130 days after transfer** (girder age 131 d), so
+  a long-term figure of his would not be like for like. σ runs 1,243.2 / 1,067.4 / 1,017.8 / 1,021.4 / 1,025.5 MPa.
+- Nothing adopted, no description written: every D-1 loss input stays Missing-Flagged. Details in each project's
+  COMPARISON_REPORT.md.
+
+## 2026-12-17 — A23 closed on our side: the pier pile gap is a per-pile-envelope vs shared-reaction reading
+- New `tools/pier_line_share.py` (uses `governing_state` + `concurrent`, P4.1 / ADR-029). Under the state that
+  governs SB41 WB P2-04, the four P2 piles carry **−167.2 / 346.4 / 1,246.4 / 1,723.5 kN, total 3,149.1** — while
+  their separate envelopes sum to 7,042.2. **No single load position produces that sum**, so a per-pile envelope at
+  a pier is a conservative upper bound by construction and the four cannot be added. The concurrent split is also
+  strongly unequal, including uplift on the far pile: the model computes the real distribution.
+- Reconciled against drawing 0201 table 1 (6,223 SLS), permanent 5,096:
+  | Reading of the live part | SLS N | vs drawing |
+  |---|---|---|
+  | Shared over 4 piles, one span (M1600 787.3) | 5,883 | −5.5 % |
+  | Shared over 4 piles, both spans | 6,671 | +7.2 % |
+  | Shared, both spans (HLP400 817.4) | 6,731 | +8.2 % |
+  | Worst pile, one span | 6,820 | +9.6 % |
+  | Worst pile, both spans | 8,543 | +37.3 % |
+  | **Platform reports today** | **9,307** | **+49.6 %** |
+- **The drawing's value behaves like a shared pier-line reaction, not a worst-pile value.** So the pier pile
+  difference is a like-for-like SCOPE difference, not a model error. S1600 and HLP400 agree (worst/shared ratios
+  2.10 and 1.78 against M1600's 2.19).
+- Open, and now a yes/no for the designer: is his table-1 per-pile value a shared reaction or a worst-pile value?
+  Nothing assumed either way; the rows stay on the conservative worst-pile reading until he says.
+- Run about 9 min. Details: `projects/B12459/model/COMPARISON_REPORT.md`.
+
+## 2026-12-17 — A23: the pier pile live part attributed; the lane count is NOT the cause
+- New `tools/pier_pile_traffic.py`: per-traffic-model and per-lane-count axial force at a pile head. SB41 WB span 1,
+  P2-04, characteristic (SLS traffic factor is 1.0): **M1600 1,723.5 kN** governs, HLP400 1,458.4, S1600 1,332.1.
+- Lane build-up, M1600: 1 lane 1,158.3 | 2 lanes 1,626.0 | 3 lanes 1,700.5 | 4 lanes 1,715.1 | 5 lanes 1,723.5.
+  **Two lanes give 94 %, lanes 3 to 5 are worth 98 kN (5.7 %)** — so however many lanes his model loads, it cannot
+  explain a 50 % difference. The first half of A23 is answered without asking the designer.
+- Reconciliation at P2-04: permanent 5,096 + M1600 span 1 1,724 + span 2 about 1,724 + about 764 other SLS terms =
+  the 9,307 envelope. The drawing's 6,223 leaves **1,127 kN for live**, closest to ONE span, ONE lane (1,158).
+- So the real question is **how the pier reaction was distributed to the piles**: the platform takes the worst pile
+  under the worst load position, while a value near one-lane-one-span is what sharing the pier line's reaction
+  between the four piles gives. That is a like-for-like scope question, not a platform error.
+- Next: the concurrent live reaction on all four piles at the position that governs P2-04, against four times the
+  single-pile envelope. Details in `projects/B12459/model/COMPARISON_REPORT.md`. No platform number changed.
+- Run time about 9 min (32 swept layouts, dc 0.25). Polled inside the turn; a background job dies with the reply.
+
+## 2026-12-17 — A11: the pier pile difference is in the live-load part; the permanent load path is sound
+- New `tools/pier_pile_breakdown.py`: solves each permanent case on its own and reads the axial force at the pile
+  HEAD (the largest |N| along a pile is the toe, which also carries the pile's own weight — not the right number).
+- SB41 WB P2-04, characteristic: span 1 self weight 1,596.4 + SDL 546.9, span 2 self weight 1,691.4 + SDL 542.8,
+  less one share of the shared sill (in BOTH span models, 1,178 kN / 4 = 294.6), plus the wall above the sill
+  (A12, 1,013.2) = **5,096 kN permanent**, which is **−18.1 %** against drawing 0201 table 1 (6,223). Below it.
+- The platform's SLS envelope there is 9,307 kN, so about **4,200 kN is non-permanent** where the drawing's value
+  leaves room for about 1,100. **The whole pier pile gap is in the live-load part.**
+- **A11 is therefore not the main cause either:** joining the spans was its test and the recorded continuous run
+  removes only about a third (+52.6 % → +33.3 %, +49.6 % with the wall). Two candidates now ruled out: A12 (widens
+  it) and A11 (worth a third).
+- What is left is narrow: the platform takes **5 design lanes** (carriageway 19.113 m, lane width 3.200, accompanying
+  factors 1.0 / 0.8 / 0.4 / 0.4 / 0.4 = 3.0 lane-equivalents) in both spans with independent maxima, HLP400 on.
+  Next (ours): which traffic model and how many loaded lanes govern P2-04, and whether a max-per-pile envelope is
+  the right quantity against a per-pile design action. Then (designer): how many lanes his model loads at the pier
+  and whether HLP400 is on it.
+- Details: `projects/B12459/model/COMPARISON_REPORT.md` update section. No platform number changed.
+
+## 2026-12-17 — A04: haunch load case made selectable (opt-in, ADR-089); worth a third of SB42's M* gap, little elsewhere
+- `analysis.haunch_as_dead_load` (default FALSE, every project unchanged): the haunch concrete goes with the dead load
+  at 1.2 instead of permanent SDL at 2.0 (ADR-054 stays the default). Implemented in `pdf2bim/model/loads.py`
+  (`haunch_as_dead_load`, `sdl_case(..., haunch_part=...)`, part `DLh`) and honoured by `combinations.py` and
+  `continuous.py` (which refuses a set of spans that disagree about the option).
+- `tools/haunch_factor_shift.py`: the exact shift, from the haunch-only case SOLVED on the integrated model, without
+  a full envelope re-run. Girder ULS sagging M* at mid-span:
+  | Bridge | Girder | M_haunch | Shift | M* | vs report |
+  |---|---|---|---|---|---|
+  | SB42 | 42-S1-05 | 494.4 kNm | −395.5 | 16,270 → 15,875 | +7.8 % → **+5.2 %** |
+  | SB41 EB | 41A-S3-04 | 129.5 kNm | −103.6 | 10,262 → 10,158 | +13.7 % → **+12.6 %** |
+  | SB01 | G01-01 | 189.6 kNm | −151.7 | 15,584 → 15,432 | −2.1 % → **−3.1 %** |
+- Confirms the 2026-12-15 first-order estimate (403 / 112 / 182 kNm) by solving rather than estimating. **Reading:**
+  about a third of SB42's M* difference, little on SB41 EB, and on SB01 it moves the wrong way — the haunch factor is
+  not the explanation of the M* gap. Which factor applies is still the designer's (A04, ADR-089 provisional).
+- Tests: test_haunch_part 19/19 (new); test_loads 25/25, test_combinations 35/35, test_continuous 12/12 (unchanged).
+- Not done: the full combined-actions re-run with the switch on (tens of minutes per bridge). The shift above assumes
+  the governing combination does not change, which is sound for a permanent load but not yet shown by a run.
+
+## 2026-12-17 — A12: pier above the modelled sill added on SB41 EB and WB; it widens the pier pile gap, A11 is the cause
+- New `tools/pier_weight.py` + `tests/model/test_pier_weight.py` (14/14): weight of the pier between the top of the
+  modelled sill and the bearing seats, from Direct values only (pile `rl_top` 0201, sill depth and wall size 0400 /
+  0404, seat RL = `top_rl` − `bearing_height` 0601 / 0603, density 25.0 from the concrete schedule). Refuses rather
+  than assuming when a dimension is not in the description. Wired into `projects/B12460/compare_report.py` and
+  `projects/B12459/compare_report.py`.
+- Added per pile: SB41 EB P1 762, P2 1,125, P3 314 kN; SB41 WB P1 (shared EB P2 wall, WB part) 1,013 kN.
+- **Result: every pier pile row moves further from the drawing** — EB P1 +47.8 → +68.7 % SLS, P2 +69.1 → +87.2 %,
+  P3 +64.5 → +73.1 %; WB P1 +52.6 → +68.9 %. The platform was already above 0201 table 1, so the missing weight was
+  never the cause. **A12 is a completeness fix, not a gap-closer; the pier pile gap is A11** (each span modelled on its
+  own, the two span envelopes added with traffic maxima taken independently, which double counts live load at a shared
+  pier). Next test of that: the continuous-span path (ADR-082).
+- No model re-run: the weight is added outside the model, so the arithmetic on the recorded run is exact and no
+  platform number was changed. Details in each project's COMPARISON_REPORT.md update section.
+- FLAG carried: SB41 EB P3's headstock length is not separately dimensioned in this set; the pile cap length 13.220 m
+  is used for it (654 of that pier's 941 kN), and the row says so.
+
+
+## 2026-12-16 — WB continuous M* "change" investigated: no engine change
+- The −21.2 % was my misreading: mid-span 13,650, not the peak. Peak along 41B-S1-09 is 14,128 at t = 0.4 (ULS-B-0102), −18.4 % vs 17,320, against 14,203 (−18.0 %) before; the 0.5 % is station sampling.
+- Checked directly: engine 5257ac8 (git worktree) vs HEAD on the B12459-S1 model, every primitive case at the girder mid-span (DLc, SDLp, SDLs, M1600, S1600, HLP, wind): identical to 0.5 kNm. The repository clone was shallow; unshallowed to read 5257ac8.
+
+## 2026-12-16 — D5: SB41 WB girder bottom bars added (DRG-0766, Direct), SB02 still open
+- B12459-S1 and B12459-S2 descriptions now r3: three bottom bar rows Direct from DRG-0766 (types F1 to F12; WB girders are F7 to F9). Hashes re-stamped and checked. Decision D-2 in each log.
+- 41B-S1-09 simply supported mid-span φMu 17,019 vs report 17,720: −4.0 % (was −14.7 %). Lower bound: web / flange / deck bars not added (no table).
+- Continuous run (S1 + S2, 35 min) done: 41B-S1-09 φMu 17,521 (−1.1 %, was −12.5), hogging φMu over pier 15,450 (+5.1 %), M* sagging peak 14,128 (−18.4 %, was −18.0 %; the −21.2 % first quoted was the mid-span value, a misreading, corrected 2026-12-16). Dashboard rows updated.
+- SB02 (B12453): its girder bar sheet is DRG-0655, not 0654 (SB01). The drawing is not in this workspace and the bars are not assumed from SB01. Needs the 0655 reinforcement section from the owner.
+
+## 2026-12-16 — D3: girder_checks re-run with bars and deck bars in (SB42, SB41 EB, SB01)
+- Mid-span φMu vs report: SB01 G01-02 +3.9 % (was −15.1), SB42 42-S1-05 +7.3 % (was −14.3), SB41 EB 41A-S3-04 +3.8 % (was −13.6). M*: SB42 +7.8 %, SB41 EB +13.7 %, SB01 −2.1 % (unchanged). SB01 utilisation M*/φMu G01-02 1.03 to 0.84, G01-01 1.09 to 0.89.
+- Files: `projects/B12452/model/B12452.girder_checks.md`, `projects/B12461/model/B12461-S1.girder_checks.md`, `projects/B12460/model/B12460-S3.girder_checks.md` (new) and an update section on each COMPARISON_REPORT.md. Tables in those reports above the update are the older run.
+- Not re-run: SB02 and SB41 WB (no bars in their descriptions); they still show −12 to −18 %.
+- Run time: SB42 and SB41 EB each under 10 min, SB01 about 27 min. A background job dies when the reply ends (container), so long runs must be polled inside a turn.
+
+## 2026-12-16 — SB42 abutment A arc vs straight support line (A16): `tools/abutment_arc_offset.py`
+- Calculated from Direct values (B18 / B14 coordinates, R 154.089): sagitta 81.6 mm, so the middle bearings sit 0 / 61 / 82 / 61 / 0 mm off the straight line (girders 01 to 05).
+- Girder spans change by at most 0.27 % (about 0.5 % on moment). 42-S1-05, the compared girder, is an end bearing: offset 0.0 mm. Shear and torsion effect is of the same small order.
+- So the straight line is NOT the cause of the SB42 V* +40 %. A16 closed as bounded. The +40 % stays a definition question for the designer (his shear definition is not stated). Sign of the offset (towards or away from the span) was not read from 0300; only the size is used. No model re-run was needed.
+
+## 2026-12-16 — design actions M* by load case (A20, A21): `docs/DESIGN_ACTIONS_COMPARISON.md`
+- Bearing chord matches his span (SB41 24.884 vs 24.886 m; SB42 31.279 vs 31.283 m). The 25.710 / 32.180 m are end-to-end lengths. The earlier "span differs 3.3 %" is withdrawn.
+- His printed lines are ULS-factored staged simple-span contributions; the platform is one integrated model with factors 1.2 / 2.0 / 1.4 / 1.8. The earlier "+25 % / +27 %" against unfactored Msw / Mwet was not like for like and is withdrawn.
+- Factored platform vs his, mid-span: live +7 % (SB42) and +27 % (SB41 EB); SDL about 1.7 to 1.8 times his; self weight -17 % (SB42) and +6 % (SB41). Cause not settled: his factors and live distribution are not in the RTF. No platform number changed.
+- New: `tools/ca_pickle_build.py`, `tools/case_moments_midspan.py` (per-case girder moment at mid-span from the combined actions). Not run through pytest (tools, not library code).
+
+## 2026-12-16 — like-for-like comparison with the engineer's snapshot inputs (`tools/engineer_like_for_like.py`)
+- Platform run with his tendons, his whole reinforcement table (deck bars included) and his strand property (1,695 / 205, elastic-plastic), mid-span, N = 0; his results as printed. Sagging Mu / phiMu, hogging phiMu: SB01 +0.9 % / +0.9 % / -1.7 %; SB41 EB +1.3 % / +1.3 % / +0.6 %; SB42 (38 tendons, no row A) +2.6 % / +2.7 % / +4.2 %.
+- Not matched: platform prestress losses (D-1 Assumed; mean effective strand stress 1,026 / 1,022 / 1,099 MPa vs his 1,011 on SB01 and 1,144.7 on SB41), his depth / deck (SB42 1,745 vs 1,800, SB41 span 24.886 vs 25.710 m), axial load (SB41 -92.7 kN).
+
+## 2026-12-16 — deck bars in the ULS section (opt-in) and hogging capacity reported (A19, A22 code step)
+- Finding on A19: the "hog" side of `girder_sls.staged` takes the face from the sign of the minimum-envelope moment (`face = top if Mu >= 0 else bot`), so a simply supported span with no hogging demand reports a SAGGING capacity in the hogging column (that was the 14,463). Not a bug in the capacity, a missing output.
+- `girder_sls.staged` now also returns `Muo_hog0`, `phiMu_hog0`, `kuo_hog0` (top face in tension, N = 0, whatever the demand); carried in `girder_design.checks_along` results; `tools/girder_checks.py` prints a hogging capacity line per girder.
+- `girder_design.checks_along`: new option `design.girder_options deck_bars_in_uls` (default false: other projects unchanged): the description's typical deck_bars go into every open station's section (pier runs as before). Set true (Model, decision D-3 / D-4, owner) in B12452 r4, B12460-S3 r4, B12461-S1 r5.
+- Mid-span check through `staged` on SB01 G01-02 (deck bars N16 @150 over the deck strip): sagging Muo 22,164, phiMu 17,731 (21,722 / 17,378 without; engineer 21,518.3 / 17,214.7); hogging phiMu -5,569 (-2,042 without; engineer -4,057, his deck steel is D12).
+- Tests: test_girder_checks 10/10 (2 new: hogging capacity sign / bounds, deck_bars helper), test_girder_flexure 8/8, test_stations 11/11, test_benchmark 4/4. test_girder_sls and test_girder_shear need `dist/BR13A_grillage_dashboard.html`, absent in this clone (they fail on the node step before and after this change).
+
+## 2026-12-16 — owner drops the SB41 EB bottom-stack / sheet question (not important)
+- Not pursued: which bottom stack applies to 41A-S3-04 (his N24 x3 vs DRG-0766 N32 / N24 / N32) and the SB41 EB sheet citation. SB41 EB bars stay Model (engineer's table). No owner items left on the daily list.
+
+## 2026-12-16 — SB42 engineer tendon table (38 tendons) compared with the platform strand pattern
+- All 38 of his tendons match the platform's pattern for 42-S1-05 in position AND debond length (8 at 60, 12 at 110, 12 at 160, 6 at 210; checked row by row against B12461-S1 strand_pattern). The platform has 2 more: row A at +-495, 1,435 above the soffit (DRG-0724; survey: span 1 rows A 2 / C 6 / D 12 / E 12 / F 8 = 40). His section view shows those positions as '+' (unused grid positions). So his SB42 model omits the two row A strands.
+- Platform keeps 40 (Direct, 0724). Like-for-like with 38 strands + his strand + his bars (rows 1-64): sagging Mu 20,179 (+2.6 %), phiMu 16,143 (+2.7 %); hogging phiMu -5,750 vs his -5,519.7 (+4.2 %).
+- His new moment plot (38-tendon screen) reads permissible +15,789.47, design 14,028.29, negative -5,667.401; the earlier SB42 plot read 15,730.55 / 14,778.33 / -5,519.65 (RTF phiMu 15,723.2 = report 15,726). Not reconciled which run is current; with -5,667.4 the platform hogging is +1.5 %, with 15,789.47 sagging phiMu is +2.2 %.
+- Row A: the platform follows the drawing; whether the engineer deliberately omitted them (SB41 EB table does carry its 1,435 tendon) is for the designer, not pursued (owner: do not go deep on small differences).
+
+## 2026-12-16 — SB42 reinforcement rows 48-64 read (second screenshot, section 14.475 m); rows 65+ still unseen
+- Rows 48-64: deck bars D16 at y 1574 (x -1050 ... 1350; 900 from 7.821 m, 1050-1350 from 7.821 to 23.462 m). With rows 1-64 (14,904 mm2) the platform gives sagging Mu 20,920 / phiMu 16,736 (platform strand) vs engineer 19,675.7 / 15,723.2; with his strand 20,293 / 16,235.
+- Dominant SB42 difference now: the 2 strands at 1,435 (row A, from 0724, 40 strands in the platform) are not in the engineer's tendon listing as read (38). With 38 strands and his strand: sagging Mu 20,179 (+2.6 %), phiMu 16,143 (+2.7 %); hogging phiMu -5,750 vs his -5,519.7 (+4.2 %, was +13 % with 40 strands: those two strands act as tension steel in hogging). Need his full SB42 tendon table to decide whether he has row A; tool `tools/sb42_engineer_rebar_whatif.py` now carries rows 1-64.
+
+## 2026-12-16 — like-for-like comparison basis (owner): platform with the engineer's own reinforcement and strand property
+- Owner direction: compare with the same reinforcement as his model; engineers may draw more steel than the design model carries.
+- Sagging phiMu, his bars + his strand (1,695 / 205): SB01 17,377 vs 17,214.7 (+0.9 %); SB41 EB 13,899 vs 13,725.5 (+1.3 %); SB42 16,233 vs 15,723.2 (+3.2 %, rows 48+ unseen). Hogging phiMu, his full bar table: SB01 -3,978 vs -4,057; SB41 EB -5,348 vs -5,328.8; SB42 -4,316 vs -5,519.7 (rows 48+ unseen).
+- SB41 EB with the DRG-0766 bottom bars (N32 / N24 / N32, 4,122 mm2 vs his 2,714): Mu 18,768 vs 17,834 with his bars (+5 %), +9.4 % vs his 17,156.8. Steel on the drawing above what his design model carries would show as a platform-above-engineer difference; to be settled by the girder type of 41A-S3-04.
+
+## 2026-12-16 — DRG 410766 (SB41 / SB42 girder reinforcement section 1) cited
+- Drawing (owner screenshot): 'Fx'G40 2-N32 / 'Fx'G2 1-N24 in three levels at 65 + 100 + 100 above the soffit (girder types F1 to F12), G3 1-N16-S-150EF and G4 2-N16-V-150EF (webs), G7 4-N12-S-150 per side of the top flange ("4 EQUAL SPACES"), 30 cover. Section index strip lists sections 1 / 19 / 37 / 52 / 67 / 85 / 103 on 0750-0762.
+- SB42 (B12461-S1 r4, D-3): bottom bars now Direct, DRG-0766: N32 / N24 / N32 at 65 / 165 / 265 (engineer's table: 58 / 160 / 266). Mu 20,623 (was 20,630, +4.8 % vs 19,675.7 unchanged). Web and top-flange rows stay Model (heights from his table). Top flange: 4 per side matches SB01 / SB41 tables; SB42 table has extra N12 at 1,200 / 1,350 (7.821-23.462 m) not on this section.
+- OPEN, SB41 EB 41A-S3-04: his table has N24 at all three bottom levels, the drawing shows N32 / N24 / N32 for F1-F12. With the drawing bars the bottom steel is 4,120 vs 2,714 mm2 per two stacks (+52 %); not applied. Need the girder type of 41A-S3-04 and which G2 / G40 it takes.
+
+## 2026-12-16 — deck bar size settled from 0750 (A22 closed)
+- 0750 label: D2 216-N16-S-150 NF / D3 216-N16-S-150 FF = N16 at 150, both faces. The description (deck_bars N16 @150 cover 61) is right; the engineer's SB01 table (D12) differs from the drawing here. Platform follows the drawing. SB01 hogging phiMu with the drawing deck bars -5,672 vs his -4,057 (+40 %, his deck steel is smaller): an engineer-model difference, not a platform error; SB41 EB (his D16) +9 %.
+- Next code step: deck bars into the sagging ULS section and the hogging capacity into the girder check output (A19), with tests.
+
+## 2026-12-16 — hogging capacity check (A19), tool `tools/hog_capacity_check.py` (not wired into girder_checks yet)
+- Method: top face in tension, N = 0, strands at their effective prestrain, `nm.mu_at_n(face="bot")`. Mid-span sections.
+- With the engineer's whole bar table (his deck bars included): SB01 phiMu -3,978 vs his -4,057 (-1.9 %); SB41 EB -5,348 vs -5,328.8 (+0.4 %); SB42 -4,316 vs -5,519.7 (-22 %; his rows 48+ unseen, probably deck bars). The method agrees where the bars agree.
+- With the description's deck bars (N16 @150 over beff, from 0750): SB01 -5,672 (+40 % vs his -4,057), SB41 -5,812 (+9 %), SB42 -6,934 (+26 %). SB01 is the deck bar size: his table has D12, the description N16 (A22). For hogging the deck bar size is NOT small.
+- Axial load (his -92.7 kN on SB41) not modelled. Not yet wired into the girder check output; the 14,463 in the old hogging column is still the sagging value until that is done.
+
+## 2026-12-16 — owner accepts the residual nominal-Mu difference (ADR-088); moving to hogging capacity (A19)
+- Recorded as ADR-088: the +1 to +5 % residual is attributed to deck bars, remaining girder bars and the strand property and is not pursued. A18 (strand property), A22 (deck bar size) and the sheet citations stay open but are off the daily list.
+- Next: hogging ULS capacity of the simply supported girder section (A19).
+
+## 2026-12-16 — owner confirmed the engineer's reinforcement matches the drawings (SB01, SB42, SB41 EB); bars added to SB42 and SB41 EB descriptions
+- Owner confirmation recorded as decision D-2 in `B12461-S1` and `B12460-S3` (by owner, accepted). Rows tagged Model with a note (engineer's table, owner-confirmed against the drawings, sheet number not given): upgrade to Direct when the sheet is cited. SB01 (r3) keeps its 3 Direct rows (DRG-0654) and 10 Model rows for the same reason.
+- B12461-S1 r3: 13 bar rows from table rows 1-47 (rows 48+ not seen; deck rows excluded). B12460-S3 r3: 11 rows from table rows 1-58 (deck rows excluded). Each type is shared by every girder of its span: the table is for one internal girder (42-S1-05 / 41A-S3-04), edge girders unchecked.
+- Mid-span nominal Mu from the descriptions: SB01 G01-02 21,693 (+0.8 % vs 21,518.3); SB42 42-S1-05 20,630 (+4.8 % vs 19,675.7; phiMu 16,504 vs 15,723.2); SB41 EB 41A-S3-04 17,630 (+2.8 % vs 17,156.8; phiMu 14,104 vs 13,725.5). All three were -13 to -16 % before.
+- Residual +1 to +5 % (all above him): his strand property 1,695 / 205 (about -3 %; report table 2-3 says 1,860 / 195), axial load not modelled, deck bars not in the ULS section, deck width, depth / span differences (SB42 1,745 vs 1,800; SB41 span 24.886 vs 25.710).
+- Tests: test_stations, test_girder_flexure, test_girder_checks, test_register pass (see output). COMPARISON_REPORT.md files not regenerated.
+
+## 2026-12-16 — SB01 girder bars now in the description (revision 3, decision D-2)
+- `B12452.bridge.0.2.json` r3 (hash stamped; r2 kept in history/): `supert_types[ST1].bars` has 13 rows. G3 / G4 / G5 (2xN28 @65, 2xN24 @165, 2xN28 @265) are Direct, DRG-0654. The rest are tag Model, from the engineer's program table (owner screenshots): 7 web pairs N16 at 415-1315, top flange N12 (6 @1475, 2 @1470), 2xD24 @60 from 10.75 to 22.75 m. Owner instruction 2026-12-16: assume the engineer's table correct (decision D-2, by owner). Replace the Model rows with Direct values when DRG-0654 is read. `values.py` carries the same rows but a full `build.sh` rebuild is NOT safe now (adds required `setout_*` members as Missing-Flagged and breaks geometry): rows were patched into the committed r2 JSON.
+- Result G01-02 mid-span from the description: Mu 21,693, phi 0.8, phiMu 17,354 (dn 275, kuo 0.164) vs engineer 21,518.3 / 17,214.7: +0.8 %. Was 18,082 / 14,466 (-16.0 %).
+- Deck bars NOT in the ULS section: the description's deck_bars (N16 @150, from 0750, Calculated) are not used by `station_section`; the engineer's table has D12 deck bars at 1,556 / 1,669 (conflicts with N16 @150: query). Adding his deck rows would give 21,865.
+- Tests: test_stations 11/11, test_girder_flexure 8/8, test_girder_checks 8/8, test_geometry 38/38, test_format_0_2 47/1 (same single failure with this change stashed: BR13A 0.1 file check). Full suite not run (timed out); COMPARISON_REPORT.md for B12452 not regenerated.
+- SB42 and SB41 EB descriptions still have empty girder bars (what-if tools only).
+
+## 2026-12-16 — SB01 bars checked against the drawing crop (DRG 0654 girder section, owner screenshot)
+- The crop shows G3 / G4 / G5 = 1-N28 / 1-N24 / 1-N28 at 65 / 165 / 265 mm from the soffit (100 typ), G7 = 1-N16-S-150EF in the webs, G10 'n'-N12-S in the top flange. Bottom bar sizes and heights equal the engineer's table rows 1-6 exactly.
+- Not on the crop: web G7 heights, top-flange count 'n', deck bars, the 2xD24 at 60 (10.75-22.75 m) in his table, lateral positions.
+- G01-02 mid-span Mu (what-if, tool `tools/sb01_engineer_rebar_whatif.py`): no bars 18,082; drawing-confirmed bottom 6 bars 20,290; + webs (his heights) 21,046; + his D24@60 21,670; all 60 rows 21,865 (engineer 21,518.3). Description still unchanged: adopt as Direct once the sheet number and remaining bars are read.
+
+## 2026-12-16 — SB41 EB span 3 (41A-S3-04) engineer output + reinforcement (WHAT-IF, not adopted)
+- Engineer output (user RTF + screenshots, section 12.443 m of span 24.886 m, AS 5100.5:2017 Amd 1): sagging Mu 17,156.8, phi 0.79854 (with axial -92.7 kN), phiMu 13,725.5 = report table 4-31 (13,725). dc 0.1681, kuo 0.1176. Hogging phiMu -5,328.8. 38 tendons, depth 1,715 (precast 1,515 + in situ 200, no haunch). Effective strand stress 1,144.7 MPa. Strand fpb 1,695 as SB01/SB42.
+- Reinforcement (58 rows, complete; tool `tools/sb41eb_s3_engineer_rebar_whatif.py`, bars by height above soffit; not from drawings): 12,466 mm2 total, girder 6,434.
+- Platform mid-span: no bars Mu 14,865 (recorded 14,877) -> girder bars 17,617 -> all rows 17,820 (phiMu 14,256) vs engineer 17,156.8: +3.9 % (was -13.4 %). With his strand property 17,374 (+1.3 %). Axial -92.7 kN not modelled.
+- Open differences: platform span 25.710 m vs his 24.886 m (+3.3 %); platform depth 1,732 (haunch 17) vs 1,715; his M* total 7,916.1 (erection 1,388.7 + construction 1,049.7 + SDL 851.7 + live 4,626.0) differs from the report table 4-31 M* 9,023 and the platform's 10,304: which M* the report designs to is unresolved.
+- Third bridge showing the same cause: missing girder / deck bars in the descriptions (A17).
+
+## 2026-12-16 — SB01 engineer reinforcement added to capacity (WHAT-IF, not adopted)
+- Source: owner's screenshots of the engineer's SB01 reinforcement table, all 60 rows (section 16.75 m of 33.5 m). NOT from the drawings; B12452 description unchanged. Tool: `tools/sb01_engineer_rebar_whatif.py`. Bars placed by height above soffit (platform depth 1,733; his deck top not read, about 1,714 from the picture).
+- Bars: 2xD28@65, 2xD24@165, 2xD28@265, 14xD16 in webs (415-1315), 2xD24@60 (debonded 10.75-22.75 m, in at mid), D12 at 1,475 / 1,470 (girder top flange) and 1,556 / 1,669 (deck). Total 11,385 mm2, girder 7,992 mm2.
+- G01-02 mid-span: no bars Mu 18,082 -> girder bars 21,671 -> all 60 rows 21,865 (phiMu 17,492; dn 256, kuo 0.153) vs engineer Mu 21,518.3 / phiMu 17,214.7: +1.6 % (was -16.0 %). With his strand property 21,721 (+0.9 %).
+- Missing reinforcement is the main cause on both SB01 and SB42. Still to do: read the same bars from the drawings before they enter the description as Direct (A17).
+
+## 2026-12-16 — SB42 engineer reinforcement added to capacity (WHAT-IF, not adopted)
+- Source: owner's screenshot of the engineer's reinforcement table (rows 1-47 of the section at 15.642 m; rows 48+ cut off). NOT from the drawings; B12461-S1 description unchanged. Tool: `tools/sb42_engineer_rebar_whatif.py`.
+- Bars: 2xD32@58, 2xD24@160, 2xD32@266, 14xD16 in webs (380-1280), 10xD12 in girder top flange (1462), 17xD16 deck (1706 = 39 below his deck top 1745); Grade 500, E 200 GPa. Girder-bar area 8,068 mm2 (my earlier 4,000 estimate was low).
+- Result 42-S1-05 mid-span (platform strand, AS 5100.5 block): no bars Mu 16,650 -> girder bars 20,618 -> all 47 rows 20,908 (phiMu 16,726; dn 170, kuo 0.098) vs engineer Mu 19,675.7 / phiMu 15,723.2: now +6.3 % (was -15.4 %).
+- Residual +3..6 % candidates (none adopted): engineer strand 1,695/205 e-p (-2.9 % -> 20,291); 38 vs 40 strands (-0.3 %); deck width (-1..-2 %); rows 48+ unseen; his deck 230 vs 200+85 haunch; moduli. Missing reinforcement confirmed as the dominant cause.
+- Still to do: read the same bars from the drawings (A17) before any enters the description as Direct.
+
+- 2026-12-16 (later): **SB42 engineer program output (RTF + 2 screenshots) compared with the platform, 42-S1-05 mid-span.** Same finding as SB01. Engineer: Mu 19,675.7, phi 0.799116 (AS 5100.5:2004 Table 5/2.2, with axial 111.13 kN), phiMu 15,723.2 = the report's 15,726 (phiMu, not Mu). Platform: Mu 16,650 (recorded 16,660), phiMu 13,320 without axial (recorded 13,484 with N*): nominal -15.4 %. Span is NOT the cause: engineer 31.283 m, platform bearing chord 31.279 m. Strand properties again 1,695 / E 205 in his model. His ULS section again carries bars (bottom layer at 58 mm yielding at 500 MPa, top layer at 1,706 mm in compression); platform has none. A strands-only what-if (his strand property + block coefficients in our engine) gives Mu 15,781, so the same reinforcement explanation holds: about 4,000 mm2 of net tension steel is implied on both bridges (order of magnitude, not a value to adopt). Design action: engineer M* 15,089.398 = erection 2,561.19 + construction 2,377.74 + SDL 1,828.81 + thermal 16.37 + live 8,305.29 (axial -116.9) = the report; platform 16,354 (+8.4 %); component split of the platform not yet compared. Other differences to settle: his total depth 1,745 (230 mm over the girder; strain data put the extreme fibre at 1,775) against the platform's 200 + 85 haunch = 1,800; his tendon listing tops out at 210 (no 2 strands at 1,435 as the platform reads from 0724: 40 vs 38 strands, tendon table needed); concrete moduli C40 40.6 / C60 49.8 against report table 2-1 (32.8 / 36.5); design code set to AS 5100.5:2004 while the report is AS 5100:2017. Correction to my earlier SB42 shear arithmetic: the girder span is 31.279 m (bearing chord), not the 28.87 m I took from the chainage difference, so V reaches the report's 1,716 kN about 4.5 m from the support, still 0.14 of the span; the conclusion is unchanged. Nothing in the platform was changed.
+- 2026-12-16 (later): **Q1 settled from the engineer's own SB01 program output (RTF + screenshots; the .sst file is a geometry-only DXF).** The report's 17,218 is phiMu: the program prints `Ultimate capacity of section = 0.8 x 21,518.3 = 17,214.7 kNm` (AS 5100.5:2017 Amd 1, mid-span, 'ULS PE + ULS Traffic + SLS Thermal'). So the 12-18 % difference is real, in the nominal Mu: platform Muo 18,082 against 21,518 (-16.0 %). It is not a definition. Strand layout (48 positions) and all 20 debond lengths equal the platform's; M* 15,924.07 at 16.75 m (erection 2,581.74 + construction 1,974.60 + SDL 1,553.67 + live 9,814.05) equals the report and is -2.1 % from the platform on G01-01. What-if only, nothing adopted: the engineer's strand (fpb 1,695, E 205, elastic-plastic) takes -383 kNm and AS 5100.5:2017-form block coefficients +46 kNm, leaving 3,773 kNm unexplained. The engineer's ULS section carries reinforcement (bottom layer at 60 mm yielding at 500 MPa, top layer in compression; bar symbols in the bottom flange) and the platform description has girder bars empty: the likely main cause, to be read from the girder reinforcement drawings (Direct), not taken from the model. Corrections to my own earlier statements: the deck / girder bars are not 'small and upward', and last turn's reading that the column might be nominal was wrong. Other: engineer's strand fpb 1,695 / E 205 differs from report table 2-3 (1,860 / 195); effective stress after losses 1,011 MPa against the platform's about 930; the platform's hogging phiMu column shows 14,463 (the sagging value) against the engineer's 4,057. Nothing in the platform was changed.
+- 2026-12-16 (later): Owner is settling Q1-Q3 himself rather than sending them to the design engineer. A self-check pack was issued (all five bridges' report-vs-platform results, the narrowing arithmetic, and the report tables / drawing sheets per query); dashboard `today` D6 changed to match. Note added at the head of `docs/DESIGNER_QUERIES.md`. The strongest internal test found: the report's own printed utilisations (SB42 96 % = 15,089 / 15,726; SB41 EB 66 % = 9,023 / 13,725) compare M* directly against the tabulated capacity, which points Q1 towards phiMu and so towards a real nominal-capacity difference of 15-22 % to chase, not a definition. Arithmetic only; no run, no number changed.
+- 2026-12-16: Daily list rewritten on the dashboard (`today` D1-D6, dataset v5) and the `actions` dataset refreshed to record that A01 / A07 / A08 are drafted as Q1-Q3 in `docs/DESIGNER_QUERIES.md` and awaiting send. Repository checked: branch `p4-verification`, head `ad0d16b`, working tree clean, local equals remote; `stages` still correct as built. No engineering numbers changed.
+- 2026-12-15: Gap-closure action A06 — **the critical-section explanation for SB42's +40 % shear does not survive.** The platform's 2,404 kN sits at the girder end; a section one or two effective depths in still leaves +21 to +30 %, and V only reaches the report's 1,716 kN **4.13 m from the support (0.14 of the span)**. Shear agrees within 7.4 % on all four other bridges, so this is SB42-specific, not a definition. Next candidates: a different girder or section in the report, or the curved abutment A idealisation (concurrent torsion at that end is 1,571 kNm). Query A07 sharpened accordingly.
+- 2026-12-15: Gap-closure action A04 first order — the haunch factor (SDL 2.0 against dead load 1.2) is worth 403 kNm on SB42 42-S1-05 (+8.4 % → **+5.7 %**), 112 kNm on SB41 EB 41A-S3-04 (+14.2 → +13.0) and 182 kNm on SB01 G01-01 (−2.1 → −3.3). **SB02 carries no haunch at all** (the crest curve cancels the precamber, ADR-054), so the planned SB02 sensitivity was pointless and was redirected to SB42. The factor explains about a third of the SB42 gap and little elsewhere; action A05 (the report's critical girder) is now the leading candidate for the rest. First order only — to be confirmed by a re-run behind an opt-in switch, default unchanged.
+- 2026-12-15: Gap-closure action A02 done — SB01 girder capacity run (`projects/B12452/model/B12452.girder_checks.md`): G01-02 mid-span **Muo 18,076** against the report's 17,057 is **+6.0 %**, where phiMu 14,470 reads **-15.2 %**. SB01 was the last of the five bridges without a recorded Muo. **All five now say the same thing: +2.6 to +9.6 % as a nominal capacity, -12.5 to -17.9 % as a design capacity.** The query to the designer (A01) is which the report's tables mean. Nothing was changed to produce this.
+- 2026-12-15: OpenSeesPy cross-check stage 1 (ADR-087), `test_opensees_crosscheck.py` 16/16: closed forms (Euler, shear, rigid offsets, and shear combined with offsets), BR13A superstructure grillage as a Euler model to 6e-9 relative, and **as built with the shear areas to 1.8e-5** — the solver's Asy / Asz had never been checked against a second engine. Finding: `ElasticTimoshenkoBeam` drops `-jntOffset`'s rigid arms (the converter refuses that combination; a test pins it). Stage 2 (24/24): integrated model - 8 bearing links with length, 148 soil spring nodes - Euler to 1.3e-10 m, pile toes and spring forces below 0.0001 kN, as built to 0.0036 kN; a global equilibrium check is in the test. Stage 3a (32/32): modes. Our torsional rotary inertia (polar Iy + Iz) matches a closed form at 6.879 vs 6.877 Hz where OpenSees' J convention gives 56.5 — the solver is right, confirming what the PyNite check found. Second OpenSees limitation pinned: its consistent mass is not consistent with `-jntOffset` (OpenSees against itself, 7.96 vs 11.15 Hz), so modes use explicit arms. With both conventions aligned the first 6 frequencies agree to 7.9e-6 (grillage) and 6.0e-5 (integrated). Next: stage 3b, the response spectrum and the lumped-vs-consistent mass question that the platform and MIDAS differ on.
+- 2026-11-23: Independent cross-check of the solver against PyNite (ADR-087): BR13A superstructure grillage agrees within 0.01 % (test_pynite_crosscheck 6/6); integrated model added (0.05 %, 8/8). Next: SB43 stage 4b.
+- 2026-11-23: SB43 stage 4b-1 radial-member geometry (ADR-086), test_radial 7/7; 4b-2 radial plank grillage (test_radial_model 6/6, PyNite-checked). 4b-3 substructure on curved supports (9/9). 4b-4 every load case + combinations on the radial model (12/12). 4b-5 plank checks on the radial model (14/14): the radial path runs end to end. SB43 itself waits on the owner's inputs.
+- 2026-11-20: Plank decks stage 2a (ADR-085): plank grillage on bearings in the builder and thermal cases; combined actions run on a plank deck; stage 2b integral abutments (fixed plank-to-headstock links, backfill springs `supports[].abutment_spring`); test_plank_model 10/10; stage 3a RC plank flexure + SLS bar stress (test_plank_design 7/7); stage 3b shear / torsion + interface shear demand (9/9, model 12/12). Stage 3c-1: girder_checks tool and the app handle plank lines. Stage 3c-2: prestressed planks (losses + staged SLS / ULS). Stage 4a: SB43 survey (portal roof, 91 radial planks → ADR-086 geometry needed). Next: stage 4b radial-member geometry.
+
+**2026-11-10:**
+- Prestress/debonding rules fact-checked: `docs/PRESTRESS_DESIGN_RULES.md`.
+  - Studio (ADR-064): TfNSW 50 % + adjacency debonding rule, transfer limit 0.5 / 0.6 f'cp chosen by stress distribution, development-length information row.
+- SB01 haunch Calculated from levels: 18–38 mm.
+  - Re-run `runSB01h` (`projects/B12452/model/COMPARISON_REPORT.md`): M* −2.1 %, SLS −3.3 %, φMu −15.1 %, V* +5.8 %.
+  - Note: `projects/B12461/model/PHIMU_SLS_NOTE.md` §5.
+- 2026-11-19: Studio substructure elevations from model_view.json (G-4). MIDAS moving-load export blocked on a native .mct sample.
+- 2026-11-19: Continuous spans stage 1 — `model/continuous.py` `join` (ADR-082); stage 2a `from_spans` (span results onto the joined model); stage 2b combined actions on the joined model (SB41 WB 41B-S1-09 ULS hog −11,255 kNm vs report 14,521); test_continuous 12/12, test_continuous_actions 7/7. Stage 3: chain tools take several span descriptions; SB41 WB continuous comparison in projects/B12459/model/COMPARISON_REPORT_CONTINUOUS.md (hogging capacity without deck steel → utilisation > 1, stage 4). Stage 4a: staging Direct from 0575 (deck cast on the continuous girders), stress bars recorded. Stage 4b: pier hogging check with the 0850 deck bars and 0575 stress bars (SB41 WB 41B-S1-09 φMu 15,052 vs report 14,698). Stage 5: earthquake and whole-bridge braking / centrifugal on the joined model. Studio: HLP400 heavy load platform (ADR-083, v22). App runs continuous bridges (custom.continuous_spans; B12459-S2 full chain done). HLP central-gap variants on continuous bridges (stage 7). HLP from the cover sheets (ADR-084): SB41 WB positions, BR13A HLP400 added (D-49). Next: B12452 SB01 HLP lane-line positions. Next: owner — stress bar UTS, span-2 hogging query.
+- 2026-11-19: Alignment views in the Studio from platform geometry.json (ADR-081).
+- 2026-11-19: Studio ULS combinations as the platform and the negative temperature gradient (ADR-080). Tier 3 complete.
+- 2026-11-19: Studio optimiser and AI assistant work on per-girder strand patterns (ADR-079).
+- 2026-11-19: Studio "Live-load model" page generated from the inputs.
+- 2026-11-18: Studio section drawings zoom / pan.
+- 2026-11-18: Studio temperature gradient in the SLS checks; SLS combinations generated as the platform (ADR-078).
+- 2026-11-18: Studio design tab complete (ADR-077): cracked-section stage, shear / torsion detail, added construction stages; Studio republished.
+- 2026-11-18: Example bridges re-run in the app (B12626, B12453, BR13A, SB02-GEN): runs carry traffic.json and member properties. Tier 2 leftovers closed.
+- 2026-11-18: Moving-load states for headstocks and piles; static online copy carries traffic.json and loads (ADR-076).
+- 2026-11-18: App Model 3D member pick (ADR-075). Standards verification against licensed editions removed from the to-do list: the owner holds the codes and will point to them when a clause needs checking.
+- 2026-11-18: Strand placement cover check (ADR-074), platform and Studio (v14).
+- 2026-11-18: SB42, SB41 EB and SB41 WB re-run with the development-length cap: comparison reports unchanged (only run names); see VERIFICATION_STRATEGY.
+- 2026-11-18: Strand capacity reduced inside the development length (ADR-073), platform and Studio; Studio republished (v13). Tests: prestress checks 15/15, girder design suites pass, Studio 47/47 + 12/12.
+- 2026-11-18: SB41 WB (B12459) indicative run (continuity not modelled): two spans through the chain; 41B-S1-09 vs report table 4-27: sagging M* −2 %, V* +7 %, φMu −15 %; SLS tension and transfer compression higher (strand reading to re-check). `projects/B12459/model/COMPARISON_REPORT.md`.
+- 2026-11-17: SB41 EB (B12460) verified as SB42: four spans through the chain; vs report tables 4-31 / 4-32: M* +14 %, V* +2 %, φMu −14 %, transfer compression +12 % (`projects/B12460/model/COMPARISON_REPORT.md`).
+- 2026-11-17: SB41 / SB43 survey (`projects/B12460/extraction/SURVEY.md`): SB41 EB next; SB41 WB indicative only (continuity); SB43 out of scope (planks).
+- 2026-11-17: Platform prestress checks (ADR-072): transfer, debonding (TfNSW), development length; tests 13/13, standards 30/30. Finding: B12452 transfer compression u 1.09; SB42 transfer basis differs from the report (owner query).
+- 2026-11-17: Studio is now a 3D frame (ADR-071): horizontal loads, bearings as 3D springs, piles with soil springs, frame modes, response spectrum earthquake. Studio tests 47/47 + 12/12; rigid-support regression 4.6e-11. Limit: 12 modes capture 73–78 % of the mass. Clause capture prompt: `docs/STANDARDS_CLAUSE_CAPTURE_PROMPT.md`.
+- 2026-11-16: Studio parity pass (ADR-069: Properties, Boundary conditions, all loads listed, point-of-interest SLS and ULS diagrams) and Earthquake & modes page (ADR-070). Studio tests 28/28.
+- 2026-11-16: Studio Tier 3 done (ADR-068): stages / hog / temperature and bearing pages, vertical wind, girder bars, per-girder strands. Studio tests 22/22.
+- 2026-11-16: App Tier 2 items 5–8 done (ADR-067): Loads, Moving loads, Needs review tabs; Materials / Member properties; per-girder design. Tests: test_server 31/31, test_girder_edit 11/11, test_traffic 23/23, schema 48/48.
+- 2026-11-16: Studio Moving loads page (ADR-066).
+- Backlog added 2026-11-13: P9.6 Loads tab in the app (full case list with on/off, read-only combination matrix); details in `NEXT_SESSION.md`.
+- Speed fix in `traffic.py` (single-response lines and a per-lane memo in `governing_state`): the SB01 actions step went from more than 2 h to about 10 min.
+- Tests:
+  - `test_b12452_chain` 16/16.
+  - `test_concurrent` 17/17.
+  - Studio engines 9/9.
+
+
+**2026-11-09 (later):** Bridge Studio gained the crack-control class (AS 5100.5 Cl 8.6.2.1 u/a/b, unverified values), the staged cracked-section Δσp, a girder station table and an anonymised Validation page (ADR-063). Studio tests: engines 8/8, core 12/12; browser check all 11 tabs draw. Republished to artifact LPiMgACdEH2Wk3nuZXhkHA.
+
+**2026-11-09:** new owner drawing set (SGWS1-JHSW-2000, four bridges) and report RPT-410001 D. The owner chose SB42 (B12461) first.
+- Stage 1 survey: `projects/B12461/extraction/SURVEY.md`.
+- Stages 2–4 done the same day (ADR-062): one description per span, `projects/B12461-S1` / `-S2`. Both spans run through the chain.
+- `projects/B12461/model/COMPARISON_REPORT.md`, girder 42-S1-05:
+
+  | Item | Difference from the report |
+  |---|---|
+  | M* | −1.3 % |
+  | φMu | −19.4 % (recurring, SB01 −16 %) |
+  | SLS soffit | 7.6 vs 3.15 MPa |
+  | V* | +31 % (definition differs) |
+
+- Piles:
+  - Abutments: −20 to −35 % (0201 values cover the whole abutment).
+  - Pier: +47 % (sum of span envelopes; upper bound).
+- Shared-code fixes: no earth pressure at piers, and surcharge cases per abutment (`combinations.py`, `mct.py`, `export_mct.py`).
+- Tests:
+  - `test_b12461_values.py` 4/4.
+  - `test_horizontal` 22/22, `test_combinations` 35/35.
+  - `test_mct` 21/22: the known dashboard-parser failure, unchanged from before.
+- φMu / SLS investigation (`projects/B12461/model/PHIMU_SLS_NOTE.md`): the platform φMu agrees with an independent hand check (`tools/phimu_hand_check.py`) within 2–4 %.
+  - The report's 15,726 equals the nominal Mu: query to the owner whether table 4-29 is Mu or φMu. With φ = 0.8 the utilisation would be about 1.2.
+  - SLS: the report's combination and its 3.16 MPa limit are not stated (query).
+  - The haunch is a 0 mm placeholder on SB01 and SB42.
+- Haunch (2026-11-09): SB42 haunch is now Calculated from levels (26–111 mm; section 85 mm for span 1).
+  - Re-run on 42-S1-05: M* 16,354 (+8.4 %), because haunch concrete is SDL at 2.0 under ADR-054. φMu 13,484 (−14 %); the hand check gives 13,158.
+- Next: the same haunch method for SB01 (B12452), then the owner queries.
+
+**2026-11-08 (ADR-061):** Bridge Studio built and published as a private claude.ai artifact.
+- What it is: an interactive Super-T analysis and design application on four generic case studies, in `studio/`. The existing apps are unchanged.
+- What it covers: 8 pages plus the AI assistant and optimisation, the dependency/stale system, the three.js model, and PDF/Excel/HTML exports.
+- Tests: engine tests 5/5 and core tests 12/12. The browser check passed on all tabs and all four cases, with exports working.
+- Case 02 (24 m end spans) and Case 03 report NG checks. This is real output from the illustrative strand pattern, and it is left visible.
+- Next: the owner to try the AI features in claude.ai, then live reading test (P9.1).
+
+**2026-11-07 (ADR-060):** SB01 (B12452) runs end to end on the unchanged chain from its drawings (generic D-1 proposals). Girder M* −6.5 % ULS / −7.4 % SLS against the report, V* +1.8 %, pile N within −15…+10 %; see projects/B12452/model/COMPARISON_REPORT.md. Influence-line cache bounded (actions step peak memory). Next: live reading test with the owner key (P9.1, needs the key); aggregate size / shear inputs for SB01 (shear not checked).
+
+**2026-11-06 (P9.4, ADR-059):** in the app, for any bridge: hog (camber) curves per girder, an Excel workbook (bridge data with tags + Needs Review, girder checks, hog, bearings, piles) and a Word summary report from every run (chain step `exports`). P9.1–P9.3 (reader, D-1 proposals, Girder editor) done. Next: live reading test with the owner key (P9.1); SB01 (B12452) values. Open owner decision: P7.9 hosting.
+
+**2026-11-06 (ADR-058):** upload → read → proposed inputs → full chain works without a bridge script (SB02 proof); Girder editor tab. **(ADR-057):** owner approved the Claude API for drawings (P7.2 closed); "Read drawings" in the app with deterministic checks. **2026-11-05 (ADR-056):** divided decks (carriageway rows) for SB01; SB01 survey done. **(ADR-055):** barrier line load from the drawn section (SB02 11.47 kN/m); HLP + 0.5 M1600 in free lanes with accompanying lane factors (B12626 on, SB02 off). **(ADR-054):** haunch concrete as permanent SDL along each girder (owner rule); SB02 adds 0.18 kN/m per girder (crest curve cancels most of the precamber).
+
+**2026-11-04 (P8, ADR-052):** third example B12453 (SB02) runs end to end; benchmark against the design report in `projects/B12453/model/COMPARISON_REPORT.md`. HLP400 added (ADR-053, transcribed from AS 5100.7-2004 App A, MIDAS agrees); SB02 SLS now within 5 % (girder M) and 4 % (pile N); ULS girder M −12 %.
+
+
+**Resume point:** `NEXT_SESSION.md`. **Visual overview:** `status/index.html` (generated; rebuild with `python3 status/build_status.py`).
+
+**Stage:** P4 on branch `p4-verification`. P0.2 → P3c + P4.1–P4.5 (stages 1–7), P4.4 MIDAS compare, P5.1–P5.5 all done. **2026-10-26: owner instruction (ADR-040) — BR13A is for development; D-34…D-46 accepted; no proposed decisions remain.** P4-6 (girder_J_factor torsion, ADR-041), P4-7 (solid-end shear, ADR-039), P4-8 (moment releases at rigid-arm ends, ADR-042), P4-9 (viewer/dashboard refresh + repeatable build_viewer.py) done. **2026-10-28: full generality suite run; 2 regressions found and fixed** (girder_J_factor record had replace_with inside source (invalid); missing decision D-47). After fix: format_0_2 48/48 PASS, takeoff import 10/10 PASS. All other asserting tests at baseline counts. D-47 added to decisions JSONL. **Next:** P6 (second bridge, owner PDFs — blocked on owner), re-import of BR13A.integrated.mct (blocked on owner). Fitments (D-45 Assumed) also blocked. The BR13A .mct awaits engineer import test. P0 → P3a await owner review (non-blocking, ADR-018).
+
+## Branches
+
+| Branch | Commit | Content | State |
+|---|---|---|---|
+| `main` | 8a60b74 | Step A (sources, build, tests) + B1 (format) | protected by rule: merge only after review |
+| `step-b1-format` | 8a60b74 | same as main | merged |
+| `step-b2-br13a` | 42dcec7 | B2 BR13A description, v45 one Super-T definition, review brief | **awaiting review / merge** |
+| `docs/p0-architecture` | 7d00263 | P0 docs: architecture, principles, verification, decisions, status | awaiting review |
+| `p0.1-baseline` | 0d36579 | P0.1 baseline snapshot + tools + tests; decisions ADR-008…015; specs for format 0.2, standards data, P1 | awaiting review (see `MERGE_REVIEW.md`) |
+| `p0.2-format` | f1fdc7a | P0.2 format 0.2: c14n + hash, 0.2 schema, rules, migration, BR13A 0.2, example, 47 tests | awaiting review |
+| `p0.3-standards` | ff93af7 | P0.3 standards framework: 63 entries (unverified), accessor, review register, 28 tests | awaiting review |
+| `p1-geometry` | 5e91a8f | P1 geometry engine (Python), 36 tests, BR13A geometry (provisional, D-34) | awaiting review |
+| `p2-sections` | e476e99 | P2 sections (Python), product library, 24 tests, BR13A section table (provisional, D-35/D-36); test records | awaiting review |
+| `p4-verification` | see `git log` (from `p3-model` @ c378d73) | P4 plan; P4.1 concurrent traffic actions; P4.2 concurrent combinations | working branch |
+| `p3-model` | c378d73 (from e476e99) | P3a solver + superstructure builder; P3b integrated model, SDL, .mct, modes; P3c load cases and AS 5100.2 combinations; BR13A comparisons with the frozen model (provisional, D-34…D-41) | awaiting review |
+
+## What works today (BR13A)
+
+- An offline dashboard (v45, about 3.5 MB HTML, reproducible build) runs the complete chain in the browser:
+  - takeoff → grillage → integrated substructure → stages → traffic → loads (earth pressure, braking, centrifugal, temperature, gradient, shrinkage / creep, wind, earthquake RSA) → AS 5100.2 combinations → bearing / pile / headstock actions → Super-T AS 5100.5 checks → Hog → Word / Excel / MIDAS exports.
+- BR13A is described in the bridge format:
+  - 928 tagged values. Catalogue values: Assumed 177, Calculated 92, Direct 70, Standard-verify 62, Model 50, Input-user 24, Missing 10, Confirmed 4.
+  - 33 decisions: 32 accepted, 1 superseded.
+
+## Known issues and gaps (ids used in the roadmap)
+
+| Id | Issue | Layer |
+|---|---|---|
+| B-1 | The dashboard does not read or write the bridge description; it reads its own embedded data | B / H |
+| B-2 | Revision / hash (P0.2) and run records with stale marking (P5.1) exist; no "significance" values recorded yet | B |
+| C-1 | No geometry engine on the description; geometry is spread across dashboard JavaScript | C |
+| C-2 | The mesh puts girders on offset curves, not straight chords (up to 265 mm at BR13A midspan) | C / E |
+| D-1 | Strands and bars are placeholders (TfNSW T4 standard layout); BR13A strand drawings are not in the set | D |
+| D-2 | Flared flange widths are not applied to model stiffness or design | D / E |
+| E-1 | Design engine: dn / kuo 8 % off the reference spreadsheet (recorded in the dashboard's dgBench; compiled add-in), Mu agrees 0.13 %; SLS, decompression, Ms,allow, 1.2 Mcr and minimum steel agree; dv and the shear chain differ by method (P4.5 §7). **Owner: the reference spreadsheet itself to confirm; shear / torsion method to verify** | F / data |
+| E-2 | No model builder: a frozen BR13A MIDAS .mct is patched; members are found by BR13A names and file order | E |
+| F-1 | Approximations: separate traffic M/V/T envelopes; unsigned earthquake; pile √(Ml²+Mt²); pedestrian 0; stage roll restraint (ARCHITECTURE §4) | F |
+| F-2 | Standards values are constants in the JS code. They are now inventoried in `standards/` (75 entries incl. traffic and combination constants, unverified), but the dashboard does not read them from there; traffic / DLA / crack-control constants are not inventoried yet | F |
+| F-3 | Node-line / section-offset level question (MEMBER_PROPERTIES_METHOD §12) unresolved | E |
+| G-1 | Tests print instead of asserting; no regression snapshot; no independent MIDAS model of the integrated structure | G |
+| A-1 | Extraction (agent spec, Excel takeoff) is not connected to the bridge description | A |
+| H-1 | Decision review page + acceptance tool exist (P5.4, generated HTML + CLI); no interactive UI | H |
+| R-1 | 177 Assumed values in BR13A need engineer decisions or data | data |
+| X-1 | `schema/__pycache__` was committed (removed in 7d00263) | repo |
+| H-2 | Plots drawn with NaN / Infinity coordinates: 88 SVG console errors per baseline run (baseline check `chk.no_svg_nan` fails) | H |
+| D-35/36 | BR13A Super-T shape rows (incl. ttf 90) and haunch (Assumed 0) only proposed; sections provisional | data |
+| D-34 | BR13A support-line bearing (44.029166°) only proposed; geometry provisional until the engineer accepts it | data |
+| F-4 | Dashboard model bearing nodes up to 26 mm off the straight support line; not collinear | E |
+| F-5 | BR13A abutment-drawing bearing positions (DRG 202100 / 202101) differ from the GA girder setout by 50–530 mm along the line of bearings; model uses the GA (P1) positions. **Engineer to resolve** | data / C |
+| F-6 | RESOLVED 2026-10-26 (D-44): the 100–127 mm was from the top of the bearing (RL X), not the seat, to the soffit | data |
+| H-3 | Dashboard modal / earthquake RSA mass weights every member, including the deck strips and dummies already inside the composite girders: +836 kN (+9.8 % mass), periods up to ~9 % long. Dashboard engine not changed (needs a baseline re-run) | H / F |
+| H-4 | Dashboard traffic default lane layout packs the lanes at the left kerb and never sweeps: G4 max M ×1.33, G3 ×1.09, bearings A-G4 ×3.15, B-G4 ×2.49, A-G3 ×1.66 understated in its default results. **Engineer decision on the dashboard / any results already used** | H / F |
+| H-5 | Dashboard traffic load distribution: off-line bearing nodes become one-node 'lines' that collect all load at their offset: inner-bearing traffic reactions overstated (up to +44 %), girder moments understated (1–6 %) | H / F |
+| M-1 | BR13A SDL bearing split at abutment A: P3b vs frozen −11 … +25 %; the load distribution alone agrees within 8 %, so the difference is in the models. Check in the independent MIDAS model (P4) | E |
+| M-2 | BR13A horizontal modes: P3b 8 % (longitudinal) / 5 % (transverse) shorter than frozen; vertical +0.6 %. Suspected bearing-link idealisation, unconfirmed | E |
+| X-2 | MIDAS .mct: ELASTICLINK / SPRING syntax unverified; nodal loads not written (no *CONLOAD syntax). Needs an engineer import test and one native export with a nodal load, a spring and a link | E / interop |
+| X-3 | MIDAS .mct drawing: FIXED 2026-10-28 from the engineer's native BR13B .mct — piles DBUSER SR (Ø1.05); deck strips DBUSER SB + *SECT-SCALE IXX_SF (keeps J = b·d³/6); composite girders *SECT-PSCVALUE COMPOSITE-GEN (girder + deck polygons, sum-of-parts = solver values). Only rigid arms / dummies remain VALUE (lines). Open: does MIDAS keep the written composite stiffness or recalculate from the polygons (polygon = nearest station, A within ±0.8 %); composite self weight. Dashboard parser (frozen base v15) does not read SR / SECT-SCALE. Generated file not yet import-tested | interop |
+| X-4 | Deck-top reference (Option B, D-48 / ADR-043, owner 2026-10-28): nodes at the deck top, slab / cross-girder / girder offsets in solver and .mct (CT). Cross-girder top flush with deck is Assumed. Girder axial force from the eccentricity is not used by the design checks yet. MIDAS use of section offsets in analysis to confirm on import | E / interop |
+| X-5 | MIDAS export VERIFIED by two owner runs (2026-10-28): current file (no releases, deck-top reference, 18 static cases incl. SW) matches the platform solver at every node (≤ 0.006 mm) and element (≤ ~1 %) in every case — `projects/BR13A/model/midas_run_2026-10-28b/`, `tests/model/test_midas_run.py`. Since then exported (2026-10-28, not yet MIDAS-run): TUp/TUm/SCR (*ELTEMPER), TGP/TGN (*BSTEMPER band — the one MIDAS-integration assumption), 133 AS 5100.2 combination rows + envelopes (*LOADCOMB). Earthquake also exported (EQ_L / EQ_T spectrum cases, platform Sa(T), 16 rows). FINDING: the native BR13B MIDAS 'AS 5100.2(2017) Be' spectrum equals the platform's AS1170.4 Ae row (Ch(0) 0.8, plateau 2.35), not its Be row (1.0, 2.94) — owner to confirm the standards value. Not yet exported: traffic (moving load) and the rows that contain it | interop |
+| P6 | Second bridge B12626 (ADR-047, `P6_SECOND_BRIDGE.md`): the chain runs unchanged to the .mct on PROPOSED development inputs (D-1); generality gaps fixed G-2 (filled steel tube piles), G-4 (pile / bearing id collision on the sill), G-5..G-10; open G-1 (one flange setback per bridge), G-3 (crowned sill modelled straight, 173 mm); owner queries on flange overlap, sill depth, RL 9.493 | E / data |
+| H-11 | B12626 hog vs drawing 109201: transfer +18 %, growth to 90 days about 3x the designer's (platform 106 mm vs 60 mm); wet-deck deflection +6 %. Creep model / age at loading for steam-cured girders to review before hog or SLS losses are used (`P6_SECOND_BRIDGE.md` §4a) | F |
+| H-12 | DECIDED 2026-11-02 (ADR-048: barriers with accurately known weight SDLs 1.4, else SDLp 2.0). Was: B12626 edge girders ULS M*/phiMu 1.04 and shear u 1.01 on provisional inputs (IFC design should be <= 1): the whole SDL case takes SDLp 2.0, barriers included; AS 5100.2 'special case' 1.4 would give about 1.00 (estimate). Engineer: split barriers / surfacing and choose the factor (BR13A too) | F |
+| P7.1 | Web app stage 1 DONE 2026-11-02 (ADR-049, `app/README.md`): `python3 app/server.py` → http://localhost:8600 — upload drawings, page viewer linked to the description's drawing numbers, every value with its tag / sheet / derivation / Needs-review filter, 3D integrated model (SW / SDL deformed), analysis (bearings, piles, girders, sills), girder design heat maps, run log and downloads. Chain steps are the existing tools. P7.3 (ADR-050): accept / reject decisions and enter engineer values in the app. P7.4–P7.7 (ADR-051, docs/P7_PLAN.md): start_app.bat / .sh, modes + mode shapes, Sections tab, calculation report per run, Verification tab. Not yet: automatic extraction of uploaded PDFs (owner: AI service / confidentiality), users / hosting (owner: local or server) | app |
+| X-6 | Earthquake mass = MIDAS idealisation (ADR-046, owner 2026-10-28): member weight lumped at end nodes + SDL, X Y Z; platform RSA reproduces MIDAS run g to 0.0-0.9 %. Earthquake combined actions / pile design actions computed before this change are superseded | E |
+| M-3 | BR13A temperature / shrinkage restraint forces at the fixed abutment depend strongly on the bearing idealisation (P3b vs frozen: H −30 %, vertical couples +35 … +80 %). The fixed-abutment sill moment in the combinations is restraint-dominated: P3c 2153 vs dashboard 4254 kN·m. Check in MIDAS (P4) and with the restraint-block detail | E |
+| H-6 | Dashboard wind lever arms measured from the deck top while its nodes are at the girder top (0.2 m low) | H (minor) |
+| H-7 | Dashboard vertical-wind distribution measured from the deck centre, ignores line lengths: total ±0.9 % | H (minor) |
+| M-4 | BR13A combined minimum bearing force at A-G4 on the P3b model: ULS −162 kN (uplift), SLS −37 kN (dashboard +64 / +265). Largest relief: shrinkage / creep (Assumed 300e-6) through the fixed-abutment restraint (M-3). **Engineer to check** (MIDAS, bearing / restraint detail) | E / F |
+| P4-6 | BR13A shear / torsion (P4.5 stage 8, assumed fitments D-45): u up to 2.8, governed by concurrent girder torsion −1.0 … −1.7 MN·m from the grillage (full torsion stiffness of the closed Super-T, 34.5° skew). **Engineer: torsion stiffness / torsion design approach** before the shear results are used | F |
+| P5-4 | RESOLVED 2026-10-26 (D-44): bearing RL 'X' recorded as top of bearing; seat = top − 75 mm (Assumed); top of bearing sits 100–127 mm below the girder soffit (plate + epoxy block), which also explains F-6 | data |
+| P5-5 | RESOLVED 2026-10-26: site class Be (D-43 accepted). µ 1.0 / 1.5 and BEDC-4 are printed but have no field yet | data |
+| P5-1 / P5-2 / P5-3 | Grades added (D-44). Kept for development: headstock depth 1520 (abutment detail sheet; GA section says 1500) and pile toe B 109.984 (pile table; GA elevation 109.987) | data |
+| P4-5 | Staged SLS (P4.5 §9, ADR-035): Mnc = simple-span girder self weight + wet deck (no staged-construction analysis; diaphragm weight on the girder alone not included); gradient primary strains (governing row's factors) and deck differential shrinkage applied (stage 7). BR13A (indicative): uncracked at SLS (soffit ≤ +1.03 MPa), Ms*/Mal ≤ 0.62, Muo ≥ 1.2 Mcr, M*/φMu ≤ 0.81 | F |
+| P4-4 / H-10 | Losses: composite drying perimeter ueC counts half the trough interior (the dashboard's rule, kept as an interpretation) | F (minor) |
+| P4-3 | BR13A `age_deck_cast` 60 d read as an age (deck poured 53 d after transfer); the dashboard uses 60 d after transfer. **Owner: which does the programme mean?** | data |
+| P4-2 | BR13A station design: fpb from Table 3.3.1 (MBL / area 1786 MPa) and effective prestress from the losses port (D-42 Assumed inputs) now exist; still missing: fitments and deck bars (shear / torsion refused); strands / bars are Assumed placeholders (D-1) | data / F |
+| P4-1 | BR13A pile moment extremes (ULS) are all earthquake-governed; P4.3 gives concurrent pile actions (CQC most probable) and the response-ellipse resultant (0.85–0.87 of the earlier √ approximation): **method (ADR-031) for the engineer to confirm**. Bearing A-G4 at its uplift minimum carries concurrent tr −1124 / lon +1145 kN | F |
+| H-9 | Dashboard shear / torsion: a section without a closed torsion cell (Ao = 0) gives NaN utilisations when T = 0 (0 / 0). Not relevant to Super-T; the port returns finite values | H (minor) |
+| H-8 | Dashboard combinations keep the pedestrian action selected with no load case (BR13A pedestrian Missing-Flagged): 1142 terms silently zero. The platform lists unanalysed actions instead | H (minor) |
+| D-39…41 | BR13A sill setout, elastomer layer 12 mm (Assumed), bearing seat RLs — proposed; integrated model provisional | data |
+| D-3 | Design end region: max uB 1.171 and uL 3.966 at x = 0.75 m; no solid-end zones defined in the design section (`zones` empty). Indicative (placeholder strands); **engineer review needed** | D / F |
+
+## Baseline (P0.1)
+
+- `baseline/BR13A/`: the reference snapshot (953 indicative quantities, 15 consistency checks: 14 PASS, 1 FAIL H-2), a readable summary, the test-run record and reproduction commands.
+- All quantities are **indicative**. None is a verified reference result yet.
+- Latest full test run: `baseline/BR13A/test_run.md` (commit `2811b27`). Live baseline test: `baseline/BR13A/live_run.txt` (11/11 PASS). Audit: `P0.1_AUDIT_REPORT.md`.
+
+## P0.2 (format 0.2), done 2026-10-24
+
+- **Tests:**
+  - `tests/schema/test_format_0_2.py`: 47 / 47 PASS. Every rejection test asserts its own rule code.
+  - Existing tests unchanged: schema 17 / 17, baseline 8 / 8.
+- **BR13A:** `BR13A.bridge.0.2.json`; all 928 values, units, tags and statuses unchanged; 4 originals rebuilt (D-6).
+- **Flagged for the engineer** (`BR13A.bridge.0.2.migration.md`):
+  - the original unit of the D-6 value 34950 was not recorded (probably mm);
+  - D-8's earlier section is not assigned to a single field;
+  - no significance levels have been set.
+
+## P0.3 (standards-data framework), done 2026-10-24
+
+- `standards/`: 63 inventoried entries, **all `code-extracted-unverified`**, 27 flagged for specialist review (`standards/REVIEW_REGISTER.md`).
+- `tests/standards/test_standards.py`: 28 / 28 PASS. The inventory equals the code, checked by independent Node evaluation of the code literals.
+- **Limitation:** the JavaScript dashboard still uses its own constants. Python engines must use `Standards.get()`.
+
+## P1 (geometry engine), done 2026-10-24
+
+- `pdf2bim/geometry/` (Python): `tests/geometry/test_geometry.py` 36 / 36 PASS. The 4 closed-form validation cases are within 1 mm.
+- **BR13A** (`projects/BR13A/geometry/BR13A.geometry.md`):
+  - misclosure ≤ 2.2 mm;
+  - base point 0.3 mm;
+  - deck widths equal the dashboard to 2 mm.
+- **BR13A geometry is PROVISIONAL:** it uses the proposed support bearing **D-34** (engineer acceptance needed).
+- **Findings:**
+  - the skew is chord-referenced;
+  - F-4: dashboard bearing nodes are up to 26 mm off the support line;
+  - the baseline's "chord_length" is a mesh path length.
+
+  Details in `P1_GEOMETRY_METHOD.md` §3.
+
+## P2 (sections), done 2026-10-24
+
+- `pdf2bim/sections/`: `tests/sections/test_sections.py` 24 / 24 PASS. 30 published Super-T rows within 0.47 %; exact torsion benchmarks met.
+- **BR13A** (`projects/BR13A/sections/BR13A.sections.md`):
+  - the one definition equals the dashboard exactly;
+  - the G2 / G3 composite equals the frozen model within 0.1 %;
+  - the edge-girder flare now enters the sections (G4 area +8 % at midspan).
+- **PROVISIONAL:** uses D-34, D-35 and D-36 (proposed).
+- **Found and fixed:** the B2 importer had skipped the Super-T detail rows, including ttf 90 mm.
+
+## Tests (latest full run)
+
+- Commit `5e91a8f`: 23 scripts; 136 / 136 assertions PASS; 18 print-only scripts ran.
+- Live baseline 11 / 11.
+- Re-run on `5ab04c7` (p2-sections): 24 scripts, 161 / 161 assertions PASS (incl. sections 24, format 48).
+
+## P3a (model + solver), done 2026-10-24
+
+- **Python solver:** equals the dashboard solver on the integrated BR13A model to 7e-10 (V5).
+- **Superstructure builder** (model 2 on straight chords): BR13A gives 275 nodes and 514 members. Against the frozen superstructure: weight −1.2 %, midspan deflection ≤ 2 %, bearing reactions ±11 % (explained, `P3_MODEL_METHOD.md` §3).
+- **New proposed inputs:**
+  - D-37: cross girder 800 × 1065 (engineer query answer);
+  - D-38: 2.0 m solid end zones (interpretation pending, Task B-1).
+
+## P3b stage 1–2 (integrated model), done 2026-10-24
+
+- `pdf2bim/model/substructure.py` + `bearings.py`: sill beams on their setout, piles split at rock / ground / layer levels, rock and fill springs, elastomeric bearing links from the Direct seat RLs to the girder soffit.
+- **Solver:** now refuses numerically singular systems (a mechanism had been solved silently: 814 m displacement).
+- **BR13A vs the frozen integrated model:**
+  - weight −0.6 %;
+  - bearing Rz within 5.6 %;
+  - pile toe Rz within 2.4 %;
+  - midspan within 0.3 mm;
+  - pile-head stiffness vs Hetényi +1.1 %.
+
+  See `P3_MODEL_METHOD.md` §5.
+- **PROVISIONAL:** D-34…D-41. **Findings F-5, F-6** for the engineer.
+
+## P3b stages 3–5 (SDL, .mct, modes), done 2026-10-24
+
+- **SDL** (`pdf2bim/model/loads.py`): exact clipping at the skewed ends; barycentric distribution.
+  - BR13A total 897.2 kN vs the dashboard 894.5 kN (+0.3 %).
+  - Distribution alone within 8 % per bearing.
+- **MIDAS .mct** (`pdf2bim/model/mct.py`): `projects/BR13A/model/BR13A.integrated.mct` + import checklist.
+  - Round trip and the dashboard parser both agree.
+  - **No MIDAS import yet.**
+- **Modes** (`Model.modes`): dashboard AN.modal reproduced to 4.5e-8.
+  - BR13A P3b vs frozen: vertical +0.6 %, horizontal −5 … −8 % (M-2).
+- **Findings:** H-3, M-1, M-2, X-2 (table above). Details in `P3_MODEL_METHOD.md` §6.
+
+## P3c stage 1 (traffic), done 2026-10-24
+
+- `pdf2bim/model/traffic.py`: influence surfaces; lanes swept; vehicle with variable gap, both directions and lateral shift; patterned UDL; lane factors.
+- **Engine reproduces the dashboard to 0.01 %** with its distribution rule.
+- **BR13A, M1600 (characteristic, PROVISIONAL):** max girder M G1 3383, G2 3282, G3 3274, G4 3825 kN·m.
+- **Findings H-4, H-5** (table above). Details in `P3_MODEL_METHOD.md` §7 and `projects/BR13A/model/BR13A.traffic_vs_frozen.md`.
+
+## P3c stages 2–5 (thermal, horizontal, wind, earthquake), done 2026-10-25
+
+- Modules `thermal.py`, `horizontal.py`, `wind.py`, `earthquake.py`. Each reproduces the dashboard on the dashboard's own model (thermal 3e-7 kN, earthquake 3e-6, load totals equal), with documented corrections (H-3, H-6, H-7, retained height).
+- Details in `P3_MODEL_METHOD.md` §8 and `projects/BR13A/model/BR13A.*_vs_frozen.md`.
+
+## Tests (latest full run)
+
+- 2026-10-26, tree = `fd8c85a` (branch `p4-verification`): 53 scripts; **586 / 586 assertions PASS** (35 asserting scripts); 18 print-only scripts ran (`baseline/BR13A/test_run.md`). `test_mct.py` rerun on `0147d4b` (spring fix): 16 / 16.
+- Earlier: commit `cdfe3db`: 42 scripts; **474 / 474 assertions PASS**; 18 print-only scripts ran (`baseline/BR13A/test_run.md`).
+- Previous: `ea37a13`, 460 / 460.
+- The run on `37e7f04` had 1 FAIL: the generality guard found "BR13A" in the .mct writer docstring. Fixed in `009ce60` and re-run.
+
+## Next task
+
+**2026-11-02:** P7.2 — extraction from uploaded PDFs inside the app (needs the owner's choice of AI service / where drawings may be sent), then value editing and decision acceptance in the app. H-11 stays open (owner).
+
+Older:
+**P4.5 stage 5 — effective prestress** (`docs/P4_PLAN.md`): port the dashboard's Hog time analysis (transfer, elastic shortening, creep, shrinkage, relaxation; stages to the deck cast) so stations get the effective prestrain; inventory its constants as unverified standards entries; then design actions per station from the schedule and the checks. Branch `p4-verification`. P4.4 needs the owner.

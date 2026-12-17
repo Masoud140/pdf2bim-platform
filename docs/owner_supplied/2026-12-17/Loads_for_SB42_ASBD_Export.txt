@@ -1,0 +1,5589 @@
+STRUCTURE LOADS
+
+LOAD CASES
+
+L1: Longitudinal Beam
+
+1 Load type: uniform
+
+Direction of application: global negative Z axis (gravity)
+
+Load w₁ = 15kN/m at x₁ = 0.0% of beam length
+
+Load w₂ = 15kN/m at x₂ = 100.0% of beam length
+
+Loading is applied to the following 10 longitudinal beams:
+
+1 to 10
+
+Status: Analysed
+
+L2: Barrier Load
+
+1 Load type: uniform force
+
+Direction of application: local Z axis
+
+Load value is load per unit length
+
+Load w₁ = -15.0kN at x₁ = 0.0% of element length
+
+Load w₂ = -15.0kN at x₂ = 100.0% of element length
+
+Loading is applied to the following 46 beam elements:
+
+40 to 85
+
+Status: Analysed
+
+Contained in Compilation: 1 2
+
+L3: Asphalt
+
+Load patch is bounded by the following points:
+
+Easting m Northing m
+
+—————————————————————————————
+
+25.25917 21.85545
+
+25.64467 21.77088
+
+26.37545 21.61445
+
+27.10702 21.46173
+
+27.83936 21.31273
+
+28.57244 21.16744
+
+29.30625 21.02587
+
+30.04076 20.88803
+
+30.77597 20.75392
+
+31.51185 20.62353
+
+32.24838 20.49689
+
+32.98554 20.37398
+
+33.72332 20.25481
+
+34.46169 20.13939
+
+35.20064 20.02772
+
+35.94015 19.9198
+
+36.68019 19.81563
+
+37.42075 19.71522
+
+38.16182 19.61856
+
+38.90336 19.52567
+
+39.64537 19.43654
+
+40.38781 19.35118
+
+41.13069 19.26958
+
+41.87396 19.19176
+
+42.61762 19.11771
+
+43.36165 19.04743
+
+44.10602 18.98093
+
+44.85073 18.9182
+
+45.59574 18.85925
+
+46.34104 18.80409
+
+47.08661 18.75271
+
+47.83243 18.70511
+
+48.57849 18.66129
+
+49.32475 18.62127
+
+50.07121 18.58502
+
+50.81785 18.55257
+
+51.56464 18.52391
+
+52.31156 18.49903
+
+53.0586 18.47795
+
+53.80574 18.46065
+
+54.55296 18.44715
+
+55.30024 18.43744
+
+56.04755 18.43151
+
+56.79489 18.42939
+
+57.54223 18.43105
+
+58.28954 18.4365
+
+59.03683 18.44575
+
+59.78405 18.45879
+
+60.5312 18.47562
+
+61.27826 18.49624
+
+62.0252 18.52065
+
+62.77201 18.54885
+
+63.51866 18.58083
+
+64.26514 18.61661
+
+65.01143 18.65617
+
+65.75751 18.69952
+
+66.50337 18.74666
+
+67.24897 18.79757
+
+67.9943 18.85227
+
+68.73935 18.91076
+
+69.48409 18.97302
+
+70.22851 19.03906
+
+70.97258 19.10887
+
+71.71629 19.18246
+
+72.45961 19.25982
+
+73.20253 19.34095
+
+73.94504 19.42585
+
+74.6871 19.51452
+
+75.4287 19.60695
+
+76.16982 19.70314
+
+76.91045 19.80309
+
+77.65055 19.9068
+
+77.76309 19.92315
+
+84.68546 10.64365
+
+84.27204 10.57761
+
+83.47691 10.45401
+
+82.68128 10.33374
+
+81.88514 10.21679
+
+81.08853 10.10318
+
+80.29144 9.992894
+
+79.4939 9.885944
+
+78.69592 9.78233
+
+77.89752 9.682054
+
+77.0987 9.585117
+
+76.29949 9.491521
+
+75.49989 9.401268
+
+74.69991 9.314359
+
+73.89959 9.230796
+
+73.09892 9.15058
+
+72.29792 9.073713
+
+71.49661 9.000195
+
+70.695 8.930029
+
+69.8931 8.863216
+
+69.09093 8.799756
+
+68.2885 8.739651
+
+67.48582 8.682902
+
+66.68292 8.62951
+
+65.8798 8.579476
+
+65.07647 8.5328
+
+64.27296 8.489483
+
+63.46928 8.449527
+
+62.66543 8.412932
+
+61.86144 8.379699
+
+61.05732 8.349827
+
+60.25308 8.323318
+
+59.44873 8.300173
+
+58.6443 8.28039
+
+57.83979 8.263972
+
+57.03522 8.250918
+
+56.2306 8.241228
+
+55.42595 8.234903
+
+54.62127 8.231943
+
+53.8166 8.232347
+
+53.01193 8.236116
+
+52.20728 8.243249
+
+51.40267 8.253748
+
+50.59811 8.26761
+
+49.79362 8.284837
+
+48.98921 8.305427
+
+48.18489 8.329381
+
+47.38067 8.356698
+
+46.57658 8.387377
+
+45.77262 8.421419
+
+44.96882 8.458821
+
+44.16517 8.499585
+
+43.3617 8.543709
+
+42.55843 8.591191
+
+41.75536 8.642033
+
+40.95251 8.696232
+
+40.14989 8.753787
+
+39.34752 8.814698
+
+38.54542 8.878964
+
+37.74358 8.946583
+
+36.94204 9.017554
+
+36.14081 9.091877
+
+35.33989 9.169549
+
+34.5393 9.250569
+
+33.73905 9.334936
+
+32.93917 9.422649
+
+32.13966 9.513705
+
+31.34054 9.608104
+
+30.54182 9.705844
+
+29.74352 9.806922
+
+28.94564 9.911338
+
+28.14821 10.01909
+
+27.80619 10.06676
+
+25.25917 21.85545
+
+Total area: 5.70302E8mm²
+
+Total load: 855.453kN
+
+Load per unit area: 1.5kN/m²
+
+Status: Analysed
+
+Contained in Compilation: 1 2
+
+L4: Footpath
+
+Load patch is bounded by the following points:
+
+Easting m Northing m
+
+—————————————————————————————
+
+25.25917 21.85545
+
+25.64467 21.77088
+
+26.37545 21.61445
+
+27.10702 21.46173
+
+27.83936 21.31273
+
+28.57244 21.16744
+
+29.30625 21.02587
+
+30.04076 20.88803
+
+30.77597 20.75392
+
+31.51185 20.62353
+
+32.24838 20.49689
+
+32.98554 20.37398
+
+33.72332 20.25481
+
+34.46169 20.13939
+
+35.20064 20.02772
+
+35.94015 19.9198
+
+36.68019 19.81563
+
+37.42075 19.71522
+
+38.16182 19.61856
+
+38.90336 19.52567
+
+39.64537 19.43654
+
+40.38781 19.35118
+
+41.13069 19.26958
+
+41.87396 19.19176
+
+42.61762 19.11771
+
+43.36165 19.04743
+
+44.10602 18.98093
+
+44.85073 18.9182
+
+45.59574 18.85925
+
+46.34104 18.80409
+
+47.08661 18.75271
+
+47.83243 18.70511
+
+48.57849 18.66129
+
+49.32475 18.62127
+
+50.07121 18.58502
+
+50.81785 18.55257
+
+51.56464 18.52391
+
+52.31156 18.49903
+
+53.0586 18.47795
+
+53.80574 18.46065
+
+54.55296 18.44715
+
+55.30024 18.43744
+
+56.04755 18.43151
+
+56.79489 18.42939
+
+57.54223 18.43105
+
+58.28954 18.4365
+
+59.03683 18.44575
+
+59.78405 18.45879
+
+60.5312 18.47562
+
+61.27826 18.49624
+
+62.0252 18.52065
+
+62.77201 18.54885
+
+63.51866 18.58083
+
+64.26514 18.61661
+
+65.01143 18.65617
+
+65.75751 18.69952
+
+66.50337 18.74666
+
+67.24897 18.79757
+
+67.9943 18.85227
+
+68.73935 18.91076
+
+69.48409 18.97302
+
+70.22851 19.03906
+
+70.97258 19.10887
+
+71.71629 19.18246
+
+72.45961 19.25982
+
+73.20253 19.34095
+
+73.94504 19.42585
+
+74.6871 19.51452
+
+75.4287 19.60695
+
+76.16982 19.70314
+
+76.91045 19.80309
+
+77.65055 19.9068
+
+77.76309 19.92315
+
+79.25718 17.92031
+
+78.71177 17.83823
+
+77.96115 17.72916
+
+77.20999 17.62391
+
+76.4583 17.52247
+
+75.70611 17.42484
+
+74.95344 17.33103
+
+74.2003 17.24104
+
+73.44671 17.15487
+
+72.69269 17.07253
+
+71.93826 16.99401
+
+71.18345 16.91932
+
+70.42827 16.84847
+
+69.67274 16.78144
+
+68.91687 16.71825
+
+68.1607 16.65889
+
+67.40423 16.60338
+
+66.6475 16.5517
+
+65.89051 16.50386
+
+65.13329 16.45986
+
+64.37585 16.41971
+
+63.61822 16.38339
+
+62.86042 16.35093
+
+62.10246 16.3223
+
+61.34436 16.29753
+
+60.58615 16.2766
+
+59.82784 16.25951
+
+59.06946 16.24628
+
+58.31102 16.23689
+
+57.55254 16.23135
+
+56.79404 16.22966
+
+56.03554 16.23182
+
+55.27707 16.23783
+
+54.51863 16.24768
+
+53.76026 16.26138
+
+53.00196 16.27893
+
+52.24376 16.30033
+
+51.48568 16.32557
+
+50.72774 16.35466
+
+49.96996 16.38759
+
+49.21235 16.42437
+
+48.45494 16.46499
+
+47.69774 16.50946
+
+46.94078 16.55776
+
+46.18408 16.6099
+
+45.42765 16.66589
+
+44.67151 16.72571
+
+43.91569 16.78936
+
+43.1602 16.85685
+
+42.40506 16.92818
+
+41.65029 17.00333
+
+40.89591 17.08231
+
+40.14195 17.16512
+
+39.38841 17.25175
+
+38.63532 17.3422
+
+37.88271 17.43647
+
+37.13058 17.53457
+
+36.37895 17.63647
+
+35.62786 17.74219
+
+34.87731 17.85171
+
+34.12732 17.96505
+
+33.37792 18.08218
+
+32.62913 18.20312
+
+31.88095 18.32786
+
+31.13342 18.45639
+
+30.38655 18.58871
+
+29.64037 18.72482
+
+28.89488 18.86471
+
+28.15011 19.00838
+
+27.40608 19.15583
+
+26.66281 19.30705
+
+25.92031 19.46204
+
+25.7693 19.49437
+
+25.25917 21.85545
+
+Total area: 1.17274E8mm²
+
+Total load: 967.508kN
+
+Load per unit area: 8.25kN/m²
+
+Status: Analysed
+
+Contained in Compilation: 1 2
+
+L5: Differential Shrinkage
+
+1 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Gradient z
+
+T-Start = -5.98 degrees at x₁ = 0.0% of element length
+
+T-End = -5.98 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 110 beam elements:
+
+1 to 10 88 90 92 94 96 98 100 102 104 106 108 110 113 115 -
+
+118 120 122 124 126 128 130 133 137 139 141 143 145 147 149 -
+
+151 153 155 159 161 164 166 168 171 173 175 177 180 182 184 -
+
+186 188 191 196 198 200 202 204 206 208 210 212 214 216 218 -
+
+220 222 224 226 228 230 232 234 236 238 240 242 244 246 248 -
+
+250 252 254 256 258 260 262 264 266 268 270 272 274 276 278 -
+
+280 283 285 287 289 291 293 294 301 303 305
+
+Status: Analysed
+
+L6: Differential Temperature +
+
+1 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Gradient z
+
+T-Start = -8.2 degrees at x₁ = 0.0% of element length
+
+T-End = -8.2 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 12 beam elements:
+
+4 128 130 133 285 287 289 291 293 294 303 305
+
+2 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Axial
+
+T-Start = -16.9 degrees at x₁ = 0.0% of element length
+
+T-End = -16.9 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 12 beam elements:
+
+4 128 130 133 285 287 289 291 293 294 303 305
+
+3 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Gradient z
+
+T-Start = -9.4 degrees at x₁ = 0.0% of element length
+
+T-End = -9.4 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 12 beam elements:
+
+3 115 118 120 122 124 126 258 262 266 283 301
+
+4 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Axial
+
+T-Start = -20.0 degrees at x₁ = 0.0% of element length
+
+T-End = -20.0 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 12 beam elements:
+
+3 115 118 120 122 124 126 258 262 266 283 301
+
+5 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Gradient z
+
+T-Start = -9.3 degrees at x₁ = 0.0% of element length
+
+T-End = -9.3 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 12 beam elements:
+
+2 110 113 256 260 264 268 272 274 276 278 280
+
+6 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Axial
+
+T-Start = -19.8 degrees at x₁ = 0.0% of element length
+
+T-End = -19.8 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 12 beam elements:
+
+2 110 113 256 260 264 268 272 274 276 278 280
+
+7 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Gradient z
+
+T-Start = -9.3 degrees at x₁ = 0.0% of element length
+
+T-End = -9.3 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 12 beam elements:
+
+1 88 90 92 94 96 98 100 102 104 106 108
+
+8 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Axial
+
+T-Start = -19.7 degrees at x₁ = 0.0% of element length
+
+T-End = -19.7 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 12 beam elements:
+
+1 88 90 92 94 96 98 100 102 104 106 108
+
+9 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Gradient z
+
+T-Start = -9.1 degrees at x₁ = 0.0% of element length
+
+T-End = -9.1 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 12 beam elements:
+
+5 137 139 141 143 145 147 149 151 153 155 270
+
+10 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Axial
+
+T-Start = -19.1 degrees at x₁ = 0.0% of element length
+
+T-End = -19.1 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 12 beam elements:
+
+5 137 139 141 143 145 147 149 151 153 155 270
+
+11 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Gradient z
+
+T-Start = -8.5 degrees at x₁ = 0.0% of element length
+
+T-End = -8.5 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 10 beam elements:
+
+10 182 184 186 188 191 216 226 236 246
+
+12 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Axial
+
+T-Start = -17.7 degrees at x₁ = 0.0% of element length
+
+T-End = -17.7 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 10 beam elements:
+
+10 182 184 186 188 191 216 226 236 246
+
+13 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Gradient z
+
+T-Start = -8.9 degrees at x₁ = 0.0% of element length
+
+T-End = -8.9 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 10 beam elements:
+
+9 173 175 177 180 208 218 228 238 248
+
+14 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Axial
+
+T-Start = -18.6 degrees at x₁ = 0.0% of element length
+
+T-End = -18.6 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 10 beam elements:
+
+9 173 175 177 180 208 218 228 238 248
+
+15 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Gradient z
+
+T-Start = -8.9 degrees at x₁ = 0.0% of element length
+
+T-End = -8.9 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 10 beam elements:
+
+8 166 168 171 202 210 220 230 240 250
+
+16 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Axial
+
+T-Start = -18.6 degrees at x₁ = 0.0% of element length
+
+T-End = -18.6 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 10 beam elements:
+
+8 166 168 171 202 210 220 230 240 250
+
+17 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Gradient z
+
+T-Start = -8.9 degrees at x₁ = 0.0% of element length
+
+T-End = -8.9 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 10 beam elements:
+
+7 161 164 198 204 212 222 232 242 252
+
+18 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Axial
+
+T-Start = -18.6 degrees at x₁ = 0.0% of element length
+
+T-End = -18.6 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 10 beam elements:
+
+7 161 164 198 204 212 222 232 242 252
+
+19 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Gradient z
+
+T-Start = -8.4 degrees at x₁ = 0.0% of element length
+
+T-End = -8.4 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 10 beam elements:
+
+6 159 196 200 206 214 224 234 244 254
+
+20 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Axial
+
+T-Start = -17.2 degrees at x₁ = 0.0% of element length
+
+T-End = -17.2 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 10 beam elements:
+
+6 159 196 200 206 214 224 234 244 254
+
+Status: Analysed
+
+L7: Differential Temperature -
+
+1 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Gradient z
+
+T-Start = 3.2 degrees at x₁ = 0.0% of element length
+
+T-End = 3.2 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 12 beam elements:
+
+4 128 130 133 285 287 289 291 293 294 303 305
+
+2 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Axial
+
+T-Start = 5.0 degrees at x₁ = 0.0% of element length
+
+T-End = 5.0 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 12 beam elements:
+
+4 128 130 133 285 287 289 291 293 294 303 305
+
+3 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Gradient z
+
+T-Start = 3.6 degrees at x₁ = 0.0% of element length
+
+T-End = 3.6 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 12 beam elements:
+
+3 115 118 120 122 124 126 258 262 266 283 301
+
+4 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Axial
+
+T-Start = 6.1 degrees at x₁ = 0.0% of element length
+
+T-End = 6.1 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 12 beam elements:
+
+3 115 118 120 122 124 126 258 262 266 283 301
+
+5 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Gradient z
+
+T-Start = 3.6 degrees at x₁ = 0.0% of element length
+
+T-End = 3.6 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 12 beam elements:
+
+2 110 113 256 260 264 268 272 274 276 278 280
+
+6 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Axial
+
+T-Start = 6.0 degrees at x₁ = 0.0% of element length
+
+T-End = 6.0 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 12 beam elements:
+
+2 110 113 256 260 264 268 272 274 276 278 280
+
+7 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Gradient z
+
+T-Start = 3.6 degrees at x₁ = 0.0% of element length
+
+T-End = 3.6 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 12 beam elements:
+
+1 88 90 92 94 96 98 100 102 104 106 108
+
+8 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Axial
+
+T-Start = 6.0 degrees at x₁ = 0.0% of element length
+
+T-End = 6.0 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 12 beam elements:
+
+1 88 90 92 94 96 98 100 102 104 106 108
+
+9 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Gradient z
+
+T-Start = 3.5 degrees at x₁ = 0.0% of element length
+
+T-End = 3.5 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 12 beam elements:
+
+5 137 139 141 143 145 147 149 151 153 155 270
+
+10 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Axial
+
+T-Start = 5.8 degrees at x₁ = 0.0% of element length
+
+T-End = 5.8 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 12 beam elements:
+
+5 137 139 141 143 145 147 149 151 153 155 270
+
+11 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Gradient z
+
+T-Start = 3.3 degrees at x₁ = 0.0% of element length
+
+T-End = 3.3 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 10 beam elements:
+
+10 182 184 186 188 191 216 226 236 246
+
+12 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Axial
+
+T-Start = 5.3 degrees at x₁ = 0.0% of element length
+
+T-End = 5.3 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 10 beam elements:
+
+10 182 184 186 188 191 216 226 236 246
+
+13 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Gradient z
+
+T-Start = 3.4 degrees at x₁ = 0.0% of element length
+
+T-End = 3.4 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 10 beam elements:
+
+9 173 175 177 180 208 218 228 238 248
+
+14 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Axial
+
+T-Start = 5.6 degrees at x₁ = 0.0% of element length
+
+T-End = 5.6 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 10 beam elements:
+
+9 173 175 177 180 208 218 228 238 248
+
+15 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Gradient z
+
+T-Start = 3.4 degrees at x₁ = 0.0% of element length
+
+T-End = 3.4 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 10 beam elements:
+
+8 166 168 171 202 210 220 230 240 250
+
+16 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Axial
+
+T-Start = 5.6 degrees at x₁ = 0.0% of element length
+
+T-End = 5.6 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 10 beam elements:
+
+8 166 168 171 202 210 220 230 240 250
+
+17 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Gradient z
+
+T-Start = 3.4 degrees at x₁ = 0.0% of element length
+
+T-End = 3.4 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 10 beam elements:
+
+7 161 164 198 204 212 222 232 242 252
+
+18 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Axial
+
+T-Start = 5.6 degrees at x₁ = 0.0% of element length
+
+T-End = 5.6 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 10 beam elements:
+
+7 161 164 198 204 212 222 232 242 252
+
+19 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Gradient z
+
+T-Start = 3.2 degrees at x₁ = 0.0% of element length
+
+T-End = 3.2 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 10 beam elements:
+
+6 159 196 200 206 214 224 234 244 254
+
+20 Coefficient of linear thermal expansion: 0.00001
+
+Temperature Load Type: Uniform Axial
+
+T-Start = 5.1 degrees at x₁ = 0.0% of element length
+
+T-End = 5.1 degrees at x₂ = 100.0% of element length
+
+Loading is applied to the following 10 beam elements:
+
+6 159 196 200 206 214 224 234 244 254
+
+Status: Analysed
+
+L8: Wind Load - 35m/s
+
+1 Load type: uniform moment
+
+Direction of application: local X axis
+
+Load value is load per unit length
+
+Load w₁ = 4.93kN.m at x₁ = 0.0% of element length
+
+Load w₂ = 4.93kN.m at x₂ = 100.0% of element length
+
+Loading is applied to the following 46 beam elements:
+
+40 to 85
+
+Status: Analysed
+
+Contained in Compilation: 1
+
+L9: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 13.596m coordinates: 29.576mE 15.205mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 1
+
+Contained in Compilation: 3 4
+
+L10: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 37.997mE 16.955mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 1
+
+Contained in Compilation: 4
+
+L11: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 26.492m coordinates: 41.931mE 12.169mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 1
+
+Contained in Compilation: 5 to 10 29 30
+
+L12: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 39.402mE 16.836mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 1
+
+Contained in Compilation: 6
+
+L13: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 40.339mE 16.762mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 1
+
+Contained in Compilation: 8
+
+L14: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 40.808mE 16.727mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 1
+
+Contained in Compilation: 10 12 14 30 32
+
+L15: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 27.485m coordinates: 42.892mE 12.108mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 1
+
+Contained in Compilation: 11 to 22
+
+L16: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 41.277mE 16.693mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 1
+
+Contained in Compilation: 16 34
+
+L17: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 41.746mE 16.661mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 1
+
+Contained in Compilation: 18
+
+L18: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 42.684mE 16.599mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 1
+
+Contained in Compilation: 20 36
+
+L19: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 43.153mE 16.57mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 1
+
+Contained in Compilation: 22 24
+
+L20: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 28.463m coordinates: 43.854mE 12.052mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 1
+
+Contained in Compilation: 23 24
+
+L21: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 34.349m coordinates: 49.632mE 11.82mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 1
+
+Contained in Compilation: 25 26
+
+L22: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 44.092mE 16.515mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 1
+
+Contained in Compilation: 26
+
+L23: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 51.89m coordinates: 66.719mE 13.974mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 1
+
+Contained in Compilation: 27 28
+
+L24: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 68.988mE 16.816mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 1
+
+Contained in Compilation: 28
+
+L25: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 29.442m coordinates: 44.817mE 12.001mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 2
+
+Contained in Compilation: 31 32
+
+L26: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 33.37m coordinates: 48.668mE 11.847mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 2
+
+Contained in Compilation: 33 34
+
+L27: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 36.32m coordinates: 51.558mE 11.782mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 2
+
+Contained in Compilation: 35 36
+
+L28: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 38.277m coordinates: 53.486mE 11.764mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 2
+
+Contained in Compilation: 37 38
+
+L29: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 44.562mE 16.49mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 2
+
+Contained in Compilation: 38
+
+L30: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 41.468m coordinates: 56.617mE 11.776mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 2
+
+Contained in Compilation: 39 40
+
+L31: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 49.024mE 16.308mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 2
+
+Contained in Compilation: 40
+
+L32: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 44.418m coordinates: 59.508mE 11.834mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 2
+
+Contained in Compilation: 41 42
+
+L33: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 62.784mE 18.629mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 2
+
+Contained in Compilation: 42 44 46
+
+L34: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 46.495m coordinates: 61.554mE 11.901mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 2
+
+Contained in Compilation: 43 44
+
+L35: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 49.445m coordinates: 64.442mE 12.034mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 2
+
+Contained in Compilation: 45 46
+
+L36: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 52.456m coordinates: 67.388mE 12.215mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 2
+
+Contained in Compilation: 47 48
+
+L37: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 61.856mE 18.588mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 2
+
+Contained in Compilation: 48
+
+L38: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 55.451m coordinates: 70.33mE 12.442mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 2
+
+Contained in Compilation: 49 50
+
+L39: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 55.122mE 18.433mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 2
+
+Contained in Compilation: 50
+
+L40: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 57.872m coordinates: 72.654mE 13.107mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 2
+
+Contained in Compilation: 51 52
+
+L41: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 55.064mE 18.433mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 2
+
+Contained in Compilation: 52
+
+L42: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 22.107m coordinates: 40.191mE 13.58mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 53 54
+
+L43: LL: span 3: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 37.519m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 22.389*2.2
+
+= 4.926E7mm²
+
+From Figure 7, Load Intensity = 3.6915kN/m²
+
+For this load case a non-standard load intensity has been
+
+specified = 3.6kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 54
+
+L44: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 25.34mE 21.837mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 54
+
+L45: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 21.951m coordinates: 40.23mE 15.365mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 55 to 62
+
+L46: LL: span 1: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 6.8263m End Chainage 36.423m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 29.818*2.2
+
+= 6.56E7mm²
+
+From Figure 7, Load Intensity = 3.1467kN/m²
+
+For this load case a non-standard load intensity has been
+
+specified = 2kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 56
+
+L47: LL: span 3: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 37.519m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 22.389*2.2
+
+= 4.926E7mm²
+
+From Figure 7, Load Intensity = 3.6915kN/m²
+
+For this load case a non-standard load intensity has been
+
+specified = 2kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 56 68
+
+L48: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 28.127mE 21.255mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 56 80
+
+L49: LL: span 1: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 6.8263m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 53.311*2.2
+
+= 1.173E8mm²
+
+From Figure 7, Load Intensity = 2kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 58
+
+L50: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 30.031mE 20.89mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 58
+
+L51: LL: span 1: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 6.8263m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 53.311*2.2
+
+= 1.173E8mm²
+
+From Figure 7, Load Intensity = 2kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 60
+
+L52: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 32.896mE 20.389mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 60
+
+L53: LL: span 1: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 6.8263m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 53.311*2.2
+
+= 1.173E8mm²
+
+From Figure 7, Load Intensity = 2kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 62
+
+L54: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 35.051mE 20.05mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 62
+
+L55: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 22.948m coordinates: 41.241mE 15.256mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 63 to 72
+
+L56: LL: span 1: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 6.8263m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 53.311*2.2
+
+= 1.173E8mm²
+
+From Figure 7, Load Intensity = 2kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 64
+
+L57: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 37.931mE 19.648mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 64
+
+L58: LL: span 1: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 6.8263m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 53.311*2.2
+
+= 1.173E8mm²
+
+From Figure 7, Load Intensity = 2kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 66
+
+L59: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 40.096mE 19.384mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 66
+
+L60: LL: span 1: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 6.8263m End Chainage 36.423m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 29.818*2.2
+
+= 6.56E7mm²
+
+From Figure 7, Load Intensity = 3.1467kN/m²
+
+For this load case a non-standard load intensity has been
+
+specified = 2kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 68
+
+L61: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 42.748mE 19.105mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 68
+
+L62: LL: span 1: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 6.8263m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 53.311*2.2
+
+= 1.173E8mm²
+
+From Figure 7, Load Intensity = 2kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 70
+
+L63: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 44.92mE 18.912mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 70
+
+L64: LL: span 1: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 6.8263m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 53.311*2.2
+
+= 1.173E8mm²
+
+From Figure 7, Load Intensity = 2kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 72
+
+L65: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 47.096mE 18.752mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 72
+
+L66: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 23.925m coordinates: 42.253mE 15.155mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 73 to 76 81 82
+
+L67: LL: span 1: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 6.8263m End Chainage 36.423m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 29.818*2.2
+
+= 6.56E7mm²
+
+From Figure 7, Load Intensity = 3.1467kN/m²
+
+For this load case a non-standard load intensity has been
+
+specified = 2kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 74
+
+L68: LL: span 3: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 39.324m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 20.57*2.2
+
+= 4.525E7mm²
+
+From Figure 7, Load Intensity = 3.8249kN/m²
+
+For this load case a non-standard load intensity has been
+
+specified = 2kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 74
+
+L69: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 49.977mE 18.1mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 74
+
+L70: LL: span 1: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 23.322m End Chainage 36.423m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 13.2*2.2
+
+= 2.904E7mm²
+
+From Figure 7, Load Intensity = 4.3654kN/m²
+
+For this load case a non-standard load intensity has been
+
+specified = 3.1632kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 76
+
+L71: LL: span 3: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 44.207m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 15.651*2.2
+
+= 3.443E7mm²
+
+From Figure 7, Load Intensity = 4.1856kN/m²
+
+For this load case a non-standard load intensity has been
+
+specified = 3.1632kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 76
+
+L72: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 51.921mE 18.022mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 76
+
+L73: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 35.959m coordinates: 54.565mE 12.689mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 77 78
+
+L74: LL: span 2: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 35.899m End Chainage 37.519m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 1.6325*2.2
+
+= 3.592E6mm²
+
+From Figure 7, Load Intensity = 5kN/m²
+
+For this load case a non-standard load intensity has been
+
+specified = 4.0231kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 78
+
+L75: LL: span 3: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 44.071m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 15.788*2.2
+
+= 3.473E7mm²
+
+From Figure 7, Load Intensity = 4.1755kN/m²
+
+For this load case a non-standard load intensity has been
+
+specified = 4.0231kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 78
+
+L76: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 63.916mE 16.397mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 3
+
+Contained in Compilation: 78
+
+L77: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 21.463m coordinates: 39.724mE 15.421mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 79 80
+
+L78: LL: span 1: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 6.8263m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 53.311*2.2
+
+= 1.173E8mm²
+
+From Figure 7, Load Intensity = 2kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 80
+
+L79: LL: span 1: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 9.7858m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 50.329*2.2
+
+= 1.107E8mm²
+
+From Figure 7, Load Intensity = 2kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 82
+
+L80: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 30.746mE 20.759mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 82
+
+L81: LL: span 1: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 12.41m End Chainage 35.656m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 23.42*2.2
+
+= 5.152E7mm²
+
+From Figure 7, Load Intensity = 3.6159kN/m²
+
+For this load case a non-standard load intensity has been
+
+specified = 3.6159kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 83 84
+
+L82: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 33.075mE 20.359mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 83 84
+
+L83: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 52.908m coordinates: 71.956mE 15.207mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 84
+
+L84: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 26.904m coordinates: 45.293mE 14.891mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 85 86
+
+L85: LL: span 3: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 15.372m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 44.701*2.2
+
+= 9.834E7mm²
+
+From Figure 7, Load Intensity = 2.0552kN/m²
+
+For this load case a non-standard load intensity has been
+
+specified = 2.0205kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 86
+
+L86: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 35.77mE 19.944mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 86
+
+L87: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 31.371m coordinates: 49.861mE 14.611mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 87 88
+
+L88: LL: span 1: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 17.557m End Chainage 36.423m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 19.008*2.2
+
+= 4.182E7mm²
+
+From Figure 7, Load Intensity = 3.9394kN/m²
+
+For this load case a non-standard load intensity has been
+
+specified = 2.2226kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 88
+
+L89: LL: span 3: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 37.519m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 22.389*2.2
+
+= 4.926E7mm²
+
+From Figure 7, Load Intensity = 3.6915kN/m²
+
+For this load case a non-standard load intensity has been
+
+specified = 2.2226kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 88
+
+L90: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 38.171mE 19.617mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 88
+
+L91: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 34.342m coordinates: 52.911mE 14.501mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 89 90
+
+L92: LL: span 3: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 20.362m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 39.674*2.2
+
+= 8.728E7mm²
+
+From Figure 7, Load Intensity = 2.4239kN/m²
+
+For this load case a non-standard load intensity has been
+
+specified = 2.3893kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 90
+
+L93: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 40.819mE 19.303mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 90
+
+L94: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 37.547m coordinates: 56.216mE 14.451mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 91 92
+
+L95: LL: span 3: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 22.533m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 37.487*2.2
+
+= 8.247E7mm²
+
+From Figure 7, Load Intensity = 2.5843kN/m²
+
+For this load case a non-standard load intensity has been
+
+specified = 2.5497kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 92
+
+L96: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 43.109mE 19.071mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 92
+
+L97: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 42.257m coordinates: 61.047mE 14.508mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 93 94
+
+L98: LL: span 3: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 25.298m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 34.701*2.2
+
+= 7.634E7mm²
+
+From Figure 7, Load Intensity = 2.7886kN/m²
+
+For this load case a non-standard load intensity has been
+
+specified = 2.7537kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 94
+
+L99: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 45.162mE 18.893mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 94
+
+L100: LL: span 3: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 28.501m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 31.475*2.2
+
+= 6.924E7mm²
+
+From Figure 7, Load Intensity = 3.0252kN/m²
+
+For this load case a non-standard load intensity has been
+
+specified = 2.9906kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 95 96
+
+L101: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 48.063mE 18.691mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 95 96
+
+L102: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 53.808m coordinates: 73.058mE 13.533mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 96
+
+L103: LL: span 3: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 30.229m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 29.734*2.2
+
+= 6.541E7mm²
+
+From Figure 7, Load Intensity = 3.1529kN/m²
+
+For this load case a non-standard load intensity has been
+
+specified = 3.1181kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 97 98
+
+L104: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 50.241mE 18.577mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 97 98
+
+L105: HLP400: 1.8m: infl
+
+AS: Heavy Load Platform
+
+Position of vehicle is specified by vehicle centre
+
+At Chainage 52.654m coordinates: 71.703mE 15.182mN
+
+Load is 4000kN. Bogie separation is 1.8m
+
+Vehicle is positioned arbitrarily on the deck
+
+Vehicle direction has been reversed
+
+Dynamic Load Allowance is 0.1
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 98 to 102
+
+L106: LL: span 3: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 33.188m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 26.752*2.2
+
+= 5.886E7mm²
+
+From Figure 7, Load Intensity = 3.3715kN/m²
+
+For this load case a non-standard load intensity has been
+
+specified = 3.3368kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 100
+
+L107: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 53.015mE 17.99mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 100
+
+L108: LL: span 3: foot 3: infl
+
+AS: Lane Load - SM1600/Walkway
+
+Lane No: 3 Extent is specified by Chainage
+
+Start Chainage 36.423m End Chainage 59.742m
+
+Walkway loading intensity for this lane:
+
+Loaded area = loaded length x loaded width = 23.493*2.2
+
+= 5.168E7mm²
+
+From Figure 7, Load Intensity = 3.6105kN/m²
+
+For this load case a non-standard load intensity has been
+
+specified = 3.5872kN/m²
+
+Dynamic load allowance is 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 102
+
+L109: Service Live Load: infl
+
+AS: Walkway Point Load
+
+Coordinates of point load: 63.67mE 16.385mN
+
+Total load: 2.2kN
+
+Dynamic Load Allowance: 0.0
+
+Status: Analysed
+
+Contained in Loading Set: 4
+
+Contained in Compilation: 102
+
+———————————————————————————————————————————————————————————————————————————————————————————————
+
+LOADING SETS
+
+LS1: Load Optimisation Loading Set
+
+Notes:
+
+Load optimisation generated loading set for following effect:
+
+Beam My Sagging for Members 4, 128, 130, 133, 285, 287, 289, 291, 293, 294, 3...
+
+Load cases in set: 9 to 24
+
+LS2: Load Optimisation Loading Set
+
+Notes:
+
+Load optimisation generated loading set for following effect:
+
+Beam Shear z+ for Members 4, 128, 130, 133, 285, 287, 289, 291, 293, 294, 303...
+
+Load cases in set: 25 to 41
+
+LS3: Load Optimisation Loading Set
+
+Notes:
+
+Load optimisation generated loading set for following effect:
+
+Beam My Sagging for Members 5, 137, 139, 141, 143, 145, 147, 149, 151, 153, 1...
+
+Load cases in set: 42 to 76
+
+LS4: Load Optimisation Loading Set
+
+Notes:
+
+Load optimisation generated loading set for following 2 effects:
+
+(1) Beam Shear z+ for Members 5, 137, 139, 143, 145, 147, 149, 151, 153, 155,...
+
+(2) Beam Shear y+ for Member 141
+
+Load cases in set: 77 to 109
+
+———————————————————————————————————————————————————————————————————————————————————————————————
+
+STRUCTURE COMPILATIONS
+
+C1: SDL ULS
+
+Type: Superimposed Dead Loads
+
+For the Ultimate limit state
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L2: Barrier Load 1.2 1.0 1.2
+
+2 L3: Asphalt 2.0 1.0 2.0
+
+3 L8: Wind Load - 35m/s 1.0 1.0 1.0
+
+4 L4: Footpath 1.2 1.0 1.2
+
+C2: SDL SLS
+
+Type: Superimposed Dead Loads
+
+For the Serviceability limit state
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L2: Barrier Load 1.0 1.0 1.0
+
+2 L3: Asphalt 1.3 1.0 1.3
+
+3 L4: Footpath 1.0 1.0 1.0
+
+C3: BM4; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 4
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L9: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C4: BM4; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 4
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L10: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L9: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C5: BM133; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 133
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L11: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C6: BM133; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 133
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L12: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L11: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C7: BM130; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 130
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L11: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C8: BM130; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 130
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L13: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L11: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C9: BM294; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 294
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L11: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C10: BM294; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 294
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L14: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L11: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C11: BM303; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 303
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L15: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C12: BM303; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 303
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L14: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L15: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C13: BM305; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 305
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L15: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C14: BM305; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 305
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L14: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L15: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C15: BM128; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 128
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L15: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C16: BM128; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 128
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L16: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L15: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C17: BM285; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 285
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L15: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C18: BM285; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 285
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L17: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L15: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C19: BM287; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 287
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L15: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C20: BM287; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 287
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L18: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L15: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C21: BM289; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 289
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L15: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C22: BM289; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 289
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L19: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L15: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C23: BM291; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 291
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L20: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C24: BM291; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 291
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L19: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L20: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C25: BM293; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 293
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L21: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C26: BM293; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 293
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L22: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L21: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C27: BM293; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For end of member 293
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L23: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C28: BM293; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For end of member 293
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L24: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L23: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C29: BM4; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For end of member 4
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L11: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C30: BM4; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For end of member 4
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L14: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L11: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C31: BM133; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 133
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L25: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C32: BM133; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 133
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L14: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L25: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C33: BM130; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 130
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L26: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C34: BM130; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 130
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L16: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L26: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C35: BM294; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 294
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L27: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C36: BM294; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 294
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L18: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L27: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C37: BM303; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 303
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L28: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C38: BM303; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 303
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L29: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L28: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C39: BM305; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 305
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L30: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C40: BM305; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 305
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L31: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L30: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C41: BM128; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 128
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L32: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C42: BM128; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 128
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L33: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L32: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C43: BM285; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 285
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L34: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C44: BM285; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 285
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L33: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L34: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C45: BM287; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 287
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L35: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C46: BM287; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 287
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L33: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L35: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C47: BM289; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 289
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L36: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C48: BM289; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 289
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L37: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L36: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C49: BM291; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 291
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L38: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C50: BM291; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 291
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L39: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L38: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C51: BM293; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 293
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L40: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C52: BM293; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 293
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L41: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L40: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C53: BM137; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 137
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L42: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C54: BM137; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 137
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L43: LL: span 3: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L44: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L42: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C55: BM139; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 139
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L45: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C56: BM139; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 139
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L46: LL: span 1: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L47: LL: span 3: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L48: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+4 L45: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C57: BM141; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 141
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L45: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C58: BM141; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 141
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L49: LL: span 1: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L50: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L45: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C59: BM143; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 143
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L45: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C60: BM143; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 143
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L51: LL: span 1: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L52: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L45: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C61: BM145; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 145
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L45: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C62: BM145; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 145
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L53: LL: span 1: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L54: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L45: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C63: BM270; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 270
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L55: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C64: BM270; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 270
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L56: LL: span 1: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L57: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L55: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C65: BM147; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 147
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L55: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C66: BM147; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 147
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L58: LL: span 1: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L59: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L55: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C67: BM149; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 149
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L55: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C68: BM149; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 149
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L60: LL: span 1: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L47: LL: span 3: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L61: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+4 L55: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C69: BM151; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 151
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L55: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C70: BM151; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 151
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L62: LL: span 1: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L63: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L55: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C71: BM153; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 153
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L55: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C72: BM153; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 153
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L64: LL: span 1: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L65: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L55: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C73: BM155; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 155
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L66: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C74: BM155; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 155
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L67: LL: span 1: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L68: LL: span 3: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L69: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+4 L66: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C75: BM5; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 5
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L66: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C76: BM5; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 5
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L70: LL: span 1: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L71: LL: span 3: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L72: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+4 L66: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C77: BM5; My Sagging; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For end of member 5
+
+Load effect: My sagging at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L73: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C78: BM5; My Sagging; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For end of member 5
+
+Load effect: My sagging at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L74: LL: span 2: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L75: LL: span 3: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L76: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+4 L73: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C79: BM137; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For end of member 137
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L77: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C80: BM137; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For end of member 137
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L78: LL: span 1: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L48: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L77: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C81: BM139; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 139
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L66: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C82: BM139; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 139
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L79: LL: span 1: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L80: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L66: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C83: BM141; Shear y+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 141
+
+Load effect: Shear y at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L81: LL: span 1: foot 3: infl 1.8 1.0 1.0 1.0 1.8
+
+2 L82: Service Live Load: infl 2.0 1.0 1.0 1.0 2.0
+
+C84: BM141; Shear y+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 141
+
+Load effect: Shear y at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L81: LL: span 1: foot 3: infl 1.0 1.0 0.5 1.0 0.5
+
+2 L82: Service Live Load: infl 1.0 1.0 0.5 1.0 0.5
+
+3 L83: HLP400: 1.8m: infl 1.0 0.7 1.0 1.1 0.77
+
+C85: BM143; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 143
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L84: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C86: BM143; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 143
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L85: LL: span 3: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L86: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L84: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C87: BM145; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 145
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L87: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C88: BM145; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 145
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L88: LL: span 1: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L89: LL: span 3: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L90: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+4 L87: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C89: BM270; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 270
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L91: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C90: BM270; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 270
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L92: LL: span 3: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L93: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L91: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C91: BM147; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 147
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L94: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C92: BM147; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 147
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L95: LL: span 3: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L96: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L94: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C93: BM149; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 149
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L97: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C94: BM149; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 149
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L98: LL: span 3: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L99: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L97: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C95: BM151; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 151
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L100: LL: span 3: foot 3: infl 1.8 1.0 1.0 1.0 1.8
+
+2 L101: Service Live Load: infl 2.0 1.0 1.0 1.0 2.0
+
+C96: BM151; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 151
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L100: LL: span 3: foot 3: infl 1.0 1.0 0.5 1.0 0.5
+
+2 L101: Service Live Load: infl 1.0 1.0 0.5 1.0 0.5
+
+3 L102: HLP400: 1.8m: infl 1.0 0.7 1.0 1.1 0.77
+
+C97: BM153; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 153
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L103: LL: span 3: foot 3: infl 1.8 1.0 1.0 1.0 1.8
+
+2 L104: Service Live Load: infl 2.0 1.0 1.0 1.0 2.0
+
+C98: BM153; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 153
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L103: LL: span 3: foot 3: infl 1.0 1.0 0.5 1.0 0.5
+
+2 L104: Service Live Load: infl 1.0 1.0 0.5 1.0 0.5
+
+3 L105: HLP400: 1.8m: infl 1.0 0.7 1.0 1.1 0.77
+
+C99: BM155; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 155
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L105: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C100: BM155; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 155
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L106: LL: span 3: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L107: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L105: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+C101: BM5; Shear z+; ULS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 5
+
+Load effect: Shear z at Ultimate limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L105: HLP400: 1.8m: infl 1.8 1.0 1.0 1.1 1.98
+
+C102: BM5; Shear z+; SLS
+
+Type: Traffic Loads - AS 5100.2
+
+For start of member 5
+
+Load effect: Shear z at Serviceability limit state
+
+Accompanying Lane Factor (ALF) - see table below
+
+—————————————————————————————————————————————————————————————————————————
+
+Load Cases Load Factors
+
+Ref Name ã k ALF DLA Total
+
+—————————————————————————————————————————————————————————————————————————
+
+1 L108: LL: span 3: foot 3: infl 1.0 0.7 0.5 1.0 0.35
+
+2 L109: Service Live Load: infl 1.0 0.7 0.5 1.0 0.35
+
+3 L105: HLP400: 1.8m: infl 1.0 1.0 1.0 1.1 1.1
+
+———————————————————————————————————————————————————————————————————————————————————————————————
+
+End

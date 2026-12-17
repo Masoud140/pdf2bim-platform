@@ -1,0 +1,2669 @@
+{
+ "format": "pdf2bim.standards/0.1",
+ "group": "AS5100.2",
+ "note": "Inventory of values hard-coded in the software. NOT verified. See docs/STANDARDS_DATA_SPEC.md.",
+ "entries": [
+  {
+   "id": "AS5100.2:combination:earthquake_orthogonal",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Section 15 (as coded)",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "companion factor on the orthogonal earthquake direction in the ULS earthquake combination (EQX +/- f EQY, EQY +/- f EQX)",
+   "units": "-",
+   "value": 0.3,
+   "applicability": "ULS (h) when both horizontal earthquake directions are in the register",
+   "context": "combination generator (eqStates)",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3530",
+     "pdf2bim/model/combinations.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "As coded: the EQX / EQY primitives are the single-direction RSA responses (sign either way), so this factor makes the 100 / 30 orthogonal combination. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:combination:min_strength_stability",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Cl 23.2",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "permanent-action factors of the minimum strength and stability combination: adverse set (max) and relieving set (min) per action id",
+   "units": "-",
+   "value": {
+    "max": {
+     "DLc": 1.35,
+     "DLs": 1.35,
+     "DLt": 1.35,
+     "SDLp": 1.35,
+     "SDLr": 1.35,
+     "SDLs": 1.35,
+     "SOc": 1.35,
+     "SOo": 1.35,
+     "BAL": 1.35,
+     "TRN": 1.35,
+     "GW": 1.0
+    },
+    "min": {
+     "DLc": 0.9,
+     "DLs": 0.9,
+     "DLt": 0.9,
+     "SDLp": 0.9,
+     "SDLs": 0.9,
+     "SOc": 0.9,
+     "SOo": 0.9,
+     "BAL": 0.9,
+     "TRN": 0.9,
+     "GW": 1.0
+    }
+   },
+   "applicability": "combination (a); only the actions listed take part (others are not in the combination)",
+   "context": "combination generator (Combos tab genAll; pdf2bim/model/combinations.py)",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3494",
+     "pdf2bim/model/combinations.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition and amendment not recorded in the code; value not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:combination:pedestrian_with_road_traffic",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Cl 23.3 (b)",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "pedestrian load factor in the ULS road-traffic combination (when pedestrians are taken with traffic)",
+   "units": "-",
+   "value": 1.5,
+   "applicability": "ULS (b) road traffic; the dashboard option 'pedestrians with traffic' (pw)",
+   "context": "combination generator",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3554",
+     "pdf2bim/model/combinations.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition and amendment not recorded in the code; value not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:combination:rail_with_wind",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Table D3 Note 8 (as labelled in the code)",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "rail traffic factor in combination with wind",
+   "units": "-",
+   "value": 0.25,
+   "applicability": "rail traffic with wind (ULS (j), SLS lead wind)",
+   "context": "combination generator",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:411",
+     "pdf2bim/model/combinations.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Default as coded; the reference is the code's label. Not used for road-only bridges. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:combination:sls_companion",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Cl 23.4",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "SLS companion factors on the other transient actions: one other action (k1), two or more (k2)",
+   "units": "-",
+   "value": {
+    "k1": 0.7,
+    "k2": 0.5
+   },
+   "applicability": "SLS: one lead transient action group with every subset of the others",
+   "context": "combination generator (SLS rows)",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:409",
+     "base/BR13A_grillage_dashboard_v15.html:410",
+     "pdf2bim/model/combinations.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Defaults as coded (editable in the dashboard). Edition not recorded; not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:combination:transfer",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Cl 19.2",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "dead-load factors (max, min) at transfer of prestress, with prestress secondary effects x 1",
+   "units": "-",
+   "value": {
+    "DLc": [
+     1.15,
+     0.9
+    ],
+    "PS": 1.0
+   },
+   "applicability": "only when DLc and PS are both in the register",
+   "context": "combination generator (transfer rows)",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3579",
+     "pdf2bim/model/combinations.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition and amendment not recorded in the code; value not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:A160",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "7.2.3",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'A160 axle (local)' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.8,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group RT; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3478",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:BAL",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "6.5",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Rail ballast and track' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.7,
+    "uls_relieving": 0.7,
+    "sls": 1.3
+   },
+   "applicability": "action group P; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3475",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:BAR",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "12.2",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Road traffic barrier' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.0,
+    "uls_relieving": 0.0,
+    "sls": 0.0
+   },
+   "applicability": "action group BA; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3486",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:BARA",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "12.2",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Barrier anchorage' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.05,
+    "uls_relieving": 0.0,
+    "sls": 0.0
+   },
+   "applicability": "action group BA; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3486",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:BARD",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "12.3",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Barrier load to deck cantilever' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.1,
+    "uls_relieving": 0.0,
+    "sls": 0.0
+   },
+   "applicability": "action group BA; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3486",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:BRG",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "21",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Bearing forces' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.3,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group P; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3476",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:BRKR",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "7.8.2",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Road braking' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.8,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group RT; dashboard switch on=1",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3479",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:BRKT",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "9.7.2",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Rail braking and traction' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.6,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group RL; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3480",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:BUOY",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "16",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Buoyancy' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.3,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group FL; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3489",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:CENR",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "7.8.1",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Road centrifugal' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.8,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group RT; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3479",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:CENT",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "9.7.1",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Rail centrifugal' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.6,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group RL; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3481",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:COLS",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "11.3",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Collision on superstructure' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.0,
+    "uls_relieving": 0.0,
+    "sls": 0.0
+   },
+   "applicability": "action group CO; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3485",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:COLX",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "11.2",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Collision on support, 2700 kN' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.0,
+    "uls_relieving": 0.0,
+    "sls": 0.0
+   },
+   "applicability": "action group CO; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3484",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:COLY",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "11.2",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Collision on support, 2700 kN' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.0,
+    "uls_relieving": 0.0,
+    "sls": 0.0
+   },
+   "applicability": "action group CO; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3484",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:DERA",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "11.4",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Rail derailment case A' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.2,
+    "uls_relieving": 0.0,
+    "sls": 0.0
+   },
+   "applicability": "action group CO; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3485",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:DERB",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "11.4",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Rail derailment case B' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.0,
+    "uls_relieving": 0.0,
+    "sls": 0.0
+   },
+   "applicability": "action group CO; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3485",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:DLc",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "6.2",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Dead load – concrete' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.2,
+    "uls_relieving": 0.85,
+    "sls": 1.0
+   },
+   "applicability": "action group P; dashboard switch on=1",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3472",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:DLs",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "6.2",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Dead load – steel' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.1,
+    "uls_relieving": 0.9,
+    "sls": 1.0
+   },
+   "applicability": "action group P; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3472",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:DLt",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "6.2",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Dead load – timber' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.25,
+    "uls_relieving": 0.8,
+    "sls": 1.0
+   },
+   "applicability": "action group P; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3472",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:EPT",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "14",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Earth pressure from traffic (factor per AS 5100.3)' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 0.0,
+    "uls_relieving": 0.0,
+    "sls": 0.0
+   },
+   "applicability": "action group EP; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3487",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. EPT factor is 0 in code: AS 5100.3 governs, not set. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:EQX",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "15",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Earthquake – longitudinal' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.0,
+    "uls_relieving": 0.0,
+    "sls": 0.0
+   },
+   "applicability": "action group EQ; dashboard switch on=1",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3488",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:EQY",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "15",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Earthquake – transverse' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.0,
+    "uls_relieving": 0.0,
+    "sls": 0.0
+   },
+   "applicability": "action group EQ; dashboard switch on=1",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3488",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:FLH",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "16",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Water flow drag + debris' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.3,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group FL; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3489",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:FLVD",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "16.5.3",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Water flow lift – down' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.3,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group FL; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3489",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:FLVU",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "16.5.3",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Water flow lift – up' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.3,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group FL; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3489",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:GW",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "6.4",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Groundwater' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.0,
+    "uls_relieving": 1.0,
+    "sls": 1.0
+   },
+   "applicability": "action group P; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3474",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:HLP",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "7.3",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'HLP 320/400 (+ half M1600 other lanes)' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.5,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group RT; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3477",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:LA300",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "9.2",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for '300LA rail traffic' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.6,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group RL; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3480",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:M1600",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "7.2.4",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'M1600 moving traffic' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.8,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group RT; dashboard switch on=1",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3477",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:MRLH",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "10",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Minimum restraint – horizontal' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.0,
+    "uls_relieving": 0.0,
+    "sls": 0.0
+   },
+   "applicability": "action group MR; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3483",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:MRLV",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "10",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Minimum restraint – vertical' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.0,
+    "uls_relieving": 0.0,
+    "sls": 0.0
+   },
+   "applicability": "action group MR; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3483",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:NOS",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "9.7.3",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Rail nosing 100 kN' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.6,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group RL; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3481",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:PBAR",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "12.5",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Pedestrian / cycle barrier' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.8,
+    "uls_relieving": 0.0,
+    "sls": 0.0
+   },
+   "applicability": "action group BA; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3486",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:PED",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "8",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Pedestrian, cyclist, maintenance' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.5,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group PD; dashboard switch on=1",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3482",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:PS",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "19.2",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Prestress secondary effects' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.0,
+    "uls_relieving": 1.0,
+    "sls": 1.0
+   },
+   "applicability": "action group P; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3475",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:S1600",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "7.2.5",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'S1600 stationary traffic' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.8,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group RT; dashboard switch on=1",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3477",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:SCR",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "19.1",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Shrinkage and creep' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.2,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group P; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3476",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:SDLp",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "6.3",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Superimposed dead load – permanent' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 2.0,
+    "uls_relieving": 0.7,
+    "sls": 1.3
+   },
+   "applicability": "action group P; dashboard switch on=1",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3473",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:SDLr",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "6.3",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Superimposed dead load – removable' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 2.0,
+    "uls_relieving": 0.0,
+    "sls": 1.3
+   },
+   "applicability": "action group P; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3473",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:SDLs",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "6.3",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'SDL – special case permanent' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.4,
+    "uls_relieving": 0.8,
+    "sls": 1.0
+   },
+   "applicability": "action group P; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3473",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:SET",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "20.1",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Differential settlement' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.5,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group P; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3476",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:SOc",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "6.4",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Soil – controlled fill' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.25,
+    "uls_relieving": 0.85,
+    "sls": 1.0
+   },
+   "applicability": "action group P; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3474",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:SOo",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "6.4",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Soil – other fills and in situ' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.5,
+    "uls_relieving": 0.7,
+    "sls": 1.2
+   },
+   "applicability": "action group P; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3474",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:TGN",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "18.3",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Temperature gradient – negative (top cold)' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.25,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group TH; dashboard switch on=1",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3492",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:TGP",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "18.3",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Temperature gradient – positive (top hot)' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.25,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group TH; dashboard switch on=1",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3492",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:TRN",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "6.5",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Rail transom track' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.4,
+    "uls_relieving": 0.9,
+    "sls": 1.2
+   },
+   "applicability": "action group P; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3475",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:TUC",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "18.2",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Uniform temperature – cold (contraction)' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.25,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group TH; dashboard switch on=1",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3491",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:TUW",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "18.2",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Uniform temperature – warm (expansion)' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.25,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group TH; dashboard switch on=1",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3491",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:W80",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "7.2.2",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'W80 wheel (local)' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.8,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group RT; dashboard switch on=0",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3478",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:WX",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "17.4",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Wind – longitudinal' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.0,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group WN; dashboard switch on=1",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3490",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:WY",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "17.3",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Wind – transverse' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.0,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group WN; dashboard switch on=1",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3490",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:load_factor:WZ",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "17.5",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "load factors for 'Wind – vertical' (ULS, ULS relieving, SLS)",
+   "units": "-",
+   "value": {
+    "uls": 1.0,
+    "uls_relieving": 0.0,
+    "sls": 1.0
+   },
+   "applicability": "action group WN; dashboard switch on=1",
+   "context": "combination register (Combos tab, window.CBX) and Super-T design dgFac()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3490",
+     "src/dsg2_ui.js:35 (dgFac reads these by regex)"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition / amendment not recorded in the code. Not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.2:traffic:HLP400",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Cl 7.3",
+    "table": null,
+    "figure": "Fig 7.3 (AS 5100.7-2004 Fig A3)",
+    "authorised_source": null
+   },
+   "quantity": "HLP400 heavy load platform: axle rows at a fixed spacing (continuous bridges: may be split into two groups with a central gap, min / max), load per axle row shared equally by the dual wheels at the given offsets from the platform centre, dynamic load allowance, lateral range of the platform centre about the specified position",
+   "units": "kN, m, -",
+   "value": {
+    "axle_rows": 16,
+    "axle_line_spacing_m": 1.8,
+    "axle_line_kN": 250.0,
+    "wheel_offsets_m": [
+     -2.0,
+     -1.1,
+     1.1,
+     2.0
+    ],
+    "continuous_split": {
+     "groups": 2,
+     "gap_min_m": 6.0,
+     "gap_max_m": 15.0
+    },
+    "dla": 0.1,
+    "lateral_range_m": 1.0,
+    "overall_width_m": 4.5,
+    "dual_wheel_contact_mm": [
+     500,
+     200
+    ]
+   },
+   "applicability": "HLP400 where the project requires it (no UDL, no lane modification factor; concurrent 0.5 M1600 / S1600 in unobstructed lanes NOT implemented)",
+   "context": "traffic (P8 HLP platform scan, pdf2bim/model/traffic.py platform_effect)",
+   "implementation": {
+    "used_by": [
+     "pdf2bim/model/traffic.py:249 (read here; platform_effect)"
+    ],
+    "version": "P8 (2026-11-04), no code source"
+   },
+   "status": "transcribed-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Transcribed 2026-11-04 from AS 5100.7-2004 Appendix A (superseded edition; copy supplied by the owner, not an authorised source): A2.2.4 (i) 16 axle rows, (ii) 250 kN per axle shared equally among all wheels, (iii) 1.8 m centres, (iv) 8 tyres per row, (v) overall width 4.5 m with Fig A3 dual wheels 500 wide in two 1400 groups -> dual-wheel centres +-1.1 / +-2.0 m from the platform centre (calculated: 2.25 - 0.25 = 2.0; 2.25 - 1.4 + 0.25 = 1.1), (vi) continuous bridges only: two groups of 8 with a central gap 6-15 m, (vii) dual-wheel contact 500 x 200 mm; A2.2.10.3 DLA 0.1; A2.2.5.2 +-1 m about the position the authority specifies (SB02: carriageway centreline, design report RPT-000001 table 2-7). Same values as the owner's summary of AS 5100.2:2017 Cl 7.3 / Fig 7.3; the 2017 clause itself (and Amendment 2:2024) not checked. Second source: MIDAS Civil standard vehicle 'AS 5100.2 - Heavy Load Platform' HLP400 (owner screenshot 2026-11-04): P 250 kN, D 1.8 m, 16 axles, DLA 0.1, no gap — agrees.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:traffic:M1600",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Cl 7.2.4",
+    "table": null,
+    "figure": "Fig 7.2.4",
+    "authorised_source": null
+   },
+   "quantity": "M1600 load model: wheel load, wheel-line track, axle spacing in a tri-axle group, clear gaps between the four groups (middle gap variable, minimum), lane UDL, dynamic load allowance on the wheels, wheel width",
+   "units": "kN, m, -",
+   "value": {
+    "wheel_kN": 60.0,
+    "track_m": 2.0,
+    "axle_spacing_m": 1.25,
+    "gap_12_m": 3.75,
+    "gap_23_min_m": 6.25,
+    "gap_34_m": 5.0,
+    "udl_kN_per_m": 6.0,
+    "dla": 0.3,
+    "wheel_width_m": 0.4
+   },
+   "applicability": "M1600 road traffic; four tri-axle groups, UDL over the 3.2 m lane width",
+   "context": "traffic (Traffic tab; P3c traffic engine)",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:6584",
+     "pdf2bim/model/traffic.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Geometry, loads and DLA as coded; the figure itself was not checked against an authorised copy. Edition not recorded.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:traffic:S1600",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Cl 7.2.5",
+    "table": null,
+    "figure": "Fig 7.2.5",
+    "authorised_source": null
+   },
+   "quantity": "S1600 load model: wheel load, wheel-line track, axle spacing in a tri-axle group, clear gaps between the four groups (middle gap variable, minimum), lane UDL, dynamic load allowance on the wheels, wheel width",
+   "units": "kN, m, -",
+   "value": {
+    "wheel_kN": 40.0,
+    "track_m": 2.0,
+    "axle_spacing_m": 1.25,
+    "gap_12_m": 3.75,
+    "gap_23_min_m": 6.25,
+    "gap_34_m": 5.0,
+    "udl_kN_per_m": 24.0,
+    "dla": 0.0,
+    "wheel_width_m": 0.4
+   },
+   "applicability": "S1600 road traffic; four tri-axle groups, UDL over the 3.2 m lane width",
+   "context": "traffic (Traffic tab; P3c traffic engine)",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:6585",
+     "pdf2bim/model/traffic.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Geometry, loads and DLA as coded; the figure itself was not checked against an authorised copy. Edition not recorded.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:traffic:accompanying_lane_factors",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": null,
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "accompanying lane factors applied to the lane effects ranked from largest (lane 1, 2, 3 and more)",
+   "units": "-",
+   "value": [
+    1.0,
+    0.8,
+    0.4
+   ],
+   "applicability": "multi-lane road traffic (M1600, S1600)",
+   "context": "traffic envelope (Traffic tab; P3c traffic engine)",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:6591",
+     "pdf2bim/model/traffic.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Default as coded (editable in the dashboard); clause and edition not recorded.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:traffic:lane_width",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Section 7",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "standard design lane width",
+   "units": "m",
+   "value": 3.2,
+   "applicability": "road traffic lanes; number of lanes = floor(carriageway width / lane width) as coded (trNcode)",
+   "context": "traffic (Traffic tab; P3c traffic engine)",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:6583",
+     "pdf2bim/model/traffic.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Value and the lane-count rule as coded; not checked against an authorised copy. Edition not recorded.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:wind:CL_default",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": null,
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "lift coefficient default",
+   "units": "-",
+   "value": 0.75,
+   "applicability": "vertical wind",
+   "context": "vertical wind",
+   "implementation": {
+    "used_by": [
+     "src/sub4.js:6"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition and amendment not recorded in the code; value not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:wind:Cd_default",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": null,
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "drag coefficient default (should come from the chart for b/d)",
+   "units": "-",
+   "value": 1.5,
+   "applicability": "default only — to be read from the chart for the section's b/d",
+   "context": "transverse wind",
+   "implementation": {
+    "used_by": [
+     "src/sub4.js:6"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Code uses a fixed default instead of the chart value.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.2:wind:longitudinal_fraction",
+   "standard": "AS 5100.2",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": null,
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "longitudinal wind as a fraction of transverse",
+   "units": "-",
+   "value": 0.25,
+   "applicability": "longitudinal wind",
+   "context": "longitudinal wind",
+   "implementation": {
+    "used_by": [
+     "src/sub4.js:6"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition and amendment not recorded in the code; value not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  }
+ ]
+}

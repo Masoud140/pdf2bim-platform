@@ -1,0 +1,6025 @@
+[
+ {
+  "path": "project.name",
+  "value": "M1 Pacific Motorway extension to Raymond Terrace - bridge over Botanic Gardens Road",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "title block",
+   "note": null
+  }
+ },
+ {
+  "path": "project.bridge_id",
+  "value": "B12626",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "title block",
+   "note": null
+  }
+ },
+ {
+  "path": "project.client",
+  "value": "Transport for NSW",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "title block",
+   "note": null
+  }
+ },
+ {
+  "path": "project.designer",
+  "value": "JBJV (Jacobs BG&E JV) for John Holland Gamuda JV",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "title block",
+   "note": null
+  }
+ },
+ {
+  "path": "project.drawing_set",
+  "value": "DS2023/000442",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "title block",
+   "note": null
+  }
+ },
+ {
+  "path": "project.revision",
+  "value": "00",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "title block",
+   "note": null
+  }
+ },
+ {
+  "path": "project.status",
+  "value": "Issue for construction (IFC)",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "title block",
+   "note": null
+  }
+ },
+ {
+  "path": "project.datum_horizontal",
+  "value": "MGA zone 56 (GDA94)",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "title block",
+   "note": null
+  }
+ },
+ {
+  "path": "project.datum_vertical",
+  "value": "AHD71",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "title block",
+   "note": null
+  }
+ },
+ {
+  "path": "project.importance_level",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "classification BEDC-4 printed (109001); AS 5100.2 importance level not printed"
+ },
+ {
+  "path": "alignment.control_line",
+  "value": "DECK SETOUT LINE (straight; deck setout chainage 0-40)",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109301",
+   "view": "deck layout",
+   "note": "bearing 37°20'15\""
+  }
+ },
+ {
+  "path": "alignment.horizontal",
+  "value": [
+   {
+    "element": "straight",
+    "ch_start": 0.0,
+    "length": 40.0,
+    "radius": null,
+    "direction": null,
+    "E_start": 379693.511,
+    "N_start": 6369956.998
+   }
+  ],
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109013",
+   "view": "horizontal alignment diagram",
+   "note": "DECK SETOUT LINE end coordinates; check: length 39.9997, bearing 37.33715 deg vs printed 37°20'15\" = 37.33750"
+  }
+ },
+ {
+  "path": "alignment.support_lines",
+  "value": [
+   {
+    "support": "A",
+    "ch": 5.4493,
+    "skew": 0.0,
+    "bearing": "127°20'15\""
+   },
+   {
+    "support": "B",
+    "ch": 32.5493,
+    "skew": 0.0,
+    "bearing": "127°20'15\""
+   }
+  ],
+  "unit": null,
+  "tag": "Calculated",
+  "derivation": "abutment SOP coordinates (109051 E 379696.813 N 6369961.333; 109052 E 379713.250 N 6369982.879) projected on the deck setout line: ch 5.4493 / 32.5493, off-line -0.0038 / -0.0028 m; bearing line printed 127°20'15\" = setout 37°20'15\" + 90 -> skew 0; span 27.0999 = girder 27.900 - 2 x 0.400 (109202) = 27.100"
+ },
+ {
+  "path": "alignment.vertical",
+  "value": [
+   {
+    "ch": 8927.688,
+    "RL": 7.501,
+    "grade_out": 1.8
+   },
+   {
+    "ch": 9168.188,
+    "RL": 11.83,
+    "grade_in": 1.8,
+    "grade_out": -1.9,
+    "curve_length": 481.0
+   },
+   {
+    "ch": 9408.688,
+    "RL": 7.26,
+    "grade_in": -1.9
+   }
+  ],
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109013",
+   "view": "vertical alignment diagram MC10",
+   "note": "TP CH 8927.688 RL 7.501; IP CH 9168.188 RL 11.830, +1.80 % / -1.90 %, VC 481.000; TP CH 9408.688 RL 7.260 — chainage along MC10, not the deck setout line"
+  }
+ },
+ {
+  "path": "alignment.vertical_note",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "CONFLICT: 109011 elevation prints DESIGN SURFACE RL 9.493 at MC10 CH 9215.900 (end of deck A); 109302 Table 1 prints TOP OF DECK CONCRETE RL 9.493 at deck ch 5.000 point 1 (same point). Wearing surface 80 thick (109011 notes) -> one label is wrong. Mapping MC10 chainage -> deck setout chainage also needed (SOP A: MC10 9216.350 = deck 5.449)."
+ },
+ {
+  "path": "alignment.crossfall",
+  "value": [
+   {
+    "ch": 0.0,
+    "left": 3.0,
+    "right": 3.0,
+    "crown_offset": 1.813
+   }
+  ],
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109012 / 109051",
+   "view": "section 1 '3% FALL' both ways from the median; crown at the median centre 1813 from MC10 (109051)",
+   "note": "check (109302 table 1, ch 5.000): points 3/4 at the median faces RL 9.539, point 1 at the setout line 9.493 -> (9.539-9.493)/1.513 = 3.0 %"
+  }
+ },
+ {
+  "path": "deck.carriageway_left",
+  "value": -9.5,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109051",
+   "view": "elevation abutment A",
+   "note": "Δ9500 MC10 to western curtain wall / barrier face"
+  }
+ },
+ {
+  "path": "deck.carriageway_right",
+  "value": 13.12,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109051",
+   "view": "elevation abutment A",
+   "note": "Δ13120 MC10 to eastern face (9500 + 13120 = 22620 overall)"
+  }
+ },
+ {
+  "path": "deck.edge_left",
+  "value": -9.9,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "carriageway_left - 0.400 (109301 section 1: 400 outside the barrier line)"
+ },
+ {
+  "path": "deck.edge_right",
+  "value": 13.52,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "carriageway_right + 0.400 (109301 section 1); check deck width 23.420 vs abutment 23412"
+ },
+ {
+  "path": "deck.slab_thickness",
+  "value": 200.0,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109301",
+   "view": "section 1",
+   "note": "200 MIN THICK DECK SLAB"
+  }
+ },
+ {
+  "path": "deck.surfacing_thickness",
+  "value": 80.0,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109011",
+   "view": "general notes",
+   "note": "total thickness of 80mm (SBWM + DGA 40 + SMA 30)"
+  }
+ },
+ {
+  "path": "deck.end_gap",
+  "value": 50.0,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109011",
+   "view": "elevation",
+   "note": "50 GAP each end"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-01].line_offset_A",
+  "value": 12.324,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "109051 plan: bearings 1190 | 4 x 2344 | 2269 | 679 to SOP | 1665 | 3 x 2344 | 1198 (sums 13516 / 9897 printed); A-01 most easterly (bearing RLs symmetric about the crown 1813 east of MC10, 109151 Table 1)"
+ },
+ {
+  "path": "superstructure.members[SG-01].line_offset_B",
+  "value": 12.324,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "109052 plan: same string mirrored (1198 | 3 x 2344 | 1665 | 679 | 2269 | 4 x 2344 | 1190)"
+ },
+ {
+  "path": "superstructure.members[SG-01].length",
+  "value": 27.9,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan girder SG-01",
+   "note": "OVERALL LENGTH ALONG ℄ OF GIRDER = 27900 (all SG-01..SG-10 alike, 109201)"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-01].bearing_offset_A",
+  "value": 400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan",
+   "note": "400 end of girder to ℄ bearing"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-01].bearing_offset_B",
+  "value": 400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan",
+   "note": "400"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-01].type_ref",
+  "value": "ST1",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "superstructure.members[SG-02].line_offset_A",
+  "value": 9.98,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "109051 plan: bearings 1190 | 4 x 2344 | 2269 | 679 to SOP | 1665 | 3 x 2344 | 1198 (sums 13516 / 9897 printed); A-01 most easterly (bearing RLs symmetric about the crown 1813 east of MC10, 109151 Table 1)"
+ },
+ {
+  "path": "superstructure.members[SG-02].line_offset_B",
+  "value": 9.98,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "109052 plan: same string mirrored (1198 | 3 x 2344 | 1665 | 679 | 2269 | 4 x 2344 | 1190)"
+ },
+ {
+  "path": "superstructure.members[SG-02].length",
+  "value": 27.9,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan girder SG-01",
+   "note": "OVERALL LENGTH ALONG ℄ OF GIRDER = 27900 (all SG-01..SG-10 alike, 109201)"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-02].bearing_offset_A",
+  "value": 400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan",
+   "note": "400 end of girder to ℄ bearing"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-02].bearing_offset_B",
+  "value": 400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan",
+   "note": "400"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-02].type_ref",
+  "value": "ST1",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "superstructure.members[SG-03].line_offset_A",
+  "value": 7.636,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "109051 plan: bearings 1190 | 4 x 2344 | 2269 | 679 to SOP | 1665 | 3 x 2344 | 1198 (sums 13516 / 9897 printed); A-01 most easterly (bearing RLs symmetric about the crown 1813 east of MC10, 109151 Table 1)"
+ },
+ {
+  "path": "superstructure.members[SG-03].line_offset_B",
+  "value": 7.636,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "109052 plan: same string mirrored (1198 | 3 x 2344 | 1665 | 679 | 2269 | 4 x 2344 | 1190)"
+ },
+ {
+  "path": "superstructure.members[SG-03].length",
+  "value": 27.9,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan girder SG-01",
+   "note": "OVERALL LENGTH ALONG ℄ OF GIRDER = 27900 (all SG-01..SG-10 alike, 109201)"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-03].bearing_offset_A",
+  "value": 400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan",
+   "note": "400 end of girder to ℄ bearing"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-03].bearing_offset_B",
+  "value": 400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan",
+   "note": "400"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-03].type_ref",
+  "value": "ST1",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "superstructure.members[SG-04].line_offset_A",
+  "value": 5.292,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "109051 plan: bearings 1190 | 4 x 2344 | 2269 | 679 to SOP | 1665 | 3 x 2344 | 1198 (sums 13516 / 9897 printed); A-01 most easterly (bearing RLs symmetric about the crown 1813 east of MC10, 109151 Table 1)"
+ },
+ {
+  "path": "superstructure.members[SG-04].line_offset_B",
+  "value": 5.292,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "109052 plan: same string mirrored (1198 | 3 x 2344 | 1665 | 679 | 2269 | 4 x 2344 | 1190)"
+ },
+ {
+  "path": "superstructure.members[SG-04].length",
+  "value": 27.9,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan girder SG-01",
+   "note": "OVERALL LENGTH ALONG ℄ OF GIRDER = 27900 (all SG-01..SG-10 alike, 109201)"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-04].bearing_offset_A",
+  "value": 400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan",
+   "note": "400 end of girder to ℄ bearing"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-04].bearing_offset_B",
+  "value": 400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan",
+   "note": "400"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-04].type_ref",
+  "value": "ST1",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "superstructure.members[SG-05].line_offset_A",
+  "value": 2.948,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "109051 plan: bearings 1190 | 4 x 2344 | 2269 | 679 to SOP | 1665 | 3 x 2344 | 1198 (sums 13516 / 9897 printed); A-01 most easterly (bearing RLs symmetric about the crown 1813 east of MC10, 109151 Table 1)"
+ },
+ {
+  "path": "superstructure.members[SG-05].line_offset_B",
+  "value": 2.948,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "109052 plan: same string mirrored (1198 | 3 x 2344 | 1665 | 679 | 2269 | 4 x 2344 | 1190)"
+ },
+ {
+  "path": "superstructure.members[SG-05].length",
+  "value": 27.9,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan girder SG-01",
+   "note": "OVERALL LENGTH ALONG ℄ OF GIRDER = 27900 (all SG-01..SG-10 alike, 109201)"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-05].bearing_offset_A",
+  "value": 400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan",
+   "note": "400 end of girder to ℄ bearing"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-05].bearing_offset_B",
+  "value": 400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan",
+   "note": "400"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-05].type_ref",
+  "value": "ST1",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "superstructure.members[SG-06].line_offset_A",
+  "value": 0.679,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "109051 plan: bearings 1190 | 4 x 2344 | 2269 | 679 to SOP | 1665 | 3 x 2344 | 1198 (sums 13516 / 9897 printed); A-01 most easterly (bearing RLs symmetric about the crown 1813 east of MC10, 109151 Table 1)"
+ },
+ {
+  "path": "superstructure.members[SG-06].line_offset_B",
+  "value": 0.679,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "109052 plan: same string mirrored (1198 | 3 x 2344 | 1665 | 679 | 2269 | 4 x 2344 | 1190)"
+ },
+ {
+  "path": "superstructure.members[SG-06].length",
+  "value": 27.9,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan girder SG-01",
+   "note": "OVERALL LENGTH ALONG ℄ OF GIRDER = 27900 (all SG-01..SG-10 alike, 109201)"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-06].bearing_offset_A",
+  "value": 400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan",
+   "note": "400 end of girder to ℄ bearing"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-06].bearing_offset_B",
+  "value": 400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan",
+   "note": "400"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-06].type_ref",
+  "value": "ST1",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "superstructure.members[SG-07].line_offset_A",
+  "value": -1.665,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "109051 plan: bearings 1190 | 4 x 2344 | 2269 | 679 to SOP | 1665 | 3 x 2344 | 1198 (sums 13516 / 9897 printed); A-01 most easterly (bearing RLs symmetric about the crown 1813 east of MC10, 109151 Table 1)"
+ },
+ {
+  "path": "superstructure.members[SG-07].line_offset_B",
+  "value": -1.665,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "109052 plan: same string mirrored (1198 | 3 x 2344 | 1665 | 679 | 2269 | 4 x 2344 | 1190)"
+ },
+ {
+  "path": "superstructure.members[SG-07].length",
+  "value": 27.9,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan girder SG-01",
+   "note": "OVERALL LENGTH ALONG ℄ OF GIRDER = 27900 (all SG-01..SG-10 alike, 109201)"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-07].bearing_offset_A",
+  "value": 400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan",
+   "note": "400 end of girder to ℄ bearing"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-07].bearing_offset_B",
+  "value": 400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan",
+   "note": "400"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-07].type_ref",
+  "value": "ST1",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "superstructure.members[SG-08].line_offset_A",
+  "value": -4.009,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "109051 plan: bearings 1190 | 4 x 2344 | 2269 | 679 to SOP | 1665 | 3 x 2344 | 1198 (sums 13516 / 9897 printed); A-01 most easterly (bearing RLs symmetric about the crown 1813 east of MC10, 109151 Table 1)"
+ },
+ {
+  "path": "superstructure.members[SG-08].line_offset_B",
+  "value": -4.009,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "109052 plan: same string mirrored (1198 | 3 x 2344 | 1665 | 679 | 2269 | 4 x 2344 | 1190)"
+ },
+ {
+  "path": "superstructure.members[SG-08].length",
+  "value": 27.9,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan girder SG-01",
+   "note": "OVERALL LENGTH ALONG ℄ OF GIRDER = 27900 (all SG-01..SG-10 alike, 109201)"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-08].bearing_offset_A",
+  "value": 400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan",
+   "note": "400 end of girder to ℄ bearing"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-08].bearing_offset_B",
+  "value": 400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan",
+   "note": "400"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-08].type_ref",
+  "value": "ST1",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "superstructure.members[SG-09].line_offset_A",
+  "value": -6.353,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "109051 plan: bearings 1190 | 4 x 2344 | 2269 | 679 to SOP | 1665 | 3 x 2344 | 1198 (sums 13516 / 9897 printed); A-01 most easterly (bearing RLs symmetric about the crown 1813 east of MC10, 109151 Table 1)"
+ },
+ {
+  "path": "superstructure.members[SG-09].line_offset_B",
+  "value": -6.353,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "109052 plan: same string mirrored (1198 | 3 x 2344 | 1665 | 679 | 2269 | 4 x 2344 | 1190)"
+ },
+ {
+  "path": "superstructure.members[SG-09].length",
+  "value": 27.9,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan girder SG-01",
+   "note": "OVERALL LENGTH ALONG ℄ OF GIRDER = 27900 (all SG-01..SG-10 alike, 109201)"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-09].bearing_offset_A",
+  "value": 400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan",
+   "note": "400 end of girder to ℄ bearing"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-09].bearing_offset_B",
+  "value": 400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan",
+   "note": "400"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-09].type_ref",
+  "value": "ST1",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "superstructure.members[SG-10].line_offset_A",
+  "value": -8.697,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "109051 plan: bearings 1190 | 4 x 2344 | 2269 | 679 to SOP | 1665 | 3 x 2344 | 1198 (sums 13516 / 9897 printed); A-01 most easterly (bearing RLs symmetric about the crown 1813 east of MC10, 109151 Table 1)"
+ },
+ {
+  "path": "superstructure.members[SG-10].line_offset_B",
+  "value": -8.697,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "109052 plan: same string mirrored (1198 | 3 x 2344 | 1665 | 679 | 2269 | 4 x 2344 | 1190)"
+ },
+ {
+  "path": "superstructure.members[SG-10].length",
+  "value": 27.9,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan girder SG-01",
+   "note": "OVERALL LENGTH ALONG ℄ OF GIRDER = 27900 (all SG-01..SG-10 alike, 109201)"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-10].bearing_offset_A",
+  "value": 400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan",
+   "note": "400 end of girder to ℄ bearing"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-10].bearing_offset_B",
+  "value": 400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "plan",
+   "note": "400"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-10].type_ref",
+  "value": "ST1",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "superstructure.type",
+  "value": "super-t",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109012",
+   "view": "section 1",
+   "note": "10 No 1215 DEEP PSC SUPER-T GIRDERS"
+  }
+ },
+ {
+  "path": "superstructure.spans",
+  "value": 1,
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109011",
+   "view": "elevation",
+   "note": null
+  }
+ },
+ {
+  "path": "superstructure.supert_types[ST1].section",
+  "value": "lib:supert/T3",
+  "unit": null,
+  "tag": "Standard-verify",
+  "note": "1215 deep = T3 (1200) family, as BR13A 1515 = T4"
+ },
+ {
+  "path": "superstructure.supert_types[ST1].depth",
+  "value": 1215,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202",
+   "view": "elevation girder SG-01",
+   "note": "1215"
+  }
+ },
+ {
+  "path": "superstructure.supert_types[ST1].concrete_28d",
+  "value": 60,
+  "unit": "MPa",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109201",
+   "view": "general notes",
+   "note": "minimum 28 day 60 MPa"
+  }
+ },
+ {
+  "path": "superstructure.supert_types[ST1].concrete_transfer",
+  "value": 37,
+  "unit": "MPa",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109201",
+   "view": "general notes",
+   "note": "37 MPa at transfer"
+  }
+ },
+ {
+  "path": "superstructure.flange_note",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "top flange 1160 each side of the girder centreline on every girder sheet (109202 SG-01, 109203 SG-02..09, 109204 SG-10; no trimmed variant drawn) = 2320 > 2269 bearing spacing of SG-06 / SG-05 across the median: flanges overlap 51 mm. Owner to confirm which is right (girder spacing at the median, or a trimmed flange not drawn)"
+ },
+ {
+  "path": "superstructure.members[SG-01].flange_left",
+  "value": 1160,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202-204",
+   "view": "plan",
+   "note": "1160 girder centreline to flange edge"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-01].flange_right",
+  "value": 1160,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202-204",
+   "view": "plan",
+   "note": "1160"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-02].flange_left",
+  "value": 1160,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202-204",
+   "view": "plan",
+   "note": "1160 girder centreline to flange edge"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-02].flange_right",
+  "value": 1160,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202-204",
+   "view": "plan",
+   "note": "1160"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-03].flange_left",
+  "value": 1160,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202-204",
+   "view": "plan",
+   "note": "1160 girder centreline to flange edge"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-03].flange_right",
+  "value": 1160,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202-204",
+   "view": "plan",
+   "note": "1160"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-04].flange_left",
+  "value": 1160,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202-204",
+   "view": "plan",
+   "note": "1160 girder centreline to flange edge"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-04].flange_right",
+  "value": 1160,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202-204",
+   "view": "plan",
+   "note": "1160"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-05].flange_left",
+  "value": 1160,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202-204",
+   "view": "plan",
+   "note": "1160 girder centreline to flange edge"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-05].flange_right",
+  "value": 1160,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202-204",
+   "view": "plan",
+   "note": "1160"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-06].flange_left",
+  "value": 1160,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202-204",
+   "view": "plan",
+   "note": "1160 girder centreline to flange edge"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-06].flange_right",
+  "value": 1160,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202-204",
+   "view": "plan",
+   "note": "1160"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-07].flange_left",
+  "value": 1160,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202-204",
+   "view": "plan",
+   "note": "1160 girder centreline to flange edge"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-07].flange_right",
+  "value": 1160,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202-204",
+   "view": "plan",
+   "note": "1160"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-08].flange_left",
+  "value": 1160,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202-204",
+   "view": "plan",
+   "note": "1160 girder centreline to flange edge"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-08].flange_right",
+  "value": 1160,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202-204",
+   "view": "plan",
+   "note": "1160"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-09].flange_left",
+  "value": 1160,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202-204",
+   "view": "plan",
+   "note": "1160 girder centreline to flange edge"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-09].flange_right",
+  "value": 1160,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202-204",
+   "view": "plan",
+   "note": "1160"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-10].flange_left",
+  "value": 1160,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202-204",
+   "view": "plan",
+   "note": "1160 girder centreline to flange edge"
+  }
+ },
+ {
+  "path": "superstructure.members[SG-10].flange_right",
+  "value": 1160,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109202-204",
+   "view": "plan",
+   "note": "1160"
+  }
+ },
+ {
+  "path": "superstructure.end_diaphragm_length",
+  "value": 1500,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109203",
+   "view": "plan",
+   "note": "1500 END DIAPHRAGM each end"
+  }
+ },
+ {
+  "path": "superstructure.flange_end_cutback",
+  "value": 800,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109203 / 109204",
+   "view": "plan",
+   "note": "top flange cut back 800 from each girder end (both sides SG-02..09; inner side only on SG-10 / SG-01)"
+  }
+ },
+ {
+  "path": "superstructure.supert_types[ST1].density",
+  "value": 2600,
+  "unit": "kg/m3",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109201",
+   "view": "general notes",
+   "note": "DENSITY = 2600 kg/m³ (2400 kg/m³ FOR CALCULATION OF MODULUS)"
+  }
+ },
+ {
+  "path": "superstructure.supert_types[ST1].E_transfer",
+  "value": 32100,
+  "unit": "MPa",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109201",
+   "view": "general notes",
+   "note": "ELASTIC MODULUS AT TRANSFER = 32100 MPa"
+  }
+ },
+ {
+  "path": "superstructure.supert_types[ST1].mass",
+  "value": 45.7,
+  "unit": "t",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109201",
+   "view": "lifting and handling",
+   "note": "approx. 45.7 tonnes each (density 2550)"
+  }
+ },
+ {
+  "path": "superstructure.cross_girders.end_width",
+  "value": 800,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109303",
+   "view": "sections 2 / 3",
+   "note": "800 cross girder (pour 1) at each abutment end"
+  }
+ },
+ {
+  "path": "superstructure.cross_girders.end_depth_below_slab",
+  "value": 765,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109303",
+   "view": "sections 2 / 3",
+   "note": "765 below the deck slab"
+  }
+ },
+ {
+  "path": "superstructure.cross_girders.intermediate",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "no intermediate cast-in-place cross girder drawn on 109301-304 (girders have internal diaphragms, 109203)"
+ },
+ {
+  "path": "bearings.items[A-01].support",
+  "value": "A",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[A-01].member",
+  "value": "SG-01",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[A-01].type",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "general",
+   "note": "laminated elastomeric bearing"
+  }
+ },
+ {
+  "path": "bearings.items[A-01].top_rl",
+  "value": 7.632,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "table 1 bearing data",
+   "note": "RL 'X' — meaning (top of bearing / seat) to confirm on the bearing detail, as BR13A P5-4"
+  }
+ },
+ {
+  "path": "bearings.items[A-02].support",
+  "value": "A",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[A-02].member",
+  "value": "SG-02",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[A-02].type",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "general",
+   "note": "laminated elastomeric bearing"
+  }
+ },
+ {
+  "path": "bearings.items[A-02].top_rl",
+  "value": 7.703,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "table 1 bearing data",
+   "note": "RL 'X' — meaning (top of bearing / seat) to confirm on the bearing detail, as BR13A P5-4"
+  }
+ },
+ {
+  "path": "bearings.items[A-03].support",
+  "value": "A",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[A-03].member",
+  "value": "SG-03",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[A-03].type",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "general",
+   "note": "laminated elastomeric bearing"
+  }
+ },
+ {
+  "path": "bearings.items[A-03].top_rl",
+  "value": 7.773,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "table 1 bearing data",
+   "note": "RL 'X' — meaning (top of bearing / seat) to confirm on the bearing detail, as BR13A P5-4"
+  }
+ },
+ {
+  "path": "bearings.items[A-04].support",
+  "value": "A",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[A-04].member",
+  "value": "SG-04",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[A-04].type",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "general",
+   "note": "laminated elastomeric bearing"
+  }
+ },
+ {
+  "path": "bearings.items[A-04].top_rl",
+  "value": 7.844,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "table 1 bearing data",
+   "note": "RL 'X' — meaning (top of bearing / seat) to confirm on the bearing detail, as BR13A P5-4"
+  }
+ },
+ {
+  "path": "bearings.items[A-05].support",
+  "value": "A",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[A-05].member",
+  "value": "SG-05",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[A-05].type",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "general",
+   "note": "laminated elastomeric bearing"
+  }
+ },
+ {
+  "path": "bearings.items[A-05].top_rl",
+  "value": 7.912,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "table 1 bearing data",
+   "note": "RL 'X' — meaning (top of bearing / seat) to confirm on the bearing detail, as BR13A P5-4"
+  }
+ },
+ {
+  "path": "bearings.items[A-06].support",
+  "value": "A",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[A-06].member",
+  "value": "SG-06",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[A-06].type",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "general",
+   "note": "laminated elastomeric bearing"
+  }
+ },
+ {
+  "path": "bearings.items[A-06].top_rl",
+  "value": 7.911,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "table 1 bearing data",
+   "note": "RL 'X' — meaning (top of bearing / seat) to confirm on the bearing detail, as BR13A P5-4"
+  }
+ },
+ {
+  "path": "bearings.items[A-07].support",
+  "value": "A",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[A-07].member",
+  "value": "SG-07",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[A-07].type",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "general",
+   "note": "laminated elastomeric bearing"
+  }
+ },
+ {
+  "path": "bearings.items[A-07].top_rl",
+  "value": 7.841,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "table 1 bearing data",
+   "note": "RL 'X' — meaning (top of bearing / seat) to confirm on the bearing detail, as BR13A P5-4"
+  }
+ },
+ {
+  "path": "bearings.items[A-08].support",
+  "value": "A",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[A-08].member",
+  "value": "SG-08",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[A-08].type",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "general",
+   "note": "laminated elastomeric bearing"
+  }
+ },
+ {
+  "path": "bearings.items[A-08].top_rl",
+  "value": 7.77,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "table 1 bearing data",
+   "note": "RL 'X' — meaning (top of bearing / seat) to confirm on the bearing detail, as BR13A P5-4"
+  }
+ },
+ {
+  "path": "bearings.items[A-09].support",
+  "value": "A",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[A-09].member",
+  "value": "SG-09",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[A-09].type",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "general",
+   "note": "laminated elastomeric bearing"
+  }
+ },
+ {
+  "path": "bearings.items[A-09].top_rl",
+  "value": 7.7,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "table 1 bearing data",
+   "note": "RL 'X' — meaning (top of bearing / seat) to confirm on the bearing detail, as BR13A P5-4"
+  }
+ },
+ {
+  "path": "bearings.items[A-10].support",
+  "value": "A",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[A-10].member",
+  "value": "SG-10",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[A-10].type",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "general",
+   "note": "laminated elastomeric bearing"
+  }
+ },
+ {
+  "path": "bearings.items[A-10].top_rl",
+  "value": 7.63,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "table 1 bearing data",
+   "note": "RL 'X' — meaning (top of bearing / seat) to confirm on the bearing detail, as BR13A P5-4"
+  }
+ },
+ {
+  "path": "bearings.items[B-01].support",
+  "value": "B",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[B-01].member",
+  "value": "SG-01",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[B-01].type",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "general",
+   "note": "laminated elastomeric bearing"
+  }
+ },
+ {
+  "path": "bearings.items[B-01].top_rl",
+  "value": 7.488,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "table 1 bearing data",
+   "note": "RL 'X' — meaning (top of bearing / seat) to confirm on the bearing detail, as BR13A P5-4"
+  }
+ },
+ {
+  "path": "bearings.items[B-02].support",
+  "value": "B",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[B-02].member",
+  "value": "SG-02",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[B-02].type",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "general",
+   "note": "laminated elastomeric bearing"
+  }
+ },
+ {
+  "path": "bearings.items[B-02].top_rl",
+  "value": 7.558,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "table 1 bearing data",
+   "note": "RL 'X' — meaning (top of bearing / seat) to confirm on the bearing detail, as BR13A P5-4"
+  }
+ },
+ {
+  "path": "bearings.items[B-03].support",
+  "value": "B",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[B-03].member",
+  "value": "SG-03",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[B-03].type",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "general",
+   "note": "laminated elastomeric bearing"
+  }
+ },
+ {
+  "path": "bearings.items[B-03].top_rl",
+  "value": 7.628,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "table 1 bearing data",
+   "note": "RL 'X' — meaning (top of bearing / seat) to confirm on the bearing detail, as BR13A P5-4"
+  }
+ },
+ {
+  "path": "bearings.items[B-04].support",
+  "value": "B",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[B-04].member",
+  "value": "SG-04",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[B-04].type",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "general",
+   "note": "laminated elastomeric bearing"
+  }
+ },
+ {
+  "path": "bearings.items[B-04].top_rl",
+  "value": 7.699,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "table 1 bearing data",
+   "note": "RL 'X' — meaning (top of bearing / seat) to confirm on the bearing detail, as BR13A P5-4"
+  }
+ },
+ {
+  "path": "bearings.items[B-05].support",
+  "value": "B",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[B-05].member",
+  "value": "SG-05",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[B-05].type",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "general",
+   "note": "laminated elastomeric bearing"
+  }
+ },
+ {
+  "path": "bearings.items[B-05].top_rl",
+  "value": 7.767,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "table 1 bearing data",
+   "note": "RL 'X' — meaning (top of bearing / seat) to confirm on the bearing detail, as BR13A P5-4"
+  }
+ },
+ {
+  "path": "bearings.items[B-06].support",
+  "value": "B",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[B-06].member",
+  "value": "SG-06",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[B-06].type",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "general",
+   "note": "laminated elastomeric bearing"
+  }
+ },
+ {
+  "path": "bearings.items[B-06].top_rl",
+  "value": 7.766,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "table 1 bearing data",
+   "note": "RL 'X' — meaning (top of bearing / seat) to confirm on the bearing detail, as BR13A P5-4"
+  }
+ },
+ {
+  "path": "bearings.items[B-07].support",
+  "value": "B",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[B-07].member",
+  "value": "SG-07",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[B-07].type",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "general",
+   "note": "laminated elastomeric bearing"
+  }
+ },
+ {
+  "path": "bearings.items[B-07].top_rl",
+  "value": 7.695,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "table 1 bearing data",
+   "note": "RL 'X' — meaning (top of bearing / seat) to confirm on the bearing detail, as BR13A P5-4"
+  }
+ },
+ {
+  "path": "bearings.items[B-08].support",
+  "value": "B",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[B-08].member",
+  "value": "SG-08",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[B-08].type",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "general",
+   "note": "laminated elastomeric bearing"
+  }
+ },
+ {
+  "path": "bearings.items[B-08].top_rl",
+  "value": 7.625,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "table 1 bearing data",
+   "note": "RL 'X' — meaning (top of bearing / seat) to confirm on the bearing detail, as BR13A P5-4"
+  }
+ },
+ {
+  "path": "bearings.items[B-09].support",
+  "value": "B",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[B-09].member",
+  "value": "SG-09",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[B-09].type",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "general",
+   "note": "laminated elastomeric bearing"
+  }
+ },
+ {
+  "path": "bearings.items[B-09].top_rl",
+  "value": 7.554,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "table 1 bearing data",
+   "note": "RL 'X' — meaning (top of bearing / seat) to confirm on the bearing detail, as BR13A P5-4"
+  }
+ },
+ {
+  "path": "bearings.items[B-10].support",
+  "value": "B",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[B-10].member",
+  "value": "SG-10",
+  "unit": null,
+  "tag": "Model"
+ },
+ {
+  "path": "bearings.items[B-10].type",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "general",
+   "note": "laminated elastomeric bearing"
+  }
+ },
+ {
+  "path": "bearings.items[B-10].top_rl",
+  "value": 7.484,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109151",
+   "view": "table 1 bearing data",
+   "note": "RL 'X' — meaning (top of bearing / seat) to confirm on the bearing detail, as BR13A P5-4"
+  }
+ },
+ {
+  "path": "supports[A].pile_line_ch",
+  "value": 5.2744,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "SOP 1 (379696.708, 6369961.193) projected on the deck setout line (off-line -0.0024 m)"
+ },
+ {
+  "path": "supports[A].piles[A-01].E",
+  "value": 379690.516,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "SOP + -7.788 along bearing 127°20'15\" (109031 plan dimensions; west negative)"
+ },
+ {
+  "path": "supports[A].piles[A-01].N",
+  "value": 6369965.916,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "as E"
+ },
+ {
+  "path": "supports[A].piles[A-01].diameter",
+  "value": 900,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "steel pile diameter 900 — an INTERNAL diameter: 109035 '∅900 ID x t THICK STEEL TUBULAR DRIVEN PILE'"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-01].design_loads",
+  "value": {
+   "SLS_N": 3535,
+   "ULS_N": 5175,
+   "ULS_M_concrete": 1831,
+   "ULS_M_steel": 50
+  },
+  "unit": "kN, kNm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109035",
+   "view": "table 4 pile design loads",
+   "note": "same for both abutments; 'not concurrent, maximum values in each case'"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-01].wall_thickness",
+  "value": 16,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "steel pile thickness t"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-01].rl_top",
+  "value": 5.977,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "top of pile RL 'B'"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-01].rl_toe",
+  "value": -22.5,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "pile toe level RL 'A'"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-01].rl_rock",
+  "value": null,
+  "unit": "m",
+  "tag": "Missing-Flagged",
+  "note": "not printed; 109031 gives founding material 3C2 and 'minimum penetration level for lateral stability RL -10.0'"
+ },
+ {
+  "path": "supports[A].piles[A-02].E",
+  "value": 379694.332,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "SOP + -2.988 along bearing 127°20'15\" (109031 plan dimensions; west negative)"
+ },
+ {
+  "path": "supports[A].piles[A-02].N",
+  "value": 6369963.005,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "as E"
+ },
+ {
+  "path": "supports[A].piles[A-02].diameter",
+  "value": 900,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "steel pile diameter 900 — an INTERNAL diameter: 109035 '∅900 ID x t THICK STEEL TUBULAR DRIVEN PILE'"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-02].design_loads",
+  "value": {
+   "SLS_N": 3535,
+   "ULS_N": 5175,
+   "ULS_M_concrete": 1831,
+   "ULS_M_steel": 50
+  },
+  "unit": "kN, kNm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109035",
+   "view": "table 4 pile design loads",
+   "note": "same for both abutments; 'not concurrent, maximum values in each case'"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-02].wall_thickness",
+  "value": 16,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "steel pile thickness t"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-02].rl_top",
+  "value": 6.122,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "top of pile RL 'B'"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-02].rl_toe",
+  "value": -22.5,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "pile toe level RL 'A'"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-02].rl_rock",
+  "value": null,
+  "unit": "m",
+  "tag": "Missing-Flagged",
+  "note": "not printed; 109031 gives founding material 3C2 and 'minimum penetration level for lateral stability RL -10.0'"
+ },
+ {
+  "path": "supports[A].piles[A-03].E",
+  "value": 379698.149,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "SOP + 1.812 along bearing 127°20'15\" (109031 plan dimensions; west negative)"
+ },
+ {
+  "path": "supports[A].piles[A-03].N",
+  "value": 6369960.094,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "as E"
+ },
+ {
+  "path": "supports[A].piles[A-03].diameter",
+  "value": 900,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "steel pile diameter 900 — an INTERNAL diameter: 109035 '∅900 ID x t THICK STEEL TUBULAR DRIVEN PILE'"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-03].design_loads",
+  "value": {
+   "SLS_N": 3535,
+   "ULS_N": 5175,
+   "ULS_M_concrete": 1831,
+   "ULS_M_steel": 50
+  },
+  "unit": "kN, kNm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109035",
+   "view": "table 4 pile design loads",
+   "note": "same for both abutments; 'not concurrent, maximum values in each case'"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-03].wall_thickness",
+  "value": 16,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "steel pile thickness t"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-03].rl_top",
+  "value": 6.266,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "top of pile RL 'B'"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-03].rl_toe",
+  "value": -22.5,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "pile toe level RL 'A'"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-03].rl_rock",
+  "value": null,
+  "unit": "m",
+  "tag": "Missing-Flagged",
+  "note": "not printed; 109031 gives founding material 3C2 and 'minimum penetration level for lateral stability RL -10.0'"
+ },
+ {
+  "path": "supports[A].piles[A-04].E",
+  "value": 379701.965,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "SOP + 6.612 along bearing 127°20'15\" (109031 plan dimensions; west negative)"
+ },
+ {
+  "path": "supports[A].piles[A-04].N",
+  "value": 6369957.183,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "as E"
+ },
+ {
+  "path": "supports[A].piles[A-04].diameter",
+  "value": 900,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "steel pile diameter 900 — an INTERNAL diameter: 109035 '∅900 ID x t THICK STEEL TUBULAR DRIVEN PILE'"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-04].design_loads",
+  "value": {
+   "SLS_N": 3535,
+   "ULS_N": 5175,
+   "ULS_M_concrete": 1831,
+   "ULS_M_steel": 50
+  },
+  "unit": "kN, kNm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109035",
+   "view": "table 4 pile design loads",
+   "note": "same for both abutments; 'not concurrent, maximum values in each case'"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-04].wall_thickness",
+  "value": 16,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "steel pile thickness t"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-04].rl_top",
+  "value": 6.122,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "top of pile RL 'B'"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-04].rl_toe",
+  "value": -22.5,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "pile toe level RL 'A'"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-04].rl_rock",
+  "value": null,
+  "unit": "m",
+  "tag": "Missing-Flagged",
+  "note": "not printed; 109031 gives founding material 3C2 and 'minimum penetration level for lateral stability RL -10.0'"
+ },
+ {
+  "path": "supports[A].piles[A-05].E",
+  "value": 379705.781,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "SOP + 11.412 along bearing 127°20'15\" (109031 plan dimensions; west negative)"
+ },
+ {
+  "path": "supports[A].piles[A-05].N",
+  "value": 6369954.272,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "as E"
+ },
+ {
+  "path": "supports[A].piles[A-05].diameter",
+  "value": 900,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "steel pile diameter 900 — an INTERNAL diameter: 109035 '∅900 ID x t THICK STEEL TUBULAR DRIVEN PILE'"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-05].design_loads",
+  "value": {
+   "SLS_N": 3535,
+   "ULS_N": 5175,
+   "ULS_M_concrete": 1831,
+   "ULS_M_steel": 50
+  },
+  "unit": "kN, kNm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109035",
+   "view": "table 4 pile design loads",
+   "note": "same for both abutments; 'not concurrent, maximum values in each case'"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-05].wall_thickness",
+  "value": 16,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "steel pile thickness t"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-05].rl_top",
+  "value": 5.977,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "top of pile RL 'B'"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-05].rl_toe",
+  "value": -22.5,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "pile toe level RL 'A'"
+  }
+ },
+ {
+  "path": "supports[A].piles[A-05].rl_rock",
+  "value": null,
+  "unit": "m",
+  "tag": "Missing-Flagged",
+  "note": "not printed; 109031 gives founding material 3C2 and 'minimum penetration level for lateral stability RL -10.0'"
+ },
+ {
+  "path": "supports[B].pile_line_ch",
+  "value": 32.7239,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "SOP 2 (379713.357, 6369983.017) projected on the deck setout line (off-line -0.0015 m)"
+ },
+ {
+  "path": "supports[B].piles[B-01].E",
+  "value": 379707.151,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "SOP + -7.805 along bearing 127°20'15\" (109031 plan dimensions; west negative)"
+ },
+ {
+  "path": "supports[B].piles[B-01].N",
+  "value": 6369987.751,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "as E"
+ },
+ {
+  "path": "supports[B].piles[B-01].diameter",
+  "value": 900,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "steel pile diameter 900 — an INTERNAL diameter: 109035 '∅900 ID x t THICK STEEL TUBULAR DRIVEN PILE'"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-01].design_loads",
+  "value": {
+   "SLS_N": 3535,
+   "ULS_N": 5175,
+   "ULS_M_concrete": 1831,
+   "ULS_M_steel": 50
+  },
+  "unit": "kN, kNm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109035",
+   "view": "table 4 pile design loads",
+   "note": "same for both abutments; 'not concurrent, maximum values in each case'"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-01].wall_thickness",
+  "value": 16,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "steel pile thickness t"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-01].rl_top",
+  "value": 5.484,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "top of pile RL 'B'"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-01].rl_toe",
+  "value": -22.5,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "pile toe level RL 'A'"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-01].rl_rock",
+  "value": null,
+  "unit": "m",
+  "tag": "Missing-Flagged",
+  "note": "not printed; 109031 gives founding material 3C2 and 'minimum penetration level for lateral stability RL -10.0'"
+ },
+ {
+  "path": "supports[B].piles[B-02].E",
+  "value": 379710.968,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "SOP + -3.005 along bearing 127°20'15\" (109031 plan dimensions; west negative)"
+ },
+ {
+  "path": "supports[B].piles[B-02].N",
+  "value": 6369984.84,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "as E"
+ },
+ {
+  "path": "supports[B].piles[B-02].diameter",
+  "value": 900,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "steel pile diameter 900 — an INTERNAL diameter: 109035 '∅900 ID x t THICK STEEL TUBULAR DRIVEN PILE'"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-02].design_loads",
+  "value": {
+   "SLS_N": 3535,
+   "ULS_N": 5175,
+   "ULS_M_concrete": 1831,
+   "ULS_M_steel": 50
+  },
+  "unit": "kN, kNm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109035",
+   "view": "table 4 pile design loads",
+   "note": "same for both abutments; 'not concurrent, maximum values in each case'"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-02].wall_thickness",
+  "value": 16,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "steel pile thickness t"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-02].rl_top",
+  "value": 5.627,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "top of pile RL 'B'"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-02].rl_toe",
+  "value": -22.5,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "pile toe level RL 'A'"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-02].rl_rock",
+  "value": null,
+  "unit": "m",
+  "tag": "Missing-Flagged",
+  "note": "not printed; 109031 gives founding material 3C2 and 'minimum penetration level for lateral stability RL -10.0'"
+ },
+ {
+  "path": "supports[B].piles[B-03].E",
+  "value": 379714.784,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "SOP + 1.795 along bearing 127°20'15\" (109031 plan dimensions; west negative)"
+ },
+ {
+  "path": "supports[B].piles[B-03].N",
+  "value": 6369981.928,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "as E"
+ },
+ {
+  "path": "supports[B].piles[B-03].diameter",
+  "value": 900,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "steel pile diameter 900 — an INTERNAL diameter: 109035 '∅900 ID x t THICK STEEL TUBULAR DRIVEN PILE'"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-03].design_loads",
+  "value": {
+   "SLS_N": 3535,
+   "ULS_N": 5175,
+   "ULS_M_concrete": 1831,
+   "ULS_M_steel": 50
+  },
+  "unit": "kN, kNm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109035",
+   "view": "table 4 pile design loads",
+   "note": "same for both abutments; 'not concurrent, maximum values in each case'"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-03].wall_thickness",
+  "value": 16,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "steel pile thickness t"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-03].rl_top",
+  "value": 5.77,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "top of pile RL 'B'"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-03].rl_toe",
+  "value": -22.5,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "pile toe level RL 'A'"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-03].rl_rock",
+  "value": null,
+  "unit": "m",
+  "tag": "Missing-Flagged",
+  "note": "not printed; 109031 gives founding material 3C2 and 'minimum penetration level for lateral stability RL -10.0'"
+ },
+ {
+  "path": "supports[B].piles[B-04].E",
+  "value": 379718.601,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "SOP + 6.595 along bearing 127°20'15\" (109031 plan dimensions; west negative)"
+ },
+ {
+  "path": "supports[B].piles[B-04].N",
+  "value": 6369979.017,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "as E"
+ },
+ {
+  "path": "supports[B].piles[B-04].diameter",
+  "value": 900,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "steel pile diameter 900 — an INTERNAL diameter: 109035 '∅900 ID x t THICK STEEL TUBULAR DRIVEN PILE'"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-04].design_loads",
+  "value": {
+   "SLS_N": 3535,
+   "ULS_N": 5175,
+   "ULS_M_concrete": 1831,
+   "ULS_M_steel": 50
+  },
+  "unit": "kN, kNm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109035",
+   "view": "table 4 pile design loads",
+   "note": "same for both abutments; 'not concurrent, maximum values in each case'"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-04].wall_thickness",
+  "value": 16,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "steel pile thickness t"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-04].rl_top",
+  "value": 5.627,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "top of pile RL 'B'"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-04].rl_toe",
+  "value": -22.5,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "pile toe level RL 'A'"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-04].rl_rock",
+  "value": null,
+  "unit": "m",
+  "tag": "Missing-Flagged",
+  "note": "not printed; 109031 gives founding material 3C2 and 'minimum penetration level for lateral stability RL -10.0'"
+ },
+ {
+  "path": "supports[B].piles[B-05].E",
+  "value": 379722.417,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "SOP + 11.395 along bearing 127°20'15\" (109031 plan dimensions; west negative)"
+ },
+ {
+  "path": "supports[B].piles[B-05].N",
+  "value": 6369976.106,
+  "unit": "m",
+  "tag": "Calculated",
+  "derivation": "as E"
+ },
+ {
+  "path": "supports[B].piles[B-05].diameter",
+  "value": 900,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "steel pile diameter 900 — an INTERNAL diameter: 109035 '∅900 ID x t THICK STEEL TUBULAR DRIVEN PILE'"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-05].design_loads",
+  "value": {
+   "SLS_N": 3535,
+   "ULS_N": 5175,
+   "ULS_M_concrete": 1831,
+   "ULS_M_steel": 50
+  },
+  "unit": "kN, kNm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109035",
+   "view": "table 4 pile design loads",
+   "note": "same for both abutments; 'not concurrent, maximum values in each case'"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-05].wall_thickness",
+  "value": 16,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "steel pile thickness t"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-05].rl_top",
+  "value": 5.484,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "top of pile RL 'B'"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-05].rl_toe",
+  "value": -22.5,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "table 1",
+   "note": "pile toe level RL 'A'"
+  }
+ },
+ {
+  "path": "supports[B].piles[B-05].rl_rock",
+  "value": null,
+  "unit": "m",
+  "tag": "Missing-Flagged",
+  "note": "not printed; 109031 gives founding material 3C2 and 'minimum penetration level for lateral stability RL -10.0'"
+ },
+ {
+  "path": "bearings.items[A-01].plan_a",
+  "value": 380,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan rectangular laminated elastomeric bearing",
+   "note": "380 (along traffic, same orientation as the 530 plate)"
+  }
+ },
+ {
+  "path": "bearings.items[A-01].plan_b",
+  "value": 480,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "480"
+  }
+ },
+ {
+  "path": "bearings.items[A-01].height",
+  "value": 115,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "section 2",
+   "note": "115 bearing below the attachment plate"
+  }
+ },
+ {
+  "path": "bearings.items[A-01].part_no",
+  "value": "AS [50] 070907R",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "AS PART No"
+  }
+ },
+ {
+  "path": "bearings.items[A-01].elastomer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-01].layer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-01].shear_modulus",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-01].restraint_longitudinal",
+  "value": "elastomeric; buffer bearing at the curtain wall after a 35 (±5) gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "detail E buffer bearing",
+   "note": null
+  }
+ },
+ {
+  "path": "bearings.items[A-01].restraint_transverse",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109056",
+   "view": "lateral restraint block detail",
+   "note": "one 900-wide block between SG-05 and SG-06 at each abutment"
+  }
+ },
+ {
+  "path": "bearings.items[A-02].plan_a",
+  "value": 380,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan rectangular laminated elastomeric bearing",
+   "note": "380 (along traffic, same orientation as the 530 plate)"
+  }
+ },
+ {
+  "path": "bearings.items[A-02].plan_b",
+  "value": 480,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "480"
+  }
+ },
+ {
+  "path": "bearings.items[A-02].height",
+  "value": 115,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "section 2",
+   "note": "115 bearing below the attachment plate"
+  }
+ },
+ {
+  "path": "bearings.items[A-02].part_no",
+  "value": "AS [50] 070907R",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "AS PART No"
+  }
+ },
+ {
+  "path": "bearings.items[A-02].elastomer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-02].layer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-02].shear_modulus",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-02].restraint_longitudinal",
+  "value": "elastomeric; buffer bearing at the curtain wall after a 35 (±5) gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "detail E buffer bearing",
+   "note": null
+  }
+ },
+ {
+  "path": "bearings.items[A-02].restraint_transverse",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109056",
+   "view": "lateral restraint block detail",
+   "note": "one 900-wide block between SG-05 and SG-06 at each abutment"
+  }
+ },
+ {
+  "path": "bearings.items[A-03].plan_a",
+  "value": 380,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan rectangular laminated elastomeric bearing",
+   "note": "380 (along traffic, same orientation as the 530 plate)"
+  }
+ },
+ {
+  "path": "bearings.items[A-03].plan_b",
+  "value": 480,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "480"
+  }
+ },
+ {
+  "path": "bearings.items[A-03].height",
+  "value": 115,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "section 2",
+   "note": "115 bearing below the attachment plate"
+  }
+ },
+ {
+  "path": "bearings.items[A-03].part_no",
+  "value": "AS [50] 070907R",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "AS PART No"
+  }
+ },
+ {
+  "path": "bearings.items[A-03].elastomer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-03].layer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-03].shear_modulus",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-03].restraint_longitudinal",
+  "value": "elastomeric; buffer bearing at the curtain wall after a 35 (±5) gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "detail E buffer bearing",
+   "note": null
+  }
+ },
+ {
+  "path": "bearings.items[A-03].restraint_transverse",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109056",
+   "view": "lateral restraint block detail",
+   "note": "one 900-wide block between SG-05 and SG-06 at each abutment"
+  }
+ },
+ {
+  "path": "bearings.items[A-04].plan_a",
+  "value": 380,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan rectangular laminated elastomeric bearing",
+   "note": "380 (along traffic, same orientation as the 530 plate)"
+  }
+ },
+ {
+  "path": "bearings.items[A-04].plan_b",
+  "value": 480,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "480"
+  }
+ },
+ {
+  "path": "bearings.items[A-04].height",
+  "value": 115,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "section 2",
+   "note": "115 bearing below the attachment plate"
+  }
+ },
+ {
+  "path": "bearings.items[A-04].part_no",
+  "value": "AS [50] 070907R",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "AS PART No"
+  }
+ },
+ {
+  "path": "bearings.items[A-04].elastomer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-04].layer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-04].shear_modulus",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-04].restraint_longitudinal",
+  "value": "elastomeric; buffer bearing at the curtain wall after a 35 (±5) gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "detail E buffer bearing",
+   "note": null
+  }
+ },
+ {
+  "path": "bearings.items[A-04].restraint_transverse",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109056",
+   "view": "lateral restraint block detail",
+   "note": "one 900-wide block between SG-05 and SG-06 at each abutment"
+  }
+ },
+ {
+  "path": "bearings.items[A-05].plan_a",
+  "value": 380,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan rectangular laminated elastomeric bearing",
+   "note": "380 (along traffic, same orientation as the 530 plate)"
+  }
+ },
+ {
+  "path": "bearings.items[A-05].plan_b",
+  "value": 480,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "480"
+  }
+ },
+ {
+  "path": "bearings.items[A-05].height",
+  "value": 115,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "section 2",
+   "note": "115 bearing below the attachment plate"
+  }
+ },
+ {
+  "path": "bearings.items[A-05].part_no",
+  "value": "AS [50] 070907R",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "AS PART No"
+  }
+ },
+ {
+  "path": "bearings.items[A-05].elastomer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-05].layer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-05].shear_modulus",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-05].restraint_longitudinal",
+  "value": "elastomeric; buffer bearing at the curtain wall after a 35 (±5) gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "detail E buffer bearing",
+   "note": null
+  }
+ },
+ {
+  "path": "bearings.items[A-05].restraint_transverse",
+  "value": "lateral restraint block, 10 nom gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109056",
+   "view": "lateral restraint block detail",
+   "note": "one 900-wide block between SG-05 and SG-06 at each abutment"
+  }
+ },
+ {
+  "path": "bearings.items[A-06].plan_a",
+  "value": 380,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan rectangular laminated elastomeric bearing",
+   "note": "380 (along traffic, same orientation as the 530 plate)"
+  }
+ },
+ {
+  "path": "bearings.items[A-06].plan_b",
+  "value": 480,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "480"
+  }
+ },
+ {
+  "path": "bearings.items[A-06].height",
+  "value": 115,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "section 2",
+   "note": "115 bearing below the attachment plate"
+  }
+ },
+ {
+  "path": "bearings.items[A-06].part_no",
+  "value": "AS [50] 070907R",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "AS PART No"
+  }
+ },
+ {
+  "path": "bearings.items[A-06].elastomer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-06].layer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-06].shear_modulus",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-06].restraint_longitudinal",
+  "value": "elastomeric; buffer bearing at the curtain wall after a 35 (±5) gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "detail E buffer bearing",
+   "note": null
+  }
+ },
+ {
+  "path": "bearings.items[A-06].restraint_transverse",
+  "value": "lateral restraint block, 10 nom gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109056",
+   "view": "lateral restraint block detail",
+   "note": "one 900-wide block between SG-05 and SG-06 at each abutment"
+  }
+ },
+ {
+  "path": "bearings.items[A-07].plan_a",
+  "value": 380,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan rectangular laminated elastomeric bearing",
+   "note": "380 (along traffic, same orientation as the 530 plate)"
+  }
+ },
+ {
+  "path": "bearings.items[A-07].plan_b",
+  "value": 480,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "480"
+  }
+ },
+ {
+  "path": "bearings.items[A-07].height",
+  "value": 115,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "section 2",
+   "note": "115 bearing below the attachment plate"
+  }
+ },
+ {
+  "path": "bearings.items[A-07].part_no",
+  "value": "AS [50] 070907R",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "AS PART No"
+  }
+ },
+ {
+  "path": "bearings.items[A-07].elastomer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-07].layer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-07].shear_modulus",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-07].restraint_longitudinal",
+  "value": "elastomeric; buffer bearing at the curtain wall after a 35 (±5) gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "detail E buffer bearing",
+   "note": null
+  }
+ },
+ {
+  "path": "bearings.items[A-07].restraint_transverse",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109056",
+   "view": "lateral restraint block detail",
+   "note": "one 900-wide block between SG-05 and SG-06 at each abutment"
+  }
+ },
+ {
+  "path": "bearings.items[A-08].plan_a",
+  "value": 380,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan rectangular laminated elastomeric bearing",
+   "note": "380 (along traffic, same orientation as the 530 plate)"
+  }
+ },
+ {
+  "path": "bearings.items[A-08].plan_b",
+  "value": 480,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "480"
+  }
+ },
+ {
+  "path": "bearings.items[A-08].height",
+  "value": 115,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "section 2",
+   "note": "115 bearing below the attachment plate"
+  }
+ },
+ {
+  "path": "bearings.items[A-08].part_no",
+  "value": "AS [50] 070907R",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "AS PART No"
+  }
+ },
+ {
+  "path": "bearings.items[A-08].elastomer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-08].layer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-08].shear_modulus",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-08].restraint_longitudinal",
+  "value": "elastomeric; buffer bearing at the curtain wall after a 35 (±5) gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "detail E buffer bearing",
+   "note": null
+  }
+ },
+ {
+  "path": "bearings.items[A-08].restraint_transverse",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109056",
+   "view": "lateral restraint block detail",
+   "note": "one 900-wide block between SG-05 and SG-06 at each abutment"
+  }
+ },
+ {
+  "path": "bearings.items[A-09].plan_a",
+  "value": 380,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan rectangular laminated elastomeric bearing",
+   "note": "380 (along traffic, same orientation as the 530 plate)"
+  }
+ },
+ {
+  "path": "bearings.items[A-09].plan_b",
+  "value": 480,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "480"
+  }
+ },
+ {
+  "path": "bearings.items[A-09].height",
+  "value": 115,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "section 2",
+   "note": "115 bearing below the attachment plate"
+  }
+ },
+ {
+  "path": "bearings.items[A-09].part_no",
+  "value": "AS [50] 070907R",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "AS PART No"
+  }
+ },
+ {
+  "path": "bearings.items[A-09].elastomer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-09].layer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-09].shear_modulus",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-09].restraint_longitudinal",
+  "value": "elastomeric; buffer bearing at the curtain wall after a 35 (±5) gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "detail E buffer bearing",
+   "note": null
+  }
+ },
+ {
+  "path": "bearings.items[A-09].restraint_transverse",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109056",
+   "view": "lateral restraint block detail",
+   "note": "one 900-wide block between SG-05 and SG-06 at each abutment"
+  }
+ },
+ {
+  "path": "bearings.items[A-10].plan_a",
+  "value": 380,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan rectangular laminated elastomeric bearing",
+   "note": "380 (along traffic, same orientation as the 530 plate)"
+  }
+ },
+ {
+  "path": "bearings.items[A-10].plan_b",
+  "value": 480,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "480"
+  }
+ },
+ {
+  "path": "bearings.items[A-10].height",
+  "value": 115,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "section 2",
+   "note": "115 bearing below the attachment plate"
+  }
+ },
+ {
+  "path": "bearings.items[A-10].part_no",
+  "value": "AS [50] 070907R",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "AS PART No"
+  }
+ },
+ {
+  "path": "bearings.items[A-10].elastomer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-10].layer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-10].shear_modulus",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[A-10].restraint_longitudinal",
+  "value": "elastomeric; buffer bearing at the curtain wall after a 35 (±5) gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "detail E buffer bearing",
+   "note": null
+  }
+ },
+ {
+  "path": "bearings.items[A-10].restraint_transverse",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109056",
+   "view": "lateral restraint block detail",
+   "note": "one 900-wide block between SG-05 and SG-06 at each abutment"
+  }
+ },
+ {
+  "path": "bearings.items[B-01].plan_a",
+  "value": 380,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan rectangular laminated elastomeric bearing",
+   "note": "380 (along traffic, same orientation as the 530 plate)"
+  }
+ },
+ {
+  "path": "bearings.items[B-01].plan_b",
+  "value": 480,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "480"
+  }
+ },
+ {
+  "path": "bearings.items[B-01].height",
+  "value": 115,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "section 2",
+   "note": "115 bearing below the attachment plate"
+  }
+ },
+ {
+  "path": "bearings.items[B-01].part_no",
+  "value": "AS [50] 070907R",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "AS PART No"
+  }
+ },
+ {
+  "path": "bearings.items[B-01].elastomer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-01].layer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-01].shear_modulus",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-01].restraint_longitudinal",
+  "value": "elastomeric; buffer bearing at the curtain wall after a 35 (±5) gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "detail E buffer bearing",
+   "note": null
+  }
+ },
+ {
+  "path": "bearings.items[B-01].restraint_transverse",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109056",
+   "view": "lateral restraint block detail",
+   "note": "one 900-wide block between SG-05 and SG-06 at each abutment"
+  }
+ },
+ {
+  "path": "bearings.items[B-02].plan_a",
+  "value": 380,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan rectangular laminated elastomeric bearing",
+   "note": "380 (along traffic, same orientation as the 530 plate)"
+  }
+ },
+ {
+  "path": "bearings.items[B-02].plan_b",
+  "value": 480,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "480"
+  }
+ },
+ {
+  "path": "bearings.items[B-02].height",
+  "value": 115,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "section 2",
+   "note": "115 bearing below the attachment plate"
+  }
+ },
+ {
+  "path": "bearings.items[B-02].part_no",
+  "value": "AS [50] 070907R",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "AS PART No"
+  }
+ },
+ {
+  "path": "bearings.items[B-02].elastomer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-02].layer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-02].shear_modulus",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-02].restraint_longitudinal",
+  "value": "elastomeric; buffer bearing at the curtain wall after a 35 (±5) gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "detail E buffer bearing",
+   "note": null
+  }
+ },
+ {
+  "path": "bearings.items[B-02].restraint_transverse",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109056",
+   "view": "lateral restraint block detail",
+   "note": "one 900-wide block between SG-05 and SG-06 at each abutment"
+  }
+ },
+ {
+  "path": "bearings.items[B-03].plan_a",
+  "value": 380,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan rectangular laminated elastomeric bearing",
+   "note": "380 (along traffic, same orientation as the 530 plate)"
+  }
+ },
+ {
+  "path": "bearings.items[B-03].plan_b",
+  "value": 480,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "480"
+  }
+ },
+ {
+  "path": "bearings.items[B-03].height",
+  "value": 115,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "section 2",
+   "note": "115 bearing below the attachment plate"
+  }
+ },
+ {
+  "path": "bearings.items[B-03].part_no",
+  "value": "AS [50] 070907R",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "AS PART No"
+  }
+ },
+ {
+  "path": "bearings.items[B-03].elastomer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-03].layer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-03].shear_modulus",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-03].restraint_longitudinal",
+  "value": "elastomeric; buffer bearing at the curtain wall after a 35 (±5) gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "detail E buffer bearing",
+   "note": null
+  }
+ },
+ {
+  "path": "bearings.items[B-03].restraint_transverse",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109056",
+   "view": "lateral restraint block detail",
+   "note": "one 900-wide block between SG-05 and SG-06 at each abutment"
+  }
+ },
+ {
+  "path": "bearings.items[B-04].plan_a",
+  "value": 380,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan rectangular laminated elastomeric bearing",
+   "note": "380 (along traffic, same orientation as the 530 plate)"
+  }
+ },
+ {
+  "path": "bearings.items[B-04].plan_b",
+  "value": 480,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "480"
+  }
+ },
+ {
+  "path": "bearings.items[B-04].height",
+  "value": 115,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "section 2",
+   "note": "115 bearing below the attachment plate"
+  }
+ },
+ {
+  "path": "bearings.items[B-04].part_no",
+  "value": "AS [50] 070907R",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "AS PART No"
+  }
+ },
+ {
+  "path": "bearings.items[B-04].elastomer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-04].layer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-04].shear_modulus",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-04].restraint_longitudinal",
+  "value": "elastomeric; buffer bearing at the curtain wall after a 35 (±5) gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "detail E buffer bearing",
+   "note": null
+  }
+ },
+ {
+  "path": "bearings.items[B-04].restraint_transverse",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109056",
+   "view": "lateral restraint block detail",
+   "note": "one 900-wide block between SG-05 and SG-06 at each abutment"
+  }
+ },
+ {
+  "path": "bearings.items[B-05].plan_a",
+  "value": 380,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan rectangular laminated elastomeric bearing",
+   "note": "380 (along traffic, same orientation as the 530 plate)"
+  }
+ },
+ {
+  "path": "bearings.items[B-05].plan_b",
+  "value": 480,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "480"
+  }
+ },
+ {
+  "path": "bearings.items[B-05].height",
+  "value": 115,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "section 2",
+   "note": "115 bearing below the attachment plate"
+  }
+ },
+ {
+  "path": "bearings.items[B-05].part_no",
+  "value": "AS [50] 070907R",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "AS PART No"
+  }
+ },
+ {
+  "path": "bearings.items[B-05].elastomer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-05].layer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-05].shear_modulus",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-05].restraint_longitudinal",
+  "value": "elastomeric; buffer bearing at the curtain wall after a 35 (±5) gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "detail E buffer bearing",
+   "note": null
+  }
+ },
+ {
+  "path": "bearings.items[B-05].restraint_transverse",
+  "value": "lateral restraint block, 10 nom gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109056",
+   "view": "lateral restraint block detail",
+   "note": "one 900-wide block between SG-05 and SG-06 at each abutment"
+  }
+ },
+ {
+  "path": "bearings.items[B-06].plan_a",
+  "value": 380,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan rectangular laminated elastomeric bearing",
+   "note": "380 (along traffic, same orientation as the 530 plate)"
+  }
+ },
+ {
+  "path": "bearings.items[B-06].plan_b",
+  "value": 480,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "480"
+  }
+ },
+ {
+  "path": "bearings.items[B-06].height",
+  "value": 115,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "section 2",
+   "note": "115 bearing below the attachment plate"
+  }
+ },
+ {
+  "path": "bearings.items[B-06].part_no",
+  "value": "AS [50] 070907R",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "AS PART No"
+  }
+ },
+ {
+  "path": "bearings.items[B-06].elastomer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-06].layer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-06].shear_modulus",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-06].restraint_longitudinal",
+  "value": "elastomeric; buffer bearing at the curtain wall after a 35 (±5) gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "detail E buffer bearing",
+   "note": null
+  }
+ },
+ {
+  "path": "bearings.items[B-06].restraint_transverse",
+  "value": "lateral restraint block, 10 nom gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109056",
+   "view": "lateral restraint block detail",
+   "note": "one 900-wide block between SG-05 and SG-06 at each abutment"
+  }
+ },
+ {
+  "path": "bearings.items[B-07].plan_a",
+  "value": 380,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan rectangular laminated elastomeric bearing",
+   "note": "380 (along traffic, same orientation as the 530 plate)"
+  }
+ },
+ {
+  "path": "bearings.items[B-07].plan_b",
+  "value": 480,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "480"
+  }
+ },
+ {
+  "path": "bearings.items[B-07].height",
+  "value": 115,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "section 2",
+   "note": "115 bearing below the attachment plate"
+  }
+ },
+ {
+  "path": "bearings.items[B-07].part_no",
+  "value": "AS [50] 070907R",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "AS PART No"
+  }
+ },
+ {
+  "path": "bearings.items[B-07].elastomer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-07].layer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-07].shear_modulus",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-07].restraint_longitudinal",
+  "value": "elastomeric; buffer bearing at the curtain wall after a 35 (±5) gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "detail E buffer bearing",
+   "note": null
+  }
+ },
+ {
+  "path": "bearings.items[B-07].restraint_transverse",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109056",
+   "view": "lateral restraint block detail",
+   "note": "one 900-wide block between SG-05 and SG-06 at each abutment"
+  }
+ },
+ {
+  "path": "bearings.items[B-08].plan_a",
+  "value": 380,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan rectangular laminated elastomeric bearing",
+   "note": "380 (along traffic, same orientation as the 530 plate)"
+  }
+ },
+ {
+  "path": "bearings.items[B-08].plan_b",
+  "value": 480,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "480"
+  }
+ },
+ {
+  "path": "bearings.items[B-08].height",
+  "value": 115,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "section 2",
+   "note": "115 bearing below the attachment plate"
+  }
+ },
+ {
+  "path": "bearings.items[B-08].part_no",
+  "value": "AS [50] 070907R",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "AS PART No"
+  }
+ },
+ {
+  "path": "bearings.items[B-08].elastomer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-08].layer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-08].shear_modulus",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-08].restraint_longitudinal",
+  "value": "elastomeric; buffer bearing at the curtain wall after a 35 (±5) gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "detail E buffer bearing",
+   "note": null
+  }
+ },
+ {
+  "path": "bearings.items[B-08].restraint_transverse",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109056",
+   "view": "lateral restraint block detail",
+   "note": "one 900-wide block between SG-05 and SG-06 at each abutment"
+  }
+ },
+ {
+  "path": "bearings.items[B-09].plan_a",
+  "value": 380,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan rectangular laminated elastomeric bearing",
+   "note": "380 (along traffic, same orientation as the 530 plate)"
+  }
+ },
+ {
+  "path": "bearings.items[B-09].plan_b",
+  "value": 480,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "480"
+  }
+ },
+ {
+  "path": "bearings.items[B-09].height",
+  "value": 115,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "section 2",
+   "note": "115 bearing below the attachment plate"
+  }
+ },
+ {
+  "path": "bearings.items[B-09].part_no",
+  "value": "AS [50] 070907R",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "AS PART No"
+  }
+ },
+ {
+  "path": "bearings.items[B-09].elastomer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-09].layer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-09].shear_modulus",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-09].restraint_longitudinal",
+  "value": "elastomeric; buffer bearing at the curtain wall after a 35 (±5) gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "detail E buffer bearing",
+   "note": null
+  }
+ },
+ {
+  "path": "bearings.items[B-09].restraint_transverse",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109056",
+   "view": "lateral restraint block detail",
+   "note": "one 900-wide block between SG-05 and SG-06 at each abutment"
+  }
+ },
+ {
+  "path": "bearings.items[B-10].plan_a",
+  "value": 380,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan rectangular laminated elastomeric bearing",
+   "note": "380 (along traffic, same orientation as the 530 plate)"
+  }
+ },
+ {
+  "path": "bearings.items[B-10].plan_b",
+  "value": 480,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "480"
+  }
+ },
+ {
+  "path": "bearings.items[B-10].height",
+  "value": 115,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "section 2",
+   "note": "115 bearing below the attachment plate"
+  }
+ },
+ {
+  "path": "bearings.items[B-10].part_no",
+  "value": "AS [50] 070907R",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109152",
+   "view": "plan",
+   "note": "AS PART No"
+  }
+ },
+ {
+  "path": "bearings.items[B-10].elastomer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-10].layer_thickness",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-10].shear_modulus",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed; manufacturer catalogue part AS [50] 070907R (not in this drawing set)"
+ },
+ {
+  "path": "bearings.items[B-10].restraint_longitudinal",
+  "value": "elastomeric; buffer bearing at the curtain wall after a 35 (±5) gap",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "detail E buffer bearing",
+   "note": null
+  }
+ },
+ {
+  "path": "bearings.items[B-10].restraint_transverse",
+  "value": "elastomeric",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109056",
+   "view": "lateral restraint block detail",
+   "note": "one 900-wide block between SG-05 and SG-06 at each abutment"
+  }
+ },
+ {
+  "path": "supports[A].kind",
+  "value": "piled abutment (sill beam on driven steel tube piles)",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109011",
+   "view": "elevation",
+   "note": null
+  }
+ },
+ {
+  "path": "supports[A].headstock.width",
+  "value": 1350,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "section 1 (3)",
+   "note": "1350 = 350 curtain wall + 500 + 500"
+  }
+ },
+ {
+  "path": "supports[A].headstock.depth",
+  "value": 1575,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "section 1 (3)",
+   "note": "front face depth below the bearing seat; values for B in brackets"
+  }
+ },
+ {
+  "path": "supports[A].headstock.length",
+  "value": 23.412,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109051",
+   "view": "plan",
+   "note": "23412 overall sill length along the line of bearings (the GA 109011 'abutment length' 26315 / 26312 includes the wingwalls)"
+  }
+ },
+ {
+  "path": "supports[A].headstock.depth_elevation_typ",
+  "value": 1350,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109051",
+   "view": "elevation",
+   "note": "'1350 TYP' (A) / '1700 TYP' (B): 225 less than the section depth below the seat (1575 / 1925) — meaning to confirm"
+  }
+ },
+ {
+  "path": "supports[A].headstock_setout.front",
+  "value": 500,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "section 1",
+   "note": "front face 500 from ℄ bearings"
+  }
+ },
+ {
+  "path": "supports[A].headstock_setout.back",
+  "value": -850,
+  "unit": "mm",
+  "tag": "Calculated",
+  "derivation": "-(500 + 350) from 109055 section 1 (500 to ℄ bearings, 350 curtain wall)"
+ },
+ {
+  "path": "supports[A].headstock_setout.west_end",
+  "value": -9897,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109051",
+   "view": "plan",
+   "note": "9897 SOP to the western sill end (+ east)"
+  }
+ },
+ {
+  "path": "supports[A].headstock_setout.east_end",
+  "value": 13516,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109051",
+   "view": "plan",
+   "note": "13516 SOP to the eastern sill end (sum 23412)"
+  }
+ },
+ {
+  "path": "supports[A].curtain_wall.thickness",
+  "value": 350,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "section 1",
+   "note": null
+  }
+ },
+ {
+  "path": "supports[A].curtain_wall.height",
+  "value": 1327,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "section 1 (3)",
+   "note": "above the bearing seat"
+  }
+ },
+ {
+  "path": "supports[A].soil",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "geotechnical parameters in the factual / interpretive reports (109001 references), not in the drawings"
+ },
+ {
+  "path": "supports[B].kind",
+  "value": "piled abutment (sill beam on driven steel tube piles)",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109011",
+   "view": "elevation",
+   "note": null
+  }
+ },
+ {
+  "path": "supports[B].headstock.width",
+  "value": 1350,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "section 1 (3)",
+   "note": "1350 = 350 curtain wall + 500 + 500"
+  }
+ },
+ {
+  "path": "supports[B].headstock.depth",
+  "value": 1925,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "section 1 (3)",
+   "note": "front face depth below the bearing seat; values for B in brackets"
+  }
+ },
+ {
+  "path": "supports[B].headstock.length",
+  "value": 23.412,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109052",
+   "view": "plan",
+   "note": "23412 overall sill length along the line of bearings (the GA 109011 'abutment length' 26315 / 26312 includes the wingwalls)"
+  }
+ },
+ {
+  "path": "supports[B].headstock.depth_elevation_typ",
+  "value": 1700,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109052",
+   "view": "elevation",
+   "note": "'1350 TYP' (A) / '1700 TYP' (B): 225 less than the section depth below the seat (1575 / 1925) — meaning to confirm"
+  }
+ },
+ {
+  "path": "supports[B].headstock_setout.front",
+  "value": 500,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "section 1",
+   "note": "front face 500 from ℄ bearings"
+  }
+ },
+ {
+  "path": "supports[B].headstock_setout.back",
+  "value": -850,
+  "unit": "mm",
+  "tag": "Calculated",
+  "derivation": "-(500 + 350) from 109055 section 1 (500 to ℄ bearings, 350 curtain wall)"
+ },
+ {
+  "path": "supports[B].headstock_setout.west_end",
+  "value": -9897,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109052",
+   "view": "plan",
+   "note": "9897 SOP to the western sill end (+ east)"
+  }
+ },
+ {
+  "path": "supports[B].headstock_setout.east_end",
+  "value": 13516,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109052",
+   "view": "plan",
+   "note": "13516 SOP to the eastern sill end (sum 23412)"
+  }
+ },
+ {
+  "path": "supports[B].curtain_wall.thickness",
+  "value": 350,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "section 1",
+   "note": null
+  }
+ },
+ {
+  "path": "supports[B].curtain_wall.height",
+  "value": 1324,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109055",
+   "view": "section 1 (3)",
+   "note": "above the bearing seat"
+  }
+ },
+ {
+  "path": "supports[B].soil",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "geotechnical parameters in the factual / interpretive reports (109001 references), not in the drawings"
+ },
+ {
+  "path": "deck.barriers[barrier_left].type",
+  "value": "precast concrete parapet, medium performance level (+ twin rails 109451-)",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001 / 109401",
+   "view": "notes",
+   "note": null
+  }
+ },
+ {
+  "path": "deck.barriers[barrier_left].height",
+  "value": 1400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109402",
+   "view": "inside elevation PB01",
+   "note": "1400 precast unit"
+  }
+ },
+ {
+  "path": "deck.barriers[barrier_left].offset",
+  "value": -9.5,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109051",
+   "view": "elevation",
+   "note": "inside face of barrier (carriageway edge)"
+  }
+ },
+ {
+  "path": "deck.barriers[barrier_left].weight",
+  "value": 10.56,
+  "unit": "kN/m",
+  "tag": "Calculated",
+  "derivation": "PB01 mass 6.01 t / length 5.580 m x g 9.80665 (109402); precast unit only — rails (109451-) not included"
+ },
+ {
+  "path": "deck.barriers[barrier_left].rail_weight",
+  "value": null,
+  "unit": "kN/m",
+  "tag": "Missing-Flagged",
+  "note": "twin traffic barrier rails 109451-455 not read"
+ },
+ {
+  "path": "deck.barriers[barrier_right].type",
+  "value": "precast concrete parapet, medium performance level (+ twin rails 109451-)",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001 / 109401",
+   "view": "notes",
+   "note": null
+  }
+ },
+ {
+  "path": "deck.barriers[barrier_right].height",
+  "value": 1400,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109402",
+   "view": "inside elevation PB01",
+   "note": "1400 precast unit"
+  }
+ },
+ {
+  "path": "deck.barriers[barrier_right].offset",
+  "value": 13.12,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109051",
+   "view": "elevation",
+   "note": "inside face of barrier (carriageway edge)"
+  }
+ },
+ {
+  "path": "deck.barriers[barrier_right].weight",
+  "value": 10.56,
+  "unit": "kN/m",
+  "tag": "Calculated",
+  "derivation": "PB01 mass 6.01 t / length 5.580 m x g 9.80665 (109402); precast unit only — rails (109451-) not included"
+ },
+ {
+  "path": "deck.barriers[barrier_right].rail_weight",
+  "value": null,
+  "unit": "kN/m",
+  "tag": "Missing-Flagged",
+  "note": "twin traffic barrier rails 109451-455 not read"
+ },
+ {
+  "path": "deck.barriers[barrier_median].type",
+  "value": "cast-in-place concrete median barrier, regular performance level",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109303",
+   "view": "detail D",
+   "note": null
+  }
+ },
+ {
+  "path": "deck.barriers[barrier_median].height",
+  "value": 1000,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109303",
+   "view": "detail D",
+   "note": "1000 above deck concrete (920 above wearing surface, 109012)"
+  }
+ },
+ {
+  "path": "deck.barriers[barrier_median].offset",
+  "value": 1.813,
+  "unit": "m",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109051",
+   "view": "plan",
+   "note": "median centre (lateral restraint block setout) 1813 east of MC10, as the crown"
+  }
+ },
+ {
+  "path": "deck.barriers[barrier_median].area",
+  "value": 0.3663,
+  "unit": "m2",
+  "tag": "Calculated",
+  "derivation": "109303 detail D: widths 600 (0-160), 600->350 (160-340), 350->210 (340-1000); 0.6x0.16 + 0.475x0.18 + 0.28x0.66"
+ },
+ {
+  "path": "deck.barriers[barrier_median].weight",
+  "value": null,
+  "unit": "kN/m",
+  "tag": "Missing-Flagged",
+  "note": "area 0.3663 m2 Calculated; density of cast-in-place concrete not printed"
+ },
+ {
+  "path": "materials.concrete[girders].fc",
+  "value": 60,
+  "unit": "MPa",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109201",
+   "view": "general notes",
+   "note": null
+  }
+ },
+ {
+  "path": "materials.concrete[deck].fc",
+  "value": 40,
+  "unit": "MPa",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109301",
+   "view": "general notes",
+   "note": null
+  }
+ },
+ {
+  "path": "materials.concrete[abutments].fc",
+  "value": 40,
+  "unit": "MPa",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109051",
+   "view": "general notes",
+   "note": null
+  }
+ },
+ {
+  "path": "materials.concrete[pile infill].fc",
+  "value": 50,
+  "unit": "MPa",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109031",
+   "view": "general notes",
+   "note": null
+  }
+ },
+ {
+  "path": "materials.concrete[precast barriers].fc",
+  "value": 50,
+  "unit": "MPa",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109401",
+   "view": "general notes",
+   "note": null
+  }
+ },
+ {
+  "path": "materials.concrete[girders].E",
+  "value": null,
+  "unit": "MPa",
+  "tag": "Missing-Flagged",
+  "note": "28-day modulus not printed (girder transfer modulus 32100 only)"
+ },
+ {
+  "path": "materials.concrete[deck].E",
+  "value": null,
+  "unit": "MPa",
+  "tag": "Missing-Flagged",
+  "note": "28-day modulus not printed (girder transfer modulus 32100 only)"
+ },
+ {
+  "path": "materials.concrete[abutments].E",
+  "value": null,
+  "unit": "MPa",
+  "tag": "Missing-Flagged",
+  "note": "28-day modulus not printed (girder transfer modulus 32100 only)"
+ },
+ {
+  "path": "materials.concrete[pile infill].E",
+  "value": null,
+  "unit": "MPa",
+  "tag": "Missing-Flagged",
+  "note": "28-day modulus not printed (girder transfer modulus 32100 only)"
+ },
+ {
+  "path": "materials.strand.diameter",
+  "value": 15.2,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109201",
+   "view": "general notes",
+   "note": "7-wire ordinary 15.2 mm"
+  }
+ },
+ {
+  "path": "materials.strand.fpb",
+  "value": 1830,
+  "unit": "MPa",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109201",
+   "view": "general notes",
+   "note": "nominal tensile strength 1830 MPa, relax 2"
+  }
+ },
+ {
+  "path": "materials.strand.MBL",
+  "value": 261,
+  "unit": "kN",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109201",
+   "view": "general notes",
+   "note": "minimum breaking load 261 kN"
+  }
+ },
+ {
+  "path": "materials.strand.jacking_force_after_release",
+  "value": 190,
+  "unit": "kN",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109201",
+   "view": "general notes",
+   "note": "force in each strand immediately after release of the jack"
+  }
+ },
+ {
+  "path": "materials.steel_pile.fy_limit",
+  "value": 315,
+  "unit": "MPa",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109035",
+   "view": "notes",
+   "note": "stress in ID 900 / 16 wall limited to 315 MPa (driving)"
+  }
+ },
+ {
+  "path": "loads.traffic_models",
+  "value": "SM1600 (M1600 + S1600)",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "design criteria",
+   "note": null
+  }
+ },
+ {
+  "path": "loads.design_lanes",
+  "value": 7,
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "design criteria",
+   "note": null
+  }
+ },
+ {
+  "path": "loads.design_speed",
+  "value": 120,
+  "unit": "km/h",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "design criteria",
+   "note": null
+  }
+ },
+ {
+  "path": "loads.heavy_load_platform",
+  "value": "HLP 400, one vehicle per carriageway, 10 km/h, ±1 m lateral",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "design criteria",
+   "note": null
+  }
+ },
+ {
+  "path": "loads.concurrent_traffic_with_HLP",
+  "value": "0.5 x SM1600 on unobstructed lanes",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "design criteria",
+   "note": null
+  }
+ },
+ {
+  "path": "loads.fatigue",
+  "value": "70% of a single A160, 70% of a single M1600 without UDL; 2270 heavy vehicles / lane / day",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "design criteria",
+   "note": null
+  }
+ },
+ {
+  "path": "loads.route_factor",
+  "value": 1.0,
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "design criteria",
+   "note": null
+  }
+ },
+ {
+  "path": "loads.differential_settlement",
+  "value": 5,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "design criteria",
+   "note": "total SLS between adjacent supports"
+  }
+ },
+ {
+  "path": "loads.wind.region",
+  "value": "A2",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "design criteria",
+   "note": null
+  }
+ },
+ {
+  "path": "loads.wind.terrain",
+  "value": "TC2",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "design criteria",
+   "note": null
+  }
+ },
+ {
+  "path": "loads.wind.V_uls",
+  "value": 48,
+  "unit": "m/s",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "design criteria",
+   "note": null
+  }
+ },
+ {
+  "path": "loads.wind.V_sls",
+  "value": 37,
+  "unit": "m/s",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "design criteria",
+   "note": null
+  }
+ },
+ {
+  "path": "loads.wind.ARI_uls",
+  "value": 2000,
+  "unit": "years",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "design criteria",
+   "note": null
+  }
+ },
+ {
+  "path": "loads.wind.ARI_sls",
+  "value": 20,
+  "unit": "years",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "design criteria",
+   "note": null
+  }
+ },
+ {
+  "path": "loads.wind.V_with_traffic",
+  "value": null,
+  "unit": "m/s",
+  "tag": "Missing-Flagged",
+  "note": "not printed on 109001"
+ },
+ {
+  "path": "loads.earthquake.kp",
+  "value": 1.7,
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "design criteria",
+   "note": null
+  }
+ },
+ {
+  "path": "loads.earthquake.Z",
+  "value": 0.11,
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "design criteria",
+   "note": null
+  }
+ },
+ {
+  "path": "loads.earthquake.site_class",
+  "value": "De",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "design criteria",
+   "note": null
+  }
+ },
+ {
+  "path": "loads.earthquake.mu_longitudinal",
+  "value": 1.0,
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "design criteria",
+   "note": null
+  }
+ },
+ {
+  "path": "loads.earthquake.mu_transverse",
+  "value": 1.0,
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "design criteria",
+   "note": null
+  }
+ },
+ {
+  "path": "loads.design_standard",
+  "value": "AS(/NZS) 5100:2017 series",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109001",
+   "view": "design criteria",
+   "note": null
+  }
+ },
+ {
+  "path": "loads.temperature",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed on the cover sheet (109001) — design report M1RTBH2T-JHGM-6003BR09-BR-RPT-109001 not supplied"
+ },
+ {
+  "path": "loads.gradient",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed on the cover sheet (109001) — design report M1RTBH2T-JHGM-6003BR09-BR-RPT-109001 not supplied"
+ },
+ {
+  "path": "loads.shrinkage_creep_shortening",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed on the cover sheet (109001) — design report M1RTBH2T-JHGM-6003BR09-BR-RPT-109001 not supplied"
+ },
+ {
+  "path": "loads.braking_force",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed on the cover sheet (109001) — design report M1RTBH2T-JHGM-6003BR09-BR-RPT-109001 not supplied"
+ },
+ {
+  "path": "loads.traffic_surcharge",
+  "value": null,
+  "unit": null,
+  "tag": "Missing-Flagged",
+  "note": "not printed on the cover sheet (109001) — design report M1RTBH2T-JHGM-6003BR09-BR-RPT-109001 not supplied"
+ },
+ {
+  "path": "superstructure.strand_pattern",
+  "value": [
+   {
+    "row": "A",
+    "y": 60,
+    "x": -225,
+    "debond": 7000
+   },
+   {
+    "row": "A",
+    "y": 60,
+    "x": 225,
+    "debond": 7000
+   },
+   {
+    "row": "A",
+    "y": 60,
+    "x": -125,
+    "debond": 7000
+   },
+   {
+    "row": "A",
+    "y": 60,
+    "x": 125,
+    "debond": 7000
+   },
+   {
+    "row": "A",
+    "y": 60,
+    "x": -75,
+    "debond": 0
+   },
+   {
+    "row": "A",
+    "y": 60,
+    "x": 75,
+    "debond": 0
+   },
+   {
+    "row": "A",
+    "y": 60,
+    "x": -25,
+    "debond": 0
+   },
+   {
+    "row": "A",
+    "y": 60,
+    "x": 25,
+    "debond": 0
+   },
+   {
+    "row": "B",
+    "y": 110,
+    "x": -275,
+    "debond": 7000
+   },
+   {
+    "row": "B",
+    "y": 110,
+    "x": 275,
+    "debond": 7000
+   },
+   {
+    "row": "B",
+    "y": 110,
+    "x": -225,
+    "debond": 0
+   },
+   {
+    "row": "B",
+    "y": 110,
+    "x": 225,
+    "debond": 0
+   },
+   {
+    "row": "B",
+    "y": 110,
+    "x": -175,
+    "debond": 5000
+   },
+   {
+    "row": "B",
+    "y": 110,
+    "x": 175,
+    "debond": 5000
+   },
+   {
+    "row": "B",
+    "y": 110,
+    "x": -125,
+    "debond": 0
+   },
+   {
+    "row": "B",
+    "y": 110,
+    "x": 125,
+    "debond": 0
+   },
+   {
+    "row": "B",
+    "y": 110,
+    "x": -75,
+    "debond": 7000
+   },
+   {
+    "row": "B",
+    "y": 110,
+    "x": 75,
+    "debond": 7000
+   },
+   {
+    "row": "B",
+    "y": 110,
+    "x": -25,
+    "debond": 0
+   },
+   {
+    "row": "B",
+    "y": 110,
+    "x": 25,
+    "debond": 0
+   },
+   {
+    "row": "C",
+    "y": 160,
+    "x": -275,
+    "debond": 0
+   },
+   {
+    "row": "C",
+    "y": 160,
+    "x": 275,
+    "debond": 0
+   },
+   {
+    "row": "C",
+    "y": 160,
+    "x": -225,
+    "debond": 5000
+   },
+   {
+    "row": "C",
+    "y": 160,
+    "x": 225,
+    "debond": 5000
+   },
+   {
+    "row": "C",
+    "y": 160,
+    "x": -175,
+    "debond": 0
+   },
+   {
+    "row": "C",
+    "y": 160,
+    "x": 175,
+    "debond": 0
+   },
+   {
+    "row": "C",
+    "y": 160,
+    "x": -125,
+    "debond": 5000
+   },
+   {
+    "row": "C",
+    "y": 160,
+    "x": 125,
+    "debond": 5000
+   },
+   {
+    "row": "C",
+    "y": 160,
+    "x": -75,
+    "debond": 0
+   },
+   {
+    "row": "C",
+    "y": 160,
+    "x": 75,
+    "debond": 0
+   },
+   {
+    "row": "C",
+    "y": 160,
+    "x": -25,
+    "debond": 0
+   },
+   {
+    "row": "C",
+    "y": 160,
+    "x": 25,
+    "debond": 0
+   },
+   {
+    "row": "D",
+    "y": 210,
+    "x": -275,
+    "debond": 3000
+   },
+   {
+    "row": "D",
+    "y": 210,
+    "x": 275,
+    "debond": 3000
+   },
+   {
+    "row": "D",
+    "y": 210,
+    "x": -225,
+    "debond": 0
+   },
+   {
+    "row": "D",
+    "y": 210,
+    "x": 225,
+    "debond": 0
+   },
+   {
+    "row": "D",
+    "y": 210,
+    "x": -175,
+    "debond": 3000
+   },
+   {
+    "row": "D",
+    "y": 210,
+    "x": 175,
+    "debond": 3000
+   },
+   {
+    "row": "D",
+    "y": 210,
+    "x": -125,
+    "debond": 0
+   },
+   {
+    "row": "D",
+    "y": 210,
+    "x": 125,
+    "debond": 0
+   },
+   {
+    "row": "D",
+    "y": 210,
+    "x": -75,
+    "debond": 3000
+   },
+   {
+    "row": "D",
+    "y": 210,
+    "x": 75,
+    "debond": 3000
+   },
+   {
+    "row": "D",
+    "y": 210,
+    "x": -25,
+    "debond": 0
+   },
+   {
+    "row": "D",
+    "y": 210,
+    "x": 25,
+    "debond": 0
+   },
+   {
+    "row": "E",
+    "y": 260,
+    "x": -275,
+    "debond": 0
+   },
+   {
+    "row": "E",
+    "y": 260,
+    "x": 275,
+    "debond": 0
+   },
+   {
+    "row": "F",
+    "y": 1135,
+    "x": -495,
+    "debond": 800
+   },
+   {
+    "row": "F",
+    "y": 1135,
+    "x": 495,
+    "debond": 800
+   }
+  ],
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109206",
+   "view": "strand layout 1215 girder (SG-01 to SG-10) + typical strand layout elevation",
+   "note": "48/15.2mm strands, straight; rows A-E at 60 + 4 x 50; columns 25 + 5 x 50 each side; row F ±495, 80 below the top, debonded 800 from ends; debond 8 strands 7000 (circle), 6 strands 5000 (square), 6 strands 3000 (diamond) from ends"
+  }
+ },
+ {
+  "path": "superstructure.strand_force_after_release",
+  "value": 190,
+  "unit": "kN",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109201",
+   "view": "general notes",
+   "note": "force remaining in each strand immediately after release of the tensioning jack"
+  }
+ },
+ {
+  "path": "superstructure.hog_table",
+  "value": {
+   "transfer": 41,
+   "28_days": 53,
+   "90_days": 60,
+   "deck_slab_deflection": 23
+  },
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109201",
+   "view": "table 1 girder hog values",
+   "note": "SG-01 to SG-10: hog at transfer 41, 28 days 53, 90 days 60; deflection due to weight of deck slab 23"
+  }
+ },
+ {
+  "path": "superstructure.hog_basis",
+  "value": "density 2600 (2400 for modulus); E at transfer 32100 MPa; steam curing 70 °C 8 h; open-air storage 20 °C, RH 50-70 %; girder self weight only; temporary supports 300 to 1000 from each end",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109201",
+   "view": "general notes (hog assumptions, storage)",
+   "note": null
+  }
+ },
+ {
+  "path": "superstructure.fitments_SG02_09",
+  "value": [
+   [
+    "74",
+    100
+   ],
+   [
+    "17",
+    200
+   ],
+   [
+    "10",
+    300
+   ],
+   [
+    "17",
+    200
+   ],
+   [
+    "74",
+    100
+   ]
+  ],
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109252",
+   "view": "plan girder SG-02 to SG-09",
+   "note": "bundles of G2 1-N16-BZ / G3 1-N12-AZ / G4 2-N16-V: 74 @100, 17 @200, 10 @300, 17 @200, 74 @100 between the end diaphragms"
+  }
+ },
+ {
+  "path": "superstructure.fitments_SG01_10",
+  "value": [
+   [
+    "74",
+    100
+   ],
+   [
+    "50",
+    200
+   ],
+   [
+    "74",
+    100
+   ]
+  ],
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109251 / 109253",
+   "view": "plan girder SG-01 / SG-10",
+   "note": "bundles of G2 / G3 / G4 2-N16-V: 74 @100, 50 @200, 74 @100 between the end diaphragms"
+  }
+ },
+ {
+  "path": "superstructure.end_diaphragm_bars",
+  "value": "7 bundles @100 (G2 1-N16-BZ, G3 1-N12-AZ, G21 1-N16-FZ, G22 5-N16-HH) and 6 bundles @140 (G3 1-N12-AZ, G20 / G25 1-N16-FZ, G22 5-N16-HH, G24 1-N16-CZ)",
+  "unit": null,
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109254",
+   "view": "details A-F",
+   "note": null
+  }
+ },
+ {
+  "path": "deck.longitudinal_bars",
+  "value": {
+   "top": [
+    16,
+    150
+   ],
+   "bottom": [
+    16,
+    150
+   ]
+  },
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109351",
+   "view": "plan deck reinforcement",
+   "note": "157 bundles of D7 1-N16-S-150 EF (each face, across the 23.4 m width)"
+  }
+ },
+ {
+  "path": "deck.cover",
+  "value": 45,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109351",
+   "view": "general notes",
+   "note": "required cover to reinforcement nearest to the concrete surface 45 mm"
+  }
+ },
+ {
+  "path": "superstructure.girder_cover",
+  "value": 30,
+  "unit": "mm",
+  "tag": "Direct",
+  "source": {
+   "document": "Second_Example.pdf",
+   "sheet": "109251",
+   "view": "general notes",
+   "note": "required cover to reinforcement nearest to the concrete surface 30 mm"
+  }
+ }
+]

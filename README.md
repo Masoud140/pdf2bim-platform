@@ -9,7 +9,20 @@ The source of the BR13A offline dashboard (`dist/BR13A_grillage_dashboard.html`,
 - Hog Calculator;
 - Word / Excel / MIDAS exports.
 
-This repository is **step A** of turning that work into a reusable platform for single-span Super-T and plank bridges: the sources are kept, the build is reproducible, and the checks can be re-run. See `docs/ROADMAP.md` for the later steps.
+This repository is the start of a reusable platform for single-span Super-T and plank bridges (PDF → bridge description → model → analysis → AS 5100 design → reports). BR13A is the first regression case, not a template.
+
+**Project status dashboard (plain-English overview):** open `status/index.html` in a browser. Rebuild it from repository data with `python3 status/build_status.py` (after `node status/capture_model.js` to refresh the 3D screenshot). See `status/README.md`.
+
+**Start here:**
+- `docs/NEXT_SESSION.md`: resume point (last verified checkpoint, next action, open questions);
+- `docs/ARCHITECTURE.md`: target layers A–H, and the current code mapped against them;
+- `docs/DEVELOPMENT_PRINCIPLES.md`: engineering and repository rules, the 10-step stage process;
+- `docs/VERIFICATION_STRATEGY.md`: test levels, tolerances, latest executed results;
+- `docs/ROADMAP.md`: stages P0–P7;
+- `docs/DECISIONS.md`: platform decisions (ADRs);
+- `docs/CURRENT_STATUS.md`: branches, what works, known issues;
+- `docs/BRIDGE_DESCRIPTION_FORMAT.md` + `schema/`: the bridge description format; `projects/BR13A/`: BR13A in that format.
+- `baseline/BR13A/`: P0.1 regression baseline of the current software (indicative values, not verified results); `docs/MERGE_REVIEW.md`: branches awaiting review.
 
 > Status: BR13A-specific. Many values and rules are still tied to BR13A (see `docs/BR13A_SPECIFIC.md`). Values not in the drawing set are tagged **Assumed** in the dashboard and listed in its Needs Review tab. None of them are drawing values.
 
@@ -21,7 +34,7 @@ OUT=/tmp/x.html ./build.sh       # other output path
 ```
 
 - **Needs:** Python 3 and bash. No network access or npm install.
-- **Reproducibility:** the build of commit 1 is byte-identical to the delivered `BR13A_grillage_dashboard_v44.html` (sha256 `4f981dbc5308…`).
+- **Reproducibility:** the build is byte-identical to the delivered `BR13A_grillage_dashboard_v45.html` (sha256 `710b259d2c71…`). Commit 1 matched v44.
 
 **How the build works** (`src/mk19.sh`):
 1. `mk17.py` makes `dsg3_ui.js` from `dsg3_sec.js` + `dsg2_ui.js`.
@@ -39,7 +52,7 @@ OUT=/tmp/x.html ./build.sh       # other output path
 The tests are browser runs: Playwright drives Chromium on the built file. Set `DASH=/path/to/file.html` to test another build. Screenshots go to `tests/shots/`.
 
 ```bash
-npm i -D playwright@1            # once; set PLAYWRIGHT_BROWSERS_PATH or executablePath for Chromium
+npm i -D playwright@1            # once (or NODE_PATH to an existing install); Chromium path via executablePath / CHROMIUM
 node tests/sub_t.js              # integrated model: pile head stiffness 2740 vs Hetenyi 2700 kN/m
 node tests/sl_t.js               # earth pressure / braking / centrifugal: spring sums = applied loads
 node tests/soil_t.js             # soil levels along the columns
@@ -52,6 +65,11 @@ node tests/x_t.js                # Super-T design combination "x"
 node tests/gw_t.js               # deck width along each girder, Hog length from the model
 node tests/dg36_t.js             # girder definition tab + design re-run
 node tests/engine/dsg_test.js    # section engine vs the worked example (prints model vs target)
+python3 tests/schema/test_schema.py   # bridge description format: examples, BR13A file, rejection cases (pass/fail)
+python3 tests/schema/test_format_0_2.py   # format 0.2: canonical hash, overrides rules R1-R7, example, BR13A migration (pass/fail)
+python3 tests/baseline/test_baseline.py              # baseline comparator (pass/fail); BASELINE_LIVE=1 adds a live run + perturbation (~4 min)
+node tools/baseline_snapshot.js --out /tmp/now.json && python3 tools/compare_snapshot.py baseline/BR13A/snapshot.json /tmp/now.json
+python3 tools/run_suite.py                           # run every script; record in baseline/BR13A/test_run.md
 ```
 
 - Most tests print values against their hand or target values; turning them into pass/fail assertions is on the roadmap.
@@ -69,6 +87,7 @@ node tests/engine/dsg_test.js    # section engine vs the worked example (prints 
 | `src/dsg_xl.js`, `dsg_rep.js`, `dsg_calc.js`, `dsg_docx.js`, `xlw.js` | Excel, HTML and Word reports |
 | `src/srf.js` | Properties → Girder definition tab (strands, debonding, bars, zones, fitments) |
 | `src/srf2.js` | Deck width along each girder (straight between bearings); Hog length and offset follow the model (v44) |
+| `src/gdef.js` | One Super-T definition: Section designer shape → Hog section "Girder definition" → design; flange widths per girder (gap, edge setback) (v45) |
 | `src/sub.js` | Integrated model: bearings, piles, rock and soil springs, soil levels and layers, hand check (v37–v39) |
 | `src/sub2.js` | Earth pressure, traffic surcharge, braking, centrifugal (v38) |
 | `src/sub3.js` | Uniform temperature; bearing deformation helper `brgDef` (v39) |

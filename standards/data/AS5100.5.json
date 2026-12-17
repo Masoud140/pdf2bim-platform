@@ -1,0 +1,1281 @@
+{
+ "format": "pdf2bim.standards/0.1",
+ "group": "AS5100.5",
+ "note": "Inventory of values hard-coded in the software. NOT verified. See docs/STANDARDS_DATA_SPEC.md.",
+ "entries": [
+  {
+   "id": "AS5100.5:capacity_factor:phi_bending",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": null,
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "capacity reduction factor in bending without axial force φ = clamp(a − b·kuo / c, min, max)",
+   "units": "-",
+   "value": {
+    "a": 1.19,
+    "b": 13.0,
+    "c": 12.0,
+    "min": 0.6,
+    "max": 0.8
+   },
+   "applicability": "kuo = dn / d of the deepest tension steel (as coded)",
+   "context": "ULS bending (fibre engine; pdf2bim/design/flexure.py)",
+   "implementation": {
+    "used_by": [
+     "src/dsg_engine.js:82",
+     "pdf2bim/design/flexure.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Form and limits as coded; d taken as the deepest bar or tendon (as coded) — the definition of d for kuo not reviewed. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.5:capacity_factor:phi_compression",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Table 2.3.2 (as labelled in the code)",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "capacity reduction factor for compression at and above the balanced load; linear to the bending value between the balanced load and N = 0",
+   "units": "-",
+   "value": 0.6,
+   "applicability": "N-M interaction, compression side",
+   "context": "N-M interaction (src/dsg_engine2.js; pdf2bim/design/nm.py)",
+   "implementation": {
+    "used_by": [
+     "src/dsg_engine2.js:31",
+     "pdf2bim/design/nm.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Value and the linear transition as coded; not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.5:capacity_factor:phi_shear_torsion",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": null,
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "capacity reduction factor, shear and torsion",
+   "units": "-",
+   "value": 0.7,
+   "applicability": "shear / torsion checks",
+   "context": "ULS shear and torsion",
+   "implementation": {
+    "used_by": [
+     "src/dsg_engine2.js:39"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition and amendment not recorded in the code; value not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.5:capacity_factor:phi_tension_point",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": null,
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "capacity reduction factor at the pure-tension point of the N-M diagram",
+   "units": "-",
+   "value": 0.8,
+   "applicability": "N-M interaction",
+   "context": "ULS bending + axial",
+   "implementation": {
+    "used_by": [
+     "src/dsg_engine2.js:34"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Value as coded; how φ varies along the N-M curve not reviewed.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.5:concrete:flexural_tensile_strength",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": null,
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "characteristic flexural tensile strength f'ct.f = k sqrt(f'c)",
+   "units": "MPa (k in sqrt MPa)",
+   "value": 0.6,
+   "applicability": "cracking moment for the minimum strength check",
+   "context": "Super-T design (src/dsg2_ui.js; pdf2bim/design)",
+   "implementation": {
+    "used_by": [
+     "src/dsg2_ui.js:141",
+     "tests/design/test_benchmark.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition and amendment not recorded in the code; value not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.5:concrete:table_3_1_2",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Table 3.1.2 (as labelled in the code)",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "mean in-situ compressive strength f'cmi and mean modulus Ec vs characteristic f'c (rows: f'c, f'cmi, Ec; linear interpolation, end rows held)",
+   "units": "MPa",
+   "value": [
+    [
+     20,
+     22,
+     24000
+    ],
+    [
+     25,
+     28,
+     26700
+    ],
+    [
+     32,
+     35,
+     30100
+    ],
+    [
+     40,
+     43,
+     32800
+    ],
+    [
+     50,
+     53,
+     34800
+    ],
+    [
+     65,
+     68,
+     37400
+    ],
+    [
+     80,
+     82,
+     39600
+    ],
+    [
+     100,
+     99,
+     42200
+    ]
+   ],
+   "applicability": "girder concrete at transfer and 28 days (Hog emod 1)",
+   "context": "Hog input derivation t312() (pdf2bim/design/prestress_inputs.py)",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3794",
+     "pdf2bim/design/prestress_inputs.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition and amendment not recorded in the code; value not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.5:concrete:thermal_expansion",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": null,
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "coefficient of thermal expansion of concrete",
+   "units": "1/°C",
+   "value": 1e-05,
+   "applicability": "uniform temperature and gradient",
+   "context": "temperature (Loads -> Temperature)",
+   "implementation": {
+    "used_by": [
+     "src/sub3.js:9",
+     "src/sub7.js:10"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition and amendment not recorded in the code; value not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.5:cover:placement_tendons",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Cl 4.14.2 (verify)",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "clear cover to a pretensioned tendon for placement of concrete: at least the greatest of aggregate_factor x maximum aggregate, bar_factor x db and minimum_mm",
+   "units": "mm",
+   "value": {
+    "aggregate_factor": 1.5,
+    "bar_factor": 2,
+    "minimum_mm": 40
+   },
+   "applicability": "pretensioned tendons (placement, not durability)",
+   "context": "prestress_checks cover",
+   "implementation": {
+    "used_by": [
+     "pdf2bim/design/prestress_checks.py:133"
+    ],
+    "version": "Tier 1 item 1 (2026-11-17), no code source"
+   },
+   "status": "transcribed-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Transcribed from the owner's reference note via PRESTRESS_DESIGN_RULES.md (2026-11-10); not checked against a licensed copy. The 40 mm absolute minimum is not confirmed (owner note). Durability cover (Cl 4.14.3) is a separate check.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.5:crack_control:table_8_6_2_1",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Cl 8.6.2",
+    "table": "Table 8.6.2.1",
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "maximum steel stress increment above decompression for crack control: bars by diameter (next listed diameter up), larger bars, no bar near the tension face (bonded tendons value), tendons",
+   "units": "MPa",
+   "value": {
+    "bars": [
+     [
+      12,
+      330
+     ],
+     [
+      16,
+      280
+     ],
+     [
+      20,
+      240
+     ],
+     [
+      24,
+      210
+     ]
+    ],
+    "larger_bars": 200.0,
+    "no_bar": 200.0,
+    "tendons": 200.0
+   },
+   "applicability": "partially prestressed girder, cracked section SLS",
+   "context": "Super-T SLS allowable moment (src/dsg8.js; pdf2bim/design/girder_sls.py)",
+   "implementation": {
+    "used_by": [
+     "src/dsg8.js:7",
+     "src/dsg8.js:45",
+     "pdf2bim/design/girder_sls.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Values and the diameter rounding as coded; the table's other columns (bar spacing) and its applicability are not represented. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.5:crack_control:tension_limit_bonded_steel",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Cl 8.6.2.1(a) (verify)",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "concrete tensile stress k sqrt(f'c) (at transfer k sqrt(f'cp)) allowed when bonded reinforcement or tendons lie within 200 mm of the tension face",
+   "units": "MPa (k in sqrt MPa)",
+   "value": 0.5,
+   "applicability": "crack control with bonded steel near the tension face; transfer stresses of pretensioned girders",
+   "context": "prestress_checks transfer",
+   "implementation": {
+    "used_by": [
+     "pdf2bim/design/prestress_checks.py:29"
+    ],
+    "version": "Tier 1 item 1 (2026-11-17), no code source"
+   },
+   "status": "transcribed-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Transcribed from the owner's reference note via PRESTRESS_DESIGN_RULES.md (2026-11-10); not checked against a licensed copy. The software applies it at transfer only as a second, labelled limit; whether the top-flange bars qualify is the engineer's call.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.5:crack_control:uncracked_tension_limit",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Cl 8.6.2 (as labelled in the code)",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "concrete tensile stress k sqrt(f'c) below which crack control is deemed satisfied (Super-T soffit, SLS)",
+   "units": "MPa (k in sqrt MPa)",
+   "value": 0.25,
+   "applicability": "girder soffit, uncracked SLS check",
+   "context": "Super-T SLS (src/dsg2_ui.js; pdf2bim/design/girder_sls.py)",
+   "implementation": {
+    "used_by": [
+     "src/dsg2_ui.js:141",
+     "pdf2bim/design/girder_sls.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition and amendment not recorded in the code; value not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.5:creep:basic_coefficient",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Table 3.1.8.2 (as labelled in the code)",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "basic creep coefficient phi_cc.b vs f'c (linear interpolation, end values held)",
+   "units": "-",
+   "value": [
+    [
+     20,
+     5.2
+    ],
+    [
+     25,
+     4.2
+    ],
+    [
+     32,
+     3.4
+    ],
+    [
+     40,
+     2.8
+    ],
+    [
+     50,
+     2.4
+    ],
+    [
+     65,
+     2
+    ],
+    [
+     80,
+     1.7
+    ],
+    [
+     100,
+     1.5
+    ]
+   ],
+   "applicability": "f'c in MPa",
+   "context": "Hog engine creep()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3798",
+     "pdf2bim/design/prestress.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition and amendment not recorded in the code; value not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.5:creep:model",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Cl 3.1.8.3 (as labelled in the code)",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "creep coefficient phi = k2 k3 k4 k5 phi_cc.b: alpha2, k2 (time, th), k3 (age at loading), alpha3, k5 (f'c split)",
+   "units": "-",
+   "value": {
+    "alpha2": [
+     1.0,
+     1.12,
+     0.008
+    ],
+    "k2_exp": 0.8,
+    "k2_th": 0.15,
+    "k3": 2.7,
+    "alpha3": 0.7,
+    "fc_split": 50.0,
+    "k5": [
+     2.0,
+     0.02
+    ]
+   },
+   "applicability": "girder and deck concrete; k4 (environment) is a project input",
+   "context": "Hog engine creep() (pdf2bim/design/prestress.py)",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3937",
+     "pdf2bim/design/prestress.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Coefficients as coded; k9 handled separately. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.5:creep:nonlinear_k9",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Cl 3.1.8.3 (as labelled in the code)",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "non-linear creep factor k9 = exp(a (sigma_o / f'cmi - lim)) when sigma_o > lim f'cmi, else 1",
+   "units": "-",
+   "value": {
+    "lim": 0.45,
+    "a": 1.5
+   },
+   "applicability": "creep of the transfer increment",
+   "context": "Hog engine run() / runDet()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3943",
+     "pdf2bim/design/prestress.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition and amendment not recorded in the code; value not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.5:flexure:minimum_strength_factor",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": null,
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "minimum ultimate strength in bending Muo,min = k Mcr",
+   "units": "-",
+   "value": 1.2,
+   "applicability": "girder bending, both faces",
+   "context": "Super-T design (src/dsg2_ui.js; pdf2bim/design)",
+   "implementation": {
+    "used_by": [
+     "src/dsg2_ui.js:296",
+     "tests/design/test_benchmark.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition and amendment not recorded in the code; value not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.5:losses:simplified",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Cl 3.4.3 (as labelled in the code)",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "simplified time-dependent losses: creep loss strain factor (x sigma_ci phi / Ec) and the reinforcement restraint factor on the shrinkage loss 1 / (1 + k rho)",
+   "units": "-",
+   "value": {
+    "creep_factor": 0.8,
+    "restraint": 15.0
+   },
+   "applicability": "Hog simplified method (meth 0)",
+   "context": "Hog engine run()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3979",
+     "base/BR13A_grillage_dashboard_v15.html:3980",
+     "pdf2bim/design/prestress.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition and amendment not recorded in the code; value not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.5:prestress:development_length",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Cl 13.3.2.2 (verify)",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "development length of 7-wire strand Lp = k (fpb - kpe sigma_pe) db, >= min_db db; debonded strand x debonded_factor",
+   "units": "mm (stresses MPa, db mm)",
+   "value": {
+    "k": 0.145,
+    "kpe": 0.67,
+    "min_db": 60,
+    "debonded_factor": 2
+   },
+   "applicability": "pretensioned 7-wire strand",
+   "context": "prestress_checks development length",
+   "implementation": {
+    "used_by": [
+     "pdf2bim/design/prestress_checks.py:77"
+    ],
+    "version": "Tier 1 item 1 (2026-11-17), no code source"
+   },
+   "status": "transcribed-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Transcribed from the owner's reference note via PRESTRESS_DESIGN_RULES.md (2026-11-10); not checked against a licensed copy. The doubled length applies to debonded strands where tension is allowed in the precompressed tensile zone within that length.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.5:prestress:transmission_length",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": null,
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "transmission length of 7-wire strand Lpt = k db",
+   "units": "x db",
+   "value": 60.0,
+   "applicability": "pretensioned 7-wire strand (as coded: 'clause table')",
+   "context": "Hog engine run() (pdf2bim/design/prestress_inputs.py)",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3784",
+     "pdf2bim/design/prestress_inputs.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition and amendment not recorded in the code; value not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.5:relaxation:k6",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Cl 3.3.4.3 (as labelled in the code)",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "relaxation time factor k6 = log10(a j^(1/b)), j = days after prestressing; R = k6 k7 k8 Rb",
+   "units": "-",
+   "value": {
+    "a": 5.4,
+    "b": 6.0
+   },
+   "applicability": "strand relaxation; k7, k8, Rb are project / product inputs",
+   "context": "Hog engine relaxD()",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3935",
+     "pdf2bim/design/prestress.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition and amendment not recorded in the code; value not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.5:shear:general_method",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Section 8.2 general method (as labelled in the code)",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "shear and torsion, general method: sqrt(f'c) cap; torsion as equivalent wall shear; ex = (M/dv + Veff + a N - Apt spo) / (2 (Es Ast + Ep Apt [+ Ec Act])) clamped; theta = a + b ex (deg); kv = a / (1 + b ex) x (min. steel ? 1 : c / (d + kdg dv)); kdg = max(min, a / (b + dg)); Asv,min = k sqrt(f'c) bv / fsy.f; Vu,max = k f'c bv dv cot / (1 + cot^2); Asw,min = k y1 / fsy.f; Tcr = k sqrt(f'c) Acp^2 / uc; longitudinal tension M / (lever dv) + axial N / phi + cot sqrt((V/phi - Pv - vus Vus)^2 + (torsion uh T / (2 Ao phi))^2)",
+   "units": "-",
+   "value": {
+    "sqrt_fc_max": 8.0,
+    "torsion_equivalent_shear": 0.9,
+    "axial_in_ex": 0.5,
+    "ex_min": -0.0002,
+    "ex_max": 0.003,
+    "theta_deg": {
+     "a": 29.0,
+     "b": 7000.0
+    },
+    "asv_min": 0.08,
+    "kdg": {
+     "min": 0.8,
+     "a": 32.0,
+     "b": 16.0
+    },
+    "kv": {
+     "a": 0.4,
+     "b": 1500.0,
+     "c": 1300.0,
+     "d": 1000.0
+    },
+    "vu_max": 0.55,
+    "asw_min": 0.2,
+    "tcr": 0.33,
+    "long_tension": {
+     "lever": 0.8,
+     "axial": 0.5,
+     "vus": 0.5,
+     "torsion": 0.45
+    }
+   },
+   "applicability": "Super-T shear / torsion checks per station",
+   "context": "ULS shear and torsion (src/dsg_engine2.js; pdf2bim/design/shear.py)",
+   "implementation": {
+    "used_by": [
+     "src/dsg_engine2.js:40",
+     "pdf2bim/design/shear.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Coefficients as coded; the clause numbers, the εx denominator switch, how torsion and shear steel are shared, and the V-M interaction are interpretations of the code, not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.5:shrinkage:basic_drying",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Cl 3.1.7.2(5) (as labelled in the code)",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "basic drying shrinkage strain eps*csd.b",
+   "units": "1e-6",
+   "value": 800.0,
+   "applicability": "default; the code notes 'change only with justification' (location / aggregate dependent)",
+   "context": "Hog inputs (pdf2bim/design/prestress_inputs.py)",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3783",
+     "pdf2bim/design/prestress_inputs.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition and amendment not recorded in the code; value not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.5:shrinkage:model",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Cl 3.1.7.2 (as labelled in the code)",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "design shrinkage strain: autogenous (f'c split, scale, rate) + drying (alpha1, k1 with hypothetical thickness th = 2A/ue, basic drying strain (a - b f'c) eb)",
+   "units": "-",
+   "value": {
+    "fc_split": 50.0,
+    "auto_lo": [
+     0.07,
+     0.5
+    ],
+    "auto_hi": [
+     0.08,
+     1.0
+    ],
+    "auto_scale": 5e-05,
+    "auto_rate": 0.07,
+    "alpha1": [
+     0.8,
+     1.2,
+     0.005
+    ],
+    "k1_exp": 0.8,
+    "k1_th": 0.15,
+    "basic": [
+     0.9,
+     0.005
+    ]
+   },
+   "applicability": "girder and deck concrete; eb (basic drying shrinkage, 1e-6) and k4 (environment) are project inputs",
+   "context": "Hog engine shrink() (pdf2bim/design/prestress.py)",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3932",
+     "pdf2bim/design/prestress.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Coefficients as coded (the code notes 'verified against supplied clause'); not checked against an authorised copy by the platform's reviewers.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.5:strain:balanced_steel",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": null,
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "steel strain at the balanced point of the N-M diagram (dn_b = ecu / (ecu + e) d)",
+   "units": "-",
+   "value": 0.0025,
+   "applicability": "N-M interaction (balanced load Nub for the φ transition)",
+   "context": "N-M interaction (src/dsg_engine2.js; pdf2bim/design/nm.py)",
+   "implementation": {
+    "used_by": [
+     "src/dsg_engine2.js:29",
+     "pdf2bim/design/nm.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Value as coded (≈ fsy / Es for 500 MPa bars); not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.5:strain:ecu",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": null,
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "ultimate concrete compressive strain",
+   "units": "-",
+   "value": 0.003,
+   "applicability": "ULS strain compatibility",
+   "context": "ULS bending (both engines)",
+   "implementation": {
+    "used_by": [
+     "src/dsg_engine.js:66",
+     "src/dsg_engine2.js:4"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition and amendment not recorded in the code; value not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.5:strand:stress_strain_mattock",
+   "standard": "PCI (as coded; not AS 5100.5)",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": null,
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "prestressing strand stress-strain curve f = E e (A + (1 − A) / (1 + (B e)^C)^(1/C)) ≤ fpb (modified Ramberg-Osgood, low-relaxation strand)",
+   "units": "-",
+   "value": {
+    "A": 0.025,
+    "B": 118.0,
+    "C": 10.0
+   },
+   "applicability": "low-relaxation 7-wire strand; strain e total (effective prestrain + ULS increment)",
+   "context": "ULS bending, strain compatibility (fibre engine; pdf2bim/design/flexure.py)",
+   "implementation": {
+    "used_by": [
+     "src/dsg_engine.js:28",
+     "pdf2bim/design/flexure.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "A material model from US practice (PCI), not a value from AS 5100.5; the strand supplier's curve or the AS 5100.5 approximate tendon stress may be required instead. Not checked.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.5:strand:table_3_3_1",
+   "standard": "AS 5100.5 / AS/NZS 4672.1",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Table 3.3.1 (as labelled in the code)",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "prestressing strand nominal diameter -> [area mm2, minimum breaking load kN]",
+   "units": "mm2, kN",
+   "value": {
+    "9.3": [
+     52,
+     94
+    ],
+    "9.5": [
+     55,
+     102
+    ],
+    "11.1": [
+     74,
+     139
+    ],
+    "12.7": [
+     98.6,
+     184
+    ],
+    "15.2": [
+     140,
+     250
+    ],
+    "15.7": [
+     150,
+     279
+    ],
+    "17.8": [
+     189,
+     355
+    ]
+   },
+   "applicability": "7-wire strand; fpb = MBL / area",
+   "context": "Hog input derivation (pdf2bim/design/prestress_inputs.py)",
+   "implementation": {
+    "used_by": [
+     "base/BR13A_grillage_dashboard_v15.html:3796",
+     "pdf2bim/design/prestress_inputs.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Values as coded; the product standard / supplier certificate governs. Not checked against an authorised copy.",
+    "specialist_review": true
+   }
+  },
+  {
+   "id": "AS5100.5:stress_block:alpha2",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": null,
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "rectangular stress block intensity factor α2 = clamp(a − b·f'c, min, max)",
+   "units": "-",
+   "value": {
+    "a": 0.85,
+    "b": 0.0015,
+    "min": 0.67,
+    "max": 0.85
+   },
+   "applicability": "f'c in MPa",
+   "context": "ULS bending (fibre engine; pdf2bim/design/flexure.py)",
+   "implementation": {
+    "used_by": [
+     "src/dsg_engine.js:25",
+     "pdf2bim/design/flexure.py"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Edition and amendment not recorded in the code; value not checked against an authorised copy.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.5:stress_block:gamma",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": null,
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "rectangular stress block depth factor γ = clamp(a − b·f'c, min, max)",
+   "units": "-",
+   "value": {
+    "a": 0.97,
+    "b": 0.0025,
+    "min": 0.67,
+    "max": 0.85
+   },
+   "applicability": "f'c in MPa",
+   "context": "ULS bending (fibre engine)",
+   "implementation": {
+    "used_by": [
+     "src/dsg_engine.js:26"
+    ],
+    "version": "dashboard v45 (src/, base/ at P0.3)"
+   },
+   "status": "code-extracted-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Form and limits as coded; engine discrepancy E-1 open.",
+    "specialist_review": false
+   }
+  },
+  {
+   "id": "AS5100.5:transfer:compression_limit",
+   "standard": "AS 5100.5",
+   "edition": null,
+   "amendment": null,
+   "reference": {
+    "clause": "Cl 8.1.6.2 (verify)",
+    "table": null,
+    "figure": null,
+    "authorised_source": null
+   },
+   "quantity": "maximum concrete compressive stress at transfer k f'cp",
+   "units": "x f'cp",
+   "value": {
+    "uniform": 0.5,
+    "triangular": 0.6
+   },
+   "applicability": "pretensioned girder at transfer",
+   "context": "prestress_checks transfer",
+   "implementation": {
+    "used_by": [
+     "pdf2bim/design/prestress_checks.py:27"
+    ],
+    "version": "Tier 1 item 1 (2026-11-17), no code source"
+   },
+   "status": "transcribed-unverified",
+   "review": {
+    "reviewer": null,
+    "date": null,
+    "method": null,
+    "notes": null
+   },
+   "interpretation": {
+    "open": true,
+    "note": "Transcribed from the owner's reference note via PRESTRESS_DESIGN_RULES.md (2026-11-10); not checked against a licensed copy. Linear interpolation between uniform and triangular on the face-stress ratio is the software's reading: confirm the clause's wording.",
+    "specialist_review": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,1012 @@
+# Architecture and engineering decisions (ADR log)
+
+- **Purpose:** this file records platform-level decisions. Bridge-specific engineering decisions are in each project's decision log (for example `projects/BR13A/BR13A.decisions.jsonl`).
+- **Status values:** proposed / accepted / superseded.
+- **Rule:** a new decision is added at the end. A decision is never edited away; it is superseded by a new one.
+
+| ADR | Decision | Status | Date / by |
+|---|---|---|---|
+| 001 | Data tags and no invented values | accepted | project rule (owner) |
+| 002 | Bridge description JSON is the canonical and exchange format | accepted | 2026-10-23, owner |
+| 003 | Girders are straight chords between bearings | accepted | owner, v44 |
+| 004 | One Super-T definition; flange widths from the grillage | accepted | 2026-10-23, owner |
+| 005 | Acceptance policy for values | accepted | 2026-10-23, owner |
+| 006 | Python engineering core, TypeScript front end, strangler migration | accepted (timing open) | 2026-10-23, master instruction |
+| 007 | Bearings: fixed at one support, free longitudinally at the other | accepted | owner |
+| 008 | Format 0.2: immutable original, append-only overrides, current value, significance, revision + hash | accepted in principle, with safeguards (spec `FORMAT_0_2_SPEC.md`; implementation P0.2) | 2026-10-23, owner |
+| 009 | Standards as versioned data; framework separate from content approval | architecture accepted; **no content approved** (spec `STANDARDS_DATA_SPEC.md`; implementation P0.3) | 2026-10-23, owner |
+| 010 | Planks after the shared platform is verified | accepted | 2026-10-23, owner |
+| 011 | Wind, temperature and earthquake inputs stay as name/value tables | accepted | 2026-10-23, owner |
+| 012 | Verification tolerances are provisional test thresholds, not release gates | accepted | 2026-10-23, owner |
+| 013 | `main` is controlled by the owner; no merges by the agent | accepted | 2026-10-23, owner |
+| 014 | The BR13A baseline is a regression reference, not a verified result | accepted | 2026-10-23, owner |
+| 015 | First implementation task is P0.1 (baseline) before P1 geometry | accepted, P0.1 done | 2026-10-23, owner |
+| 016 | Progress saving and recovery policy | accepted | 2026-10-23, owner |
+| 017 | Format 0.2 implementation choices (exact-key migration, null unknown units, provenance rule, approval transitions) | provisional (agent, reversible) | 2026-10-24, Claude |
+| 018 | Autonomous development and minimal communication | accepted | 2026-10-24, owner (project instructions) |
+| 019 | Standards inventory choices (null edition, row-per-factor, specialist flags) | provisional (agent, reversible) | 2026-10-24, Claude |
+| 022 | P3a model: dashboard model 2 topology on straight chords; Python solver; bearings as links in girder axes; modelling constants as the dashboard (tag Model) | provisional (agent, reversible) | 2026-10-24, Claude |
+| 021 | P2 sections: one Super-T definition = product type + `supert_types[].shape`; asymmetric flared flanges from P1; composite on the P1 deck width; FD torsion | provisional (agent, reversible) | 2026-10-24, Claude |
+| 020 | P1 geometry definitions: support line by printed bearing; bearing centre = girder line ∩ support line; chord; flange square to chord | provisional (agent, reversible) | 2026-10-24, Claude |
+
+---
+
+## ADR-001 Data tags and no invented values
+
+- **Decision:**
+  - Every value carries exactly one tag: Direct / Calculated / Missing-Flagged (plus Standard-verify, Input-user, Confirmed-Engineer, Assumed, Model in the format).
+  - Placeholders are allowed only to let the model run. They are tagged Assumed, shown next to the input and listed in Needs Review.
+- **Why:** the owner's absolute rule. A blank flagged value is useful; an invented value is misleading.
+- **Effect:** schema validation enforces it (`schema/`); the Needs Review roll-up exists in every output.
+
+## ADR-002 Bridge description JSON is the canonical and exchange format
+
+- **Decision:**
+  - The format is `pdf2bim.bridge/0.1` (`docs/BRIDGE_DESCRIPTION_FORMAT.md`, field catalogue `schema/fields.py`).
+  - Each bridge also has a decision log (JSONL).
+  - Every project is different, so a `custom` section holds values outside the catalogue; they can move into the catalogue later.
+- **Why:** one portable, reviewable input for every layer and for the AI. It is independent of the database and the UI.
+- **Effect:** all engines must read their input from this file (directly or through the database later). The dashboard does not do this yet (gap B-1).
+
+## ADR-003 Girders are straight chords between bearings
+
+- **Decision:** a precast girder is a straight member from its bearing at one support to its bearing at the other. Deck edges follow the alignment; edge flange widths take up the difference.
+- **Why:** this is how precast girders are made and erected.
+- **Effect:** the geometry engine (P1) and the model builder (P3). The current mesh still uses offset curves (gap C-2).
+
+## ADR-004 One Super-T definition; flange widths from the grillage
+
+- **Decision:**
+  - There is one place that defines the Super-T (type + drawing overrides). Section properties, the Hog Calculator and design all read from it.
+  - Edge girders flare: the outer flange edge of G1 and G4 lines up exactly with the deck edge (edge setback 0).
+  - Inner flange edges: half the distance to the next girder minus half the gap.
+  - The gap between flanges is an engineer-editable field (default from the drawing: spacing − flange).
+  - Widths are computed along each girder from the grillage geometry.
+- **Why:** owner instruction. The earlier design used a different section (1825) from the model (1515); see BR13A decision D-7 (superseded).
+- **Effect:** implemented in the dashboard v45 (`src/gdef.js`). The flare is not yet applied to model stiffness or design (gap D-2).
+
+## ADR-005 Acceptance policy for values
+
+- **Decision:**
+  - The AI may accept **Calculated** values it derived, with the derivation shown.
+  - The engineer must accept **Assumed** and **Model** values and any change to a **Direct** value. `approved_by` is required; a Direct override needs evidence.
+  - **Missing** values are never accepted; they stay open until data arrives.
+- **Why:** the AI must not approve its own assumptions.
+- **Effect:** enforced by `schema/decision.schema.json`.
+
+## ADR-006 Python engineering core, TypeScript front end, strangler migration
+
+- **Decision:** the target is:
+  - a Python core (geometry, sections, model builder, solver interface, loads, combinations, checks, verification);
+  - a TypeScript web front end;
+  - an API between them;
+  - PostgreSQL and versioned file storage when multi-user is needed.
+
+  Migration is one module at a time behind interfaces. Each module is verified against the JavaScript dashboard and independent benchmarks before it is used. The JavaScript dashboard stays the working reference.
+- **Why:** the single HTML file built by string replacement cannot become a multi-user platform. Engineering code must be callable without a browser and testable.
+- **Open:** when the first Python module starts. Recommended: P1 geometry, after the P0 regression snapshot.
+
+## ADR-007 Bearing restraint
+
+- **Decision:** bearings are fixed at one support and free longitudinally at the other. Transverse and vertical restraint follow the bearing data in the bridge description.
+- **Why:** owner instruction.
+
+## ADR-008 Format 0.2 — original, overrides, significance, revision and hash
+
+- **Decision (owner, 2026-10-23):** approved in principle, with these safeguards:
+  - The original extracted value is **immutable**.
+  - An engineer's override is stored **separately**, and the current accepted value is clearly identified.
+  - Each change records: original source reference, old and new values, units, reason, evidence, author, timestamp, approval status.
+  - The hash coverage and canonicalisation are defined exactly. The hash identifies content and detects change; it is **not** proof that the data are correct.
+  - The schema migration and backward compatibility with 0.1 are documented. Schema tests and a worked example (original → override → approved value) are included.
+- **Design:** `docs/FORMAT_0_2_SPEC.md`.
+- **Status:** **implemented 2026-10-24** on branch `p0.2-format` (`FORMAT_0_2_SPEC.md` §6); tests 47/47 PASS. Awaiting owner review and merge.
+
+## ADR-009 Standards data — framework now, content by review
+
+- **Decision (owner, 2026-10-23):** a centralised, versioned standards-data architecture is approved in principle. The implementation of the framework is kept separate from approval of its engineering content.
+- **Each entry records:**
+  - standard, edition and amendment;
+  - clause / table / authorised reference;
+  - units, applicability and calculation context;
+  - verification status, reviewer and date;
+  - implementation version;
+  - open interpretation.
+- **Safeguards:**
+  - Coefficients from the existing code are never entered as approved; their highest status is `code-extracted-unverified`.
+  - The owner takes responsibility for engineering review and will arrange independent verification against authorised copies of AS 5100 and AS/NZS 1170.4.
+  - Rules that need specialist interpretation are flagged for that review.
+  - Until values and implementations are verified, the calculations that use them are flagged **unverified** and are not presented as validated final design results.
+- **Design:** `docs/STANDARDS_DATA_SPEC.md`.
+- **Status:** **framework implemented 2026-10-24** on branch `p0.3-standards` (`STANDARDS_DATA_SPEC.md` §5); 28 / 28 tests pass. **Content: 63 entries, all `code-extracted-unverified`. Nothing approved.**
+
+## ADR-010 Planks later
+
+- **Decision:** precast planks are added after the shared platform (P1–P6) is verified on Super-T. The owner will provide plank drawings for the product library.
+
+## ADR-011 Environmental inputs as tables
+
+- **Decision:** wind, temperature and earthquake inputs stay as name/value tables in the bridge description, not fully typed fields, for now.
+- **Why:** owner priority is to read and model every bridge from primary and engineering input first.
+
+## ADR-012 Tolerances are provisional
+
+- **Decision (owner, 2026-10-23):** the proposed tolerances are approved as **initial engineering-software test thresholds for review**. They are not universal acceptance criteria.
+- **Retained:** coordinates 1 mm, equilibrium 0.1 %, modal periods 3 %.
+- **Before any tolerance is used as a release gate,** its justification and applicability are documented. The complete table (quantity, benchmark, metric, tolerance, justification, action) is in `VERIFICATION_STRATEGY.md` §4.
+- **Distinctions the table must keep:**
+  - coordinate tolerance is generation accuracy, not survey or drawing uncertainty;
+  - equilibrium defines its reference load, the force and moment residuals, and numerical precision;
+  - modal comparison requires the same benchmark boundary conditions and mass source, MAC pairing, and physically comparable modes.
+- **Rule:** a passing tolerance never overrides a failed physical check, an incorrect boundary condition, a modelling error or an unresolved discrepancy. Stricter or different criteria are set where the quantity needs them.
+
+## ADR-013 Control of `main`
+
+- **Decision (owner, 2026-10-23):** no branch is merged into `main` until the owner has reviewed and approved it.
+- The agent:
+  - keeps `step-b2-br13a` and `docs/p0-architecture` available;
+  - prepares a merge review (`docs/MERGE_REVIEW.md`);
+  - works on new feature branches from the appropriate reviewed base;
+  - never force-pushes or overwrites branches.
+
+## ADR-014 Baseline is a regression reference
+
+- **Decision (owner, 2026-10-23):** the P0.1 baseline records what the current software produces, so that regressions can be detected. The outputs are not treated as correct because they are reproducible.
+- Verified reference results are kept separate from indicative outputs. Today every quantity is `indicative`; only the internal consistency checks are evaluated pass / fail.
+- Replacing the reference snapshot is a reviewed change with its reason.
+
+## ADR-015 Order of work
+
+- **Decision (owner, 2026-10-23):** P0.1 (baseline) before P1 (geometry in Python).
+- The substantial Python geometry work starts only after the baseline and the architecture decisions are documented and the P1 plan is reviewed.
+- **Proposed sequence:** P0.1 → (review) → P0.2 format 0.2 → P0.3 standards framework → P1. P0.2 / P0.3 may run before or alongside P1 at the owner's choice.
+
+## ADR-016 Progress saving and recovery
+
+- **Decision (owner, 2026-10-23):**
+  - Progress is saved incrementally throughout every substantial task (commit and push at checkpoints).
+  - At the end of each session, the next session must be able to resume from the last verified checkpoint without asking the owner to repeat history.
+  - A save to GitHub is reported only after it is verified against the remote.
+- **Implementation:** `DEVELOPMENT_PRINCIPLES.md` §5; `docs/NEXT_SESSION.md` (resume point) and `docs/CURRENT_STATUS.md`; Claude Project memory and `claude/SOURCE_REPOSITORY.md` updated at session end.
+
+## ADR-017 Format 0.2 implementation choices (provisional)
+
+- **Decision (agent, 2026-10-24; reversible; owner review invited):**
+  1. Migration rebuilds an original only when the decision key equals the record path exactly. **Alternative rejected:** matching parent keys, which wrongly gave the Super-T depth the old section name as its "original".
+  2. Units not recorded in 0.1 stay `null`. **Alternative rejected:** parsing units from free-text reasons.
+  3. New provenance rule: record source / derivation / ref describe the current entry.
+  4. Approval transitions are limited to proposed→accepted/rejected and accepted→superseded.
+- **Consequence:** BR13A has 4 reconstructed originals (D-6). D-8's earlier value stays only in the decision log.
+- **Risk:** none to engineering values. All 928 values, units, tags and statuses are unchanged (tested).
+
+## ADR-018 Autonomous development policy
+
+- **Decision (owner, 2026-10-24, project instructions):**
+  - The agent works through the roadmap autonomously and makes reversible decisions itself, recorded here.
+  - It asks only when safety, the validity of calculations, licensing / confidentiality / security, or an irreversible action is at stake.
+  - End-of-session reports are short (completed / tests / risks / next); detail stays in repository files.
+  - **Progress is saved continuously** (ADR-016).
+- **Consequence:** owner reviews of earlier stages (P0, P0.1) remain open but no longer block independent next stages. `main` is still never merged by the agent.
+
+## ADR-019 Standards inventory choices (provisional)
+
+- **Decision (agent, 2026-10-24; reversible):**
+  - Edition and amendment are left `null` because the code does not record them. **Alternative rejected:** assuming the current editions.
+  - Each load-factor row is one entry (`uls`, `uls_relieving`, `sls`).
+  - Project inputs (wind speed, Z, temperatures) are excluded from standards data and listed separately.
+  - The extractor keeps a review only while the code value is unchanged.
+- **Consequence:** every calculation is labelled UNVERIFIED until the owner's reviewers approve entries.
+
+## ADR-020 P1 geometry definitions (provisional)
+
+- **Decision (agent, 2026-10-24; reversible):**
+  1. A support line is defined by its printed whole-circle **bearing**. The new optional column `support_lines.bearing` (format 0.1 and 0.2, additive) holds it. Skew alone is not used: drawings give no sign convention, and BR13A showed the skew is chord-referenced.
+  2. **Bearing centre** = girder line (control line offset by `line_offset`, square) ∩ support line. This follows the catalogue definition "offset at support bearing line".
+  3. **Girder** = straight chord between bearing centres, extended by `bearing_offset`.
+  4. **Flange edges** are measured square to the chord, as the dashboard `gwWidth` does.
+- **Alternatives rejected:**
+  - local normal + skew: wrong by up to 195 mm on BR13A;
+  - curved girder lines: contradict ADR-003.
+- **BR13A:** the support bearing exists only in a note. It is proposed as D-34 (by AI, not accepted). Geometry is built with `allow_proposed` and labelled PROVISIONAL until the engineer accepts D-34.
+- **Consequence:** P3 must build the model on these chords and bearing centres, not on the frozen-mesh nodes (F-4).
+
+## ADR-021 P2 section definitions (provisional)
+
+- **Decision (agent, 2026-10-24; reversible):**
+  1. **One Super-T definition** = product type (`lib:supert/<type>`) + the drawing dimensions in the new catalogue table `supert_types[].shape`. Engines never read shape values from `custom`.
+  2. **Flange tips:** left and right are taken separately from the P1 flange edges, so the edge-girder flare enters the precast section, per ADR-004 (owner: edge Super-T widths flare to match the deck).
+  3. **Composite:** deck slab of the P1 tributary width on the flange plus the `haunch`, transformed by n = E_deck / E_girder.
+  4. **Torsion:** finite differences on the real geometry, as one material.
+  5. **Missing solid-end zones are reported,** not assumed.
+- **BR13A:**
+  - D-35 (13 shape rows, including ttf 90 that the B2 importer had skipped) — proposed;
+  - D-36 (haunch Assumed 0 mm) — proposed.
+
+  Sections are labelled PROVISIONAL until both are accepted.
+
+## ADR-022 P3a model builder choices (provisional)
+
+- **Decision (agent, 2026-10-24; reversible):**
+  1. Keep the dashboard's engineer-confirmed **Super-T model 2** topology (D-15), rebuilt on the straight chords from P1, with P2 sections along each girder and nodes at every section change.
+  2. Use the dashboard's modelling constants: dummy × 1e-3, rigid × 1e3, deck strips with full rectangular J, deck-strip weight 0, cross girders weighted. They are **reported as Model settings**, so a Hambly-style alternative (for example slab J = b t³/6) remains an open engineering choice.
+  3. **Bearings:** zero-length links in girder axes, stiffness 1e9 for fixed and 0 for free; elastic bearings come in P3b.
+  4. **One Python solver** for all analyses. It was verified against the dashboard solver on the integrated BR13A model to 7e-10.
+- **Alternatives considered:**
+  - model 1 (girder centrelines only): rejected because the engineer confirmed model 2;
+  - keeping the frozen .mct: rejected because the platform must build models for any bridge.
+- **Consequence:**
+  - the BR13A superstructure reproduces the frozen model within −1.2 % weight, 2 % deflection and ±11 % per-bearing reaction, with the differences explained (P3_MODEL_METHOD §3);
+  - new proposed inputs D-37 (cross girder) and D-38 (solid end zones).
+
+## ADR-023 P3b integrated model choices (provisional)
+
+- **Decision (agent, 2026-10-24; reversible):**
+  1. The substructure is **built from the description**, not taken from the frozen .mct (the dashboard only patches its frozen sill / pile mesh): sill beam on its plan setout centroid, soffit through the pile-head RLs, piles split at rock / ground / layer levels, springs by the dashboard rule (kh · D · tributary).
+  2. **Bearings are short vertical links** from the Direct seat RL to the girder soffit (the frozen model spans 1.78 m from the sill top to the girder node line). The Assumed bearing height is checked against the drawn gap, not used for geometry (F-6).
+  3. **Bearing positions come from P1** (GA girder setout ∩ support line). The abutment drawings' bearing chain disagrees by up to 530 mm (F-5); the engineer must resolve it.
+  4. **Elastomer stiffness method as the dashboard** (Ec = 6 G S², bulk 2000 MPa). The coefficients are read from `standards/data` (unverified), so results carry the UNVERIFIED label.
+  5. **The solver refuses numerically singular systems** (LU pivot ratio < 1e-13, or free-dof residual > 1e-4 of the largest load), because a mechanism was otherwise solved silently.
+- **Alternatives considered:**
+  - keep the frozen sill / pile mesh: rejected, since the platform must build any bridge;
+  - long links to the girder node line, as frozen: rejected, because it is not the physical bearing height;
+  - take bearing positions from the abutment drawing: deferred until F-5 is resolved.
+- **Consequence:** BR13A vs the frozen integrated model: weight −0.6 %, bearing Rz within 5.6 %, pile toe within 2.4 %, midspan within 0.3 mm. New proposals D-39 (sill setout), D-40 (layer 12 mm, Assumed), D-41 (seat RLs).
+
+## ADR-024 P3b load case, MIDAS writer and modes (provisional)
+
+- **Decision (agent, 2026-10-24; reversible):**
+  1. **Area and line loads are discretised in plan, with cells clipped exactly at the skewed deck ends,** and distributed by barycentric weights on a triangulation of the deck nodes (exact force and first moments). Line bracketing was tried and rejected: it lost moment conservation for 1.2 % of the load in the skew corners.
+  2. **The .mct writer writes verified syntax only.** Elastic links and springs are written in the dashboard's format, marked UNVERIFIED. Nodal loads are not written until a native export documents `*CONLOAD`. Self weight is preserved through per-member materials (density = w / A).
+  3. **Composite girders go to VALUE sections** (stiffness only) for now; COMPOSITE-GEN is deferred.
+  4. **Modal mass = the static self weight + SDL** (deck strips, dummies and rigid members massless). The dashboard's modal mass rule (every member weighted) is **not** reproduced except to verify the solver (finding H-3).
+  5. **The remaining load cases and the combinations move to a new stage P3c,** so that P3b closes with the model, bearings, SDL, export and modes.
+- **Consequence:** the BR13A SDL total is within 0.3 % of the dashboard, and the distribution alone within 8 %. Modal solver = dashboard to 4.5e-8. The .mct needs the engineer's import test. Open items: M-1 (SDL split at A between the models), M-2 (horizontal modes 5–8 % shorter), H-3.
+
+## ADR-025 P3c traffic engine (provisional)
+
+- **Decision (agent, 2026-10-24; reversible):**
+  1. **Traffic by influence surfaces on the integrated model,** with the dashboard's algorithm ported and generalised.
+  2. **Load distribution by barycentric weights** on the deck triangulation (as the SDL), **not** the dashboard's line rule, which turns off-line bearing nodes into one-node "lines" (H-5). The line rule is kept only as an option, to reproduce the dashboard in tests.
+  3. **The lane group is swept across the carriageway by default** (0.1 m), not packed at the left kerb (H-4).
+  4. **Traffic constants inventoried as unverified standards data** and read through the accessor.
+  5. **Defaults kept from the dashboard and reported as Model settings:** lateral wheel shift ±0.4 m, patterned UDL, no DLA on the UDL, 0.25 m steps.
+- **Consequence:**
+  - with the dashboard's rule, the engine reproduces the dashboard's envelope to 0.01 % (moments);
+  - BR13A M1600 girder moments vs the dashboard sweep: −2 … +6 %.
+  - The dashboard's design-time traffic results are affected by H-4 (G3 / G4 and outer bearings understated) and H-5 (inner bearings overstated, moments understated by 1–6 %); the owner decides on the dashboard.
+
+## ADR-026 P3c imposed-strain, horizontal, wind and earthquake cases (provisional)
+
+- **Decision (agent, 2026-10-25; reversible):**
+  1. **Each case is ported from the dashboard and verified with an isolation run** (the P3c method on the dashboard's frozen model) before being run on the P3b model.
+  2. **Corrections kept, not reproduced:**
+     - the gradient is integrated exactly over each element's own section (not one design section);
+     - the earth-pressure retained height is calculated from the levels (not a built-up height with an assumed 0.15 m bearing zone);
+     - wind levers are measured from the model's node level (H-6);
+     - the vertical-wind split uses exact statics (H-7);
+     - the earthquake mass is the static self weight + SDL (H-3).
+  3. **Centrifugal force uses the smallest alignment radius under the deck** (Model, conservative); wind at the ULS speed with (V/V_uls)² scale factors.
+  4. **The combinations are a separate next stage,** after their remaining constants are inventoried.
+- **Consequence:** every P3c case reproduces the dashboard on the dashboard's own model, to round-off or to its documented differences. On the P3b model the differences come from the documented model and input differences (M-2, M-3, H-3, retained height).
+
+## ADR-027 P3c AS 5100.2 combinations (provisional)
+
+- **Decision (agent, 2026-10-25; reversible):**
+  1. **The dashboard's combination generator and evaluation are ported unchanged in logic** (`genAll`, `rxCombine`), with the traffic modelled as one moving-load case per vehicle model (lane factors inside the traffic envelope). The per-lane mode is not ported.
+  2. **Every factor is read from the standards data** (`AS5100.2:load_factor:*`, new `AS5100.2:combination:*`), all code-extracted-unverified; none is approved.
+  3. **One shared response set** (bearings, pile element ends, pile heads, springs) for the static cases, the traffic influence and the earthquake RSA, with fixed-end forces included in static values.
+  4. **Only actions with an analysed case take part by default;** Missing-Flagged description items (pedestrian, flood, collision) are listed as not combined, not silently zero (the dashboard keeps them selected with zero effect: H-8).
+  5. **Earth pressure is carried by SOo** (other fills) because the fill category is not in the description; recorded as a provisional input (larger adverse and smaller relieving factor).
+- **Consequence:** the generated rows equal the dashboard's for 9 register / option sets, and the evaluation of the dashboard's primitives is exact. Combined bearing and pile actions on the P3b model differ from the dashboard's only through the load cases (H-4, H-5, M-1, M-3). Finding M-4 (A-G4 bearing uplift in the combined minimum) goes to the engineer. Girder and headstock responses are not yet in the response set.
+
+## ADR-028 Combined-action schedule conventions (provisional)
+
+- **Decision (agent, 2026-10-25; reversible):** section actions are reported on the +x face of each member end in member axes (girder M sagging +, N tension +; pile N compression +, pile moments projected on the sill axis / its normal); every extreme carries its governing row and position; the schedule is values only (no capacity check) and records the input hash and engine commit.
+- **Consequence:** the schedule can feed P4 design checks without re-deriving signs; the P3 combination stage is closed. Concurrent actions (M with V, T) are not yet available (P4).
+
+## ADR-029 P4.1 concurrent traffic actions by state reconstruction (provisional)
+
+- **Decision (agent, 2026-10-25; reversible):** concurrent traffic actions come from rebuilding, per governing response, the exact load state of the envelope search (layout, lane ranking and factors, patterned UDL, vehicle position) as explicit point loads, then evaluating every response under it. The envelope algorithm itself is unchanged.
+- **Alternatives:** storing the argmax state for every response during the envelope (memory × responses, more intrusive); a separate optimisation per interaction (later, P4.3 if needed).
+- **Consequence:** each extreme has its concurrent actions, exactly consistent with the envelope (1e-15); concurrent values are admissible (inside every envelope). The concurrent pile resultant is a lower bound and the √ of separate envelopes an upper bound of the true largest resultant.
+
+## ADR-030 P4.2 concurrent combination rows (provisional)
+
+- **Decision (agent, 2026-10-25; reversible):** a concurrent vector is built for the governing row of each extreme by replacing each envelope term with the single state that gives the value `combine` took (traffic state, governing wind / surcharge part). Earthquake terms keep the unsigned envelope and are flagged until P4.3; flagged values are not used as concurrent design actions.
+- **Consequence:** girder, bearing and sill concurrent actions are admissible and exactly consistent with the envelopes; pile actions wait for P4.3.
+
+## ADR-031 P4.3 earthquake concurrency and pile resultants (provisional)
+
+- **Decision (agent, 2026-10-25; reversible):** concurrent earthquake actions are the most probable values from the CQC covariance (c_j = C_ij / R_i); pile moment resultants in earthquake rows use the response ellipse (Menun-Der) with the 100 / 30 directional terms added linearly; other rows use √ of their separate envelopes. The √ of the full separate envelopes is no longer the reported pile resultant.
+- **Alternatives:** time-history (not available), SRSS of directions inside the ellipse (less conservative than the 100 / 30 rule used by the combinations), dominant-mode signs (cruder).
+- **Consequence:** BR13A pile resultants fall to 0.85–0.87 of the earlier √ approximation. Method choice affects design values: **engineer to confirm** before it is used for design (listed in the owner items).
+
+## ADR-032 P4.5 design engine port, stage 1 (provisional)
+
+- **Decision (agent, 2026-10-25; reversible):** the Super-T flexural strength is ported unchanged in method from the dashboard to `pdf2bim/design/flexure.py`, with every coefficient read from the standards data; the strand curve stays the PCI form already used, flagged as not from AS 5100.5. The dashboard's worked-example targets are reported but not used as a pass / fail benchmark (no source; internally inconsistent section properties).
+- **Consequence:** E-1 is reclassified as a reference-data question (owner: source of the worked example, or another referenced example for T11). Next stages: SLS stresses (cracked / uncracked), N–M interaction, shear and torsion.
+
+## ADR-033 P4.5 benchmark source and design readiness (provisional)
+
+- **Decision (agent, 2026-10-25; reversible):** the dashboard's dgBench reference-spreadsheet outputs are used as the V4 benchmark for the design modules, asserting only the quantities the dashboard itself reports as agreeing (with its tolerances) and reporting the rest. BR13A station design is not run until fpb, effective prestress, fitments and deck bars exist; nothing is assumed to fill them.
+- **Consequence:** E-1 is explained (method differences in dn and dv; Mu agrees 0.13 %); the owner can confirm by supplying the spreadsheet. The next autonomous stage is the prestress-loss (Hog) port that produces the effective prestress.
+
+## ADR-034 P4.5 prestress losses: port and inputs (provisional)
+
+- **Decision (agent, 2026-10-25; reversible):** the dashboard's Hog time analysis is ported unchanged in method (`pdf2bim/design/prestress.py`); its constants are standards entries (unverified). Inputs come from the description, P1 / P2 and the standards tables; the inputs the description did not hold are recorded as Assumed rows of the new field `design.prestress_losses` (D-42, the dashboard's Hog-tab values), refused unless the proposals are accepted. Where the dashboard's interpretation is ambiguous the dashboard's choice is kept and flagged (ueC half-trough rule, P4-4); `age_deck_cast` is read as an age (P4-3, owner to confirm).
+- **Alternatives:** a new losses model (no benchmark); the dashboard's inputs copied as constants (breaks the description-only rule).
+- **Consequence:** effective prestress per strand and station is available to the design checks; port = dashboard to 1e-12; BR13A results stay indicative until D-42 and D-1 are replaced by project data.
+
+## ADR-035 P4.5 staged SLS actions (provisional)
+
+- **Decision (agent, 2026-10-25; reversible):** the staged SLS check (port of dgLC) takes the non-composite moment Mnc as the simple-span moment of girder self weight + wet deck on the bearings (the losses analysis loads), and the composite SLS moment from the AS 5100.2 SLS envelope with the self-weight action DLc removed; ULS uses the full envelope. Axial forces are the concurrent values of the governing rows. Temperature-gradient primary strains (with the governing SLS row's factors) and deck differential shrinkage (losses analysis) are applied as free strains (stage 7, 2026-10-25).
+- **Alternatives:** a staged-construction analysis (not in the platform); the composite-model DLc as Mnc (wrong stage: girder self weight would act on the composite section).
+- **Consequence:** diaphragm / cross-girder self weight on the girder alone is not in Mnc (it is in neither stage of the SLS check); the governing SLS row is chosen by the moment, not the fibre stress. Both are listed for the engineer (P4-5) and for a later stage.
+
+## ADR-036 P4.4 MIDAS comparison format (provisional)
+
+- **Decision (agent, 2026-10-25; reversible):** MIDAS results are compared through CSV result tables with an explicit header map and sign conventions held as data in `pdf2bim/model/midas_compare.py`, marked UNCONFIRMED until the owner's first export; modes are paired by MAC, never by order.
+- **Alternatives:** reading MIDAS binary / API results (not available here); comparing by mode order (rejected by T7).
+- **Consequence:** the comparison runs as soon as tables exist; the first real export may need the map corrected (one place), which must be recorded with the export as evidence.
+
+## ADR-037 P5.1 run records and the stale rule (provisional)
+
+- **Decision (agent, 2026-10-25; reversible):** every tool output carries a run record (description revision and content hash, decisions, engine commit, standards / library hashes, layers). An output is stale unless every description revision since it was made is explained by a decision whose `affects` misses the output's layers; standards / library changes always make it stale; engine changes are reported separately.
+- **Alternatives:** path-level dependency tracking (exact, but needs every engine to declare the paths it reads — later); always stale on any change (simple, but every unrelated proposal would invalidate every result).
+- **Consequence:** the `affects` field of a decision must be filled correctly (now validated by the proposer); revision notes must name their decision (the proposal and acceptance tools do).
+
+## ADR-038 P5.3 / P5.4 import and acceptance rules (provisional)
+
+- **Decision (agent, 2026-10-25; reversible):** extracted values enter the description only as proposals (never overwriting Direct / Confirmed values: conflicts become queries; no unit conversion by the importer); the engineer's decision is recorded by `schema/accept_decision.py` naming a person — the AI cannot accept or reject.
+- **Consequence:** the interchange sheet is the extraction contract; the extractor's own multi-tab workbook needs a label → path map (P5.5). Supersession of accepted overrides is a later addition.
+
+## ADR-039 P4.5 stage 8 shear / torsion at the girder stations (provisional)
+
+- **Decision (agent, 2026-10-26; reversible):** the dashboard's closed-box torsion geometry (dgGeo, open section) is ported unchanged; its box parameters are mapped from the P2 Super-T parameters (n = S, Bb = bw, twT = twB = tw, sd = ttf + ifD, tb = d2 - d1, tt = 0). Actions per station: the ULS row that governs |V*| at the nearer girder element end, with the concurrent T*, M*, N* of that row (P4.2). Fitments act as the shear legs and, per design option torsion_tie_legs, as the closed torsion tie legs.
+- **Alternatives:** the dashboard's own 12-point outline (a second section definition — rejected, one definition rule); enveloped V, T separately (not concurrent).
+- **Consequence:** stations inside the 2 m solid end blocks are not checked (solid-block geometry not mapped yet); strand development not checked.
+
+## ADR-040 BR13A development values (owner instruction 2026-10-26)
+
+- **Decision (owner, Masoud, 2026-10-26):** BR13A is used to develop the software. Reasonable values based on the code and actual practice may be assumed where the drawings are silent or ambiguous, as long as they remain changeable. On that basis D-34 … D-43 were accepted (approver recorded: Masoud, with the instruction as the note), and D-44 (top-of-bearing levels and vertical grades from the drawings, 75 mm bearing unit height assumed), D-45 (fitments N12 2 legs @ 100 / 200, deck bars N16 @ 200) and D-46 (fitment covers 40 / 45, aggregate 20 mm, one tie leg per web) were proposed and accepted the same way.
+- **Consequence:** the BR13A description has no proposed decisions; the tools run from accepted values (no allow_proposed). Every assumed value stays tagged Assumed with what replaces it, listed in the Query Register, and can be overridden through the normal proposal / acceptance tools. **BR13A results remain development results, not design results.**
+
+## ADR-041 P4-6 grillage torsion stiffness factor on Super-T composite J (provisional)
+
+- **Decision (agent, 2026-10-26; reversible; per ADR-040):** a `girder_J_factor` parameter is added to `analysis.grillage` (Assumed / Model, default 1.0) and applied to the composite Super-T J_geometric in `builder.py`. The default is α=1.0 (full FD closed-cell value).
+- **Alternatives considered:**
+  - α ≈ 0.5 (Hambly, grillage_modelling_reference Annex B): reduces peak governing u from ~2.8 to ~1.6 at the critical stations. Appropriate when the grillage over-estimates torsional stiffness; not justified here — the FD J is mechanically correct for the composite closed cell.
+  - Torsion from the closed-box share only: equivalent to the FD value (J_geometric already uses the closed-cell Bredt formula).
+- **Rationale for α=1.0:** (1) J_geometric is the mechanically correct Bredt torsional stiffness for the composite section — there is no structural reason to reduce it. (2) The high uT / uV at the current stations reflects the Assumed fitments placeholder (D-45) — the fitment quantity, not the J model, is the design issue. (3) α=1.0 is conservative: it gives an upper bound on torsion demand and on the closed-tie requirement. (4) The Hambly 0.5 correction targets grillages that use the full rectangular J for a section that is not a closed tube; the Super-T composite section IS a closed tube.
+- **Sensitivity (α=1.0 vs α=0.5, T scales linearly with J):** peak u drops from 2.79 → 1.60 at G1 x=9 m; uT from 2.23 → 1.12 (still > 1.0 — closed ties required at critical stations either way). Governed by uV throughout; uL unchanged (≤ 0.83).
+- **Consequence:** girder_J_factor = 1.0 is stored as Assumed (replaceable); the owner can change it to 0.5 or another value via the normal proposal tool. The high u values reflect the fitment placeholder — the design will change once actual fitments are supplied (D-45, D-1).
+
+## ADR-042 Moment releases at rigid-arm ends of Super-T grillage model (provisional)
+
+- **Decision (agent, 2026-10-27; reversible; per ADR-040):** in the "small box" Super-T grillage model (grillage_modelling_reference §4), each transverse rigid link connecting a main girder node to a nominal web member node (on the W1 or W2 lines) has its vertical bending DOF (solver Iy, strong axis) released at the **web/nominal-member end**. The main girder end remains fully fixed.
+- **Implementation:** `builder.py` `add()` now accepts `releases={"i":"Iy"}` / `releases={"j":"Iy"}`; the rigid-arm creation block determines which end is on a web line and tags accordingly. `mct.py` emits a `*BEAMEND` block mapping solver `Iy` → MIDAS DOF code `"000010"` (Ry, position 4 in the 0-indexed Dx Dy Dz Rx Ry Rz string).
+- **Basis:** grillage_modelling_reference §4: "link ends at nominal members released for moment." The rigid link transmits shear and axial force; the main girder carries all vertical bending. Releasing at the web-line end prevents the nominal member from attracting spurious moment from the rigid-arm constraint.
+- **MCT syntax:** `*BEAMEND` is **UNVERIFIED** — not yet confirmed by a MIDAS Civil import. Written only when `include_unverified=True` and flagged in `rep["unverified_blocks"]` and the status string. Awaits engineer import test (same as `*ELASTICLINK`, `*SPRING`).
+- **DOF mapping:** solver Iy (vertical bending, strong axis) = MIDAS Ry = DOF code position 4 (0-indexed) = `"000010"`. If other DOFs are needed, extend `_DOF_CODE` in `mct.py`.
+- **Consequence:** the model topology is unchanged; rigid arms now correctly isolate bending at the main girder. Peak u values unaffected (releases are on dummy web members with near-zero stiffness contribution). MCT import test required before this result can be relied on in MIDAS.
+
+**ADR-042 update (2026-10-28):** MIDAS rejected `*BEAMEND` ("Parsing Error ... Invalid command"). Replaced by `*FRAME-RLS` (two lines per element, boundary group `Releases`), syntax from the engineer's native BR13B export; always written.
+
+## ADR-043 Deck-top grillage reference with member offsets (Option B, D-48)
+
+- **Decision (owner, 2026-10-28; switchable):** the top of deck is the reference level. Nodes sit at the finished deck top (below surfacing); every member with a section is offset down to its own centroid — slab strips −t/2, cross girders −depth/2 (top flush with the deck: **Assumed**, the drawings give width × depth only), composite girders to the transformed centroid of the drawn station. Dummies, rigid arms and outriggers stay on the node plane. Owner chose to apply it to **both** the platform solver and the MIDAS export, so the two still analyse the same structure.
+- **Setting:** `analysis.grillage` row `deck_top_reference` = 1 (D-48). 0 restores Option A (all members on the deck-soffit node plane, the earlier model).
+- **Basis:** grillage_modelling_reference Annex C — Option B for frames / axial-sensitive structures; BR13A's integrated fixed abutment is one.
+- **Implementation:** `solver.py` rigid end offsets (`off=`, 6×6 transformation folded into T; test: equals explicit stiff stubs to 1e-5); `builder.py` node level and per-member `dz`; `substructure.py` bearing top = node − node_above_girder_top − D; `mct.py` section offset `CT` on offset members (top of section on the node = the solver offset), reader parses it back (round trip exact).
+- **Consequence (BR13A self weight):** girder moments unchanged, vertical bearing reactions within 1 %, horizontal bearing forces change up to ~15 %, girder axial force rises (max 56 → 116 kN). Restraint actions (temperature, shrinkage, braking) are the most affected. Design checks use girder M only; girder axial force from eccentricity is not yet carried into the design checks.
+- **Unverified:** that MIDAS applies the section offset in the analysis (expected for MIDAS Civil); confirm by comparing the imported model's self-weight reactions with the report.
+
+## ADR-044 No cross girder outside the edge Super-Ts (owner, 2026-10-28)
+
+- **Decision (owner):** support-line cross girders exist only between the Super-Ts. Outside the edge girders there is only the deck cantilever.
+- **Implementation:** `builder.py` — support-line segments beyond the outer web lines (G1W1 / G4W2) become massless nominal links (role `support_edge`, girder-alone × 1e-3), not a slab strip: the cantilever slab stiffness is already in the neighbouring uniform transverse strips, so a strip on the support line would double-count it. Cross girder weight falls by the removed segments (BR13A superstructure SW 4130 → 4011 kN).
+- **Frozen comparison:** `tools/compare_frozen_superstructure.py` drops the frozen model's XG segments outside the edge girder chords (+ web offset), so the cross-implementation check stays like-for-like (weight within 2 %, bearings within 15 %, deflections within 5 % — unchanged tolerances).
+
+**ADR-042 correction (2026-10-28):** the releases were written to the .mct but NOT applied by the platform solver (the builder did not pass them to `Model.beam`). Found by the first MIDAS run: transverse member forces differed by up to 70 %. `solver.py` now condenses released end dofs (`rel=`, test: propped cantilever exact); after the fix every node matches MIDAS to 0.013 mm and every element force to 0.4 % (`tests/model/test_midas_run.py`). All platform results before this commit carry the error; changes are in transverse / torsion actions, global vertical response barely moves.
+
+## ADR-045 Rigid-arm moment releases removed (owner, 2026-10-28) — supersedes ADR-042
+
+- **Decision (owner):** no moment releases on the Super-T rigid arms. Back to the engineer-confirmed model 2 (D-15): the deck slab is continuous over the girder webs and the cantilever is fixed to the girder.
+- **Why:** once the solver applied ADR-042 (fixed 2026-10-28), the released web ends left the cantilever deck held only by nominal torsion and the slab simply supported at every web. SDL deck-edge deflection 78 mm (5.9 mm without), girder SDL moment +13 %, girder torsion +40 %.
+- **Implementation:** `builder.RIGID_ARM_RELEASES = False`. The solver keeps release support (`rel=`, tested); the .mct writes no *FRAME-RLS block. `tests/model/test_midas_run.py` switches the releases back on, because the MIDAS run of 2026-10-28 was made on the released model; a MIDAS re-run of the current file will replace that evidence.
+
+## ADR-046 Earthquake mass lumped at the nodes, X Y Z (owner, 2026-10-28)
+
+- **Decision (owner):** the platform's response-spectrum analysis uses MIDAS's mass idealisation — member self weight lumped half at each end node plus the SDL as nodal mass, in X, Y and Z — instead of consistent member mass at the centroids. Owner: "more conservative".
+- **Evidence:** MIDAS run 2026-10-28g (Loads to Masses X, Y, Z): the platform with this mass reproduces MIDAS EQ_L / EQ_T to 0.0-0.9 %; with consistent centroid mass girder EQ moments differ by up to ~24 %, pile actions by up to ~11 %.
+- **Implementation:** `earthquake.earthquake_rsa` default path builds the lumped mass and calls `Model.modes(beam_mass=False)`; an explicit `extra_mass` keeps the old behaviour (beam mass consistent + given nodal mass). `Model.modes` default unchanged (consistent) for the modal comparisons. The .mct writes *LOADTOMASS direction XYZ.
+- **Consequence:** earthquake actions (and the ULS-H combination rows, pile design actions) change; re-run of the combined actions needed.
+
+## ADR-047 New bridge descriptions from extracted values; development inputs as proposed overrides (P6, 2026-10-28)
+
+- **Decision (agent, reversible):** a new bridge starts from `tools/new_description.py`.
+  - Every catalogue field is written; unfilled fields are Missing-Flagged and nothing is invented.
+  - Revision 1 holds the extracted state as the original.
+  - Values the drawings do not give but the chain needs are added as overrides **proposed** under one decision (B12626: D-1, `projects/B12626/dev_inputs.py`). They are tagged Calculated, Assumed with what replaces them, Standard-verify with a reference, or Model.
+  - Tools use them only with `--allow-proposed`, as BR13A's D-34…D-46 were used before acceptance.
+- **Why:** the owner asked for B12626 to be "a second example to test our model". Running the unchanged chain needs complete inputs, but the extraction rule forbids assumptions in extracted values. Proposed overrides keep both: the extracted record stays intact, and the owner accepts or replaces each assumption.
+- **Alternatives:**
+  - Writing assumptions straight into the description was rejected: it mixes them with drawing values.
+  - Stopping at the first Missing input was rejected: it finds only one gap per run.
+- **Catalogue change:** `supports[].piles[].wall_thickness` and `materials.steel` for concrete-filled steel tube piles (G-2, `docs/P6_SECOND_BRIDGE.md`).
+- **Format limitation:** an override needs an existing record. A table row the chain needs is therefore written as a Missing-Flagged placeholder row in revision 1.
+- **Status:** D-1 is PROPOSED. B12626 results are provisional.
+
+## ADR-048 Barrier superimposed dead load factor by how well its weight is known (owner, 2026-11-02)
+
+- **Decision (owner rule, H-12):**
+  - A barrier is 'SDL – special case permanent' (AS 5100.2 SDLs, ULS 1.4) when it is treated as permanent SDL and its self weight is accurately known.
+  - Otherwise it is 'SDL – permanent' (SDLp, ULS 2.0).
+  - It is also SDLp when the applicable standard or the project design criteria require 2.0, or the load uncertainty justifies the higher factor.
+- **Implementation:**
+  - `loads.barrier_action` sets "accurately known" from the data-source tag of `deck.barriers[].weight` in use: Direct, Calculated (from drawing values) or Confirmed-Engineer.
+  - Assumed or Missing weights stay at 2.0.
+  - `combinations.settings` item `barrier_sdl_action = SDLp` puts every barrier at 2.0 (project criteria).
+  - The SDL case is split: SDLp = surfacing + other SDL + uncertain barriers; SDLs = barriers with known weight. The .mct writes them as SDL and SDLs.
+- **Effect:**
+  - BR13A: no change (barrier weights Assumed).
+  - B12626: outer precast barriers (6.01 t / 5.58 m, 109402) take 1.4. The median barrier stays at 2.0 (its density is assumed).
+- **Factors:** code-extracted standards entries AS5100.2:load_factor:SDLs / SDLp (UNVERIFIED).
+
+## ADR-049 Web application stage 1: local Python API over the existing tools, TypeScript front end (P7.1, 2026-11-02)
+
+- **Owner request (2026-11-02):** "a software or web base that I can upload drawings and see everything happening there, including model analysis and design"; text-only output is not acceptable for engineering work. P7 brought forward; H-11 stays open.
+- **Decision (agent, reversible):**
+  - `app/server.py` (Flask) serves an API and a single-page front end. Each chain step runs the existing tool as a subprocess (`build_geometry`, `build_sections`, `app/model_view.py`, `export_mct`, `combined_actions`, `girder_checks`), so the app computes no engineering value and the results equal the command-line results.
+  - Front end in TypeScript (ADR-006), no framework, three.js for 3D; bundled with esbuild to `app/static/app.js`, which is committed so the app runs with Python only.
+  - Uploads, rendered pages and runs live in `app_data/` (git-ignored): drawings are confidential and must not reach the repository.
+  - A new bridge gets a blank description from `tools/new_description.py` (all Missing-Flagged); nothing is filled in automatically.
+  - Results show provenance (run id, engine commit, proposed inputs used) and the INDICATIVE banner; without a run the committed repository outputs are shown, labelled.
+- **Alternatives:** FastAPI (not installed; no gain at one user); a hosted artifact page (cannot run the Python engine); React (a framework is not needed yet).
+- **Not yet (P7 later stages):** automatic extraction from uploaded PDFs (needs an AI service: key / confidentiality decision), editing values and accepting decisions in the app, users / log-in and hosting, PostgreSQL. Until log-in exists the server listens on localhost only.
+
+## ADR-050 Decisions and engineer input in the web app (P7.3, 2026-11-02)
+
+- **Decision (agent, reversible):** the app's Decisions tab accepts or rejects a proposed decision, and the Bridge data tab lets a person enter a value for a Missing / Assumed / proposed record. Both call the existing tools: `schema/accept_decision.py` and `schema/propose_override.py` (a person's entry is proposed under a new decision and accepted by the same person). History, rule checks, JSON-schema validation and the refusal of AI approval (ADR-005) therefore apply unchanged. A name is required; a rejection needs a note; entry tags limited to Direct (with its sheet), Input-user, Confirmed-Engineer.
+- **Runs record the description revision;** the Overview warns when the bridge data changed after the last run.
+- **Bugs found by this stage and fixed at the source:**
+  - `accept_decision` did not set the record's `decision` field, so any accepted Input-user / Confirmed-Engineer value failed the schema.
+  - B12626 D-1 log entry was invalid against the decision schema (`to_tag` null; layer `sections` does not exist), so D-1 could never be accepted. `dev_inputs.py` and the log fixed: `to_tag` Assumed (mixed set, labelled by its weakest tag); affects geometry, model, loads, design.supert, substructure.
+  - The app rounded bridge values to integers on screen (barrier offset −9.8433 shown −10); values are now shown exactly as stored.
+
+## ADR-051 App completion stages P7.4–P7.7 (2026-11-02)
+
+- **Owner request:** bring the app to completion as a professional, comprehensive platform; more examples later. Plan in `docs/P7_PLAN.md`.
+- **P7.4:** `start_app.bat` / `start_app.sh` + `requirements.txt` so the owner runs the app on his PC (the cloud workspace address cannot be reached from outside).
+- **P7.5:** natural modes in the model view with the earthquake mass rule (ADR-046), via `earthquake.lumped_mass` extracted so there is one definition; BR13A T1 0.5626 s = MIDAS run g 0.563 s (test). Sections tab draws the Super-T / composite section from the section engine outline.
+- **P7.6:** `app/report.py` writes a printable calculation report per run (last chain step) from the run outputs only.
+- **P7.7:** Verification tab compares drawing-printed design actions held in the description (tag Direct, e.g. 109035 pile loads) with the latest results and lists the recorded MIDAS runs. It reports differences; colour bands (5 / 15 %) describe size only, acceptance stays with the engineer.
+
+## ADR-052 Third example bridge B12453 (SB02, Sydney Gateway) and report benchmark (P8, 2026-11-04)
+
+- **Owner request:** run the third bridge (drawings plus design report RPT-000001 rev E) and check the results against the report's numbers. The owner's PDF and docx are not committed.
+- **Done:**
+  - `projects/B12453/extraction/values.py` extracts 437 tagged values from 22 documents.
+  - `dev_inputs.py` proposes 116 development inputs under D-1 (PROPOSED; the owner accepts).
+  - The unchanged chain runs end to end in the app (run 20261104-084337).
+  - `tests/model/test_b12453_chain.py` passes 9/9 against printed geometry.
+  - `compare_report.py` writes `projects/B12453/model/COMPARISON_REPORT.md`.
+- **Result (indicative):**
+  - Girder M is −15 % and bearing N max −17 %, consistent with HLP400 not being modelled.
+  - Pile N is within −11 / +9 %.
+  - Pile M is about −52 % (placeholder soil springs; Appendix J not supplied).
+  - φMu is −18 %, but the platform's un-factored Muo is within 2.6 % of the report's "design capacity". Recorded as a query; nothing changed.
+- **Not done (gaps):** HLP400 vehicle; buffer bearings and restraint blocks; soil-spring sensitivity; separate µ per direction; shear-check aggregate size (blank, not assumed).
+- **Next:** the HLP400 standards entry (UNVERIFIED) with the SB02 placement rule, then rerun the comparison.
+
+## ADR-053 HLP heavy load platform in the traffic engine (P8.2, 2026-11-04) — PROVISIONAL
+
+- **Why:** SB02 (report table 2-7 / 0101) requires HLP400 on the carriageway centreline ±1 m, with no SM1600 alongside. The engine had only M1600 and S1600.
+- **What:**
+  - `traffic.platform_effect` / `_platform_state` scans one platform: two trailers of axle lines, a variable trailer gap in 1 m steps, wheel positions across the platform, and lateral shift within ±range. No UDL and no lane factor.
+  - The results go under the existing register action `HLP` (factors ULS 1.5 / SLS 1.0, which agree with report table 2-9). The concurrent traffic state rebuilds exactly (test).
+  - Switched on by a `loads.traffic_models` row `HLP320` / `HLP400` (Direct from the report).
+- **Standards entry `AS5100.2:traffic:HLP400` is `placeholder-unverified`.** It has no code source and no authorised copy: 16 × 250 kN axle lines at 1.8 m, gap 6–15 m, 4 wheel positions at ±0.5 / ±1.5 m, DLA 0.1. These are the agent's recollection of Fig 7.3, and the owner must check them. It is generated by `standards/extract_from_code.py placeholders()`. The standards test now admits `placeholder-unverified` (still below any reviewed status).
+- **Not done:** 0.5 × SM1600 in the other lanes alongside HLP (needed for SB01 and B12626); per-lane HLP positions for SB01.
+- **Effect on SB02:** HLP governs some SLS rows (bearing N max +2 %) and no ULS row. The girder gap against the report stays at −15 % (see `projects/B12453/model/COMPARISON_REPORT.md`).
+- **Update 2026-11-04 (owner input).** The owner confirmed 16 axle lines × 250 kN at 1.8 m (4000 kN), overall width 4.5 m and tyre contact 500 × 200 mm, citing AS 5100.2:2017 Cl 7.3 / Fig 7.3. The tyre positions are spread to the outer tyre centres at ±2.0 m. Still agent placeholders: the trailer gap of 6–15 m, the 4 tyres per axle line, and DLA 0.1. The entry stays `placeholder-unverified` until an authorised copy is checked. SB02 rerun 20261104-173933: bearing N max 1,712 kN (+0.8 % from the wider spread); girder results unchanged.
+- **Update 2026-11-04 (sources the owner pointed to).** The owner named AS 5100.7:2004 and NZTA RR 361 Fig 2.4, but the links did not come through and no file was attached. The NZTA report and the MIDAS / VicRoads pages could not be read. The Autodesk AU handout SE6327 (public) confirms the placement rules the engine already uses: ±1.0 m lateral, accompanying lane factor 1.0, and 0.5 M1600 / S1600 in unobstructed lanes (that last rule is not implemented). It says the vehicle configuration is in AS 5100.7, which is licensed and not reachable. The trailer gap, the tyres per axle line and the DLA remain placeholders.
+- **Update 2026-11-04 (definition supplied by the owner).** HLP400 is transcribed from AS 5100.7-2004 Appendix A (A2.2.4, Fig A3, A2.2.10.3, A2.2.5.2), a superseded edition supplied by the owner. The MIDAS Civil HLP400 library vehicle (owner screenshot) agrees.
+  - 16 axle rows × 250 kN at 1.8 m.
+  - 4 dual wheels per row at ±1.1 / ±2.0 m (Calculated from Fig A3).
+  - DLA 0.1.
+  - The 6–15 m central gap applies to continuous bridges only; the engine offers it only when there are more than 2 supports.
+  - The entry status is now `transcribed-unverified`. AS 5100.2:2017 Cl 7.3 and Amendment 2:2024 are still to be checked.
+  - SB02 rerun 20261104-175724: HLP400 governs the SLS results. Girder SLS M −5 %, bearing N max −9 %, pile SLS N −0.4 / −3.8 % against drawing 0201.
+
+## ADR-054 Haunch concrete as superimposed dead load (2026-11-05)
+
+- **Owner rule (2026-11-05):** the extra deck concrete from precamber and the vertical profile is treated as superimposed dead load.
+- **What:**
+  - New description field `deck.haunch_concrete` (table: girder, w kN/m).
+  - `loads.sdl_case` applies it as a line load along each girder chord, end to end, in the permanent SDL part (`SDLp`, report table 2-9 SDL permanent: ULS 2.0 / 0.7, SLS 1.3 via the register).
+  - The girder self-weight still uses the 200 mm minimum slab only.
+- **SB02 values (D-1, PROPOSED):**
+  - Haunch is parabolic and zero at the thinnest point (deck "200 MIN").
+  - Extreme value = crest-curve rise over the 33.441 m girder chord (58.5 mm, 0111) − girder net camber at deck pour (80 − 27 = 53 mm, 0600; deck pour age 100 days proposed) = 5.5 mm, largest at midspan.
+  - Mean over the girder = 2/3 × 5.5 = 3.7 mm; × flange width × 25 kN/m³ gives 0.17–0.18 kN/m per girder, 23.5 kN in total.
+  - Girders follow the crossfall (0113), so there is no transverse wedge.
+  - On SB02 the crest curve nearly cancels the precamber. On a flat or sag profile the same rule gives the haunch largest at the ends, as the owner described.
+- **Effect (run 20261105-065703):** girder ULS M +0.3 %, SLS M +0.3 %. Pile and bearing changes are under 0.3 %.
+- **Open:** replace with the designer's haunch / deck-level table, or with deck RLs less girder tops, when available.
+
+## ADR-055 Barrier line load from the drawn section; HLP with half M1600 and accompanying lane factors (2026-11-05)
+
+- **Owner request (2026-11-05):** apply accompanying lane factors to the moving load, and calculate the barrier line load from the barrier shape.
+- **Barrier (SB02):**
+  - `values.py` builds the precast PB-1 and in-situ stitch-pour polygons from 0909 section 1 (dimensioned; the stitch diagonal end is scaled at y 577).
+  - Area and centroid use `loads._area_centroid`, × 25 kN/m³ (report table 2-4), giving 11.47 kN/m.
+  - The centroid is 252.2 mm outward from the inside face, so offsets are −6.252 / +1.252 (Calculated; the D-1 offset proposals were removed).
+  - Check: the PB-1 polygon alone gives 9.28 kN/m against the 0902 unit mass of 8.78 kN/m (+5.7 %; chamfers, conduits and recesses ignored).
+  - Twin steel rails are not included (mass not printed).
+- **HLP + 0.5 M1600:**
+  - A `loads.traffic_models` row `<HLP>_with_half_M1600` switches it on.
+  - The HLP occupies two standard lanes, or the carriageway if narrower, centred on its (shifted) position.
+  - The free lanes are packed outward on both sides, each loaded with 0.5 × M1600 (patterned UDL + vehicle) and ranked with the accompanying lane factors after the first (HLP = lane 1, factor 1.0): 0.5 × 0.8, 0.5 × 0.4 ...
+  - The envelope is the maximum over lateral shifts. The governing state rebuilds exactly (test).
+  - Interpretation, PROVISIONAL: the ALF ranking of the free lanes and taking the HLP register factor (ULS 1.5) for the whole group. The platform source (AS 5100.7-2004 A2.2.5.2 / A2.2.6) says not to apply the multiple-lane factors to the HLP and gives no rule for the accompanying lanes.
+  - SB02: off (report table 2-7 "No"). B12626: on (cover sheet). Piles are unchanged (+1.2 / +2.5 / +24.8 % against 109035).
+- **Effect on SB02 (run 20261105-071140):** girder ULS M −10.3 %, SLS M −3.0 %, bearing N max −7.4 %, pile SLS N +0.9 / −2.5 %, pile ULS N +8.3 / +10.4 % against drawing 0201.
+
+## ADR-056 Divided decks: carriageway rows (P8 stage 4a, 2026-11-05)
+
+- **Why:** SB01 has two carriageways with a median barrier. The engine had one carriageway, so lanes could straddle the median.
+- **What:**
+  - New field `deck.carriageways` (table: name, left, right).
+  - Traffic: lane layouts per carriageway (left-packed or swept within that carriageway). The bridge layouts are every combination of the carriageways' layouts. All lanes are ranked together with the accompanying lane factors.
+  - HLP: one platform, centred on any carriageway (±range). With half M1600, the free lanes of its carriageway plus the left-packed lanes of the other carriageways are loaded.
+  - SDL surfacing is applied on each carriageway only.
+  - Empty table: unchanged behaviour (single carriageway between `carriageway_left` / `carriageway_right`).
+- **Test:** B12626 split into two carriageways (synthetic) gives 169 layouts, 6 lanes, and every lane inside a carriageway. The HLP and M1600 governing states rebuild their envelope values.
+- **Shortcuts (flagged in code):** the HLP is centred on the carriageway, not on "any two marked lanes" (needs the marked-lane setout). The other carriageways' lanes are left-packed when accompanying the HLP.
+
+## ADR-057 Drawing reader through the Claude API (P9.1, 2026-11-06) — owner decision P7.2
+
+- **Owner decision (2026-11-06, Masoud):** drawings may be sent to the Claude API with the owner's key, so the app can read new drawings automatically on upload. This resolves open decision P7.2.
+- **What:** `pdf2bim/extract/` sends each page (image + text layer) to Claude with the field catalogue and the no-assumption rules. Claude only proposes. `verify.py` decides deterministically:
+  - the path must be a catalogue field (or `custom.*`);
+  - Direct: the quote must be on the page and the number must be printed on the page;
+  - Calculated: the expression is re-evaluated (arithmetic only) from printed numbers;
+  - wording that is not a printed literal becomes `Model` with the quote as its note;
+  - scanned pages are rejected;
+  - sheets that disagree leave the field Missing-Flagged with the candidates.
+  - The output goes through `tools/new_description.py`.
+  - Every page's answer and checks are kept for audit (`app_data/<id>/extract/<run>/pages/`), with a summary in `EXTRACTION.md`.
+- **App:** the Drawings tab gets a "Read the drawings with Claude" panel.
+  - The key is set from `ANTHROPIC_API_KEY` or saved in `app_data/settings.json` (mode 600, git-ignored, never echoed).
+  - Only new (uploaded) bridges whose data has no reviewed revision can be read; repository bridges are refused.
+  - The model defaults to `claude-opus-5-5`.
+- **Fix:** the page index uses pdfium instead of pdfplumber. The 143-sheet SB02 set took over 100 s with pdfplumber and crashed the dev server; it now takes about 3 s.
+- **Not yet:** proposing the inputs drawings never give (soil, bearings, temperatures) as a D-n decision for engineer acceptance; a live run on a real set with the owner's key (no key in the cloud session).
+- **Tests:** `tests/extract/test_reader.py` 16/16, `tests/app/test_reader_app.py` 10/10 (fake API, no network).
+
+## ADR-058 From upload to design checks without a bridge script; Girder editor (P9.2 / P9.3, 2026-11-06)
+
+- **Owner request:** upload new drawings and have the platform build the model and run all the analysis and design checks, with the BR13A dashboard's girder editing (section, reinforcement, tendons) applied to any bridge.
+- **P9.2 `pdf2bim/extract/propose_missing.py`.** After a reading, every input the drawings did not give and the chain needs is proposed as ONE decision D-1 (AI, proposed, never accepted by AI):
+  - deck and girder placeholders, bearing elastomer, soil and rock springs, backfill;
+  - wind, temperature and gradient rows, earthquake Rf / damping, prestress-loss inputs;
+  - the same placeholders BR13A / B12626 / B12453 ran with, each Assumed (or Standard-verify with its key) with what should replace it.
+  - A value read from the drawings is never overwritten. Placeholder rows are added to tables so the proposal has a record.
+- **Proof on SB02.** Starting from SB02's extracted values with no SB02 script, the generic proposals (111) gave a full chain run (20261106-153555): geometry → model → actions → design → report.
+  - Against the report: girder SLS M −4.0 %, ULS M −11.4 %, bearing N max −8.2 %, pile SLS N +0.2 / −3.2 %.
+  - These are within about 1 % of the run with SB02's own development inputs.
+- **P9.3 Girder editor tab.** For each Super-T type:
+  - section and material values; tendons one row per strand (debond lengths, on / off); bars; fitments; zones; deck bars; shape keys;
+  - a preview of the entered tendon layout on the last computed outline (drawing only, no engineering numbers);
+  - last-run utilisation for the girders of that type.
+  - **Save** goes through `POST /values/batch`: one decision under the person's name, Input-user, proposed and accepted by the same person, one revision with history. New table rows are added as records; records are never deleted (switch a strand off).
+  - **Save and run** reruns the chain and opens Design checks.
+- **End-to-end check:** 4 bottom bonded strands switched off on the SB02 copy, then rerun → midspan φMu 14,002 → 12,858 kNm (−8.2 %, 4 / 48 strands) and ULS bending utilisation 0.98 → 1.07.
+- **Tests:** `tests/app/test_girder_edit.py` 8/8, `tests/app/test_reader_app.py` 13/13.
+- **Not yet:** the dashboard's hog calculator, Word / Excel exports and pile / bearing results views; editing on read-only copies.
+
+
+## ADR-059 Dashboard exports, hog view and fuller pile results in the app (P9.4, 2026-11-06)
+
+- **Status:** done (agent decision, reversible).
+- **Hog.** `girder_design` results now carry `hog`: x (m) and the hog curve (mm, + up) at each reported time of the losses / camber analysis. The values were already computed; until now they were not saved.
+- **Design tab.** Adds a hog chart for each girder and a table of hog at mid-length and maximum hog.
+  - Hog values printed on the drawings (Direct rows whose path contains "hog") are listed beside it for comparison. The basis note says to check the drawing's load basis before comparing.
+  - No acceptance verdict is given. H-11 stays open.
+- **Exports step** (`app/export_files.py`, chain step `exports`) writes `workbook.xlsx` and `report.docx` from the description and the run outputs only. No value is computed.
+  - Workbook tabs: Read me, Bridge data (every record with its tag and source, colour-coded), Needs Review (every Missing-Flagged row), Girder checks, one Hog sheet per girder, Bearings, Piles.
+  - The Word report is a summary. The full calculation report stays `report.html`.
+- **Analysis tab, pile table:** adds the SLS N min and SLS moment columns, plus a note on the governing resultant.
+- **Dependency:** `python-docx` added to requirements.txt.
+- **Tests:** `tests/app/test_exports.py` 8/8. The `tests/app` suite all passes (girder_edit 8, reader 13, report 9, server 27).
+- **SB02-GEN check:** hog at transfer is 51 mm against 57 mm printed (DRG-0600, self-weight basis). The later times include the deck stages, so they do not compare directly with the printed table.
+
+## ADR-060 SB01 (B12452) through the unchanged chain; influence-line cache bounded (P8.4b/c, 2026-11-07)
+
+- **Status:** done (agent decision, reversible). Inputs come from the drawings; the missing inputs are the generic proposals D-1 (ADR-058), still PROPOSED.
+- **Control line.** The straight bridge setout line from 0703, with chainage measured from end of superstructure A.
+  - It is carried 10 m past the outermost printed points (Calculated, same line), so the skewed sills stay on the alignment.
+  - The vertical profile is one parabola through printed RL1 at 4 / 16 / 28 m. The other five printed points fit within 1 mm (tested).
+- **Bearings and piles.** Taken from the chained dimensions measured from the MC20 / MC30 SOP along the support lines (0300 / 0301 / 0200).
+  - Self-check: every bearing-to-bearing length + 0.8 equals X1 = 33.441.
+  - The support-line skew is computed against the chord (about 4.9°). The printed 5.433° is measured against MC20.
+- **Deck.** One-way 3 % fall (SURVEY corrected). Two carriageways either side of the median MCI barrier, giving 4 + 5 = 9 lanes, the same as the 9 printed on 0101.
+  - W2 / W3 taken at mid-length.
+  - The median barrier weight comes from the detail B outline. Two of its heights are scaled, not dimensioned.
+- **Haunch rows without a load** are reported as not applied (flagged), never assumed (loads.py).
+- **Memory.** `Influence.line` cache bounded at 1.5 GB (oldest lines dropped; results unchanged).
+  - Before the fix, SB01's actions step peaked at about 6 GB and was killed when another job ran at the same time.
+- **Benchmark** (`projects/B12452/model/COMPARISON_REPORT.md`):
+
+  | Result | Difference from report |
+  |---|---|
+  | Girder M* ULS | −6.5 % |
+  | Girder M* SLS | −7.4 % |
+  | Girder V* | +1.8 % |
+  | φMu | −16.2 % (same query as SB02) |
+  | Bearing N SLS | −8.3 % |
+  | Pile N ULS | +4.8 / +7.6 % |
+  | Pile N SLS | −15.0 / +9.8 % |
+  | Pile M | about −44 % (placeholder soil) |
+
+  The girder gaps are smaller than SB02's, which supports the reading that the report's critical girder is on SB01.
+- **Queries for the owner:**
+  - 01-06 / 01-07 X1 = 33,559 with the same bearing spacing.
+  - B01-08 RL 9.324 is the same as B01-07.
+  - Pile SLS on 0201 vs report 5-5.
+- **Tests:** `tests/model/test_b12452_chain.py` 14/14.
+
+## ADR-061 Bridge Studio: client-side application on generic case studies (2026-11-08)
+
+- **Status:** done (agent decision, reversible). The owner requested it on 2026-11-08 (an interactive engineering application with no project identifiers).
+- **Where it lives.** `studio/` is separate from the Flask app and the dashboard, which are unchanged. It is built to a single HTML page and published as a claude.ai artifact.
+- **Engines are reused, not rewritten.**
+  - DSG, DSG2, HOG and SECLIB are verbatim extractions from the original dashboard. Hog matches it to 1e-14.
+  - The moving-load code is a port of `lane_effect` / `combine_lanes`. It matches the Python engine to 1e-13.
+  - The new grillage solver uses 3 DOF per node with Cholesky, and is checked against beam theory, equilibrium and Maxwell reciprocity.
+- **Dependency system.**
+  - Every result stores a stamp of the input groups and upstream results it used.
+  - Any change marks dependants "out of date" and greys their views. Exports leave stale sections out.
+  - Order: analysis → combinations → design → piles.
+- **Generic data.**
+  - Four case studies with illustrative inputs. No bridge names, clients or project numbers (the output is scanned for them).
+  - Losses-engine template values are listed on the page as illustrative.
+- **Limits.**
+  - Code coefficients are unverified.
+  - Temperature and wind are not modelled.
+  - Piles use a rigid cap with an illustrative eccentricity and lever arm, and no soil.
+  - AI features are labelled experimental and can only propose changes.
+- **Alternatives considered.** Adding to the Flask app: rejected, because it needs a server and the owner wants a shareable, self-running demonstration.
+
+## ADR-062 Multi-span decks of simply supported girders: one description per span (2026-11-09)
+
+- **Status:** done (agent decision, reversible).
+- **Context.** SB42 (B12461) has two spans of simply supported Super-T girders on elastomeric bearings. The deck is continuous over the pier through a link slab with a debonding layer. The model is single-span: one span between the first and last support lines.
+- **Decision.** Each span is its own description: `projects/B12461-S1` (A–P1) and `projects/B12461-S2` (P1–B), both built from one `values.py`.
+  - Consequences for the engine: no change to the superstructure model.
+  - Two shared-code fixes:
+    - Earth pressure is skipped at a support of kind `pier`.
+    - The traffic-surcharge cases are read from whatever `EPT*` cases exist, not from the hard-coded EPTA / EPTB (`combinations.py`, `mct.py`, `export_mct.py`).
+- **Exact:** girder actions, for simply supported girders.
+- **Not modelled:**
+  - The link slab, and the deck continuity it gives over the pier.
+  - The pier blade wall above the pile heads: its weight and stiffness.
+  - Pier pile actions. They are completed outside the chain (`compare_report.py`): the sum of the two spans' pile actions plus the wall weight. For traffic this sum is an upper bound.
+- **Alternatives considered.** Generalising the model to N spans touches geometry, builder, loads, traffic, design, substructure, MCT and the app. That is several sessions, with risk to the existing bridges. The per-span route is reversible once that work is done.
+
+## ADR-063 Bridge Studio: crack-control class (AS 5100.5 Cl 8.6.2.1), staged cracked section, validation page (2026-11-09)
+
+- **Status:** done (agent decision, reversible). Owner request: "add these results to the bridge studio … the full Super-T design option … choosing the class for crack control based on AS5100.5 Cl 8.6.2".
+- **Crack control.** New design input (`ST.lim.cc`), ported from the original dashboard (`src/dsg8.js`, values supplied by the owner from AS 5100.5:2017, tagged unverified):
+  - `u`: soffit tension ≤ 0.25√f'c, deemed controlled (default, the previous Studio rule);
+  - `a`: Cl 8.6.2.1(a), tension ≤ 0.5√f'c, plus bonded steel spacing ≤ 200 mm near the tension face;
+  - `b`: Cl 8.6.2.1(b), increment of tendon stress above soffit decompression ≤ 200 MPa (Table 8.6.2.1 for bonded tendons), plus the spacing check.
+  - Exposure classification is recorded; B2/C1/C2/U prompt the permanent-effects tension input (Item (c)(ii)).
+- **Staged cracked section** (`analysis.js crackInc`): girder-alone prestress and Mnc strains locked into the strips, tendon prestrain = effective stress / Ep, composite moment added with concrete tension cut off. Own Newton solve: `DSG.solveSLS` stops at 10 % of |M|, too loose for increments (engine left unchanged). Girder bars are not modelled. Test: decompression on a rectangle equals the transformed-section hand value within 0.5 % (`studio/tests/test_engines.js`).
+- **Consequence.** Mdec (transformed section incl. tendons) sits slightly above the gross-section decompression used for the soffit stress column; stated on the page.
+- **Design page:** station table and charts along the girder (Ms*, Mdec, soffit σ, Δσp, M*, φMu, Mcr, Muo, V*, shear utilisation).
+- **Validation page:** SB01 and SB42 comparison numbers, anonymised (Benchmark A / B; no bridge, drawing, report or client identifiers), imported from the comparison reports, not computed in the browser.
+
+## ADR-064 Studio detailing rules from the fact-checked prestress note (2026-11-10)
+
+- **Status:** done (agent decision, reversible). Source: `docs/PRESTRESS_DESIGN_RULES.md`.
+- **Debonding:** new rule selector `lim.debRule`, default TfNSW BTD 2011/06 Rev 1 (confirmed): ≤ 50 % of strands debonded at any section, and no debonded strand horizontally or vertically next to another (`debAdj`, unit-tested). The previous 25 % / 40 % rule stays as an option, labelled AASHTO-style.
+- **Transfer compression:** `lim.cT` is now a choice: 0.6 f'cp (triangular) or 0.5 f'cp (rectangular), AS 5100.5 Cl 8.1.6.2 (verify).
+- **Development length:** an information row flags stations where M* acts on strands shorter than Lp = 0.145 (σpu − 0.67 σpe) db ≥ 60 db (2 Lp if debonded, conservatively; σpu = fpb, an upper bound). φMu is not reduced: the flag asks for a hand check.
+- **Consequence:** the illustrative strand patterns (from the original dashboard) fail the TfNSW adjacency rule (13 pairs) in all four case studies. This is reported, not hidden; the patterns are generic examples.
+
+## ADR-065 Standards Agent as a separate project, merged later
+- **Date:** 2026-11-13. **Status:** approved by the owner (direction given in chat).
+- **Decision:** the clause-retrieval / design-basis agent is developed in its own claude.ai Project and repository (`standards-agent`), under the interface in `docs/STANDARDS_AGENT_CONTRACT.md`; it joins this repo as `standards_agent/` later, writing `standards/data/` entries at most `transcribed-unverified`.
+- **Why:** different corpus (licensed standards, never in git), different licence risk, independent pace; the register format already fixes the join.
+- **Consequence:** this repo adds a profile exporter and a Design-basis app tab at merge time; nothing changes now.
+
+## ADR-066 Studio Moving loads page: AS 5100.2 lanes, influence lines, governing load positions (2026-11-16)
+- **Status:** done in the Studio; the app version is backlog P9.7 (owner request 2026-11-13).
+- **Decision:** `CORE.laneLayouts` (automatic sweep of standard design lanes, or engineer-defined lane offsets), `CORE.governingState` and `CORE.influenceLine` — JS ports of the platform's `traffic.py` `_lane_state` / `governing_state`. The envelope now runs over the chosen layouts, so manual lanes change the design results, as a MIDAS lane set does.
+- **Verification:** `studio/tests/test_engines.js` (14/14): the governing state's loads re-applied to the influence surface reproduce the envelope to 1e-15; manual layouts keep only in-carriageway, non-overlapping lanes.
+- **Consequence:** the Studio page is the UI reference for P9.7; the app will store layouts in the description (`loads.lane_layouts`).
+
+## ADR-067 App Tier 2: Loads tab, Moving loads tab, materials / member transparency, per-girder design (2026-11-16)
+- **Status:** done (owner request "start Tier 2 number 5 to 8").
+- **P9.6 Loads tab:** every AS 5100.2 register action with its run state, the description records that feed it, and its factors with their standards status; the generated combination matrix read-only (factors are standards entries, never per-project edits).
+- **P9.7 Moving loads tab:** `loads.lane_layouts` (optional table; rows replace the AS 5100.2 sweep, each row one lane set); the actions step writes `traffic.json` (`pdf2bim/model/traffic_states.py`): the governing lane layout, lane ranking and load positions behind every girder M / V and bearing envelope value, from `traffic.governing_state`, plus influence lines along the lane centres. `traffic.json` is a run output (about 8 MB on a 10-girder deck) and is not committed.
+- **Item 7:** Needs review tab; Materials and Member properties cards on Sections & materials. The model step records properties and weight by member type; weight 0 = stiffness only (the deck weight is carried on the girder lines).
+- **Item 8 per-girder design:** girders already point at a Super-T type (`members[].type_ref`); the batch save takes `copy_types` so the editor can copy a type under a new id and point chosen girders at it in one decision. No new data model.
+- **Alternatives rejected:** storing strands on each member (duplicates the type record, breaks "one Super-T definition used everywhere"); editing load factors in the app.
+- **Not done:** member pick in the 3D model view (the plan pick on the Moving loads tab covers girders and bearings); traffic states for headstocks and piles; the read-only online copy does not include `traffic.json`.
+
+## ADR-068 Studio Tier 3: stages, hog, temperature, wind, bearings, bars, per-girder strands (2026-11-16)
+- **Status:** done (owner request "do the Tier 3 category"). S-1…S-4 were committed earlier the same day (f3bfc89).
+- **Stages, hog & temperature page:** stage table at mid-span (transfer, girder erected, wet deck on the bare girder, composite permanent, each SLS combination); hog and prestress with time from the losses engine; differential temperature as self-equilibrating stresses on the free composite section (`ANALYSIS.tempGrad`), simplified linear profile, inputs illustrative, not added to the SLS checks.
+- **Vertical wind:** cases WVu / WVs (pressure over the deck plan, up and down enveloped) with ULS-W / SLS-W rows at factor 1.0 on separate ultimate and serviceability pressures; unverified. Transverse wind, braking, earthquake and restraint temperature stay platform-only: the Studio grillage has vertical degrees of freedom only, so "full AS 5100.2 combinations" (L-8) is not possible there.
+- **Bearing actions page:** reactions per combination, SLS end rotation, thermal movement (`ANALYSIS.bearings`). A schedule only; no bearing capacity check.
+- **Girder bars (M-5):** typed as `height:diameter x number`; included in ULS bending and drawn on the section.
+- **Per-girder strands (M-4):** `p.gStr[girder index]` overrides the shared pattern for that girder in the design run, the editor and the report export.
+- **Tests:** `studio/tests/test_engines.js` 22/22; browser check of all 14 tabs before and after a run.
+- **Not done:** section-drawing zoom; generated live-load model page; own patterns in the AI assistant / optimiser (they act on the shared pattern).
+
+## ADR-069 Studio parity with the BR13A dashboard, second pass (2026-11-16)
+- **Status:** done (owner list of five gaps).
+- **Construction stages:** editable stage inputs (ages, transfer strength, support position, construction live load) on the Stages page.
+- **Properties page:** materials, girder definition (cross-section, section properties, a per-girder table) and member properties in one place. Cards are taken from the pages that own them (`U.pick`), so each has one definition.
+- **Loads:** every AS 5100.2 action is listed; the twelve the vertical-load grillage cannot carry are greyed with the reason (HLP, pedestrian, braking, centrifugal, transverse wind, uniform and differential temperature, shrinkage / creep, earth pressure, earthquake, flood, collision).
+- **Boundary conditions page:** bearing springs per girder end; piles with ground level, pile length and depth to fixity, drawn in elevation. The pile check still uses the fixity depth: soil springs along the pile stay in the platform.
+- **Super-T design, point of interest:** pick girder, section and SLS combination; staged stress diagram through the section (Super-T alone, composite increment, total) against the limits; the Check limits card is repeated on the design page.
+- **Added the same day:** ULS strain and force diagrams at the point of interest (`st.uls` from `DSG.ulsBend`: neutral axis, stress block, steel layers with strain, stress and force, lever arm).
+- **Not done:** cracked-section stage; shear and torsion detail at the point; stage list with user-added stages (the four stages are fixed, their inputs editable).
+
+## ADR-070 Studio: vibration modes and equivalent-static earthquake (2026-11-16)
+- **Status:** done in the Studio (owner request). Provisional engineering method: a first estimate, not a design check.
+- **Modes:** `CORE.nodalMass` (girder + deck by tributary width + SDL, divided by g, lumped on the vertical freedoms) and `CORE.modes` (subspace iteration with the existing factorised stiffness). Vertical bending and torsion modes of the deck only: the grillage has no horizontal freedoms.
+- **Earthquake:** `ANALYSIS.quake`: the superstructure as one mass per direction on the abutment pile groups; pile stiffness 12 EI / Lf³ (fixed head, fixed at the depth of fixity); longitudinal on one abutment, transverse on both; Sa = kp Z Ch(T) / Rf with Ch(T) the platform's rule on `AS1170.4:spectral_shape:Ch` (code-extracted, unverified); 100 % + 30 % directions; pile moment H Lf / 2 against the pile N-M curve at the permanent axial load.
+- **Inputs** `p.eq` (Z 0.08, kp 1.0, site Ce, Rf 1.0) are illustrative and tagged so; Rf 1.0 = elastic, so no ductility is assumed.
+- **Not included:** substructure and soil mass, soil springs, bearing flexibility, vertical earthquake, multi-mode combination, earth pressure under earthquake, piers of multi-span bridges (flagged on the page). The platform's response spectrum analysis (`pdf2bim/model/earthquake.py`) covers these.
+- **Tests:** `studio/tests/test_engines.js` 28/28: first mode within 3 % of the simply supported beam formula and 81 % mass participation; mass-orthogonality and K φ = ω² M φ to 1e-16; period, force and spectral-shape formulas.
+
+## ADR-071 Studio: grillage turned into a full 3D frame; horizontal loads; response spectrum earthquake (2026-11-17)
+- **Status:** done in the Studio (owner request, "route 2"). Provisional engineering method; not a design check.
+- **Model:** six freedoms per node (`CORE.ND = 6`: w, rX, rY, uX, uY, rZ). The grillage block is unchanged; an in-plane block (EA, EIz) and deck shear diagonals (EA = G t d³ / 2ab) are added. Bearings are 3D springs by type (fixed / free / elastomeric; transverse guide on the centre girder or on all). Abutment sill beams and piles are members; soil is horizontal springs ks × D × length below ground and a toe spring. Piers of multi-span bridges stay on rigid ground (flagged).
+- **Regression gate:** with the substructure switched off (`SUB=0 node tests/regress_dump.js`) all 33,516 case × response values equal the old three-freedom grillage to 4.6e-11. With the substructure on, girder moments change by up to 1.9 % of peak and bearing reactions redistribute by about 5–6 %.
+- **Loads added:** braking, centrifugal, transverse wind (traffic / no traffic), uniform temperature. Combination factors are the platform inventory's, unverified.
+- **Dynamics:** `CORE.modesF` (frame modes, lumped mass from `CORE.frameMass` incl. sill beams and piles) and `ANALYSIS.rsa`: Sa = kp Z Ch(T) / Rf per mode, CQC at 5 % damping, 12 modes. Cases `EQx`, `EQy`; combinations `ULS-EQx`, `ULS-EQy` (permanent × 1.0, 100 % + 30 %). The single-mass estimate of ADR-070 stays on the page as a hand check.
+- **Known limits:** 12 modes capture about 73 % (along) and 78 % (across) of the mass on Case Study 01, below the usual 90 %; the page says so. No vertical earthquake, earth pressure, soil mass or soil non-linearity. Soil stiffness ks is an illustrative input. CQC results are unsigned, so the earthquake envelope is ± the combined value.
+- **Alternatives considered:** (1) hand horizontal distribution outside the solver: no interaction with the piles; (3) send everything to the platform model: not available inside the single-file Studio.
+- **Tests:** `studio/tests/test_engines.js` 47/47, `studio/tests/test_core.js` 12/12 (updated to six freedoms).
+
+## ADR-072 Platform prestress checks: transfer stresses, TfNSW debonding, development length (2026-11-17)
+- **Status:** done (Tier 1 item 1). Provisional method; every limit `transcribed-unverified` (Standard - verify).
+- **What:** `pdf2bim/design/prestress_checks.py`, run inside `checks_along` (key `prestress` of each girder in `girder_checks.json`) and printed in `girder_checks.md`.
+  - Transfer: girder-alone stresses of the losses analysis. Compression ≤ k f'cp, k = 0.5 (uniform) to 0.6 (triangular), interpolated on the face-stress ratio (interpretation, flagged in the register). Tension against 0.25 √f'cp and, labelled separately, 0.5 √f'cp (bonded steel within 200 mm of the tension face).
+  - Debonding: TfNSW BTD 2011/06 (≤ 50 % per section, no horizontally / vertically adjacent debonded strands), applied when `project.client` is TfNSW or a former NSW road authority. "Adjacent" = next grid position (smallest pitch in the pattern).
+  - Development length: Lp = 0.145 (fpb − 0.67 σpe) db ≥ 60 db, ×2 for debonded strands. ULS stations where a strand inside its development length is counted at full capacity are flagged (capacity overstated). Not reduced.
+- **Register:** four new entries generated by `standards/extract_from_code.py` (`transcribed_prestress()`); new authority file `standards/data/TfNSW.json`; the accessor now loads every data file not starting with `_`.
+- **Alternatives:** AASHTO-style 25 % / 40 % debonding (Studio) not ported; reduced φMu inside Lp (bilinear stress) not done: flagging first, reduction needs the clause text.
+- **Findings for the owner:** B12452 transfer compression u = 1.09 (bottom 25.2 MPa at midspan region, f'cp 40). SB42 42-S1-05: platform transfer compression about 20.5–21.8 MPa vs the report's 19.3 MPa (limit 24 = 0.6 f'cp); report tension 3.15 MPa (limit 3.16 = 0.5 √40) vs platform about 1.0 MPa. The report's transfer basis (support positions, losses at transfer) is unknown.
+- **Tests:** `tests/design/test_prestress_checks.py` 13/13; `tests/standards/test_standards.py` 30/30; `tools/girder_checks.py` run on B12452 (both girders) end to end.
+
+## ADR-087 Independent FEA engines as cross-checks only (2026-11-23)
+- **Decision (owner approved 2026-11-23):** add three items to the work queue.
+  - PyNite: an independent cross-check of the grillage solver in the tests.
+  - OpenSeesPy: reference runs for earthquake, nonlinear and staged checks.
+  - XC: watch only.
+- **Why:** the solver is verified against closed forms, but not against a second, widely used engine.
+- **Licences, checked 2026-11-23:**
+  - PyNite: MIT.
+  - OpenSees: free for internal and noncommercial use; incorporating it in a product for commercial distribution needs a UC Office of Technology Licensing licence.
+  - XC: GPL-3.
+  - Consequence: none of them is bundled in the product. They stay as test or development dependencies.
+- **Not picked:** CalculiX, code_aster, MYSTRAN, FEniCSx, OOFEM, Kratos, Frame3DD. They are solid / shell or general frameworks, or GPL frame solvers that duplicate PyNite.
+- **Source:** LinkedIn post by Xuan Hung Le listing ten open-source FEA engines.
+- **Done 2026-11-23 (PyNite):**
+  - `tests/verification/test_pynite_crosscheck.py` passes 6/6.
+  - The BR13A superstructure grillage agrees with PyNite to within 0.01 %: displacements to about 1e-5 relative, reactions to 0.004 kN.
+  - Finding: PyNite joins members at collinear nodes by default. The converter switches this off; with it on, results differed by 60 %.
+  - 2026-11-23: integrated BR13A model added (links, piles, soil springs): agreement within 0.05 % (test 8/8). Natural frequencies added: the first 6 agree to 0.001 Hz with the same rotary-inertia convention (9/9). Rotational (integral) link springs converted; rigid arms sized from their length (fixed stiff arms ill-conditioned PyNite: 7 % on the radial integral model); BR13A integrated now within 0.01 %, radial integral model within 0.05 %.
+- **Done 2026-12-15 (OpenSeesPy, stage 1):** `tests/verification/opensees_model.py` + `tests/verification/test_opensees_crosscheck.py`, 16/16.
+  - Kept a test / development dependency (`requirements-dev.txt`), never imported by anything under `pdf2bim/`, per the licence above.
+  - The conversion needs no axis remapping (OpenSees is coordinate-system agnostic, so our x, y, z with Z up go across as they are; PyNite is Y-up and needs a rotation). Joint offsets go in the transformation (`-jntOffset`) and link shear points in `twoNodeLink -shearDist`, so for the Euler model nothing is faked: the BR13A superstructure grillage agrees to **1.2e-10 m on 18.6 mm (6e-9 relative)** and the bearing reactions to below 0.0001 kN, against PyNite's 1e-5 relative with its sized rigid arms.
+  - **First independent check of the solver's shear terms.** PyNite is Euler-Bernoulli, so Asy / Asz had never been checked against a second engine. `ElasticTimoshenkoBeam` reproduces the closed forms exactly (Asz pairs with Iy, Asy with Iz) and the BR13A grillage **as built** - 185 of 514 beams shear-flexible, offsets carried by explicit arms - agrees to 1.8e-5 relative (0.02 kN on a 951 kN bearing). Shear combined with rigid end offsets is also checked, on a unit cantilever, to 2.5e-6.
+  - **Finding (OpenSees limitation, pinned by a test):** `ElasticTimoshenkoBeam` ignores the rigid-arm kinematics of `-jntOffset`. It shortens the element but drops the arm, so a cantilever with axial offsets returns the short-span deflection with no arm-rotation term (-4.764e-02 against the correct -5.858e-02). `elasticBeamColumn` honours it exactly. `opensees_model.build` therefore refuses `timoshenko=True` with `offset_mode='jnt'` on a model that has offsets, and `offset_mode='arms'` builds explicit stiff arms instead. A test asserts the refusal so a later session does not "fix" the converter into the wrong answer.
+  - Our solver was right in every disagreement found so far. The two failures during development were an error in the test's own hand-derived closed form (the moment a rigid arm transfers was left out), which both engines contradicted together.
+  - **Stage 2 done 2026-12-15** (24/24): the integrated BR13A model - 696 beams, 8 bearing links with a real length (0.175 - 0.202 m) and their shear springs at mid-height, sills, piles, 148 soil / rock spring nodes. The links go across as `twoNodeLink` with `-shearDist`, the springs as `zeroLength` to a fixed twin, so nothing is faked here either: Euler displacements agree to **1.3e-10 m on 18.2 mm**, pile toe reactions and all 148 spring forces to below 0.0001 kN, and the as-built model with shear on 343 beams to 4.9e-7 m and 0.0036 kN. A global equilibrium check (applied + toe reactions + spring forces = 0 in the OpenSees model) is part of the test; it caught a sign error in the converter's own spring-force reader, which showed as a residual of exactly twice the applied horizontal load.
+  - **Stage 3a done 2026-12-15** (32/32): modes and the mass conventions.
+    - **Our torsional rotary inertia is the physical one, now against a closed form and a second engine.** On a fixed-free shaft with J = 0.0008 and polar Iy + Iz = 0.054 the first torsional frequency is 6.877 Hz with the polar inertia and 56.500 Hz with J. Ours gives 6.879; OpenSees gives 56.515 and has nothing near 6.877. The mass's polar inertia is rho (Iy + Iz) - J is a stiffness property - so the solver is right and OpenSees' default is not. The PyNite cross-check reached the same conclusion; this is the first time it has been held against a closed form.
+    - **Finding (OpenSees limitation, pinned):** OpenSees' consistent mass is not consistent with `-jntOffset`. OpenSees against itself on one model, the only difference being how the same offsets are carried: 7.955 Hz with `-jntOffset` against 11.151 Hz with explicit arms. Our solver gives identical frequencies with and without a rigid offset when both end sections are restrained, which is what a rigid arm at a fully restrained end must do, and the statics of both engines agree it does. So `frequencies()` defaults to `offset_mode='arms'`.
+    - **With both conventions made to agree** (J = Iy + Iz in a copy, offsets as arms) the first 6 natural frequencies agree to **7.9e-6 on the BR13A superstructure grillage and 6.0e-5 on the integrated model**. The solver's consistent mass, Hermite bending terms, offset kinematics, assembly and eigensolver are therefore independently verified. The 3 - 12 % spread seen before the conventions were aligned was entirely those two conventions, not an error in either engine.
+  - Remaining:
+    - stage 3b: the response spectrum itself, and the mass-idealisation question. Stage 3a settles the rotary-inertia convention but **not** lumped-at-nodes against consistent-at-centroids, which is what the platform and MIDAS differ on (up to 24 % on girder earthquake moments, BR13A MIDAS run 2026-10-28g). That needs the RSA compared under both idealisations in both engines, and it remains the open item behind the platform's kept choice.
+
+## ADR-086 Radial-member geometry for SB43 (proposed, 2026-11-20)
+- **Why:** the SB43 survey (`projects/B12468/extraction/SURVEY.md`, ADR-085 stage 4a) shows 91 planks fanned radially off MCH0. The control line runs along the curved abutments, so the span is across it. The geometry schema (members as offsets between two straight support lines along the control line) cannot describe this.
+- **Proposal (PROVISIONAL default, reversible):**
+  - Add an optional per-member setout: `members[].setout` with chainage on the control line, bearing, distance to end A, distance to end B and the end levels. This is exactly Table 1 of sheet 0605.
+  - A support line becomes the polyline through its member ends.
+  - The builder and substructure place sill nodes, deck-end lines and backfill springs along that polyline.
+  - The existing straight-line path is unchanged for every other bridge.
+- **Traffic:** the SB41 / SB42 carriageways that cross the planks are lanes defined by their own control lines (MCR0, MC90, MC80). This is a stage after the geometry.
+- **Status:** proposed, not implemented. Inputs so far: `plank_supports.json` (Table 1, Direct, self-checked).
+- **2026-11-23 — scope found; owner decision needed:**
+  - The model builder is chainage / offset based throughout. Levels, deck edges, cross-girder lines and node stations all come from the control line (27 places), so a transverse-span deck is an architecture change, about 3–5 sessions.
+  - The MCH0 alignment is not in the drawing set, so the plank setout cannot be placed in MGA even once the code exists.
+  - Paused pending the owner's choice (NEXT_SESSION B).
+- **2026-11-23 — owner: "build it, alignment later".**
+  - **Stage 4b-1 done (geometry).**
+    - New member fields: `setout_ch`, `setout_bearing`, `setout_to_A`, `setout_to_B`, `level_A`, `level_B`.
+    - When every member has `setout_ch`, `build_geometry` uses `_radial`:
+      - ends and bearings come from the setout point;
+      - supports are the polylines through the member ends, named by the description's two supports;
+      - the deck strip is half the normal distance to each neighbouring chord. Shortcut: an edge member mirrors its inner side.
+    - tests/geometry/test_radial.py 7/7, against closed forms on an R 180 arc: radial lines through the centre, end arcs at R ± d, chord spacing, strip = r tan Δθ / 2.
+    - test_geometry 38/38 unchanged.
+  - **Stage 4b-2 done (radial grillage).**
+    - `pdf2bim/model/radial.py`, called by `build_superstructure` when `geo["radial"]`.
+    - Each plank is one line with nodes at its ends, at its bearings, and at n equal stations (the same n on every plank).
+    - Plank members: composite section, 5/6 A shear area.
+    - Slab strips join facing stations of neighbouring planks; the strip width is the mean of the two planks' tributary lengths.
+    - Deck-end dummies at the ends; cross girders on the bearing lines (or dummies when no cross girder is given).
+    - Node level = `level_A/B` (plank soffit, per the SB43 setout detail) + plank depth (+ topping with the deck-top reference).
+    - Bearings are ground links in plank axes.
+    - tests/model/test_radial_model.py 6/6 on a synthetic 7-plank fan:
+      - topology;
+      - levels;
+      - self weight = reactions;
+      - middle plank carries its own weight within 10 %;
+      - strip wider at end A;
+      - PyNite agrees within 0.01 %.
+    - Regression: test_builder 20/20, test_plank_model 14/14.
+  - **Stage 4b-3 done (substructure on curved supports).**
+    - `substructure._support_curve` gives the plan curve of each support:
+      - straight lines unchanged;
+      - polyline supports use the arc length u along the member-end polyline and v square to the local segment.
+    - Piles, bearings, sill nodes and backfill springs use it. Spring axes are square to the local headstock segment.
+    - Bug fixed on the way: a bearing projecting exactly onto a pile station lost its sill node (KeyError). Labels at equal u are now all kept (straight supports too).
+    - test_radial_model 9/9: integrated self weight = reactions; sill nodes on the polyline; integral links; one spring per sill node, square to the local segment.
+    - Regression: substructure 39/39, continuous 12/12, plank model 14/14, horizontal 22/22.
+  - **Stage 4b-4 done (all load cases on the radial model).**
+    - Radial builder: deck-edge lines (the edge member's chord moved out by half its deck strip, dummy members, slab strips to the member), so area loads up to the deck edge land on nodes.
+    - `loads.deck_end_lines`: for a radial deck the deck ends along the control line are those edge lines. It now also returns the chainage near each one (callers updated).
+    - `horizontal`: earth pressure along the support curve (`_support_curve`), with the normal per sill node. A radial deck needs `backfill.retained_height` (no road RL at a polyline setout).
+    - `wind`: for a radial deck, node shares = plan area (tributary along the member × strip), scaled so the totals are w × the deck length along the control line. The deck width across it is the node offset range.
+    - Traffic, thermal, earthquake and the combinations run unchanged.
+    - test_radial_model 12/12: combined actions with every term; wind totals exact.
+    - Regression: wind 14/14, loads 25/25, horizontal 22/22, combinations 35/35, continuous actions 19/19.
+  - **Stage 4b-5 done (plank design on the radial model).**
+    - `plank_checks` runs on radial planks unchanged, both RC and prestressed. The losses analysis uses the plank chord.
+    - test_radial_model 14/14 (+2).
+    - `tools/girder_checks.py` ran end to end on the synthetic radial deck: 7 planks. The utilisation pattern is symmetric, highest at the two edge planks. These numbers mean nothing for a real bridge (BR13A loads on a 7-plank test fan).
+  - **Next:**
+    - 4b-3: the substructure along polyline supports;
+    - then the SB43 description, once the MCH0 alignment is supplied.
+
+## ADR-085 Plank decks: scope and stages (plan, 2026-11-20)
+- **Why:** queue item A3 (no owner input first). The only plank bridge in the sets is SB43 (B12468): 700 deep side-by-side planks set radially on MCH0, 19 m span, **integral portal frame** with abutments B and C (rotationally fixed), deck 200–700 mm varying, abutment soil stiffness to PD6694-1 (thermal ratcheting); report table 4-34 (plank ULS M* 2,285 / φMu 2,630 kNm, SLS steel stress increment 89 / 160 MPa, longitudinal shear 1,933 / 2,024 kPa, V* 478 / 1,268 kN, T* 103 kNm) and 4-35 (deck slab). The planks are designed as cracked reinforced / partially prestressed members (steel stress increment), not as Super-T.
+- **Stages (each tested and checkpointed):**
+  1. Sections: plank library shapes (solid / voided, `superstructure.plank_types`, schema fields already in `PLANK`), composite with the deck overlay; properties and torsion as P2 (finite-difference J).
+  2. Model: side-by-side plank grillage (one longitudinal member per plank, transverse members from the overlay and the plank-to-plank connection, Hambly / BD 2011 conventions as `grillage_modelling_reference.md`); support either on bearings (simply supported, existing builder path) or **integral** (rigid plank-to-headstock connection, abutment as a frame member with horizontal soil springs).
+  3. Design: plank flexure (RC and prestressed), SLS steel stress increment / crack control, shear and torsion, interface (longitudinal) shear, deck slab; reuses `pdf2bim/design` where the AS 5100.5 clause is the same.
+  4. SB43: survey → values → description → chain → comparison against tables 4-34 / 4-35.
+- **Owner inputs for SB43 (stage 4 only):** the integral abutment soil stiffness (PD6694-1 K* from the geotechnical report — not in the set): without it SB43 runs only as an indicative bound (pinned / fixed) or is flagged. Stages 1–3 need no input.
+- **Status:** stage 1 started 2026-11-20: `pdf2bim/sections/plank.py` `plank_section` (solid / voided plank, overlay composite, J by finite differences); tests/sections/test_plank.py 6/6 against closed forms. Stage 1b (same day): `build_sections` builds plank lines from `superstructure.plank_types` (plank alone + composite with the deck strip; prismatic, no solid ends; material row "Planks"); test 7/7. Stage 2a (same day): the builder and thermal cases take plank lines — one longitudinal member per plank at its centreline (no web lines or rigid arms), transverse slab strips between planks, bearings as the Super-T path (simply supported); thermal gradient integrated over the plank outline. **Shortcuts (Model, to refine):** plank shear area 5/6 A (rectangle); transverse members are the topping slab only (the plank-to-plank key / transverse stressing stiffness not added); voids ignored in the gradient strains. tests/model/test_plank_model.py 4/4 (synthetic BR13A deck switched to 1200 × 700 planks: no web lines, self weight = reactions, Asz, combined actions run). Stage 2b (same day): **integral abutments** — a support with `kind` "integral abutment" connects every plank to the headstock with a link fixed in all six directions (role "integral"; bearing restraint inputs ignored there) and adds one horizontal backfill spring per sill node, square to the support line, k = `supports[].abutment_spring` (new field, kN/m per m, owner / geotechnical input such as PD6694-1 K*) × the node's tributary sill length, to a fixed ground node; without it the build is refused (Missing). **Shortcuts:** link rotations held by the kfix number (kNm/rad); springs linear in both directions (no passive-only / ratcheting); applied at the sill (no separate abutment wall member). tests/model/test_plank_model.py 10/10 (+6: refused without the stiffness, links and springs placed, self weight = reactions, plank end moment 2,307 vs 657 kNm on bearings, TU+ resisted by the backfill, stiffer backfill → more force). Stage 3a (same day): `pdf2bim/design/plank_design.py` — RC planks: section = plank outline less voids + topping strip, bars from `plank_types[].bars` (y from the plank soffit; a bar above the plank top is a topping / deck bar, so integral-support hogging steel is entered there, no new field); at every plank element end ULS sagging φMu (`uls_bend`), ULS hogging φMu (same routine on the upside-down section) and SLS cracked bar stress against Table 8.6.2.1 (`crack_limits`; RC: increment = stress). Prestressed planks refused (stage 3b). tests/design/test_plank_design.py 7/7 against closed forms (Mu = As fsy (d − a/2) sag and hog, φ from kuo, cracked σs = n M (d − x) / Icr); test_plank_model 11/11 (checks run on the synthetic deck — its utilisations > 1 mean nothing: BR13A's 30 m span on 700 planks). Stage 3b (same day): plank shear / torsion by the general method (`shear.shear`, inputs `girder_shear.shear_inputs`) at every plank element end with the governing |V*| ULS row and its concurrent T*, M*, N*; fitments `plank_types[].fitments`, covers / aggregate / tie legs from `design.girder_options` as the Super-T; geometry `shear_geometry` — rectangle of the plank width over plank + topping, bv the narrowest plank strip, Ao = 0.9 Aoh (Assumed, as the Super-T solid ends, ADR-039; shortcut: voids ignored in Ao / Acp). Interface shear: elastic shear flow V* Q / (I b) at the plank top, **demand only — the interface shear capacity clause is not in the standards data (Missing - Flagged; owner to point to the AS 5100.5 clause)**. tests: test_plank_design 9/9 (+ shear geometry, interface shear flow closed form), test_plank_model 12/12. Stage 3c-1 (same day): `tools/girder_checks.py` runs `plank_checks` on plank lines (per-plank table: sag / hog M* and u, SLS bar stress, V* / T* and shear u, interface τ*; summary row; "interface shear capacity: Missing - Flagged"); plank rows also carry the Super-T keys the app / reports read (`t`, `conf`, `sag.uB / uS`, `hog.uB / uS`, `shear.u`; `sag.okMin` None = minimum strength not checked, shown "n/a" in the app's station table). Run on the synthetic plank deck (BR13A + PK1): 4 planks, 78 s; app export `girder_rows` reads it; test_server 34/34. Stage 3c-2 (same day): **prestressed planks** — `hog_inputs` builds the losses / camber analysis for a plank line (`plank_types` fields; section A, yb, I from P2; drying perimeter = outline, after the topping less the plank top — shortcut: void surfaces not counted; concrete row "Planks"); new plank fields `jacking_ratio`, `age_at_transfer`, `age_deck_cast` (as the Super-T). `plank_checks` with a strand pattern: at each plank element end the Section with each bonded strand at its effective stress (debond lengths, development-length caps as the Super-T) and `girder_sls.staged` for sagging and hogging (Mnc = SLS DLc factor × simple-span plank + wet topping moment of the losses analysis; Ms from the SLS envelope without DLc; Mdec / Mal, cracking moment, minimum strength, ULS bending); shear with the strands' decompression prestrain. **Shortcuts:** N* = 0 with the moments, no free strains (gradient, differential shrinkage). tests: test_plank_model 14/14 (more strands → higher Mdec, φMu above the RC plank's, minimum strength checked), test_plank_design 9/9; regression test_prestress_inputs 12/12, test_prestress 13/13, test_girder_sls 11/11, test_girder_checks 8/8; girder_checks tool run on the prestressed synthetic deck. Stage 4a (same day): SB43 survey (`projects/B12468/extraction/SURVEY.md`) and Table 1 plank supports (`plank_supports.py` → `plank_supports.json`, 91 rows, Direct, self-checked). Findings: the deck is a portal roof carrying the SB41 / SB42 carriageways across radially fanned planks (geometry gap → ADR-086); strand count conflict 24 (label) vs 22 (section); jacking ratio, ages, design lanes and the backfill k* missing. Next: stage 4b (ADR-086 geometry).
+
+## ADR-084 Heavy load platform from the cover sheet (2026-11-20)
+- **Owner rule:** the cover sheet (sheet 0101 / 000101 / 202001) summarises the design loads; when it shows HLP loading, the bridge is designed for it and the platform applies it, at the positions of its diagram.
+- **Engine:** new field `loads.hlp_positions` (table: name, offset from the control line, range ±m); `traffic_envelope` / `governing_state` run one platform at every listed position (each inside a carriageway, else refused); empty = the centre of each carriageway ±the vehicle range (unchanged). HLP rows are in the combined actions and girder checks of every bridge with HLP400 on (ULS 1.5, SLS 1.0, no braking: `AS5100.2:load_factor:HLP`).
+- **Bridges checked against their cover sheets:**
+  - B12459 SB41 WB (0101 diagram): three positions ±1000 — middle of the left half, the dash-dot line (W1 / W2 break), middle of the right half ('=' dimensions) → Calculated rows −13.319 / −8.525 / −3.763 m at the widest station (was: carriageway centre only); traffic_models HLP400 source now 0101.
+  - B12460 SB41 EB, B12461 SB42 (0101 diagram): one position ±1000 on the lane line between the two travel lanes, the report's "centreline of the carriageway" → the default; unchanged.
+  - B12453 SB02 (000101 diagram): ℄ HLP400 2500 left of MCD0 ±1000 = the carriageway centre (−6.0 .. 1.0) → the default; unchanged. Concurrent SM1600: "No" (report), as recorded.
+  - BR13A (202001 cover): "HLP 400 ... one vehicle per carriageway ... HLP400 at centreline of carriageway", ±1000 → **HLP400 added (D-49, proposed, AI)**; concurrent traffic with it not stated on the cover (report not in the set): HLP alone, owner query.
+  - **B12452 SB01 (000101 diagram): HLP on the TL1/TL2 and TL2/TL3 lane lines of each carriageway (SH TL TL TL SH) and on the "℄ of bridge deck for HLP 400" (rev E), ±1000. The travel-lane widths are dimensioned nowhere in the set (cover, 0701 section 1, RPT-000001 table 2-7 points back to the cover): `custom.hlp_lane_lines` Missing - Flagged, owner query (road design lane widths); the platform keeps each carriageway centre ±1 m.**
+  - B12626: HLP400 already Direct from DRG-109001 design criteria; positions not re-checked (drawing set not in this session).
+- **Tests:** test_traffic 29/29 (+4: a row at the centre equals the default, an added position envelopes the first, the governing state reproduces the value, a position outside every carriageway refused); test_concurrent 17/17 (HLP states on BR13A); combinations, builder, loads, horizontal, thermal, wind, earthquake, modes, substructure, design (flexure, shear, SLS, prestress, stations, girder checks, benchmark), app server / report pass; test_mct 21/22 (the known dashboard-parser failure).
+
+## ADR-083 Bridge Studio: HLP400 heavy load platform (2026-11-19)
+- **Decision (owner request "add HLP load like SM1600"):** the Studio's moving-load engine gains the HLP400 platform as a traffic case, ported from the platform engine (`pdf2bim/model/traffic.py` `_platform_scan` / `platform_effect`): 16 axle lines × 250 kN on 4 wheels (−2.0 / −1.1 / 1.1 / 2.0 m), DLA 0.1, about the carriageway centre shifted ±1.0 m in 0.1 m steps, every position along the span (also partly off it); optional half M1600 in the standard lanes outside the 2-lane strip it occupies, ranked with 0.8 / 0.4 (`p.hlpHalf`, default yes, the platform's `HLP400_with_half_M1600`). Load factors from `AS5100.2:load_factor:HLP` (ULS 1.5, SLS 1.0); no braking / centrifugal with it (platform rule); the wind-with-traffic row (j) takes it at 1.0 as the other traffic. Studio spans are simply supported, so the continuous central-gap variants are not needed. Moving-loads page: HLP selectable, governing platform position (`CORE.hlpState`, reproduces the envelope exactly) drawn on the plan; Live-load page: platform drawing and its combinations, always shown with an on / off switch and a regenerate-combinations button (owner could not find it while the case was off by default; v23).
+- **Values:** the HLP400 data in `studio/src/core.js` must equal the standards entry `AS5100.2:traffic:HLP400` (checked by `studio/tests/test_core.js`); unverified coefficients, as M1600.
+- **Tests:** `studio/tests/test_core.js` 18/18 — HLP data equal the standards entry; `hlpEffect` equals Python `platform_effect` on the synthetic influence lines (alone and with half M1600) to 6e-14; Case 01 HLP envelope positive in every girder; governing state reproduces the envelope; generated combinations (ULS 1.5, SLS 1.0, no braking). `test_engines.js` 53/53. Headless: HLP case on → analysis, Moving loads and Live-load pages render, no page errors. Published Studio v22.
+
+## ADR-082 Continuous spans, stage 1: join the per-span models (2026-11-19)
+- **Decision:** `pdf2bim/model/continuous.py` `join(sups, tol=0.005, tie=False)` joins the per-span models of ADR-062 (each span still described and built on its own, `build_superstructure` or `build_integrated`) into one model. Span k is renumbered by k × 1,000,000; a node of span k that coincides (5 mm) with a node of an EARLIER span is merged into it (never within a span); a member or bearing link of span k with the same end nodes as one already placed is dropped (the shared pier headstock, piles and bearings are built by both span descriptions); a shared node's soil spring counts once. Bearing records keep span-prefixed ids (`S2:…`) and point to the kept link. `tie=True` adds a stiff "continuity" member (100 × the stiffest girder member) per girder line from span k's `end_B` node to span k+1's `end_A` node, for two bearing rows with a cast-in-place diaphragm.
+- **Plan (stages):** 1 join (this ADR); 2 construction staging — girder, deck and SDL-before-continuity on the simply supported span models, later loads (SDL after continuity, traffic, thermal, creep / shrinkage restraint) on the joined model, combined in `combined_actions`; 3 hogging design over the pier (deck reinforcement and stress bars, from the description) in `girder_checks`; 4 SB41 WB comparison re-run against the report's hogging rows.
+- **Stage 2a (same day):** `join` also returns the joined `supports` (a shared pier kept once, by its first sill node) and keeps one bearing record per shared bearing (later spans' keys in `alias`), so `ResponseSet` builds on the joined model unchanged; dropped shared members leave `members` too. `from_spans(J, RSJ, [(k, RS_k, v_k)])` carries results solved on the simply supported span models (loads before continuity) onto the joined response set: names translated (girders by id offset, bearings / headstock / piles through the aliases and the kept members), shared pier responses added, an untranslatable name refused. Staging (which loads act before continuity) is a description input not yet read — the provisional default for the next stage is self weight (girders + deck) simply supported, everything after continuous, flagged for the owner.
+- **Stage 2b (same day):** `continuous.primitives(spans, J, std)` and `continuous.combined_actions(...)` build the P3c primitives on the joined model and run the same `generate` / `combine` as a single span. DLc = self weight on the simply supported spans (`from_spans`; staging provisional, logged as `analysis.continuity_stage`, author AI); SDLp / SDLs, earth pressure, surcharge, braking, centrifugal and wind generated per span and remapped onto the joined nodes; thermal imposed strains remapped onto the joined beams (restraint moments of the continuous structure included); traffic = one `traffic_envelope` over the whole joined deck with the first span's carriageway and lanes (the existing influence surface works on the joined model unchanged).
+- **Limits (stage 2b, shortcuts in the code):** braking is each span's own (whole-deck braking length not formed); HLP central-gap variants not tried; earthquake not combined (RSA on the joined masses not built); carriageway of span 1 used along the whole deck (SB41 WB tapers); not yet wired into `tools/combined_actions.py` / `girder_checks` (stage 3).
+- **SB41 WB, full traffic grid (indicative, scratch run, 15 min):** 41B-S1-09 ULS M* sag 14,966 kNm (simply supported run 16,941; report 17,320), hog −11,255 kNm (report 14,521, −22 %), V* 2,166 kN (report 2,122). The report's continuous sagging above ours and hogging above ours point at its staging / creep redistribution basis — owner query when the staging input is read.
+- **Stage 3 (2026-11-19):** the chain takes several descriptions: `tools/combined_actions.py S1.json S2.json …` and `tools/girder_checks.py S1.json S2.json …` join the spans (one description = unchanged single-span path). Bearings are keyed `S1:…`; the pile-resultant table prints "—" without an earthquake case; each span's girders are checked with that span's description and gradient profiles against the joined envelopes; the girder summary gains a hogging M*/φMu column. `projects/B12459/compare_report.py RUN` (one run) writes `model/COMPARISON_REPORT_CONTINUOUS.md`.
+- **SB41 WB continuous run (26 min, full traffic grid):** 41B-S1-09 ULS sag 14,966 (report 17,320, −13.6 %), hog 11,255 (report 14,521, −22.5 %), V* 2,166 (+2.1 %); SLS soffit tension 4.78 MPa (simply supported run 9.72; report 3.06). **Hogging over the pier fails by 3.4–7.6 (S1) / 4.3–89 (S2) because the hogging φMu is the girder section's alone (≈ −1,100 to −1,400 kNm): the deck reinforcement and stress bars over the pier are not in the section — stage 4, inputs Missing - Flagged until read from the drawings.** Not a finding about the bridge.
+- **Stage 4a (2026-11-19): staging read from the drawings.** SB41 WB 0575 (continuity sequence, Direct): "GIRDERS TO BE STRESSED AT PIER PRIOR TO POURING DECK OVERLAY" / "DECK OVERLAY SLAB TO BE CAST AFTER STRESSING CT STRESS BARS" → `custom.continuity_staging = "girder"`: girder self weight on the simply supported spans, the deck share of the girder members and all other self weight on the joined model (`continuous.STAGINGS`; no input → "self_weight", provisional and flagged). The builder now records each girder member's girder-alone weight (`w_girder` on the beam). `girder_checks` takes Mnc from the staged self weight of the joined model on continuous runs (the losses analysis's simple-span Mnc on single spans, unchanged). Stress bars recorded Direct from 0575 section 2 / notes: `custom.stress_bars` — 6 × Ø56 VSL CT per girder, 6,300 long, rows 300 / 600 / 900 below the girder top, ±160 from the girder CL, residual force after lock-off ≤ 1,480 kN, jacking ≤ 0.75 UTS; **ultimate tensile strength not on the drawings (Missing - Flagged).**
+- **Stage 4b (2026-11-19): hogging over the pier.** Read from the drawings: 0850 SB41 WB deck plan — over pier 1, 113 bundles at 150 across the deck of DA36 1-N32 NF + DA35 1-N32 FF + DA16 2-N32 EF (10,000 long): 2 × N32 per 150 on each face; typical deck DA14 / DA15 N16-150 each face (the SB42-based `deck_bars` rows agree). Recorded `custom.pier_deck_bars` (Calculated: cover 45 + N16 transverse = 61, layering at the pier not read) and `custom.stress_bar_uts` (Missing - Flagged). `girder_checks` on continuous runs: (1) at the girder end over the stress-bar support, `pier_hog_uls` — section at the end station with the strands at their decompression prestrain, the pier deck bars and the stress bars as rigid-plastic tendons at a force F each; reported: φMu without bars, φMu at the lock-off force (1,480 kN), and the force each bar must develop at ULS (bisection) — compared with the UTS once supplied; M* at the model node on the bearing (not the free 100 mm end stub). (2) open stations include the typical deck bars everywhere and DA16 within 5 m of the pier (continuous runs only; single-span results unchanged — `station_section` still has no deck bars, a gap for single spans too, recorded). φ with compression N* = φ_compression (conservative shortcut in `pier_hog_uls`).
+- **SB41 WB full continuous run (stage 4b):** hogging over P1 u 0.65–1.01 with the bars at lock-off (no bar force required for M* ≤ φMu with the deck bars alone at most girders; φ falls with kuo when the bars are added, so u at lock-off can exceed u without them); 41B-S1-09 φMu 15,052 (report 14,698, +2.4 %); span 2 open stations 3.5–10 m from the pier u up to 1.89: the DA35 / DA36 N32 extents (bar schedule) not read — query. End over the support found by the nearer bearing chainage (skewed pier: the bearing chainages differ by metres across the deck).
+- **Stage 5 (2026-11-19): earthquake and whole-bridge horizontal forces on the joined model.** Earthquake: `earthquake_rsa` on the joined model (masses as ADR-046 with every span's SDLp; the longitudinal direction from abutment A to abutment B; the span descriptions' `loads.earthquake` must agree, else refused) — EQX / EQY now combined, nothing left in not_combined. Braking (`loads.braking_force`, "on the bridge") and centrifugal (one M1600) are whole-bridge forces: the largest span value once, spread evenly over every span's deck-line nodes (stage 2b applied each span's own force, i.e. twice on SB41 WB).
+- **DA35 / DA36 extent (0852 sections 6 / 7, Direct):** they are cranked bars inside the pier integral stitch (shown lapping just past the stitch), so beyond the stitch the top steel is the typical N16 + the 10 m DA16 only — what the open stations already use. The span-2 hogging u up to 1.89 at 3.5–10 m from the pier is therefore not a missing-bar artefact. Breakdown at 41B-S2-01, 5.5 m from the pier (coarse traffic): DLc +185, SDL −608, TGN −1,260, M1600 min −2,403 kNm (ULS −7,136); the positive gradient gives +2,521 there. Owner query: the report's hogging envelope 3–10 m into span 2 (thermal restraint at ULS / cracked stiffness basis?).
+- **Stage 6 (2026-11-19): the app runs continuous bridges.** A span description lists its bridge's spans in `custom.continuous_spans` (project ids in span order, tag Model; B12459-S1 / S2); `app/server.py` `_spans` passes every span's description to the actions and design steps, so either span project's run holds the joined results. Geometry, sections, model view and MIDAS export stay per span. `pdf2bim/model/mct.py`: no documented `project.base_point` → true survey coordinates (E0 = N0 = 0, header says so) instead of failing (B12459 had none: its app chain never passed the MIDAS step).
+- **Stage 7 (2026-11-20): HLP central-gap variants on the joined deck.** `continuous.primitives` passes every span's supports to `traffic_envelope`, so a bridge with more than two supports runs the HLP400 two-group variants (`AS5100.2:traffic:HLP400` continuous_split: 2 groups, gap 6–15 m in 1 m steps). Test: on SB41 WB the variants give at least the one-train value at every girder moment and more hogging at some. Full SB41 WB run: girder envelopes change by at most 19 kNm (SLS hogging of 41B-S1-04 / S2-04, +0.3 %, now from an HLP row); ULS unchanged — HLP400 does not govern SB41 WB.
+- **SB41 WB 41B-S1-09 over P1 (coarse traffic):** M* −12,339; φMu −15,060 with the deck bars alone, −15,227 with the bars at lock-off (report φMu 14,698: +2.5 %); t = 0.9 hogging u 0.90 (was 4.19 without deck bars).
+- **Limits (stage 1):** a pier member discretised differently by the two descriptions would not be recognised as shared (partial overlap); not seen on SB41 WB. On SB41 WB the girder ends are modelled 100 mm past the single pier bearing (ADR-062 Model tag), so the joined girder lines carry 100 mm stubs over the pier. Nothing in the chain uses `join` yet.
+- **Tests:** tests/model/test_continuous_actions.py 7/7 (stage 2b, coarse traffic grid: no term missing, joined SDL reactions = the two spans' SDL exactly, DLc = the carried-over span results, SDL / traffic hog over the pier, gradient restraint moments, ULS envelope sags and hogs); test_traffic, test_combinations unchanged and passing; tests/model/test_continuous.py 12/12 (stage 2a: span self weight carried onto the joined set — pier bearings equal the two spans' sum exactly, girder values unchanged; 41B-S1-09 self-weight M max 3,957 kNm simply supported vs 2,461 continuous). Stage 1: — two 10 m spans joined at a coincident node give 3/8, 10/8, 3/8 wL and wL²/8 over the support (exact); tied across a 0.6 m gap the two pier bearings carry 10/8 wL within 3 %; untied they carry wL; SB41 WB integrated models: 9 pier bearings become one set, joined self-weight total = sum of the span models less the duplicated pier substructure (3,431 kN) exactly, pier bearings 10,692 kN continuous vs 9,180 kN simply supported (+16.5 %).
+
+## ADR-081 Alignment views in the Studio from platform geometry (2026-11-19)
+- **Decision:** the platform's `geometry.json` now carries `alignment.samples` (control line over the bridge ± 5 m, 201 points: ch, E, N, bearing, design RL) and `alignment.crossfall` (the description's rows). The Studio tab "Alignment (platform)" reads that file in the browser (not stored with the case, not uploaded) and draws: G-1 plan in MGA (north up, grid, control line, deck edges, support lines, girder chords and ends, bearings with coordinates on hover, zoom); G-2 vertical profile with supports and mean grade, and the design surface across the deck at each support with girder positions; G-4 support and bearing set-out tables and the alignment checks. Every number is the platform's; the Studio computes nothing but the crossfall drawing.
+- **G-4 (same day):** the tab also reads `model_view.json`: supports found as connected sill members, named by the nearest geometry support, drawn as elevations along the support line (sill axis RL, bearing seats, each pile head to toe with its RL).
+- **Rule kept:** alignment and substructure are platform features; the Studio shows them, it does not model them.
+- **Tests:** test_geometry 38/38 (new: samples cover the supports ± 5 m and lie on the arc — point spacing equals the chord of the chainage step within 0.2 mm); Studio test_core 12/12; Playwright with SB41 EB span 4 (P3 → B, curved MC90, skewed B end) — plan, profile, both crossfall sections and tables drawn, no page errors. `projects/BR13A/geometry/BR13A.geometry.json` regenerated (it predated the current description).
+
+## ADR-080 Studio: ULS combinations as the platform; negative temperature gradient (2026-11-19)
+- **Decision:** Generate now builds ULS (b) traffic (1.8, with braking / centrifugal) with thermal companions at 1.0 and wind at the with-traffic speed (0 / 1) in every combination, (j) wind with traffic + traffic at 1.0, and (k) each thermal state at 1.25 — as `combinations.generate`. Wind with traffic = the ultimate transverse wind case scaled to a new input `windT35` (kN/m, illustrative 3.2); wind on vehicles not modelled. A thermal state is uniform temperature with ONE gradient (positive or negative). New case "Temperature, differential (negative gradient)" (TEMPN, on) with its own profile inputs (`dTneg`, `dTnegD`, illustrative −10 °C over 300 mm); its stresses are added to SLS rows like the positive one. Defaults gain SLS-1+Tn and SLS-Tn.
+- **Limits:** gradient stresses have no ULS action effect on simply supported spans (not added at ULS); still not in the crack-control increment.
+- **Tests:** Studio test_engines 53/53 (new: ULS rows with one gradient at a time, wind-with-traffic factor 0.5 for 3 / 6 kN/m, (j) and (k) rows), test_core 12/12; Playwright: TEMPN on / off changes SLS-Tn at mid-span by exactly its gradient stresses (+0.657 / −0.555 / +1.570 MPa); generated set 54 combinations, design runs, no page errors.
+
+## ADR-079 Studio: per-girder strand patterns in the optimiser and the AI assistant (2026-11-19)
+- **Decision:** the strand-count search works on one chosen pattern (shared, or a girder's own) and checks only the girders that use it; "Use this layout" writes back to that pattern. The sensitivity run and every evaluation now give each girder its own pattern (before, the optimiser evaluated all girders with the shared pattern — a bug once own patterns existed). AI assistant: new tools `get_strand_patterns` (all patterns, who uses each) and `propose_strand_change` (strands on / off or debond lengths in one pattern; a proposal the engineer applies). Fixed: "default pattern" on the shared pattern assigned to a function call (runtime error).
+- **Tests:** Studio test_engines 52/52, test_core 12/12; Playwright: G1 own pattern searched (1 girder checked, applied to G1 only, shared unchanged); AI tools: patterns listed (shared used by G1, G2, G4–G6; G3 own), proposal switches off 2 strands of G3 only (48 → 46), unknown pattern refused; no page errors.
+
+## ADR-078 Studio: temperature gradient in the service checks; SLS combinations as the platform (2026-11-18)
+- **Decision:** the case "Temperature, differential (gradient)" (TEMP) is on by default; its combination factor travels with each combination (`combine` → `tg`) and the design adds factor × the self-equilibrating gradient stresses (`tempGrad`: girder bottom / top, deck top) to every SLS row (simply supported spans: no secondary moments). Design results now depend on the thermal inputs (stamp group `thermal`).
+- **Combinations:** "Generate" now builds SLS as the platform (`combinations.generate`, AS 5100.2 Cl 23.4): each transient group (traffic one model at a time with braking / centrifugal; temperature = uniform + gradient; serviceability wind) leads at 1.0 with every subset of the others at k1 0.7 / k2 0.5 (`AS5100.2:combination:sls_companion`, unverified) — 21 SLS rows for the default cases. Defaults gain SLS-1+T and SLS-T. ULS unchanged (thermal / wind companions with traffic in ULS not added: Studio difference to the platform, recorded).
+- **Limits:** positive gradient profile only (one sign at a time via the input); crack-control increment and the cracked panel use the moments only (gradient stresses not in `crackInc`).
+- **Tests:** Studio test_engines 52/52 (SLS companion rows), test_core 12/12; Playwright: TEMP on / off changes SLS-T stresses at mid-span by exactly the gradient (−1.313 / +1.110 / −3.139 MPa) and SLS-1+T by 0.7 × (−0.919 MPa); no page errors.
+
+## ADR-077 Studio design tab complete: cracked section, shear / torsion detail, added construction stages (2026-11-18)
+- **Owner decision (2026-11-18):** "comprehensive final product — all of the design tab matters".
+- **Cracked-section stage** (point of interest): `ANALYSIS.crackInc` now returns the stress state at Ms* (concrete profile with tension cut off, neutral axis, per strand layer the stress at decompression and at Ms*); the card shows decompression moment, cracked / uncracked state, strand increments against the Table 8.6.2.1 limit.
+- **Shear and torsion detail** (point of interest): every step of `DSG2.shear` (bv, dv, Teq, εx, θv, kv, Vuc, Vus, Vu.max, Tcr, Tus, longitudinal force) and the V–M interaction curve (`DSG2.vm`) with the design point. Design point = separate ULS envelopes of V*, T*, M* (conservative).
+- **Added construction stages** (`p.stageLoads`: name, day applied, day removed or 0 = stays, kN/m per girder): load events in the losses engine's time-step method (`hog_engine` `p.extra`; the engine switches to it whenever events exist — the age-adjusted method has no event list); stage-table rows in day order with earlier loads in place (w L²/8 on the girder line); loads that stay join the grillage SDL case (so service and ULS include them, on the composite section).
+- **Limits (provisional):** staying loads placed before the deck is composite act on the composite section in the grillage combinations (their girder-alone effect is in the losses, hog and stage table only); the method switch changes the hog by a few per cent.
+- **Tests:** Studio test_engines 51/51 (added: zero load changes nothing, staying vs removed load on the hog, method switch, cracked state has no concrete tension and a neutral axis inside the section), test_core 12/12; Playwright: added stage raises SDL at mid-span 820 → 1,155 kNm and lowers the long-term hog 72.5 → 67.2 mm; cracked and shear cards render without page errors.
+
+## ADR-076 Moving-load states for headstocks and piles; online copy carries traffic and loads (2026-11-18)
+- **Decision:** `traffic_states.export` also selects each headstock's sill My (element ends along the sill) and each pile's head axial force N, through the same `governing_state` rebuild as girders and bearings. Substructure nodes carry only u (along the support line), so their plan position takes (ch, o) from straight-line fits of the support's bearings u → ch, o (skew included). Moving loads tab: quantities "Headstock moment My" and "Pile-head axial force", member groups "headstock X" / "piles X", a diamond marks the point on the plan; switching quantity opens on its largest value. `app/export_static.py` now saves `traffic.json` and the Loads tab data (`/loads`).
+- **Tests:** test_traffic 27/27 (two new: every substructure state equals its envelope value, gap 1.5e-11; plan positions on the support line, BR13A skewed); app build clean; Playwright on B12626 Moving loads (pile A-01 1,521 kN; headstock B 894 kN·m; no page errors); static export 169 files.
+
+## ADR-075 Member pick in the app's 3D model view (2026-11-18)
+- **Decision:** `model_view.json` beams carry the member id and [E, A, Iy, Iz, J, w] (4 significant figures); clicking a member in Model 3D (a click, not a drag) highlights it and lists its nodes, length, properties and the vertical displacement of its ends under the SW / SDL case shown. Read-only; Iy as the solver / MIDAS local axis.
+- **Tests:** app tests 72/72 (exports 8, girder edit 11, reader app 13, report 9, server 31); `npm run build` (tsc + esbuild) clean; Playwright pick on B12626 (Member 410 midgap, properties shown, no page errors). Older runs' `model_view.json` lack the new fields: the pick then shows nodes and length only.
+
+## ADR-074 Strand placement cover check (2026-11-18)
+- **Decision:** `prestress_checks._cover`: clear cover from each strand surface to the nearest face of the open girder outline (midspan) ≥ max(1.5 × maximum aggregate, 2 db, 40 mm), standards entry `AS5100.5:cover:placement_tendons` (transcribed-unverified). Aggregate missing → checked without that term and flagged. Studio: the "cover to the lowest strands" requirement is max(durability input `lim.cover`, the same placement rule) to the soffit.
+- **Status:** PROVISIONAL (40 mm minimum not confirmed; durability cover Cl 4.14.3 not checked by the platform).
+- **Effect:** SB42: least clear cover 52 mm (60 − db/2) vs 40 required; it passes for any aggregate up to 34 mm.
+- **Tests:** test_prestress_checks 19/19 (4 cover tests); standards 30/30 (101 entries); test_girder_checks 8/8, test_girder_flexure 8/8, test_benchmark 4/4; Studio 47/47 + 12/12, headless run without page errors.
+
+## ADR-073 Strand capacity reduced inside the development length (2026-11-18)
+- **Decision:** ULS bending caps each strand's stress inside its development length: σpe up to the transmission length from the bonded start, rising linearly to fpb at Lp (2 Lp for debonded strands), fpb beyond. Platform: `prestress_checks.strand_stress_cap`, applied as the tendon's `fpb` in `girder_design.checks_along` (`n_dev_capped` per station). Studio: the same cap in `analysis.js` design().
+- **Status:** PROVISIONAL. Linear-rise form as commonly applied with AS 5100.5 Cl 13.3.2.2 / AS 3600; the clause wording is not yet checked against the licensed edition (register entry stays transcribed-unverified). Supersedes ADR-072's "flag only".
+- **Effect:** Studio example girder: φMu at 4.67 m 13,519 → 12,561 kNm (−7 %), at the end 4,829 → 2,522. Mid-span values (the benchmarks) unchanged.
+- **Tests:** test_prestress_checks 15/15 (two cap tests added); test_girder_checks 8/8, test_girder_flexure 8/8, test_girder_sls 11/11, test_girder_shear 5/5, test_benchmark 4/4, standards 30/30; Studio test_engines 47/47, test_core 12/12, headless run of the published build with no page errors.
+
+## ADR-091 Agent team: roles are defined by what each agent may not decide (2026-12-17)
+
+- **Decision (provisional, target architecture):** the end state is a small team of agents — project manager, extractor, design engineer, independent checker, drafter, estimator, query keeper — recorded in `docs/AGENT_TEAM_ARCHITECTURE.md` (P9). Each role is specified by its **forbidden actions** as much as its duties: no agent states an engineering number (the deterministic engine computes every one), no agent accepts an assumption (the human engineer does, on the record), and the checker works from the description alone without sight of the designer's reasoning.
+- **Why:** the owner's vision is a design office rather than a single program. The engineering value of a team is division of labour and independent checking, not additional judgement — and judgement is exactly what an AI agent may not supply here. Writing the prohibitions into the role definitions is what keeps a team of agents auditable instead of merely fluent.
+- **Sequencing:** P9 follows P8.3. A team over an untrustworthy design engine produces confident wrong answers faster than one agent does. First build is **two** agents (design engineer + independent checker) on one bridge, because that alone tests the thesis; the manager and query keeper come last, since the dashboard and the Query Register already do coordination.
+- **Cost:** quantities are computable from the model today; **rates are not in the platform and will not be invented.** They become an owner-supplied, versioned, tagged data file, like the standards data. Cost then chooses among designs that already pass every check; a candidate that is cheaper because a check was relaxed is a defect (ADR-090 rule 4).
+- **Status:** PROVISIONAL, not started. Blocking items: a trustworthy feasible set (P8.3, itself behind the open benchmark gaps), verified standards content, rate data, Revit drawing conventions.
+- **Already in place that makes it auditable:** run records, input hashes and the Query Register (P5) — every number can be traced to its source, so the team can be audited rather than trusted.
+
+## ADR-090 Design engine and optimisation: the example bridges are validation data, not training data (2026-12-17)
+
+- **Decision (provisional, pending owner acceptance of the plan):** the platform moves from checking a design to producing one along the staged plan in `docs/P8_DESIGN_ENGINE_PLAN.md` (P8.1 catalogue → P8.2 constraints → P8.3 forward design engine → P8.4 rule extraction → P8.5 optimisation). The eight worked bridges are the **validation set**. No engineering number is ever derived by fitting to the design reports.
+- **Why:** the owner's restated goal (ROADMAP Objective, 2026-12-17) is a platform that designs to the code and optimises. "Learning from the examples" has one safe meaning here — extracting candidate *rules* that are traceable, approved through the Query Register, and used only to order or seed a search — and one unsafe meaning, fitting to report values, which would make the platform agree with the reports by construction and prove nothing.
+- **Rules of the stage, binding:** (1) a candidate rule enters as Proposed and needs owner approval before it can influence any deliverable; (2) a rule never replaces a code check, it only chooses what to try first; (3) rule accuracy is reported leave-one-out (derive from seven bridges, predict the eighth), never on the bridges it came from; (4) an optimiser result that passes only because a check was relaxed is a defect, and the tests assert against it; (5) nothing is called code-compliant while the 63 standards entries remain unverified.
+- **Consequence:** the benchmark gap-closure plan (dashboard `actions`) is on the critical path to P8.3, not a side task — a check with an open gap cannot serve as an acceptance criterion for a design engine built on it.
+- **Status:** PROVISIONAL. P8.1 (the decision catalogue) needs no owner input and may start; P8.5 cannot start until the owner states the optimisation objective and the hard constraints.
+- **Evidence / scope:** eight bridges, seven of them Super-T, spans 11.87 to 33.44 m, 4 to 91 lines, one project and one design office — recorded as a real limit on how far any extracted rule generalises.
+
+## ADR-089 Haunch concrete load case selectable; ADR-054 stays the default (2026-12-17)
+
+- **Decision (provisional, AI, pending the designer's answer):** the haunch concrete over the girders can be carried either as permanent SDL (ADR-054, ULS factor 2.0 — the default, every existing project unchanged) or with the dead load (factor 1.2), chosen per description by `analysis.haunch_as_dead_load` (default false). The option is implemented in the load layer (`pdf2bim/model/loads.py`: `haunch_as_dead_load`, `sdl_case(..., haunch_part=...)`, part `DLh`) and honoured by both the single-span and the continuous case builders.
+- **Why:** action A04. The design reports appear to carry the haunch at the dead-load factor while the platform carries it as permanent SDL; which is correct is the designer's definition of the load, not something the platform should decide, and no number should be tuned to the report either way. With the switch the platform can be run on either definition and the difference measured.
+- **Status:** PROVISIONAL and opt-in. No project has it turned on. ADR-054 remains the platform's position until the designer states his.
+- **Measured effect** (girder ULS sagging M* at mid-span, exact arithmetic on the solved haunch-only case — `tools/haunch_factor_shift.py`, 2026-12-17): SB42 42-S1-05 −395.5 kNm (+7.8 % → **+5.2 %** vs report), SB41 EB 41A-S3-04 −103.6 kNm (+13.7 % → **+12.6 %**), SB01 G01-01 −151.7 kNm (−2.1 % → **−3.1 %**, away from the report). So the haunch factor is worth about a third of the SB42 M* difference and little elsewhere, and on SB01 it widens the difference. It is not the explanation of the M* gap on its own.
+- **Caveats:** the shift assumes the governing ULS combination does not change when the factor drops, which holds for a permanent load present in every combination but has not been confirmed by a full envelope re-run (tens of minutes per bridge); the full re-run is the confirmation and is not done. The factors are read from the standards data (`AS5100.2:load_factor:SDLp` / `:DLc`), which is code-extracted and unverified.
+- **Evidence:** `tests/model/test_haunch_part.py` 19/19 (the switch moves the haunch between cases and changes nothing else: node-by-node the split cases add back to the combined case); `tests/model/test_loads.py` 25/25, `test_combinations.py` 35/35, `test_continuous.py` 12/12 unchanged; `docs/CURRENT_STATUS.md` 2026-12-17.
+- **Incidental fix:** `Distributor.snapped` / `.snap_max` are now initialised in the constructor — an empty load part used to raise `AttributeError` on return.
+
+## ADR-088 Girder reinforcement from the engineer's design files; residual nominal-Mu difference accepted (2026-12-16)
+- **Decision (owner, 2026-12-16):** (1) the girder bars in the ULS section of SB01, SB42 and SB41 EB span 3 are taken from the engineer's design-program reinforcement tables, which the owner confirmed match the drawings. SB01: G3 / G4 / G5 Direct (DRG-0654), other rows Model. SB42 and SB41 EB: all Model until the sheet is cited. Project decision D-2 in each project's log (by owner, accepted). (2) The remaining +1 to +5 % in nominal Mu against the engineer (SB01 +0.8 %, SB41 EB +2.8 %, SB42 +4.8 %) is attributed by the owner to the deck reinforcement not yet in the ULS section, the remaining girder reinforcement (SB42 rows 48+, edge girders) and the strand property (his fpb 1,695 / E 205 against report table 2-3 1,860 / 195), and is NOT pursued further.
+- **Status:** accepted by the owner for the comparison work. Not a verification of capacity: platform results stay INDICATIVE.
+- **Caveats recorded:** the residual is in the unconservative direction (platform above the engineer); the attribution is the owner's judgement, not shown by a run for the deck bars (the SB01 what-if with his deck rows gives +1.6 %) or for rows 48+. His strand MBL (1,695 x 150 = 254 kN) differs from drawing 0600 (279 kN): left open (A18). Deck bar size on 0750 (N16 @150 in the description vs D12 in his table): left open (A22).
+- **Update 2026-12-16 (owner, drawing 0750 label):** the SB01 deck longitudinal bars are `D2 216-N16-S-150 NF` / `D3 216-N16-S-150 FF` (216 bars across the deck, N16 at 150, both faces): the description is right (N16 @150, Direct from 0750). The engineer's table has D12 deck bars for SB01, so this is the one place his model differs from the drawing; the platform follows the drawing. Effect: SB01 hogging phiMu -5,672 with the drawing deck bars against his -4,057 (his deck steel is smaller, so his hogging capacity is lower). A22 closed.
+- **Evidence:** `tools/sb01_engineer_rebar_whatif.py`, `tools/sb42_engineer_rebar_whatif.py`, `tools/sb41eb_s3_engineer_rebar_whatif.py`; `docs/CURRENT_STATUS.md` 2026-12-16 entries; commits 98845fe, e6692f2, 120b966.
