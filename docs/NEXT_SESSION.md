@@ -20,9 +20,13 @@
   band 999.8-1,055.0, his 1,011 inside it (+1.4 %) — the assumed inputs are NOT a material part of the SLS gap, so
   that gap is the SLS definition (Q3). SB41 EB baseline 1,022.1, band 994.2-1,052.2, his 1,144.7 **outside** it
   (−10.7 %) — a real difference; candidates are his strand basis (A18) and the age his figure is quoted at.
-  Two open findings: `chi` changes neither the strand stress nor the hog at any reported time (possible wiring
-  defect in the detailed method — establish before trusting any chi-dependent result), and the last reported time is
-  only 130 days after transfer, which may not be his "final".
+  **Both of its open findings are now closed (E11 / A24, commit `934515e`):** chi is the AEMM ageing coefficient and
+  the detailed method has no AEMM to age, so its null effect is by formulation, not a defect — `tests/design/
+  test_loss_chi.py` 8/8 pins it (and records that the simplified method's hog moves 51 % over chi 0.5 to 1.0). Long
+  term: SB01 reads +1.4 % at 130 d and −4.4 % at 10,000 d against his 1,011, so it agrees either way; SB41 EB is
+  above ours at EVERY age, so the difference is not a time basis. **Next question is his, not ours:** on identical
+  strand and jacking (1,393 MPa at the jack) his SB01 figure is 27 % loss and his SB41 EB 18 % — his two bridges
+  differ from each other more than either differs from us.
 - **Owner-task report** written up as a Claude Doc for the owner (bridge by bridge, with why each item matters and
   what it unblocks): artifact `7fe26610-2320-4def-8316-98048d12fdda`.
 - **E1 / A12 done:** `tools/pier_weight.py` + `tests/model/test_pier_weight.py` 14/14; wired into the SB41 EB and WB

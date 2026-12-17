@@ -1,5 +1,31 @@
 # Current status — 2026-11-10
 
+## 2026-12-17 — A24: chi traced (not a defect) and pinned; long-term loss times measured
+- **chi is the AEMM ageing coefficient**, so it belongs to a one-step formulation. The detailed step-by-step method
+  (`meth = 1`, which **every** example bridge runs) has no AEMM to age: chi survives there only in
+  `differential_shrinkage`. The simplified method does use it. Pinned by `tests/design/test_loss_chi.py` **8/8**:
+  | Method | chi on strand stress | chi on hog |
+  |---|---|---|
+  | Detailed (`meth = 1`) | none, 1,025.53 MPa at chi 0.5 / 0.8 / 1.0 | none, 67.425 mm at all three |
+  | Simplified (`meth = 0`) | none, 871.53 MPa at all three | **51 % spread**: 100.645 / 76.923 / 61.111 mm |
+  So the Assumed chi = 0.8 is not material to anything the platform reports today — but it would be, on the hog, if
+  a bridge were switched to the simplified method. The two methods also differ by more than 10 % on the losses
+  themselves (1,025.5 vs 871.5 MPa), so the method choice is itself an input that matters.
+- **Long-term times** (what-if rows; no description changed). Mean effective strand stress at mid-span:
+  | Last reported time | SB01 G01-02 | vs his 1,011 | SB41 EB 41A-S3-04 | vs his 1,144.7 |
+  |---|---|---|---|---|
+  | 130 d (as described) | 1,025.5 | +1.4 % | 1,022.1 | −10.7 % |
+  | 3,650 d | 971.5 | −3.9 % | 961.8 | −16.0 % |
+  | 10,000 d | 966.6 | −4.4 % | 956.6 | −16.4 % |
+- **SB01 agrees on either basis** (+1.4 % to −4.4 %), so the age question is not material there. **SB41 EB's figure
+  is above ours at every age**, so it is not a time basis at all. Both bridges carry the same strand (15.7 mm,
+  150 mm², fpb 1,860) and the same jacking ratio 0.7491 — each Calculated from its OWN sheet (0600 for SB01, 0700
+  for SB41, both printing 209 / 279 kN; checked for cross-project copying, there is none) — giving 1,393 MPa at the
+  jack. On that basis his SB01 figure is 27 % total loss and his SB41 EB figure 18 %: **his two bridges differ from
+  each other by more than either differs from the platform.** That is the line to put to him, and where A18 (his fpb
+  1,695 / E 205) would show up if it applies to one bridge and not the other.
+- Details: `projects/B12452/model/COMPARISON_REPORT.md` second update of 2026-12-17.
+
 ## 2026-12-17 — A09: prestress-loss inputs bounded. Not the cause on SB01; a real gap on SB41 EB
 - Premise corrected: the **jacking force is already Calculated from the drawings** (209 / 279 = 0.7491, 0600
   prestressing notes) and the curing regime (70 °C, 8 h) and strengths are Direct. What is generic is the **ages** —
