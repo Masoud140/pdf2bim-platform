@@ -4,6 +4,14 @@
 
 **Standing rule (owner, 2026-11-17):** update every rule in both the repository and the Project knowledge in the same session (`DEVELOPMENT_PRINCIPLES.md` §5 item 8; index: `docs/project_knowledge/README_PROJECT_INDEX.md`).
 
+## Where the SLS gap stands (2026-12-18)
+
+The limit is settled (Cl 8.6.2.1, 0.5 sqrt of the lesser of f'c and f'cp — it reproduces the reports' 3.16 / 3.15).
+The combination is settled and **ruled out as a cause**: his PE + Transient + 0.7 Thermal gives 98.9 % of the
+platform's envelope, and HLP-only traffic gives 96.6 %. So the remaining SLS soffit-stress difference (SB42 8.83
+against 3.15) is in the STRESS, not the demand: effective prestress at the soffit, section properties, or the
+staging split. Next: the A09 loss band on SB42, then the staging and the soffit section modulus.
+
 ## Plan of record (2026-12-17)
 
 **`docs/EXECUTION_PLAN.md`** sequences the work from here: P8.1 the decision catalogue first (no owner input, no

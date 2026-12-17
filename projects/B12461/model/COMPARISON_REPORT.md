@@ -73,3 +73,38 @@ Whether a difference is acceptable is the engineer's call. Known limits of this 
 - 42-S1-05 mid-span φMu 16,873 vs report 15,726 (+7.3 %, was −14.3 %); Muo 20,891 vs program nominal 19,676 (+6.2 %); M* 16,270 vs 15,089 (+7.8 %).
 - The +7 % is larger than the like-for-like +2.7 % (his 38 tendons, his bar table, his strand property) because the platform keeps the 2 extra row A strands from drawing 0724, uses depth 1,800 vs his 1,745 and its own losses. See docs/DESIGN_ACTIONS_COMPARISON.md for M*.
 Source: `projects/B12461/model/B12461-S1.girder_checks.md` (full girder_checks run). The table above is the earlier run without these bars; the gap it shows on capacity was the missing reinforcement. INDICATIVE: prestress losses, depth and standards values are still D-1 / unverified.
+
+## Update 2026-12-18 — the SLS combination is NOT the cause of the soffit-stress difference (A08)
+
+The owner confirmed his SLS combination is **PE + Transient + 0.7 Thermal**. The platform generates the AS 5100.2
+Cl 23.4 family and reports the envelope over all of it; since its k1 is already 0.7, **his combination is one of
+the rows the platform forms**. So the question was never whether the platform can build it, but how much of the
+reported envelope comes from the other rows.
+
+`tools/sls_combination_split.py` re-combines the **same primitives** (one model solve, nothing re-analysed) over
+subsets of the 1,149 generated SLS rows. Largest element-end SLS moment on 42-S1-05:
+
+| Row subset | SLS moment (kNm) | of the full envelope |
+|---|---|---|
+| Every SLS row — what the platform reports | 10,567.7 | 100 % |
+| **Lead traffic + 0.7 × thermal — his combination** | **10,450.0** | **98.9 %** |
+| Lead traffic alone, no companion | 10,387.0 | 98.3 % |
+| **Lead traffic with HLP as the only traffic action** | **10,208.6** | **96.6 %** |
+| Lead traffic with M1600 / S1600 present | 10,567.7 | 100 % |
+| Lead thermal, any companion | 8,988.4 | 85.1 % |
+| Lead wind, any companion | 9,156.6 | 86.6 % |
+| PE only | 5,425.0 | 51.3 % |
+
+**Two causes are eliminated at once.** His combination gives **98.9 %** of what the platform reports, so the
+combination cannot explain a soffit stress of 8.83 MPa against the report's 3.15. And restricting the traffic to
+**HLP alone** — his girder live load, from the ASBD export — still gives **96.6 %**, so the live-load model does
+not explain it either. Permanent effects alone are already half the envelope.
+
+**So the remaining SLS difference is in the stress, not the demand.** With the moment agreed to within a few per
+cent, a 5.7 MPa difference in soffit stress has to come from the other side of the equation: the effective
+prestress at the soffit, the section properties, or the staging — which moment acts on the girder-alone section and
+which on the composite one.
+
+**Next, in that order:** extend the A09 loss band to SB42 (it was measured on SB01, where the platform agrees
+within +1.4 %, and SB41 EB — not on the worst case); then check the staging split and the section modulus at the
+soffit against his. No platform number was changed by this work: it is the existing rows, re-combined.

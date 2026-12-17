@@ -1,5 +1,28 @@
 # Current status — 2026-11-10
 
+## 2026-12-18 — A08: the SLS combination and the live-load model are BOTH ruled out as causes of the stress gap
+- New `tools/sls_combination_split.py`: re-combines the same primitives over subsets of the 1,149 generated SLS
+  rows, so nothing is re-analysed. SB42 42-S1-05, largest element-end SLS moment:
+  | Row subset | kNm | of the envelope |
+  |---|---|---|
+  | Every SLS row (what the platform reports) | 10,567.7 | 100 % |
+  | **Lead traffic + 0.7 × thermal — his combination** | **10,450.0** | **98.9 %** |
+  | Lead traffic alone | 10,387.0 | 98.3 % |
+  | **Lead traffic, HLP the only traffic action** | **10,208.6** | **96.6 %** |
+  | Lead thermal / lead wind, any companion | 8,988 / 9,157 | 85 / 87 % |
+  | PE only | 5,425.0 | 51.3 % |
+- The platform's k1 is already 0.7, so **his combination is one of the rows the platform forms** — and it gives
+  98.9 % of the reported envelope. Restricting the traffic to **HLP alone**, which is his girder live load, still
+  gives 96.6 %. Neither the combination nor the live-load model can explain a soffit stress of 8.83 MPa against
+  the report's 3.15.
+- **So the SLS difference is in the stress, not the demand.** With the moment agreed within a few per cent, the
+  ~5.7 MPa has to be the effective prestress at the soffit, the section properties, or the staging split.
+- Next: extend the A09 loss band to SB42 (measured so far on SB01, which agrees within +1.4 %, and SB41 EB — not
+  on the worst case), then the staging split and the soffit section modulus.
+- One correction made on the way: the first version of the tool filtered rows on a `label` key the generator does
+  not write — every row came back unlabelled and every subset empty. The group is in `type`. Fixed before any
+  figure above was taken.
+
 ## 2026-12-18 — A17 closed on SB02: girder bars in, capacity −17.9 % → −6.3 %
 - The owner's supplied section gives the three dimensioned bottom rows: G3 1-N28 at 65, G4 1-N24 at 165, G5 1-N28
   at 265, 2 per row. Added to B12453 as **Direct**, cited DRG-0655, with the provenance recorded (the sheet number
