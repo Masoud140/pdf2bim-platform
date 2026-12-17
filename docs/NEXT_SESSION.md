@@ -4,6 +4,14 @@
 
 **Standing rule (owner, 2026-11-17):** update every rule in both the repository and the Project knowledge in the same session (`DEVELOPMENT_PRINCIPLES.md` §5 item 8; index: `docs/project_knowledge/README_PROJECT_INDEX.md`).
 
+## Plan of record (2026-12-17)
+
+**`docs/EXECUTION_PLAN.md`** sequences the work from here: P8.1 the decision catalogue first (no owner input, no
+unverified check, critical path), then A14, then the A05 / A10 scope comparisons, then P8.2 the constraint model —
+while the owner's nine items run in parallel. P8.3 / P8.4 / P8.5 and P9 stay gated, and P9 starts as **two** agents
+(design engineer + independent checker), not seven. Reason the team waits: of 12 open gap actions only 2 are ours to
+run, so the bottleneck is answers, not effort — and a checker agent has nothing to check until P8.3 exists.
+
 ## Latest (2026-12-17, work done)
 - **E5 / E7 — the pier pile gap is now attributed, not guessed.** Permanent load at SB41 WB P2-04 is 5,096 kN
   (−18.1 % vs drawing 0201's 6,223): the load path is sound. M1600 governs the live part at 1,723.5 kN per span, and
