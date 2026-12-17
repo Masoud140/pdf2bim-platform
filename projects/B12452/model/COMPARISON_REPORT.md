@@ -75,3 +75,43 @@ D-1 input stays Missing-Flagged and no description was written.
    99 onwards are after the pour). Mean σ runs 1,243.2 → 1,067.4 → 1,017.8 → 1,021.4 → 1,025.5 MPa. If the
    engineer's 1,011 MPa is a long-term value, his and ours are not at the same age, and the +1.4 % above is
    flattering. **At what time is his figure?** — a one-line question, and a cheaper one than it looks.
+
+## Update 2026-12-17 (2) — chi traced, and the long-term figures (action A24)
+
+**chi is not a wiring defect.** Traced through `pdf2bim/design/prestress.py` and pinned by
+`tests/design/test_loss_chi.py` (8/8):
+
+| Method | chi on the effective strand stress | chi on the hog |
+|---|---|---|
+| Detailed step-by-step (`meth = 1`) — what **every** example bridge runs | none (1,025.53 MPa at chi 0.5 / 0.8 / 1.0) | none (67.425 mm at all three) |
+| Simplified one-step (`meth = 0`) | none (871.53 MPa at all three) | **strong**: 100.645 / 76.923 / 61.111 mm, a 51 % spread |
+
+chi is the ageing coefficient of the age-adjusted effective modulus, which belongs to a one-step formulation. The
+detailed method integrates creep step by step, so it has no AEMM to age and chi survives only in
+`differential_shrinkage` (the deck free strain for the composite SLS check). So the Assumed chi = 0.8 is **not** a
+material assumption for anything the platform currently reports — but it would be, on the hog, if any bridge were
+switched to the simplified method. Recorded rather than left as a loose end. (The two methods differ by more than
+10 % on the losses themselves — 1,025.5 against 871.5 MPa — so the method choice is itself an input that matters.)
+
+**Long-term times.** The description's reported times stop at 130 days after transfer. Adding a long-term time (no
+description changed; a what-if row):
+
+| Last reported time | SB01 G01-02 σ | vs his 1,011 | SB41 EB 41A-S3-04 σ | vs his 1,144.7 |
+|---|---|---|---|---|
+| 130 d (as described) | 1,025.5 MPa | +1.4 % | 1,022.1 MPa | −10.7 % |
+| 3,650 d (10 years) | 971.5 | −3.9 % | 961.8 | −16.0 % |
+| 10,000 d (~27 years) | 966.6 | −4.4 % | 956.6 | −16.4 % |
+
+On **SB01** his figure sits between our 131-day and long-term values, so the agreement is good on either basis
+(+1.4 % to −4.4 %) and the age question is not material there.
+
+On **SB41 EB** his 1,144.7 MPa is **above our value at every age**, so the difference cannot be a time basis at all.
+Both bridges carry the same strand (15.7 mm, 150 mm², fpb 1,860 from the drawings) and the same jacking ratio
+(0.7491, Calculated from each bridge's own prestressing notes — 0600 for SB01, 0700 for SB41, both printing 209 /
+279 kN, so nothing is copied between projects), giving the same 1,393 MPa at the jack. On that basis his SB01 figure
+is 27 % total loss and his SB41 EB figure 18 %.
+
+**So the sharpest form of the question is not about us at all: his two bridges differ from each other by more than
+either differs from the platform, on nominally identical strand and jacking.** That is one line to put to him, and
+it is also where action A18 (his fpb 1,695 / E 205 against the drawings' 1,860 / 195) would show up if it applies to
+one bridge and not the other.
