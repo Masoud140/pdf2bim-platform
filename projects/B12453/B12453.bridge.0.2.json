@@ -5123,7 +5123,104 @@
      "current": "original"
     },
     "bars": {
-     "rows": []
+     "rows": [
+      {
+       "cells": {
+        "y": 65.0,
+        "diameter": 28.0,
+        "number": 2
+       },
+       "tag": "Direct",
+       "source": {
+        "doc": "DRG-0655",
+        "view": "girder reinforcement section",
+        "text": "G3 1-N28-S-EF, 65 from the soffit (owner-supplied crop, 2026-12-17; the sheet number is not legible in the crop and is taken from the request it answers)"
+       },
+       "status": "proposed",
+       "decision": "D-4",
+       "original": {
+        "cells": {
+         "y": 65.0,
+         "diameter": 28.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Direct",
+        "recorded_by": "AI",
+        "recorded_at": "2026-12-17T23:55:00+00:00",
+        "source": {
+         "doc": "DRG-0655",
+         "view": "girder reinforcement section",
+         "text": "G3 1-N28-S-EF, 65 from the soffit (owner-supplied crop, 2026-12-17; the sheet number is not legible in the crop and is taken from the request it answers)"
+        }
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 165.0,
+        "diameter": 24.0,
+        "number": 2
+       },
+       "tag": "Direct",
+       "source": {
+        "doc": "DRG-0655",
+        "view": "girder reinforcement section",
+        "text": "G4 1-N24-S-EF, 100 above G3 (owner-supplied crop, 2026-12-17; sheet number not legible in the crop)"
+       },
+       "status": "proposed",
+       "decision": "D-4",
+       "original": {
+        "cells": {
+         "y": 165.0,
+         "diameter": 24.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Direct",
+        "recorded_by": "AI",
+        "recorded_at": "2026-12-17T23:55:00+00:00",
+        "source": {
+         "doc": "DRG-0655",
+         "view": "girder reinforcement section",
+         "text": "G4 1-N24-S-EF, 100 above G3 (owner-supplied crop, 2026-12-17; sheet number not legible in the crop)"
+        }
+       },
+       "current": "original"
+      },
+      {
+       "cells": {
+        "y": 265.0,
+        "diameter": 28.0,
+        "number": 2
+       },
+       "tag": "Direct",
+       "source": {
+        "doc": "DRG-0655",
+        "view": "girder reinforcement section",
+        "text": "G5 1-N28-S-EF, 100 above G4 (owner-supplied crop, 2026-12-17; sheet number not legible in the crop)"
+       },
+       "status": "proposed",
+       "decision": "D-4",
+       "original": {
+        "cells": {
+         "y": 265.0,
+         "diameter": 28.0,
+         "number": 2
+        },
+        "unit": null,
+        "tag": "Direct",
+        "recorded_by": "AI",
+        "recorded_at": "2026-12-17T23:55:00+00:00",
+        "source": {
+         "doc": "DRG-0655",
+         "view": "girder reinforcement section",
+         "text": "G5 1-N28-S-EF, 100 above G4 (owner-supplied crop, 2026-12-17; sheet number not legible in the crop)"
+        }
+       },
+       "current": "original"
+      }
+     ]
     },
     "fitments": {
      "rows": [
@@ -14183,6 +14280,32 @@
       "note": "design option, as BR13A / B12626"
      },
      "current": "original"
+    },
+    {
+     "cells": {
+      "item": "deck_bars_in_uls",
+      "value": "true"
+     },
+     "tag": "Model",
+     "source": {
+      "note": "same basis as SB01 / SB42 / SB41 EB S3 (owner decision D-3 on those projects, 2026-12-16); proposed here so SB02's capacity is comparable. Not an extracted value: a modelling option"
+     },
+     "status": "proposed",
+     "decision": "D-5",
+     "original": {
+      "cells": {
+       "item": "deck_bars_in_uls",
+       "value": "true"
+      },
+      "unit": null,
+      "tag": "Model",
+      "recorded_by": "AI",
+      "recorded_at": "2026-12-18T00:30:00+00:00",
+      "source": {
+       "note": "same basis as SB01 / SB42 / SB41 EB S3 (owner decision D-3 on those projects, 2026-12-16); proposed here so SB02's capacity is comparable. Not an extracted value: a modelling option"
+      }
+     },
+     "current": "original"
     }
    ]
   },
@@ -15233,17 +15356,17 @@
   }
  },
  "revision": {
-  "number": 2,
-  "parent_hash": "sha256:3be3f70393caaf49dd1c17e9e038836990394db0d14a9f70ddcf59d6656cfa66",
-  "created": "2026-11-04T20:11:07+00:00",
+  "number": 4,
+  "parent_hash": "sha256:46a14331ba41747c349e95a3ff14a44b724875f7dfdbbdad51d3787b9feb5beb",
+  "created": "2026-12-18T00:30:00+00:00",
   "author": "AI",
-  "note": "118 overrides proposed under D-1 (projects/B12453/dev_inputs.py)",
+  "note": "D-5 proposed: 1 new record(s)",
   "decision_log_sha256": null
  },
  "hash": {
   "algorithm": "sha256",
   "covers": "document-without-hash",
   "canonicalisation": "pdf2bim-c14n/1",
-  "value": "sha256:cfb2f49986bb080e5e6a15aacefdba44247ef3ac3b14667e57ad86c418140a83"
+  "value": "sha256:f5c847fcb84e40a2b0d04a78848d4ccd17cb479baab27497712691464f4fa621"
  }
 }

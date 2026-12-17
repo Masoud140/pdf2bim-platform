@@ -28,3 +28,41 @@ Run `20261105-071140`; INDICATIVE: development inputs D-1 PROPOSED (soil springs
 - **Pile N.** ULS +7 / +9 %, SLS −6 / −9 % — inside what the placeholder inputs allow. Report table 5-5 SLS 3,281 also differs from drawing 0201 (2,713 / 2,885): query on the register.
 - **Bearing N min −52 %.** The minimum comes from a different arrangement in the platform combinations; the report does not print its N-min combination. Open item.
 - **Shear check not run.** `design.girder_options.aggregate_size` is not on the drawings; left blank, not assumed.
+
+## Update 2026-12-18 — SB02 girder bars added from the owner's supplied section (A17)
+
+The owner supplied the girder reinforcement section on 2026-12-17 in answer to the request for DRG-0655. SB02 was
+the last bridge without its girder bars, and its capacity read −17.9 % against report RPT-000001 rev E.
+
+**What was added (decision D-4, PROPOSED):** the three bottom rows only, which are the rows the section dimensions —
+**G3 1-N28-S-EF at 65** from the soffit, **G4 1-N24-S-EF at 165**, **G5 1-N28-S-EF at 265** (100 typical between
+levels), 2 bars per row (each face). Tagged **Direct**, cited to DRG-0655, with the provenance noted in the source
+text: *the sheet number is not legible in the supplied crop and is taken from the request it answers.*
+
+**What was deliberately NOT added:** the web and top-flange bars (G7 1-N16-S-150EF, G8 2-N16-V-150, G9 / G10
+'n'-N12-S). They appear in the section but their heights are not dimensioned there. On SB01 those heights came from
+the engineer's own program table **for SB01**, which is a different bridge, so copying them across would be using
+another project's values. They stay out, and SB02's capacity is therefore a **lower bound**.
+
+**Second change (decision D-5, PROPOSED):** `deck_bars_in_uls = true`, so SB02 is compared on the same basis as
+SB01, SB42 and SB41 EB span 3, where the owner accepted that option on 2026-12-16. SB02 already carries the same
+deck bars (N16 at 150, both faces, cover 61); without the option they are left out of the ULS section and the
+comparison is not like for like.
+
+| Run | 42-S1-05 … G02-02 mid-span φMu | vs report 17,057 |
+|---|---|---|
+| Before (no girder bars) | 14,002 | **−17.9 %** |
+| Bottom bars in (D-4) | 15,696 | **−8.0 %** |
+| Bottom bars + deck bars in the ULS section (D-4 + D-5) | **15,988** | **−6.3 %** |
+
+Nominal Muo 19,985. G02-01 reads 15,867 (−7.0 %). The residual against the other bridges' +3.8 to +7.3 % is the
+web and top-flange steel that is not in the description, which is the lower bound above — not a platform error, and
+not something to close by borrowing SB01's numbers.
+
+**Both decisions are PROPOSED, not accepted.** Accepting a decision requires a person (ADR-005); the engines read
+proposed records under `--allow-proposed`, which is how every comparison run in this project is made, so the figures
+above stand on that basis and the acceptance is the owner's to give.
+
+**Also now computed:** SB02's SLS soffit stress at mid-span is 5.27 MPa (G02-01 6.15) against the Cl 8.6.2.1 limit
+of 0.5 √40 = 3.162 MPa — a utilisation of 1.67. The report gives no SLS soffit stress for SB02 to compare, so this
+is a platform figure without a counterpart, and it carries the same open SLS-combination question as the rest.

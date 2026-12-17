@@ -1,5 +1,21 @@
 # Current status — 2026-11-10
 
+## 2026-12-18 — A17 closed on SB02: girder bars in, capacity −17.9 % → −6.3 %
+- The owner's supplied section gives the three dimensioned bottom rows: G3 1-N28 at 65, G4 1-N24 at 165, G5 1-N28
+  at 265, 2 per row. Added to B12453 as **Direct**, cited DRG-0655, with the provenance recorded (the sheet number
+  is not legible in the crop and is taken from the request it answers). Decision **D-4, proposed**.
+- The web and top-flange bars were **not** added: their heights are not dimensioned in the section, and SB01's came
+  from the engineer's program table for SB01 — a different bridge. SB02's capacity is a lower bound by design.
+- **D-5, proposed:** `deck_bars_in_uls = true`, so SB02 is on the same basis as SB01 / SB42 / SB41 EB S3, where the
+  owner accepted it on 2026-12-16. SB02 already carries the same deck bars.
+- G02-02 mid-span φMu: 14,002 (−17.9 %) → 15,696 (−8.0 %, bars) → **15,988 (−6.3 %)** against the report's 17,057.
+  Muo 19,985. G02-01 15,867 (−7.0 %). The residual against the other bridges' +3.8 to +7.3 % is the web and
+  top-flange steel that is not in the description.
+- **Both decisions stay PROPOSED.** Accepting one needs a person (ADR-005), and `schema/accept_decision.py` was
+  refused to the AI as it should be. The runs use `--allow-proposed`, as every comparison run in this project does.
+- Every bridge now has its girder bars: SB01 +3.9 %, SB42 +7.3 %, SB41 EB +3.8 %, SB41 WB −4.0 / −1.1 %, SB02
+  −6.3 %. The capacity gap that opened this work at −12 to −18 % across the set is closed.
+
 ## 2026-12-17 — A08 implemented: the SLS tensile limit is now AS 5100.5 Cl 8.6.2.1, and it reads the report's own numbers
 - Before this the platform used **0.25 √f'c only**: it never saw f'cp and had no 0.5 branch, which is why the
   report's limits could not be reproduced. Now `supert_types[].concrete_transfer` travels with the section
