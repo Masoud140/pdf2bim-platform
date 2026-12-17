@@ -1,5 +1,34 @@
 # Current status — 2026-11-10
 
+## 2026-12-17 — A08 implemented: the SLS tensile limit is now AS 5100.5 Cl 8.6.2.1, and it reads the report's own numbers
+- Before this the platform used **0.25 √f'c only**: it never saw f'cp and had no 0.5 branch, which is why the
+  report's limits could not be reproduced. Now `supert_types[].concrete_transfer` travels with the section
+  (`stations.py` → `girder_design.py` → `girder_sls.staged`), and the check reports **both** limits — 0.25 √ and
+  0.5 √ — on the **lesser of f'c and f'cp**, with `fct_basis` naming the strength used, the clause, and the 200 mm
+  precondition. Both are reported rather than one chosen, because that condition is the engineer's to confirm on
+  the section; the transfer check already reported its pair the same way.
+- Limits now computed, against the reports:
+  | Bridge | f'c | f'cp | Governing | 0.25 √ | **0.5 √** | Report's limit |
+  |---|---|---|---|---|---|---|
+  | SB01 G01-02 | 50 | 40 | 40 | 1.581 | **3.162** | 3.16 ✓ |
+  | SB02 G02-02 | 50 | 40 | 40 | 1.581 | **3.162** | 3.16 ✓ |
+  | SB42 42-S1-05 | 60 | 40 | 40 | 1.581 | **3.162** | 3.15 ✓ |
+  | SB41 WB 41B-S1-09 | 50 | 40 | 40 | 1.581 | **3.162** | 3.06 (−3.3 %) |
+  | SB41 EB 41A-S3-04 | 50 | **35** | 35 | 1.479 | **2.958** | 3.16 |
+- **SB42 is the case that proves the point**: f'c is 60 but f'cp is 40, so the limit follows f'cp. Carrying only
+  f'c would have given 0.5 √60 = 3.873 and a wrong limit.
+- **The SB41 EB mismatch answers the open sub-question.** On drawing 0700's f'cp = 35 the limit is 2.958, not the
+  report's 3.16. The report's 3.16 implies **f'cp = 40** — the same 40 its transfer limit implies (24 = 0.6 × 40).
+  So the report used 40 for that girder where the drawing says 35. The platform follows the drawing, and this is
+  now an engineer-model difference with evidence, not an open question.
+- SB41 WB's 3.06 implies f' ≈ 37.5, which matches neither the drawing's 40 nor anything else in the set: small
+  (3.3 %) and left flagged.
+- Tests: `tests/design/test_sls_tension_limit.py` **12/12** (new); test_stations 11/11, test_girder_checks 10/10,
+  test_benchmark 4/4 unchanged.
+- **Not done yet:** re-running the SLS stress itself on his combination (PE + Transient + 0.7 Thermal). The limit
+  is now right; the platform's soffit stresses (SB42 8.83, SB41 WB 9.72 MPa) are still far above it, so the
+  remaining SLS difference is in the stress, not the limit — that is the next run.
+
 ## 2026-12-17 — the owner answered the item list: four gaps settled or re-based, SB43 out of scope, merge authorised
 Full record, with what each answer changes: `docs/OWNER_ANSWERS_2026-12-17.md`. Evidence filed with provenance in
 `docs/owner_supplied/2026-12-17/`.

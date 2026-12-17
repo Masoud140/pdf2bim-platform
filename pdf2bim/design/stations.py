@@ -115,8 +115,20 @@ def station_section(doc, geo, S, girder, t, allow_proposed=False, dz=2.0):
     if not [r for r in rd.rows(T.get("deck_bars"), tp + ".deck_bars", required=False) if r.get("diameter") is not None]:
         missing.append(f"{tp}.deck_bars")
     return {"section": Section(conc, bars, tend), "girder": girder, "t": t, "x_m": x_m, "conf": conf, "Dtot": Dtot, "y_girder_top": tD + haunch,
-            "materials": {"fc_girder": fcg, "E_girder": Eg, "fc_deck": fcd, "E_deck": Ed}, "n_strands": len(tend), "n_bars": len(bars),
+            "materials": {"fc_girder": fcg, "E_girder": Eg, "fc_deck": fcd, "E_deck": Ed,
+                          # f'cp, the girder's compressive strength AT TRANSFER. The in-service SLS tensile limit of
+                          # AS 5100.5 Cl 8.6.2.1 is set by BOTH f'c and f'cp, so it has to travel with the section.
+                          "fcp_girder": _fcp(rd, T, tp)}, "n_strands": len(tend), "n_bars": len(bars),
             "missing": missing, "provisional": rd.provisional + list(S.get("provisional") or [])}
+
+
+def _fcp(rd, T, tp):
+    """supert_types[].concrete_transfer (MPa), or None where the description does not give it."""
+    try:
+        v = rd.value((T or {}).get("concrete_transfer"), tp + ".concrete_transfer", required=False)
+    except Exception:
+        return None
+    return float(v) if v is not None else None
 
 
 def readiness(doc, geo, S, allow_proposed=False):

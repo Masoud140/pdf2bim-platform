@@ -337,7 +337,7 @@ def checks_along(doc, geo, S, CA, mdl, std, girder, allow_proposed=False, time=N
                 Es_, fsy_ = float(bm[0]["Es"]), float(bm[0]["fsy"])
             eb_, _ = deck_bars(fc_, sr_["deck_left"] + sr_["deck_right"], S["deck_thickness"], Es_, fsy_)
             sec.bars = sec.bars + eb_
-        lv = {"y_deck_bot": S["deck_thickness"], "y_gir_top": st["y_girder_top"], "Dtot": st["Dtot"], "Eg": mt["E_girder"], "Ed": mt["E_deck"], "fcg": mt["fc_girder"], "fcd": mt["fc_deck"]}
+        lv = {"y_deck_bot": S["deck_thickness"], "y_gir_top": st["y_girder_top"], "Dtot": st["Dtot"], "Eg": mt["E_girder"], "Ed": mt["E_deck"], "fcg": mt["fc_girder"], "fcd": mt["fc_deck"], "fcp": mt.get("fcp_girder")}
         lim = crack_limits(sec, std)
         res = {"t": t, "x_m": x0, "conf": st["conf"], "element": near[2][1], "end": near[3], "n_strands": len(sec.tend), "n_dev_capped": n_cap, "Mnc": Mnc, "limits": lim}
         if st["conf"] == "open":

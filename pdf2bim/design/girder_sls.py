@@ -14,7 +14,9 @@ Port of the dashboard's load-case check dgLC (src/dsg2_ui.js, built into dsg5_ui
    deck top / bottom, girder top / soffit, bar and strand stresses;
 4. decompression Mdec (soffit at 0), allowable moment Mal (bar increment below the soffit-side centroid <= fscr,
    strand increment <= ftcr, cracked), top-face decompression MdecT and MalT (bars / strands above the centroid);
-5. uncracked check soffit <= k sqrt(f'c) (AS5100.5:crack_control:uncracked_tension_limit); uS = Ms / Mal;
+5. uncracked check soffit <= k sqrt(f'), AS 5100.5 Cl 8.6.2.1: k = 0.25 plain or 0.5 with reinforcement or
+   bonded tendons within 200 mm spacing of the tensile face, and f' = the LESSER of f'c and f'cp. Both limits are
+   reported (fct_uncracked, fct_uncracked_bonded) with fct_basis saying which strength governed; uS = Ms / Mal;
 6. cracking moments Mcr (soffit at f'ct.f girder) and McrH (deck top at f'ct.f deck), Muo,min = k Mcr
    (AS5100.5:flexure:minimum_strength_factor, k = 1.2 as coded);
 7. ULS: composite section without locked-in strains, strand prestrain = the stage-1 value (sigma_p / Ep + |eps_ce|);
@@ -74,10 +76,25 @@ def staged(sec, lv, Mnc, Ms, Ns, Mu, Nu, std, fscr, ftcr, fscrT=None, free=None,
     Sg = Section([c for c in S.conc if c.get("grp") == "girder"], [b for b in S.bars if b.get("grp") == "girder"], S.tend)
     ygr = elastic(Sg, Eg)["yc"]; yc = elastic(S, Eg)["yc"]
     k_u = std.get("AS5100.5:crack_control:uncracked_tension_limit").value
+    k_a = std.get("AS5100.5:crack_control:tension_limit_bonded_steel").value
     k_f = std.get("AS5100.5:concrete:flexural_tensile_strength").value
     k_min = std.get("AS5100.5:flexure:minimum_strength_factor").value
-    fct25, fctfg, fctfd = k_u * math.sqrt(lv["fcg"]), k_f * math.sqrt(lv["fcg"]), k_f * math.sqrt(lv["fcd"])
-    o = {"yc_girder": ygr, "yc": yc, "fct_uncracked": fct25, "fctf_girder": fctfg, "fctf_deck": fctfd, "fscr": fscr, "ftcr": ftcr, "fscrT": fscrT or fscr,
+    # AS 5100.5 Cl 8.6.2.1: under the SLS combinations the concrete tensile stress is limited by BOTH f'c and
+    # f'cp — 0.25 sqrt of each, so the governing limit uses the lesser strength — or 0.5 sqrt where reinforcement
+    # or bonded tendons sit within 200 mm spacing of the tensile face. Both limits are reported, with the strength
+    # each used, because the 200 mm condition is the engineer's to confirm on the section (the transfer check
+    # reports the same pair). Until the licensed code is checked these coefficients stay code-extracted.
+    fcp = lv.get("fcp")
+    f_gov = min(lv["fcg"], fcp) if fcp else lv["fcg"]
+    f_why = (f"min(f'c {lv['fcg']:g}, f'cp {fcp:g})" if fcp else f"f'c {lv['fcg']:g} (f'cp not in the description)")
+    fct25, fct50 = k_u * math.sqrt(f_gov), k_a * math.sqrt(f_gov)
+    fctfg, fctfd = k_f * math.sqrt(lv["fcg"]), k_f * math.sqrt(lv["fcd"])
+    o = {"yc_girder": ygr, "yc": yc, "fct_uncracked": fct25, "fct_uncracked_bonded": fct50,
+         "fct_basis": {"f_governing": f_gov, "why": f_why, "k_plain": k_u, "k_bonded": k_a,
+                       "clause": "AS 5100.5 Cl 8.6.2.1 (code-extracted, unverified)",
+                       "note": "0.5 sqrt applies only where reinforcement or bonded tendons are within 200 mm "
+                               "spacing of the tensile face; both limits are reported"},
+         "fctf_girder": fctfg, "fctf_deck": fctfd, "fscr": fscr, "ftcr": ftcr, "fscrT": fscrT or fscr,
          "limits_why": why, "Mnc": Mnc, "Ms": Ms, "Ns": Ns, "Mu": Mu, "Nu": Nu}
     Nsn = Ns * 1e3
     # stage 1 — girder alone
