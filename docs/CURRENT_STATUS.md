@@ -1,5 +1,34 @@
 # Current status — 2026-11-10
 
+## 2026-12-17 — the owner answered the item list: four gaps settled or re-based, SB43 out of scope, merge authorised
+Full record, with what each answer changes: `docs/OWNER_ANSWERS_2026-12-17.md`. Evidence filed with provenance in
+`docs/owner_supplied/2026-12-17/`.
+- **A08 / Q3 the SLS limit is now DERIVED, not asked:** AS 5100.5:2017 Cl 8.6.2.1 (clause supplied) gives the
+  tensile limit as 0.25√f'c / 0.25√f'cp, or **0.5√** with reinforcement at ≤ 200 mm spacing. The report's **3.16
+  MPa = 0.5√40** and its **3.06 MPa = 0.5√37.5** — both fall straight out, and the limit varies girder by girder
+  with f'c / f'cp. SLS combination confirmed as **PE + Transient + 0.7 Thermal**. Ours now: implement
+  0.5√min(f'c, f'cp) with the clause cited and re-run the SLS comparison on all five bridges.
+- **A07 / Q2 SB42 shear re-based:** his design file gives **1,923.8 kN** at the girder end for span 1, and he says
+  the report's 1,716 is probably not current. The platform's 2,404 kN is **+25.0 %**, not +40.1 %.
+- **A20 / D4 the SDL difference is a FACTOR difference:** his ASBD export factors the **barrier at 1.2** and the
+  **asphalt at 2.0** at ULS (SLS 1.0 / 1.3), while the platform puts barriers, surfacing and haunch all in SDLp at
+  2.0 — exactly the "his SDL is 1.7 to 1.8 × ours" pattern. And **his girder ULS live load is HLP400 alone**
+  (4,000 kN, 1.8 m bogie, DLA 0.1) at γ 1.8 × 1.1 = **1.98**, with the "Service Live Load" being a 2.2 kN walkway
+  point load — not the M1600 / S1600 envelope the platform runs. Note the platform's HLP ULS factor is 1.5 against
+  his 1.8: worth about 32 % on that line, to check against the clause.
+- **A23 pier:** HLP400 **is** on the pier in his model, so the platform including it is right. Soil springs: assume
+  reasonable values for now (owner-approved, still flagged), real geotechnical data later. Still unanswered: is
+  0201 table 1's per-pile value shared or worst-pile.
+- **A09 / A25 losses:** use the current AS 5100.5 for relaxation regardless of what the engineer's model did. His
+  figures are no longer the target, so A25 does not gate anything.
+- **A17 SB02 bars supplied** (G3 1-N28 at 65, G4 1-N24 at 165, G5 1-N28 at 265, G7 N16-150EF webs, G8 2-N16-V-150).
+  Sheet number not legible in the crop — recorded as provenance. Using the same section on other bridges is an
+  owner decision, tagged Model, not Direct.
+- **SB43 removed from scope** at the owner's request. Consequence recorded: the example set is now Super-T only, so
+  nothing learned from it is yet shown to generalise to another member type.
+- **Codes coming** in a folder (gate 1 still open until they arrive). **Optimisation objective and cost basis
+  deferred** — P8.5 and the estimating side stay gated.
+
 ## 2026-12-17 — P8.1 started: the design-decision catalogue (first stage of the design engine)
 - New `tools/decision_catalogue.py` + `docs/DESIGN_DECISION_CATALOGUE.md` + `docs/design_decision_catalogue.json`;
   `tests/extract/test_decision_catalogue.py` **15/15**. Reads the descriptions only: no value is new or invented.
