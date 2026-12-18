@@ -1,6 +1,6 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-18 (checked against the repository: branch `p4-verification`, head `a6bdf3f`, working tree clean, local equals remote. `main` is at `dfbcb30` — the owner-authorised merge of 2026-12-17 — and work continues on `p4-verification`, which is three commits ahead of it (`47e08e1` SLS limit, `1420bdb` SB02 bars, `a6bdf3f` SLS combination ruled out). The previous note said head `b63aefc`, which was stale: the merge and those three commits followed it.)
+**Last updated:** 2026-12-19 (checked against the repository: branch `p4-verification`, head `64a297d`, working tree clean, local equals remote. `main` is at `dfbcb30` — the owner-authorised merge of 2026-12-17 — and work continues on `p4-verification`, which is four commits ahead of it (`47e08e1` SLS limit, `1420bdb` SB02 bars, `a6bdf3f` SLS combination ruled out, `64a297d` this handover note). The 18 Dec note said head `a6bdf3f`, which was its own pre-commit state; nothing engineering ran overnight, so every item of the 18 Dec list is still open and carries over.)
 
 **Standing rule (owner, 2026-11-17):** update every rule in both the repository and the Project knowledge in the same session (`DEVELOPMENT_PRINCIPLES.md` §5 item 8; index: `docs/project_knowledge/README_PROJECT_INDEX.md`).
 
@@ -12,14 +12,18 @@ platform's envelope, and HLP-only traffic gives 96.6 %. So the remaining SLS sof
 against 3.15) is in the STRESS, not the demand: effective prestress at the soffit, section properties, or the
 staging split. Next: the A09 loss band on SB42, then the staging and the soffit section modulus.
 
-## Today's list (2026-12-18, dashboard `today` v30)
+## Today's list (2026-12-19, dashboard `today` v31)
 
-G1 the A09 loss band on SB42 42-S1-05 (the worst SLS case, never measured); G2 then the staging split and the
-soffit section modulus on the same girder; G3 the carried-over A20 case-by-case SB42 comparison on his basis.
-Owner's: G4 is drawing 0201 table 1 shared or worst-pile (A23), G5 accept D-4 / D-5 on SB02 (A17), G6 the
-licensed AS 5100 folder. Yesterday's F12 (re-run the SLS stress on his combination) closed overnight at
-`a6bdf3f`: the combination gives 98.9 % and HLP-only traffic 96.6 % of the platform's envelope, so the gap is in
-the stress, not the demand.
+Nothing ran overnight — the only commit since the 18 Dec list is `64a297d`, the handover note itself — so all six
+items carry over unchanged:
+
+H1 the A09 loss band on SB42 42-S1-05 (`tools/loss_sensitivity.py`, each unknown varied at source; the worst SLS
+case and the one bridge the band was never measured on); H2 then the staging split and the soffit section modulus
+on the same girder — the last two candidates for the remaining ~5.7 MPa now that the SLS combination (98.9 % of the
+platform envelope) and the live-load model (HLP-only 96.6 %) are both measured and ruled out; H3 the A20
+case-by-case SB42 comparison on his basis (HLP400 at 1.98, barrier at a dead-load factor behind a switch like
+A04's). Owner's: H4 drawing 0201 table 1 shared or worst-pile (A23), H5 accept D-4 / D-5 on SB02 (A17), H6 the
+licensed AS 5100 folder, plus the SB41 EB transfer f'cp and the fpb 1,695 / E 205 provenance (A18).
 
 ## Plan of record (2026-12-17)
 

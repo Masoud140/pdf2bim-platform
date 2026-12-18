@@ -1,5 +1,15 @@
 # Current status — 2026-11-10
 
+## 2026-12-19 — daily list only; no engineering work, no number changed
+- Repository checked: branch `p4-verification`, head `64a297d`, working tree clean, local equals remote; `main` at
+  `dfbcb30`. The only commit since the 18 Dec list is that handover note itself, so **nothing from the 18 Dec list
+  ran overnight** and all six items carry over (dashboard `today` v31, `stages` note refreshed to the real head).
+- Carried over, ours: H1 the A09 loss band on SB42 42-S1-05, H2 the staging split and the soffit section modulus on
+  the same girder, H3 the A20 case-by-case SB42 comparison on his basis.
+- Carried over, owner's: H4 drawing 0201 table 1 shared or worst-pile (A23), H5 accept D-4 / D-5 on SB02 (A17),
+  H6 the licensed AS 5100 folder, plus the SB41 EB transfer f'cp and the fpb 1,695 / E 205 provenance (A18).
+- No test run, no analysis run, no engineering value produced or changed in this session.
+
 ## 2026-12-18 — A08: the SLS combination and the live-load model are BOTH ruled out as causes of the stress gap
 - New `tools/sls_combination_split.py`: re-combines the same primitives over subsets of the 1,149 generated SLS
   rows, so nothing is re-analysed. SB42 42-S1-05, largest element-end SLS moment:
