@@ -4,26 +4,30 @@
 
 **Standing rule (owner, 2026-11-17):** update every rule in both the repository and the Project knowledge in the same session (`DEVELOPMENT_PRINCIPLES.md` §5 item 8; index: `docs/project_knowledge/README_PROJECT_INDEX.md`).
 
-## Where the SLS gap stands (2026-12-18)
+## Where the SLS gap stands (2026-12-19)
 
-The limit is settled (Cl 8.6.2.1, 0.5 sqrt of the lesser of f'c and f'cp — it reproduces the reports' 3.16 / 3.15).
-The combination is settled and **ruled out as a cause**: his PE + Transient + 0.7 Thermal gives 98.9 % of the
-platform's envelope, and HLP-only traffic gives 96.6 %. So the remaining SLS soffit-stress difference (SB42 8.83
-against 3.15) is in the STRESS, not the demand: effective prestress at the soffit, section properties, or the
-staging split. Next: the A09 loss band on SB42, then the staging and the soffit section modulus.
+The limit is settled (Cl 8.6.2.1, 0.5 sqrt of the lesser of f'c and f'cp — 3.162 MPa on 42-S1-05). The combination is
+settled and ruled out (98.9 % of the platform envelope; HLP-only traffic 96.6 %). The **loss band is now measured on
+SB42 and ruled out too**: 1,083.8 to 1,125.7 MPa moves the soffit stress by 0.894 MPa. What is left is the
+**staging split**: the composite soffit Zb is +43.3 % on the girder's own, so the 3,932 kNm of self weight and wet
+deck that the platform carries on the bare girder is worth 5.144 MPa against an exceedance of 3.97 MPa. That is a
+definition, so it is now **Q4** for the designer, not a platform change. `tools/sls_stress_split.py` reproduces the
+platform's reported soffit stress exactly and decomposes it; `tests/design/test_sls_stress_split.py` 7/7.
 
-## Today's list (2026-12-19, dashboard `today` v31)
+**Next on our side:** the soffit section modulus itself — his listing's 1,745 mm total depth (230 over the girder)
+against the platform's 200 + 85 haunch = 1,800 — then H3, the A20 case-by-case SB42 comparison on his basis.
 
-Nothing ran overnight — the only commit since the 18 Dec list is `64a297d`, the handover note itself — so all six
-items carry over unchanged:
+## Today's list (2026-12-19, dashboard `today` v32)
 
-H1 the A09 loss band on SB42 42-S1-05 (`tools/loss_sensitivity.py`, each unknown varied at source; the worst SLS
-case and the one bridge the band was never measured on); H2 then the staging split and the soffit section modulus
-on the same girder — the last two candidates for the remaining ~5.7 MPa now that the SLS combination (98.9 % of the
-platform envelope) and the live-load model (HLP-only 96.6 %) are both measured and ruled out; H3 the A20
-case-by-case SB42 comparison on his basis (HLP400 at 1.98, barrier at a dead-load factor behind a switch like
-A04's). Owner's: H4 drawing 0201 table 1 shared or worst-pile (A23), H5 accept D-4 / D-5 on SB02 (A17), H6 the
-licensed AS 5100 folder, plus the SB41 EB transfer f'cp and the fpb 1,695 / E 205 provenance (A18).
+**H1 DONE** — the A09 loss band on 42-S1-05 (1,083.8 to 1,125.7 MPa) and, with `tools/sls_stress_split.py`, what it
+is worth at the soffit: 0.894 MPa. Ruled out as a material cause on SB42, as it was on SB01.
+**H2 PART DONE** — the staging split is measured and is the only term left large enough (5.144 MPa); raised as Q4.
+Still to do: the soffit section modulus itself (his 1,745 mm depth against the platform's 1,800).
+**H3 OPEN** — the A20 case-by-case SB42 comparison on his basis.
+Owner's, all still open: **H4** drawing 0201 table 1 shared or worst-pile (A23), **H5** accept D-4 / D-5 on SB02
+(A17), **H6** the licensed AS 5100 folder, plus the SB41 EB transfer f'cp and the fpb 1,695 / E 205 provenance (A18).
+**Q4 is new and is now the one that matters most on the SLS row**: at what stage does the deck act compositely in
+his SLS stress check, and what section depth did he use.
 
 ## Plan of record (2026-12-17)
 

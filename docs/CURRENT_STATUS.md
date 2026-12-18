@@ -1,6 +1,43 @@
 # Current status — 2026-11-10
 
-## 2026-12-19 — daily list only; no engineering work, no number changed
+## 2026-12-19 — A09 band measured on SB42, and the SLS gap localised to the STAGING SPLIT
+- **A09 on 42-S1-05, the one bridge the band was never measured on** (`tools/loss_sensitivity.py`, each unknown
+  varied at source, nothing adopted): baseline mean effective strand stress at mid-span **1,101.8 MPa**, band
+  **1,083.8 to 1,125.7 MPa** (3.8 %), lowest at k4 = 0.7, highest at age_at_transfer = 3 d. chi moves it not at all
+  (the detailed method, as A24 pinned). No engineer figure exists for this girder to compare against.
+- **New `tools/sls_stress_split.py`** — the soffit stress decomposed by successive runs of the same tested
+  `girder_sls.staged` engine, from the station's real section (`checks_along(..., keep_inputs=True)`, a new opt-in
+  that returns the exact staged() arguments). It **reproduces the platform's reported soffit stress exactly**
+  (+7.129 MPa, difference 0.00e+00), so the decomposition is of the reported value, not of a re-derivation.
+- **42-S1-05 mid-span, SLS sagging** (tension +; limit 3.162 MPa = 0.5 √ min(f'c 60, f'cp 40)):
+  | Term | MPa |
+  |---|---|
+  | prestress alone | −24.081 |
+  | + Mnc 3,932.1 kNm on the girder alone | −9.949 |
+  | + Ms 7,098.7 kNm on the composite section | +6.278 |
+  | + gradient and deck differential shrinkage | **+7.129** |
+- **Soffit section modulus: composite Zb is +43.3 % on the girder's own** (437.472 against 305.285 × 10⁶ mm³;
+  girder A 708.7 × 10³ mm², I 229.430 × 10⁹; composite A 1,261.9 × 10³, I 510.685 × 10⁹). So the stage that carries
+  Mnc dominates: all 11,031 kNm on the composite section gives **+1.134 MPa** (inside the limit), the platform's
+  split +6.278, all of it on the girder alone +15.565. The platform sits **5.144 MPa** above the composite-only
+  bound against an exceedance of 3.97 MPa.
+- **A09 is ruled out as a material cause on SB42 too:** the whole loss band moves the soffit stress by **0.894 MPa**
+  (7.513 at the band low, 6.618 at the high). With the combination already ruled out at 98.9 %, the **staging split
+  is the only term left large enough** — and it is a definition, so it is now **Q4** in `docs/DESIGNER_QUERIES.md`,
+  not something the platform changes. The platform's own treatment (girder self weight + wet deck on the bare
+  girder) is conventional and was not altered.
+- Second candidate, not yet measured: the section depth behind the modulus — his listing 1,745 mm (230 over the
+  girder) against the platform's 200 deck + 85 haunch = 1,800.
+- **Tests:** `tests/design/test_sls_stress_split.py` **7/7** (new): the soffit stress is exactly linear in how much
+  of the total moment is carried by the girder alone (gradient +1.392 MPa per 1,000 kNm shifted, spread 4.3e-9) and
+  exactly linear in the effective prestress, so both bounds and the band conversion are sound; the gradient is
+  larger than (1/Zg − 1/Zc) = +0.978 because the bonded strands restrain the shift, and the test records that rather
+  than asserting the two are equal. `tests/design/test_girder_sls.py` 11/11 and
+  `tests/design/test_sls_tension_limit.py` 12/12 re-run unchanged (the dashboard port test needs `./build.sh` first;
+  `dist/` is not in the repository).
+- No engineering value was tuned to a report figure and no description was written.
+
+## 2026-12-19 — daily list; no engineering work in this run
 - Repository checked: branch `p4-verification`, head `64a297d`, working tree clean, local equals remote; `main` at
   `dfbcb30`. The only commit since the 18 Dec list is that handover note itself, so **nothing from the 18 Dec list
   ran overnight** and all six items carry over (dashboard `today` v31, `stages` note refreshed to the real head).

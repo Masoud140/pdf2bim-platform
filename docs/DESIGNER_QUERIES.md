@@ -75,6 +75,41 @@ printed jacking force and ages where they are given. The combination and the lim
 
 ---
 
+## Q4 — SB42, girder 42-S1-05: at what stage does the deck act compositely in your SLS soffit-stress check?
+
+**Tables:** 4-28, 4-30 (RPT-410001); drawings 0700 / 0724.
+
+**Why it matters.** This is now the only term left large enough to carry the SLS difference, and it is a definition,
+not a calculation. Measured at mid-span of 42-S1-05 (`tools/sls_stress_split.py`, every figure a run of the same
+tested staged-SLS engine that produces the platform's reported value, which it reproduces exactly):
+
+| Term | Soffit stress (tension +) |
+|---|---|
+| prestress alone | −24.08 MPa |
+| + 3,932 kNm of self weight and wet deck, on the **girder alone** | −9.95 MPa |
+| + 7,099 kNm of the SLS envelope, on the **composite** section | +6.28 MPa |
+| + temperature gradient and deck differential shrinkage | **+7.13 MPa** |
+| Cl 8.6.2.1 limit, 0.5 √ min(f'c 60, f'cp 40) | 3.16 MPa |
+
+The soffit section modulus of the composite section is **+43.3 %** on the girder's own (437.5 against
+305.3 × 10⁶ mm³), so which stage carries the 3,932 kNm is worth a great deal. Carrying the whole 11,031 kNm on the
+composite section gives **+1.13 MPa** (inside the limit); the platform's split gives +7.13; all of it on the girder
+alone gives +15.57. The platform sits **5.14 MPa** above the composite-only bound, against an exceedance of
+3.97 MPa — so the staging basis alone spans the whole remaining difference.
+
+The two causes already measured and ruled out: the SLS **combination** is not it (your PE + Transient + 0.7 Thermal
+gives 98.9 % of the platform's envelope, HLP-only traffic 96.6 %), and the **prestress losses** are not it either —
+the full A09 sensitivity band on this girder (1,083.8 to 1,125.7 MPa mean effective strand stress) moves the soffit
+stress by only **0.89 MPa**.
+
+**What we need.** In the SLS stress check behind tables 4-28 / 4-30: (a) which load stages are taken on the girder
+alone and which on the composite section, and (b) the total depth and section properties you used at mid-span — your
+program listing shows 1,745 mm (230 over the girder) where the platform reads 200 deck + 85 haunch = 1,800.
+
+The platform's own treatment — girder self weight and the wet deck on the bare girder, everything after the deck
+hardens on the composite section — is the conventional one and has not been changed. Nothing here is adopted: the
+split is yours to state.
+
 ## Still open from earlier, lower priority
 
 | # | Query | Where |

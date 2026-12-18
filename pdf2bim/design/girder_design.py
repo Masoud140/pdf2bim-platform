@@ -202,7 +202,7 @@ def _pier_hog_station(sec, st, lv, Mnc, std, lim, E_s, E_u, lo, hi, w, near, con
             "why": None if uts not in (None, "") else "stress bar ultimate tensile strength not on the drawings (Missing - Flagged): compare F_required with the bar supplier's UTS"}
 
 
-def checks_along(doc, geo, S, CA, mdl, std, girder, allow_proposed=False, time=None, stations=None):
+def checks_along(doc, geo, S, CA, mdl, std, girder, allow_proposed=False, time=None, stations=None, keep_inputs=False):
     """P4.5 stage 6: staged SLS stresses, decompression / allowable / cracking moments, minimum strength and ULS bending
     (pdf2bim.design.girder_sls.staged) at every open-section station of the girder.
 
@@ -217,7 +217,10 @@ def checks_along(doc, geo, S, CA, mdl, std, girder, allow_proposed=False, time=N
     loads.gradient_* / loads.temperature, as the thermal cases), and the deck differential shrinkage
     eps = -(sd - sg) / (1 + chi phd) of the losses analysis (detailed method; design option dsh, default on as the
     dashboard). The secondary (restraint) actions of the gradient are in the envelopes already. Results INDICATIVE as
-    flexure_along."""
+    flexure_along.
+    keep_inputs: also return the exact staged() arguments per station under res[side]["_in"] (section, lv, Mnc, Ms,
+    Ns, Mu, Nu, free strains, limits), so a diagnostic can re-run staged() with one input changed without rebuilding
+    the station. Off by default: it holds section objects, so it is for a single-station run, not a full sweep."""
     from .girder_sls import staged, crack_limits, prof_at
     from .prestress import stage_moments_at, differential_shrinkage
     from .girder_shear import box_params, box_geometry, solid_end_geometry, shear_inputs
@@ -352,6 +355,9 @@ def checks_along(doc, geo, S, CA, mdl, std, girder, allow_proposed=False, time=N
                                                       "phiMu", "phi", "kuo", "uB", "face", "Nub", "Muo_hog0", "phiMu_hog0", "kuo_hog0")},
                              "soffit_sls": o["sv"]["girBot"], "deck_top_sls": o["sv"]["deckTop"], "girder_alone": {"top": o["girder_alone"]["top"], "bot": o["girder_alone"]["bot"]},
                              "dsb_at_Ms": o["inc"]["b"], "dsp_at_Ms": o["inc"]["t"], "_pre0": o["tend_pre0"]}
+                if keep_inputs:
+                    res[side]["_in"] = {"sec": sec, "lv": lv, "Mnc": Mnc, "Ms": Ms, "Ns": Ns, "Mu": Mu, "Nu": Nu,
+                                        "free": fr, "lim": lim}
         else:
             # solid end zone: SLS/flexure checks not applicable (strand development, full section not composite in the usual sense)
             res["sag"] = {"_pre0": [td.get("sp", 0.0) / (td["E"] if td["E"] else 1.0) for td in sec.tend]}
