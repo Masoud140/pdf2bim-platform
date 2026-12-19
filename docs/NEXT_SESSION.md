@@ -1,6 +1,6 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-19 (checked against the repository: branch `p4-verification`, head `64a297d`, working tree clean, local equals remote. `main` is at `dfbcb30` — the owner-authorised merge of 2026-12-17 — and work continues on `p4-verification`, which is four commits ahead of it (`47e08e1` SLS limit, `1420bdb` SB02 bars, `a6bdf3f` SLS combination ruled out, `64a297d` this handover note). The 18 Dec note said head `a6bdf3f`, which was its own pre-commit state; nothing engineering ran overnight, so every item of the 18 Dec list is still open and carries over.)
+**Last updated:** 2026-12-20 (checked against the repository: branch `p4-verification`, head `d54575a`, working tree clean, local equals remote. `main` is at `dfbcb30` — the owner-authorised merge of 2026-12-17 — and work continues on `p4-verification`, which is five commits ahead of it (`47e08e1` SLS limit, `1420bdb` SB02 bars, `a6bdf3f` SLS combination ruled out, `64a297d` the 19 Dec handover note, `d54575a` the A09 band on SB42 and the SLS staging split). The 19 Dec header said head `64a297d`, which was its own pre-commit state: the A09 / staging work described below is committed as `d54575a`. **Nothing engineering ran overnight of 19-20 Dec** — `d54575a` is still the latest commit — so H2's remainder and H3 carry over, and all four of the owner's items are still open.)
 
 **Standing rule (owner, 2026-11-17):** update every rule in both the repository and the Project knowledge in the same session (`DEVELOPMENT_PRINCIPLES.md` §5 item 8; index: `docs/project_knowledge/README_PROJECT_INDEX.md`).
 
@@ -17,17 +17,31 @@ platform's reported soffit stress exactly and decomposes it; `tests/design/test_
 **Next on our side:** the soffit section modulus itself — his listing's 1,745 mm total depth (230 over the girder)
 against the platform's 200 + 85 haunch = 1,800 — then H3, the A20 case-by-case SB42 comparison on his basis.
 
-## Today's list (2026-12-19, dashboard `today` v32)
+## Today's list (2026-12-20, dashboard `today` v33)
 
-**H1 DONE** — the A09 loss band on 42-S1-05 (1,083.8 to 1,125.7 MPa) and, with `tools/sls_stress_split.py`, what it
-is worth at the soffit: 0.894 MPa. Ruled out as a material cause on SB42, as it was on SB01.
-**H2 PART DONE** — the staging split is measured and is the only term left large enough (5.144 MPa); raised as Q4.
-Still to do: the soffit section modulus itself (his 1,745 mm depth against the platform's 1,800).
-**H3 OPEN** — the A20 case-by-case SB42 comparison on his basis.
-Owner's, all still open: **H4** drawing 0201 table 1 shared or worst-pile (A23), **H5** accept D-4 / D-5 on SB02
-(A17), **H6** the licensed AS 5100 folder, plus the SB41 EB transfer f'cp and the fpb 1,695 / E 205 provenance (A18).
-**Q4 is new and is now the one that matters most on the SLS row**: at what stage does the deck act compositely in
-his SLS stress check, and what section depth did he use.
+Nothing ran overnight: head is still `d54575a`. H1 (A09 band on SB42) stayed done, H2 is part done and its remainder
+is item 1 below, H3 carries over as item 2, and all four of the owner's items carry over.
+
+**Ours, in order — none of these needs anyone else:**
+1. **T1 (A08)** — the soffit section modulus itself on 42-S1-05: his listing's 1,745 mm total depth (230 over the
+   girder) against the platform's 200 deck + 85 haunch = 1,800, and what that depth is worth on composite Zb
+   (437.472 x 10^6 mm^3 today) and so on the +6.278 MPa soffit term. Measure the band, adopt nothing.
+2. **T2 (A20, carries A07)** — SB42 case by case on his basis: HLP400 at 1.8 x 1.1 = 1.98 against the platform's
+   HLP400, barrier at a dead-load factor behind a switch like A04's, instead of envelope against envelope. The same
+   run re-reads the shear against his 1,923.8 kN (A07's residual +25.0 %).
+3. **T3 (A05)** — identify the report's own critical girder per bridge from its tables and compare that girder, not
+   the set-wide envelope. With A04's haunch shift measured this is the leading candidate for the rest of the SB42
+   and SB41 EB M* gap.
+
+**Owner's (Masoud's), all carried over:**
+4. **T4 (A08 / Q4)** — the one that matters most on the SLS row: at what stage does the deck act compositely in the
+   SLS stress check behind tables 4-28 / 4-30, and what total depth and section properties were used at mid-span.
+   The staging split is a definition, so the platform will not change it on its own.
+5. **T5 (A23)** — 5 min, and it closes the whole pier pile row: is drawing 0201 table 1's per-pile value a SHARED
+   pier-line reaction or a WORST-pile value?
+6. **T6 (A17, with A18)** — accept decisions D-4 / D-5 on SB02 (`schema/accept_decision.py` refuses the AI by
+   design, ADR-005), and the licensed AS 5100 folder (gate 1), the SB41 EB transfer f'cp and the fpb 1,695 / E 205
+   provenance.
 
 ## Plan of record (2026-12-17)
 

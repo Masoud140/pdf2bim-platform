@@ -1,5 +1,19 @@
 # Current status — 2026-11-10
 
+## 2026-12-20 — daily list; no engineering work in this run
+- Repository checked: branch `p4-verification`, head **`d54575a`**, working tree clean, local equals remote; `main`
+  at `dfbcb30`. **Correction to the notes:** the 19 Dec `NEXT_SESSION.md` header recorded head `64a297d`, its own
+  pre-commit state — the A09 / staging-split work it describes is committed as `d54575a`. Header fixed.
+- **Nothing ran overnight of 19-20 Dec** (`d54575a` is still the latest commit), so H2's remainder and H3 carry over
+  and all four of the owner's items are still open. Dashboard `today` rewritten to v33, `stages` and `actions` notes
+  re-pointed at `d54575a`.
+- Today, ours: T1 the soffit section modulus / total depth on 42-S1-05 (his 1,745 against the platform's 1,800),
+  T2 the SB42 case-by-case comparison on his load basis (A20, carrying A07's 1,923.8 kN shear re-read), T3 the
+  report's own critical girder per bridge (A05).
+- Today, owner's: T4 Q4 (the staging stage and section depth behind tables 4-28 / 4-30), T5 A23 shared or worst
+  pile, T6 accept D-4 / D-5 on SB02 plus the AS 5100 folder and the fpb 1,695 / E 205 provenance.
+- No test run, no analysis run, no engineering value produced or changed in this session.
+
 ## 2026-12-19 — A09 band measured on SB42, and the SLS gap localised to the STAGING SPLIT
 - **A09 on 42-S1-05, the one bridge the band was never measured on** (`tools/loss_sensitivity.py`, each unknown
   varied at source, nothing adopted): baseline mean effective strand stress at mid-span **1,101.8 MPa**, band
