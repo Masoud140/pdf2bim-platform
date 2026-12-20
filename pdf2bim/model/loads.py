@@ -191,6 +191,7 @@ def barrier_action(doc, b, rd):
 
 
 HAUNCH_DEAD_PART = "DLh"       # the load part the haunch moves to when it is carried as dead load (A04, opt-in)
+BARRIER_DEAD_PART = "DLb"      # the load part the barriers move to when they are carried as dead load (A20, opt-in)
 
 
 def haunch_as_dead_load(doc):
@@ -207,12 +208,33 @@ def haunch_as_dead_load(doc):
     return str(val).strip().strip('"').lower() in ("true", "1", "yes")
 
 
-def sdl_case(doc, geo, mdl, allow_proposed=False, dc=0.2, do=0.1, part=None, haunch_part="SDLp"):
+def barrier_as_dead_load(doc):
+    """True if this description opts the barriers out of SDL and into the dead-load case (A20).
+
+    `analysis.barrier_as_dead_load`, default FALSE: every project keeps ADR-048 (barriers as SDLs at 1.4 where the
+    weight is accurately known, otherwise SDLp at 2.0) unless it says otherwise. The option exists because the
+    engineer's own ASBD load export factors the barrier at 1.2, his dead-load factor, where the platform carries it
+    in SDL; which of the two is right is the designer's definition, not ours to pick, so the platform can be run
+    either way and the difference measured. Nothing is tuned: the two runs are reported side by side. The switch
+    moves EVERY barrier, SDLs and SDLp alike, because his export carries one barrier factor."""
+    a = (doc.get("analysis") or {}).get("barrier_as_dead_load")
+    val = a.get("value") if isinstance(a, dict) else a
+    if val is None:
+        return False
+    return str(val).strip().strip('"').lower() in ("true", "1", "yes")
+
+
+def sdl_case(doc, geo, mdl, allow_proposed=False, dc=0.2, do=0.1, part=None, haunch_part="SDLp",
+             barrier_part=None):
     """One permanent-load case. `part` selects which permanent part to build (None = all of them).
 
     `haunch_part` is the part the haunch concrete belongs to: "SDLp" (ADR-054, the default) or HAUNCH_DEAD_PART when
     the description opts it into the dead-load case (A04). Call with part=HAUNCH_DEAD_PART and the same
-    `haunch_part` to get the haunch ALONE: surfacing, other SDL and barriers are all gated on their own parts."""
+    `haunch_part` to get the haunch ALONE: surfacing, other SDL and barriers are all gated on their own parts.
+
+    `barrier_part` does the same for the barriers (A20): None (the default) keeps ADR-048, where each barrier goes
+    to SDLs or SDLp by whether its weight is accurately known; BARRIER_DEAD_PART moves EVERY barrier into the
+    dead-load case. Call with part=BARRIER_DEAD_PART and the same `barrier_part` to get the barriers alone."""
     rd = Reader(doc, allow_proposed)
     used = []
 
@@ -294,7 +316,8 @@ def sdl_case(doc, geo, mdl, allow_proposed=False, dc=0.2, do=0.1, part=None, hau
     groups = {}
     for b in D.get("barriers") or []:
         bid = b.get("id")
-        groups[bid] = barrier_action(doc, b, rd)
+        # A20 opt-in: every barrier moves to the dead-load part, whatever ADR-048 would have made it
+        groups[bid] = BARRIER_DEAD_PART if barrier_part == BARRIER_DEAD_PART else barrier_action(doc, b, rd)
         if part is not None and groups[bid] != part:
             continue
         w = v(b.get("weight"), f"deck.barriers[{bid}].weight")

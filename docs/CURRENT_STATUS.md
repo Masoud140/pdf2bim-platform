@@ -1,5 +1,33 @@
 # Current status — 2026-11-10
 
+## 2026-12-21 (2) — T2 done: on the engineer's load basis the SB42 M* and V* differences both close
+- **A20 answered by measurement.** `tools/engineer_load_basis.py` compares the girder ULS demand CASE BY CASE on
+  his basis instead of envelope against envelope, walking from the platform's governing ULS row to his one change
+  at a time. On 42-S1-05: **M\* +8.4 % → +1.4 %** against the report's 15,089 kNm, and **V\* +24.9 % → +0.1 % at
+  S3 / −5.2 % at S4** against his 1,923.8 kN. Full ladder in ADR-091.
+- **A07 effectively closed.** The SB42 shear difference, open since A06, is a **live-load basis difference**: his
+  girder ULS live load is HLP400 alone at 1.98 where the platform envelopes five models and carries HLP at 1.5.
+  The arc offset (A16) and the critical-section reading (A06) were already bounded and ruled out; this is what was
+  left, and it is scope, not a model error.
+- **New switch, ADR-090:** `analysis.barrier_as_dead_load` (default off, no project uses it), a direct mirror of
+  ADR-089's haunch switch, in the load layer and both case builders. **Correction to the A20 register entry:** it
+  says the platform puts the barriers in SDLp at 2.0; on SB42 all three barrier items have Calculated weights, so
+  ADR-048 already puts them in **SDLs at 1.4**. The drop to his 1.2 is 0.2, not 0.8.
+- **Tests run:** `test_barrier_part.py` **24/24** (new), `test_engineer_basis.py` **11/11** (new, pins the
+  re-factoring arithmetic the comparison rests on). Regression all green: `test_loads.py` 25/25,
+  `test_combinations.py` 35/35, `test_continuous.py` 12/12, `test_haunch_part.py` 19/19,
+  `test_sls_depth_band.py` 10/10, `test_sls_stress_split.py` 7/7.
+  Three assertions in the new tests were wrong as written and were corrected, not the code: two response-level
+  tolerances set at bit-equality where the two sides are different right-hand sides of the same linear solve
+  (now a 1e-7 relative tolerance, with the exact LOAD partition asserted separately at 1e-9 kN), and one claim
+  that the step "relieves the demand everywhere", which is not true — dropping a downward load raises the
+  magnitude wherever the response is hogging. Replaced by the exact property: the step equals minus the factor
+  drop times the item's own case.
+- **Not done, and it is the honest limit of this:** a full envelope re-run with the switches on (tens of minutes
+  per bridge). The ladder asks what his basis gives at the response the platform's envelope governs; another row
+  could govern under his factors. Nothing is adopted — no description changed, neither switch on anywhere.
+- **Next: T3 (A05)** — the report's own critical girder per bridge.
+
 ## 2026-12-21 — T1 done: the total depth is measured and RULED OUT; A08 is now wholly the designer's
 - **T1 (A08) closed on our side.** New `tools/sls_depth_band.py` re-lays the overlay on the platform's own
   captured SB42 mid-span station and re-runs the same tested `girder_sls.staged` engine; the baseline reproduces

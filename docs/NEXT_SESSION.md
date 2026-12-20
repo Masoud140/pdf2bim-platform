@@ -1,6 +1,6 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-21, after T1. Branch `p4-verification`; `main` untouched at `dfbcb30`. **T1 is done and A08 is now wholly the designer's** — the total depth is measured and ruled out, so the staging split (Q4) is the only term left large enough to carry the SLS gap. Next on our side is **T2**.
+**Last updated:** 2026-12-21, after T1 and T2. Branch `p4-verification`; `main` untouched at `dfbcb30`. **T1 and T2 are both done.** T1: the total depth is ruled out, so A08 is wholly the designer's (Q4). T2: on the engineer's load basis the SB42 M* and V* differences both close (ADR-091), which effectively closes A07 as well. Next on our side is **T3 (A05)**.
 
 **Standing rule (owner, 2026-11-17):** update every rule in both the repository and the Project knowledge in the same session (`DEVELOPMENT_PRINCIPLES.md` §5 item 8; index: `docs/project_knowledge/README_PROJECT_INDEX.md`).
 
@@ -22,18 +22,35 @@ depth: a shallower section has a smaller lever arm, so adopting his 1,745 mm mak
 (4.63–4.72 MPa), on all three readings of how the 230 mm overlay splits between deck and haunch (band only
 0.088 MPa wide). **Nothing on our side is left on A08.**
 
-## Today's list (2026-12-21, dashboard `today` v35)
+## Where the SB42 girder ULS gap stands (2026-12-21, after T2)
 
-**T1 is DONE** (see above — the depth is ruled out and A08 has nothing left on our side). T2 and T3 carry over,
-and all four of the owner's items are still open. Q4 (T4) matters more after T1, not less: it is now the only
-candidate left on the SLS row.
+Compared case by case on the engineer's basis rather than envelope against envelope (`tools/engineer_load_basis.py`,
+`tests/model/test_engineer_basis.py` 11/11; full ladder in ADR-091):
+
+| Step | M* vs his 15,089 kNm | V* vs his 1,923.8 kN |
+|---|---|---|
+| Platform, governing ULS row | +8.4 % | +24.9 % |
+| HLP400 alone, platform factors | −5.9 % | −9.4 % |
+| + his HLP factor 1.98 (was 1.5) | +8.7 % | +2.9 % |
+| + haunch at 1.2 (ADR-089) | +6.1 % | **+0.1 %** |
+| + barriers at 1.2 (ADR-090) = his basis | **+1.4 %** | −5.2 % |
+
+The difference was the **live-load model**: his girder ULS live load is HLP400 alone at 1.98, where the platform
+envelopes M1600 / S1600 / HLP400 / A160 / W80 and carries HLP at 1.5. **Not done:** a full envelope re-run with the
+switches on (tens of minutes per bridge) — the ladder asks what his basis gives at the response the platform's
+envelope governs, and another row could govern under his factors. Nothing adopted; neither switch is on anywhere.
+
+## Today's list (2026-12-21, dashboard `today` v36)
+
+**T1 and T2 are both DONE** (see above). T3 carries over and is next on our side. All four of the owner's items
+are still open, and Q4 (T4) matters more after T1, not less: it is the only candidate left on the SLS row.
 
 **Ours, in order — none of these needs anyone else:**
 1. ~~**T1 (A08)**~~ — **DONE 2026-12-21.** The 55 mm of overlay is worth +0.668 to +0.755 MPa and moves the gap
    the wrong way, so it is ruled out. `tools/sls_depth_band.py`, `tests/design/test_sls_depth_band.py` 10/10.
-2. **T2 (A20, carries A07)** — SB42 case by case on his basis: HLP400 at 1.8 x 1.1 = 1.98 against the platform's
-   HLP400, barrier at a dead-load factor behind a switch like A04's, instead of envelope against envelope. The same
-   run re-reads the shear against his 1,923.8 kN (A07's residual +25.0 %).
+2. ~~**T2 (A20, carries A07)**~~ — **DONE 2026-12-21.** M* +8.4 % → +1.4 %, V* +24.9 % → +0.1 % / −5.2 % on his
+   basis. ADR-090 (barrier switch) and ADR-091 (the measurement). A07 effectively closed: it was the live-load
+   model. Remaining: the full envelope re-run with the switches on.
 3. **T3 (A05)** — identify the report's own critical girder per bridge from its tables and compare that girder, not
    the set-wide envelope. With A04's haunch shift measured this is the leading candidate for the rest of the SB42
    and SB41 EB M* gap.
