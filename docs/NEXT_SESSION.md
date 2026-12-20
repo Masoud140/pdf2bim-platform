@@ -1,6 +1,6 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-20 (checked against the repository: branch `p4-verification`, head `d54575a`, working tree clean, local equals remote. `main` is at `dfbcb30` — the owner-authorised merge of 2026-12-17 — and work continues on `p4-verification`, which is five commits ahead of it (`47e08e1` SLS limit, `1420bdb` SB02 bars, `a6bdf3f` SLS combination ruled out, `64a297d` the 19 Dec handover note, `d54575a` the A09 band on SB42 and the SLS staging split). The 19 Dec header said head `64a297d`, which was its own pre-commit state: the A09 / staging work described below is committed as `d54575a`. **Nothing engineering ran overnight of 19-20 Dec** — `d54575a` is still the latest commit — so H2's remainder and H3 carry over, and all four of the owner's items are still open.)
+**Last updated:** 2026-12-21 (checked against the repository: branch `p4-verification`, head `6340afe`, working tree clean, local equals remote. `main` is at `dfbcb30` — the owner-authorised merge of 2026-12-17. `6340afe` is the 20 Dec handover note and daily list, **docs only**, on top of `d54575a`, which remains the last commit to change any engineering result. The 20 Dec header recorded head `d54575a`, its own pre-commit state; header fixed. **Nothing engineering ran overnight of 20-21 Dec**, so T1, T2 and T3 carry over and all four of the owner's items are still open.)
 
 **Standing rule (owner, 2026-11-17):** update every rule in both the repository and the Project knowledge in the same session (`DEVELOPMENT_PRINCIPLES.md` §5 item 8; index: `docs/project_knowledge/README_PROJECT_INDEX.md`).
 
@@ -17,10 +17,10 @@ platform's reported soffit stress exactly and decomposes it; `tests/design/test_
 **Next on our side:** the soffit section modulus itself — his listing's 1,745 mm total depth (230 over the girder)
 against the platform's 200 + 85 haunch = 1,800 — then H3, the A20 case-by-case SB42 comparison on his basis.
 
-## Today's list (2026-12-20, dashboard `today` v33)
+## Today's list (2026-12-21, dashboard `today` v34)
 
-Nothing ran overnight: head is still `d54575a`. H1 (A09 band on SB42) stayed done, H2 is part done and its remainder
-is item 1 below, H3 carries over as item 2, and all four of the owner's items carry over.
+Nothing ran overnight of 20-21 Dec: head is still `6340afe` (docs only) on top of `d54575a`. **All six items carry
+over unchanged** — T1 and T3 are in their second day, T2 its fifth, and Q4 (T4) has now been open four days.
 
 **Ours, in order — none of these needs anyone else:**
 1. **T1 (A08)** — the soffit section modulus itself on 42-S1-05: his listing's 1,745 mm total depth (230 over the

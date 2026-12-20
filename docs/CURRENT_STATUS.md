@@ -1,5 +1,19 @@
 # Current status — 2026-11-10
 
+## 2026-12-21 — daily list; no engineering work in this run
+- Repository checked: branch `p4-verification`, head **`6340afe`**, working tree clean, local equals remote; `main`
+  at `dfbcb30`. **Correction to the notes:** the 20 Dec `NEXT_SESSION.md` header recorded head `d54575a`, its own
+  pre-commit state — the 20 Dec note and daily list are committed as `6340afe` (docs only). `d54575a` remains the
+  last commit to change any engineering result. Header fixed.
+- **Nothing ran overnight of 20-21 Dec**, so all six items carry over unchanged. Dashboard `today` rewritten to
+  v34; `stages` (v7) and `actions` (v29) notes re-pointed at `6340afe` with no row state changed.
+- Today, ours: T1 the soffit section modulus / total depth on 42-S1-05 (his 1,745 against the platform's 1,800) —
+  second day, and the item to start on; T2 the SB42 case-by-case comparison on his load basis (A20, carrying A07's
+  1,923.8 kN shear re-read); T3 the report's own critical girder per bridge (A05) — second day.
+- Today, owner's: T4 Q4 (the staging stage and section depth behind tables 4-28 / 4-30, now open four days), T5 A23
+  shared or worst pile, T6 accept D-4 / D-5 on SB02 plus the AS 5100 folder and the fpb 1,695 / E 205 provenance.
+- No test run, no analysis run, no engineering value produced or changed in this session.
+
 ## 2026-12-20 — daily list; no engineering work in this run
 - Repository checked: branch `p4-verification`, head **`d54575a`**, working tree clean, local equals remote; `main`
   at `dfbcb30`. **Correction to the notes:** the 19 Dec `NEXT_SESSION.md` header recorded head `64a297d`, its own
