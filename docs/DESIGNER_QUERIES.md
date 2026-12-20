@@ -106,6 +106,30 @@ stress by only **0.89 MPa**.
 alone and which on the composite section, and (b) the total depth and section properties you used at mid-span — your
 program listing shows 1,745 mm (230 over the girder) where the platform reads 200 deck + 85 haunch = 1,800.
 
+**Update 2026-12-21 — (b) is now measured, and it is not the cause.** `tools/sls_depth_band.py`
+(`tests/design/test_sls_depth_band.py` 10/10) re-lays the overlay on the platform's own captured station and
+re-runs the same staged-SLS engine. Both readings put the girder at the same 1,515 mm, so the whole difference is
+the 55 mm of overlay. Your listing gives the total and the overlay but not how the overlay splits between deck and
+haunch, so three readings were run to bracket it:
+
+| Reading of "230 mm over the girder" | Composite Zb (×10⁶ mm³) | Soffit stress | vs the platform |
+|---|---|---|---|
+| Platform: deck 200 + haunch 85 = 1,800 | 437.47 | +7.129 MPa | — |
+| deck 200 + haunch 30 | 419.17 (−4.2 %) | +7.796 MPa | **+0.668** |
+| deck 230 + haunch 0 | 420.23 (−3.9 %) | +7.805 MPa | **+0.676** |
+| deck 145 + haunch 85 | 413.69 (−5.4 %) | +7.884 MPa | **+0.755** |
+
+A shallower section has a smaller lever arm, so the depth moves the soffit stress the **wrong way**: on every
+reading of the split, adopting your depth makes the platform's exceedance **worse**, from 3.97 MPa to 4.63–4.72 MPa.
+The band is only 0.088 MPa wide, so the split between deck and haunch barely matters either. **The depth is
+therefore ruled out as a cause of the SLS difference** — it is still worth confirming for the record, but it cannot
+carry the gap.
+
+That leaves **(a), the staging split, as the only candidate still large enough** — the combination, the losses and
+now the depth are all measured and ruled out. Mnc and Ms were held at the platform's values in the table above, so
+this isolates the depth effect; a thinner haunch is also slightly less haunch dead load, which would reduce the
+tension a little, so the figures are an upper bound in the tensile direction.
+
 The platform's own treatment — girder self weight and the wet deck on the bare girder, everything after the deck
 hardens on the composite section — is the conventional one and has not been changed. Nothing here is adopted: the
 split is yours to state.

@@ -1,31 +1,36 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-21 (checked against the repository: branch `p4-verification`, head `6340afe`, working tree clean, local equals remote. `main` is at `dfbcb30` — the owner-authorised merge of 2026-12-17. `6340afe` is the 20 Dec handover note and daily list, **docs only**, on top of `d54575a`, which remains the last commit to change any engineering result. The 20 Dec header recorded head `d54575a`, its own pre-commit state; header fixed. **Nothing engineering ran overnight of 20-21 Dec**, so T1, T2 and T3 carry over and all four of the owner's items are still open.)
+**Last updated:** 2026-12-21, after T1. Branch `p4-verification`; `main` untouched at `dfbcb30`. **T1 is done and A08 is now wholly the designer's** — the total depth is measured and ruled out, so the staging split (Q4) is the only term left large enough to carry the SLS gap. Next on our side is **T2**.
 
 **Standing rule (owner, 2026-11-17):** update every rule in both the repository and the Project knowledge in the same session (`DEVELOPMENT_PRINCIPLES.md` §5 item 8; index: `docs/project_knowledge/README_PROJECT_INDEX.md`).
 
-## Where the SLS gap stands (2026-12-19)
+## Where the SLS gap stands (2026-12-21, after T1)
 
-The limit is settled (Cl 8.6.2.1, 0.5 sqrt of the lesser of f'c and f'cp — 3.162 MPa on 42-S1-05). The combination is
-settled and ruled out (98.9 % of the platform envelope; HLP-only traffic 96.6 %). The **loss band is now measured on
-SB42 and ruled out too**: 1,083.8 to 1,125.7 MPa moves the soffit stress by 0.894 MPa. What is left is the
-**staging split**: the composite soffit Zb is +43.3 % on the girder's own, so the 3,932 kNm of self weight and wet
-deck that the platform carries on the bare girder is worth 5.144 MPa against an exceedance of 3.97 MPa. That is a
-definition, so it is now **Q4** for the designer, not a platform change. `tools/sls_stress_split.py` reproduces the
-platform's reported soffit stress exactly and decomposes it; `tests/design/test_sls_stress_split.py` 7/7.
+Four candidates have now been measured on 42-S1-05 and three are ruled out:
 
-**Next on our side:** the soffit section modulus itself — his listing's 1,745 mm total depth (230 over the girder)
-against the platform's 200 + 85 haunch = 1,800 — then H3, the A20 case-by-case SB42 comparison on his basis.
+| Candidate | Measured | Worth at the soffit | Verdict |
+|---|---|---|---|
+| The limit | Cl 8.6.2.1, 0.5√min(f'c 60, f'cp 40) = 3.162 MPa | — | Settled, tests 12/12 |
+| The combination | His PE + Transient + 0.7 Thermal = 98.9 % of our envelope | — | Ruled out |
+| The prestress losses | A09 band 1,083.8–1,125.7 MPa | 0.894 MPa | Ruled out |
+| **The total depth** | **His 1,745 vs our 1,800 (same 1,515 mm girder)** | **+0.67 to +0.76 MPa, WRONG WAY** | **Ruled out, T1** |
+| **The staging split** | **Composite Zb +43.3 % on the girder's own** | **5.144 MPa** | **Open — Q4, his to settle** |
 
-## Today's list (2026-12-21, dashboard `today` v34)
+The exceedance is **3.966 MPa**. Only the staging split is large enough, and it is a definition, so the platform
+will not change it on its own. `tools/sls_depth_band.py` + `tests/design/test_sls_depth_band.py` 10/10 closed the
+depth: a shallower section has a smaller lever arm, so adopting his 1,745 mm makes the exceedance **worse**
+(4.63–4.72 MPa), on all three readings of how the 230 mm overlay splits between deck and haunch (band only
+0.088 MPa wide). **Nothing on our side is left on A08.**
 
-Nothing ran overnight of 20-21 Dec: head is still `6340afe` (docs only) on top of `d54575a`. **All six items carry
-over unchanged** — T1 and T3 are in their second day, T2 its fifth, and Q4 (T4) has now been open four days.
+## Today's list (2026-12-21, dashboard `today` v35)
+
+**T1 is DONE** (see above — the depth is ruled out and A08 has nothing left on our side). T2 and T3 carry over,
+and all four of the owner's items are still open. Q4 (T4) matters more after T1, not less: it is now the only
+candidate left on the SLS row.
 
 **Ours, in order — none of these needs anyone else:**
-1. **T1 (A08)** — the soffit section modulus itself on 42-S1-05: his listing's 1,745 mm total depth (230 over the
-   girder) against the platform's 200 deck + 85 haunch = 1,800, and what that depth is worth on composite Zb
-   (437.472 x 10^6 mm^3 today) and so on the +6.278 MPa soffit term. Measure the band, adopt nothing.
+1. ~~**T1 (A08)**~~ — **DONE 2026-12-21.** The 55 mm of overlay is worth +0.668 to +0.755 MPa and moves the gap
+   the wrong way, so it is ruled out. `tools/sls_depth_band.py`, `tests/design/test_sls_depth_band.py` 10/10.
 2. **T2 (A20, carries A07)** — SB42 case by case on his basis: HLP400 at 1.8 x 1.1 = 1.98 against the platform's
    HLP400, barrier at a dead-load factor behind a switch like A04's, instead of envelope against envelope. The same
    run re-reads the shear against his 1,923.8 kN (A07's residual +25.0 %).

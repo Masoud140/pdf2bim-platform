@@ -1,5 +1,30 @@
 # Current status — 2026-11-10
 
+## 2026-12-21 — T1 done: the total depth is measured and RULED OUT; A08 is now wholly the designer's
+- **T1 (A08) closed on our side.** New `tools/sls_depth_band.py` re-lays the overlay on the platform's own
+  captured SB42 mid-span station and re-runs the same tested `girder_sls.staged` engine; the baseline reproduces
+  the reported +7.129 MPa exactly (difference 0.00e+00). The engineer's 1,745 mm and the platform's 1,800 mm put
+  the girder at the same **1,515 mm**, so the whole difference is 55 mm of overlay.
+- **His listing gives the total and the overlay but not the deck / haunch split**, so three readings were run to
+  bracket it. Composite soffit Zb falls from 437.472 to **413.69–420.23 ×10⁶ mm³** (−3.9 % to −5.4 %), and the
+  soffit stress moves **+0.668 to +0.755 MPa** — band width only 0.088 MPa.
+- **The sign is the finding: the depth moves the gap the WRONG way.** A shallower section has a smaller lever arm,
+  so adopting his depth makes the exceedance worse, 3.966 → 4.634–4.722 MPa. The depth cannot carry the SLS
+  difference on any reading of the split. Nothing adopted; the depth stays Missing-Flagged pending Q4.
+- **Consequence for A08:** the combination, the losses (A09 band, 0.894 MPa) and now the depth are all measured and
+  ruled out. The **staging split (Q4) is the only term left large enough** — 5.144 MPa against a 3.966 MPa
+  exceedance — and it is a definition, so A08 has nothing left on our side.
+- **Tests run:** `tests/design/test_sls_depth_band.py` **10/10** (new — pins that the girder is untouched by any
+  overlay change, that the composite modulus and soffit stress are monotone in the overlay depth, and that the
+  haunch carries depth but not concrete). Regression: `test_sls_stress_split.py` 7/7, `test_loss_chi.py` 8/8.
+  Two assertions in the new test were written as bit-equality and corrected to a 1e-4 MPa tolerance — stage 1
+  iterates the strand prestrain eight times in the shifted y coordinate, so readings differ at 1e-6 MPa. The
+  tolerance was wrong, not the code.
+- `docs/DESIGNER_QUERIES.md` Q4 updated: part (b) is now measured and ruled out, so (a) the staging split is the
+  question. Dashboard: `today` T1 marked done, `actions` A08 re-pointed.
+- Still untouched: `main` at `dfbcb30`. Work on `p4-verification`.
+- **Next: T2 (A20, carrying A07)** — the SB42 case-by-case comparison on his load basis.
+
 ## 2026-12-21 — daily list; no engineering work in this run
 - Repository checked: branch `p4-verification`, head **`6340afe`**, working tree clean, local equals remote; `main`
   at `dfbcb30`. **Correction to the notes:** the 20 Dec `NEXT_SESSION.md` header recorded head `d54575a`, its own
