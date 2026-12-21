@@ -994,6 +994,35 @@
 - **Status:** PROVISIONAL. P8.1 (the decision catalogue) needs no owner input and may start; P8.5 cannot start until the owner states the optimisation objective and the hard constraints.
 - **Evidence / scope:** eight bridges, seven of them Super-T, spans 11.87 to 33.44 m, 4 to 91 lines, one project and one design office — recorded as a real limit on how far any extracted rule generalises.
 
+## ADR-096 The ADR-091 switch caveat is discharged: the governing rows do not change (2026-12-21)
+
+- **What was outstanding.** ADR-089 and ADR-091 both carried the same caveat: their arithmetic evaluated ONE combination row, so a different row might govern once the haunch and barrier switches were on. `tools/switch_envelope_rerun.py` sets both switches in memory on a copy of the description and generates and evaluates the WHOLE combination set twice.
+- **Measured on SB42 42-S1-05, 710 ULS rows each way:**
+
+| | M* (kNm) | governing row | V* (kN) | governing row |
+|---|---|---|---|---|
+| Switches OFF | 16,354 | ULS-B-0156 | −2,404 | ULS-B-0162 |
+| Switches ON | 15,777 | ULS-B-0156 | −2,326 | ULS-B-0162 |
+| Change | −577 (−3.53 %) | **unchanged** | +78 (−3.25 %) | **unchanged** |
+
+- **Verdict:** the governing rows are unchanged, so moving the haunch and the barriers to the dead-load factor does not re-order the envelope and the single-row arithmetic in ADR-089 and ADR-091 stands as the full-envelope answer **for the switch part**.
+- **What is NOT discharged, and the distinction matters.** This re-run turns on the two permanent switches only; it keeps the platform's full live envelope. ADR-091's ladder ALSO substituted the engineer's live model (HLP400 alone at 1.98), which is not a switch and cannot be re-enveloped without building his live model into the platform — which would be adopting his basis, not measuring it. So: the permanent-factor part of the caveat is discharged over the full envelope; the live-model substitution remains a single-row measurement.
+- **Consistency check between the two, which is a useful read in itself:** with his permanent factors and the platform's own live envelope, M* is **+4.6 %** against his 15,089 (from +8.4 %) and V* **+20.9 %** against his 1,923.8 (from +24.9 %). So the permanent switches account for roughly 3.5 points of the 8.4 % M* difference and 4 points of the shear, and the remainder is the live model — exactly what ADR-091's ladder attributed to it.
+- **Nothing adopted:** both switches set in memory on a copy; no project file touched, no switch on anywhere, no platform result moved.
+
+## ADR-097 A14: the assumed inputs cannot explain the B12626 hog difference (2026-12-21)
+
+- **Finding.** `tools/hog_sensitivity.py` brackets the hog over every input the drawings do not give — age at transfer, age at deck cast, k4, Tav, chi — and over the **creep model itself** (`meth`, detailed step-by-step against the simplified one-step method), each varied alone at source. On B12626 against drawing 109201 Table 1's 60 mm at 90 days (girder self weight only):
+
+| Girder | Baseline 90-day hog | Band over all unknowns | vs the drawing's 60 mm |
+|---|---|---|---|
+| SG-03 | 106.5 mm (+77.5 %) | 94.2 to 112.3 mm | +57.0 % to +87.2 % |
+| SG-01 | 106.5 mm (+77.5 %) | 94.2 to 112.3 mm | +57.0 % to +87.1 % |
+
+- **The drawing's 60 mm is OUTSIDE the band on both girders.** The unknown inputs cannot account for the difference, so A14 is not an input problem. The largest single lever is the creep MODEL (simplified 94.2 mm against detailed 106.5), and even the simplified method leaves +57 %. chi moves the hog not at all under the detailed method, consistent with ADR's A24 finding and `test_loss_chi` 8/8. **So the remaining cause is the creep and shrinkage model itself — AS 5100.5 against the designer's own calculation for steam-cured girders — which is a standard-and-definition question for the designer, not an input the platform can bound.**
+- **A like-for-like trap the tool now guards, and it would have given a false improvement.** Drawing 109201's hog is **girder self weight only**. Varying `age_deck_cast` to 28 or 60 days drops the 90-day hog to 67.0 mm (+11.6 %), which looks like a near-closure but is not: the deck is then already on the girder, so the number is no longer the drawing's quantity. Those runs are printed, marked and **excluded from the band**. Without that guard the band would have read +11.6 % and A14 would have been wrongly reported as nearly closed.
+- **Nothing adopted:** the inputs stay Missing-Flagged with their D-1 values; no description is written. Standards entries remain code-extracted-unverified.
+
 ## ADR-095 SB02 D-4 and D-5 accepted by the owner; a correction to what that unblocks (2026-12-21)
 
 - **Owner accepted D-4 and D-5 on SB02, 2026-12-21**, in this session, after being shown what each carries. Recorded with `schema/accept_decision.py --by "Masoud"` and a note saying where the acceptance was given. Revisions 5 and 6; previous states kept in `projects/B12453/history/`.
