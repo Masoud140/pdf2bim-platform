@@ -994,6 +994,22 @@
 - **Status:** PROVISIONAL. P8.1 (the decision catalogue) needs no owner input and may start; P8.5 cannot start until the owner states the optimisation objective and the hard constraints.
 - **Evidence / scope:** eight bridges, seven of them Super-T, spans 11.87 to 33.44 m, 4 to 91 lines, one project and one design office — recorded as a real limit on how far any extracted rule generalises.
 
+## ADR-094 Pile loads are compared at the pile HEAD; drawing 0201 table 1 is a soft benchmark (2026-12-21)
+
+- **Owner's answer, 2026-12-21, on drawing 0201 table 1 (A23 / T5):** *"These load as mentioned in the table are at the top of the piles. But there is high chance they are not updated based on latest changes but it should be close to the actual results."*
+- **What it settles — the reading location.** The table is at the **pile head**. The platform already reads there: `tools.pier_pile_breakdown.pile_head_axial` returns end-1 N of the pile's topmost element by node level, deliberately not the largest |N| along the pile, which under gravity is the toe and carries the pile's own weight below the head. That was an implementation choice; the owner's answer makes it a **stated requirement**, so it is now pinned by `tests/model/test_pile_head_axial.py` 9/9 (head not toe, element ordering irrelevant, N1 not N2, piles kept apart, a missing pile raises rather than returning zero). **No platform number changes** — this confirms the existing reading rather than correcting it.
+- **What it does NOT settle, and the question stays open.** It answers *where* on the pile, not *what quantity*: whether table 1's per-pile value is a **SHARED** pier-line reaction or a **WORST-pile** value. That is still the one thing left on A23, and nothing has been assumed.
+- **What it costs the benchmark, and this is the more important half.** The owner states the table may not be updated for the latest changes and is only "close to the actual results". So **drawing 0201 table 1 is a soft benchmark**: it cannot support a tight closure, and chasing the last few per cent against it is not work worth doing. Every pile row compared against it should carry that tolerance explicitly. This is a limitation recorded, not a result.
+- **Evidence that bears on the open question, offered as evidence and NOT adopted.** The owner's own characterisation — "should be close to the actual results" — is consistent with one reading and not the other:
+
+| Reading of table 1 | Platform at P2-04 | vs drawing's 6,223 kN | Consistent with "close"? |
+|---|---|---|---|
+| SHARED pier-line reaction | 5,883 to 6,731 kN | −5.5 % to +8.2 % | yes |
+| WORST pile under the worst position | 8,543 to 9,307 kN | +37 % to +50 % | no |
+
+  So his answer already points at the shared reading. **It is still not an adoption**: a qualitative "should be close" is not a stated definition, and under ADR-005 the platform does not accept an inference of its own as the designer's answer. The rows stay on the conservative worst-pile reading until he states which it is — one word. Recorded so that confirming is quick, not so that it can be skipped.
+- **Status:** reading location closed and pinned. Shared-vs-worst still open with the designer. Benchmark downgraded to soft, which caps how far A10 and A23 can ever close.
+
 ## ADR-092 A set-wide report value is compared against the SET maximum, not each bridge's own girder (2026-12-21)
 
 - **Decision (AI, measurement-led, reversible):** where a report table gives ONE value for a set of bridges, the platform's like-for-like comparison is against the **set maximum** over the modelled bridges, or against the report's own named girder where it names one — never against each bridge's own critical girder in turn. `tools/report_critical_girder.py` prints the ULS sagging M* and largest |V| for every girder of every description given, names the critical girder per bridge and the critical bridge across the set, and sets the report's single value against each reading.

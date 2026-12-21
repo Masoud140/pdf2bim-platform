@@ -1,5 +1,20 @@
 # Current status — 2026-11-10
 
+## 2026-12-21 (4) — T5 partly answered: pile head confirmed and pinned; 0201 table 1 downgraded to a soft benchmark
+- **Owner, 2026-12-21:** drawing 0201 table 1's loads are *"at the top of the piles"*, and *"there is high chance
+  they are not updated based on latest changes but it should be close to the actual results"*.
+- **Closed:** the reading location. The platform already reads at the pile head (`pile_head_axial`, topmost
+  element by node level, deliberately not the toe). His answer turns that from an implementation choice into a
+  stated requirement, so it is now pinned: `tests/model/test_pile_head_axial.py` **9/9** (new). No number moved.
+- **Recorded, and it bounds the whole pile programme:** 0201 table 1 is a **soft benchmark** — possibly stale,
+  only "close". A10 and A23 therefore cannot be closed tighter than that, and the last few per cent against
+  table 1 are not worth chasing. ADR-094.
+- **Still open:** shared pier-line reaction or worst-pile value. His "should be close" fits the shared reading
+  (−5.5 % to +8.2 %) and not worst-pile (+37 % to +50 %), so it points at *shared* — but that is our inference
+  from a qualitative remark, not his definition, and under ADR-005 the platform does not adopt its own
+  inferences. The rows stay on the conservative worst-pile reading.
+- **Next on our side:** the A20 full envelope re-run with the switches on.
+
 ## 2026-12-21 (3) — T3 done, and the owner answered Q4: the SLS candidate list is now EMPTY
 - **T3 / A05 done (ADR-092).** `tools/report_critical_girder.py` prints every girder of every bridge given.
   RPT-000001 table 4-6's 15,924 kNm is the critical element over SB01/SB02/SB03; the set's critical girder is

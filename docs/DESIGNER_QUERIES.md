@@ -189,6 +189,23 @@ Case (ii) is the more likely reading of a +180 % difference on one row while eve
 within a few per cent, but it is yours to state, not ours to assume. **Which table, if any, carries the in-service
 SLS concrete soffit stress at mid-span?** Nothing will be changed either way until you say.
 
+## A23 / T5 — PARTLY answered by the owner, 2026-12-21
+
+> These load as mentioned in the table are at the top of the piles. But there is high chance they are not updated
+> based on latest changes but it should be close to the actual results.
+
+**Closed by it:** the reading location. The table is at the pile head, which is where the platform already reads
+(`pile_head_axial`, now pinned by `tests/model/test_pile_head_axial.py` 9/9). No platform number changes.
+
+**Recorded by it:** drawing 0201 table 1 is a **soft benchmark** — possibly not updated, only "close". So the pile
+rows cannot be closed tighter than that, and the last few per cent against table 1 are not worth chasing. ADR-094.
+
+**Still open, and it is one word:** is table 1's per-pile value a **SHARED** pier-line reaction or a **WORST-pile**
+value? Shared reads −5.5 % to +8.2 % against it; worst-pile reads +37 % to +50 %. Your own "should be close to
+the actual results" fits the shared reading and not the worst-pile one, so the answer is probably *shared* — but
+that is our inference from a qualitative remark, not your definition, and the platform does not adopt its own
+inferences. The rows stay on the conservative worst-pile reading until you say.
+
 ## Still open from earlier, lower priority
 
 | # | Query | Where |

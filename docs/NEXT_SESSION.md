@@ -1,6 +1,6 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-21, after T1, T2 and T3, and after the owner answered Q4. Branch `p4-verification`; `main` untouched at `dfbcb30`. **All three of our items are done, and Q4 came back.** The answer withdraws the last SLS candidate rather than confirming it, so the SB42 SLS row now has an EMPTY modelling cause list and the open question is whether the comparison is of the same quantity at all (Q4b, the designer's). Nothing on our side is blocked; the largest unfinished piece is the A20 full envelope re-run.
+**Last updated:** 2026-12-21, end of day. Branch `p4-verification`; `main` untouched at `dfbcb30`. **T1, T2 and T3 are done; T4 (Q4) and T5 came back, both partly.** Q4's answer withdrew the last SLS candidate instead of confirming it, leaving Q4b. T5 confirmed the pile-head reading (now pinned) and downgraded drawing 0201 table 1 to a soft benchmark, leaving shared-vs-worst still open. **Next on our side: the A20 full envelope re-run with the switches on** — the largest unfinished piece, and it needs nobody.
 
 **Standing rule (owner, 2026-11-17):** update every rule in both the repository and the Project knowledge in the same session (`DEVELOPMENT_PRINCIPLES.md` §5 item 8; index: `docs/project_knowledge/README_PROJECT_INDEX.md`).
 
@@ -83,11 +83,16 @@ is the **A20 full envelope re-run with the switches on**.
    set's critical girder at −2.1 %. SB01's girder spread is +17.3 %.
 
 **Owner's (Masoud's), all carried over:**
+4. ~~**T4 (A08 / Q4)**~~ — **ANSWERED 2026-12-21**, and it withdrew the staging candidate rather than
+   confirming it (ADR-093). Replaced by **Q4b**: which table carries the in-service SLS concrete soffit stress.
+   Superseded text below.
 4. **T4 (A08 / Q4)** — the one that matters most on the SLS row: at what stage does the deck act compositely in the
    SLS stress check behind tables 4-28 / 4-30, and what total depth and section properties were used at mid-span.
    The staging split is a definition, so the platform will not change it on its own.
-5. **T5 (A23)** — 5 min, and it closes the whole pier pile row: is drawing 0201 table 1's per-pile value a SHARED
-   pier-line reaction or a WORST-pile value?
+5. **T5 (A23)** — **PARTLY answered 2026-12-21** (ADR-094): the table is at the pile head (confirmed, pinned,
+   no number moved) and is a soft benchmark, possibly stale and only "close". Still open, one word: SHARED
+   pier-line reaction or WORST-pile value? His "should be close" fits shared (−5.5 % to +8.2 %) and not
+   worst-pile (+37 % to +50 %), but that is our inference, not his definition.
 6. **T6 (A17, with A18)** — accept decisions D-4 / D-5 on SB02 (`schema/accept_decision.py` refuses the AI by
    design, ADR-005), and the licensed AS 5100 folder (gate 1), the SB41 EB transfer f'cp and the fpb 1,695 / E 205
    provenance.
