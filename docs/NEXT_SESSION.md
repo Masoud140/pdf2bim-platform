@@ -33,12 +33,17 @@ Compared case by case on the engineer's basis rather than envelope against envel
 | HLP400 alone, platform factors | −5.9 % | −9.4 % |
 | + his HLP factor 1.98 (was 1.5) | +8.7 % | +2.9 % |
 | + haunch at 1.2 (ADR-089) | +6.1 % | **+0.1 %** |
-| + barriers at 1.2 (ADR-090) = his basis | **+1.4 %** | −5.2 % |
+| + barriers at 1.2 (ADR-090) = his basis | **+4.9 %** | **−1.2 %** |
 
-The difference was the **live-load model**: his girder ULS live load is HLP400 alone at 1.98, where the platform
-envelopes M1600 / S1600 / HLP400 / A160 / W80 and carries HLP at 1.5. **Not done:** a full envelope re-run with the
-switches on (tens of minutes per bridge) — the ladder asks what his basis gives at the response the platform's
-envelope governs, and another row could govern under his factors. Nothing adopted; neither switch is on anywhere.
+The largest single difference is the **live-load model**: his girder ULS live load is HLP400 alone at 1.98, where
+the platform envelopes M1600 / S1600 / HLP400 / A160 / W80 and carries HLP at 1.5. The S4 figures above are the
+**corrected** ones — as first published they read +1.4 % and −5.2 %, from a barrier-factor bug found by the
+full-envelope run (ADR-096). His basis explains **42 %** of the M* gap and a **+4.9 % residual is unexplained**, so
+A20 does not close on its own.
+
+**The full envelope re-run is DONE on SB42** (`tools/switches_envelope.py`, ADR-096): with both switches on the
+governing row and response are unchanged, so the ladder was measuring the right row, and the two routes agree
+exactly (−577.0 kNm, −78.1 kN). Still not done on the other bridges. Nothing adopted; neither switch is on.
 
 ## The SB42 SLS row after Q4 (2026-12-21) — every modelling candidate is now exhausted
 

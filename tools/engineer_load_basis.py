@@ -76,31 +76,45 @@ def main():
     f_sdls = std.get("AS5100.2:load_factor:SDLs").value["uls"]
     f_dlc = std.get("AS5100.2:load_factor:DLc").value["uls"]
 
-    # the haunch and the barriers as their own primitives, through the same part mechanism the switches use
+    # The permanent parts, separated so each item can be carried at a stated factor WITHOUT negative-factor
+    # bookkeeping. Every case below comes from the same part mechanism the two switches use.
+    #   SDLp_nh   SDLp without the haunch            SDLp_nhb  SDLp without the haunch or barriers
+    #   SDLs_nb   SDLs without the barriers          HAUNCH / BARRIER   each item alone
+    # Earlier this tool re-factored a bundled item by adding its own case at a NEGATIVE factor. That is correct
+    # arithmetic (tests/model/test_engineer_basis.py pins it) but it took each barrier's original factor from the
+    # SWITCHED case, where every barrier already reads DLb, so the 1.4 branch never matched and the barriers were
+    # relieved by 0.8 instead of their real 0.2. Building the rows from the separated parts removes the chance of
+    # that class of mistake entirely: each term names the factor it is carried at.
     CH = sdl_case(doc, geo, mdl, allow_proposed=True, part=HAUNCH_DEAD_PART, haunch_part=HAUNCH_DEAD_PART)
     CB = sdl_case(doc, geo, mdl, allow_proposed=True, part=BARRIER_DEAD_PART, barrier_part=BARRIER_DEAD_PART)
+    C_sdlp_nh = sdl_case(doc, geo, mdl, allow_proposed=True, part="SDLp", haunch_part=HAUNCH_DEAD_PART)
+    C_sdlp_nhb = sdl_case(doc, geo, mdl, allow_proposed=True, part="SDLp", haunch_part=HAUNCH_DEAD_PART,
+                          barrier_part=BARRIER_DEAD_PART)
     prim["_HAUNCH"] = {"s": RS.static(loads=CH["loads"])}
     prim["_BARRIER"] = {"s": RS.static(loads=CB["loads"])}
-    acts = CB["barrier_actions"]
-    # what SDLp / SDLs would have carried them at, so a step can subtract exactly that and add his
-    b_parts = {}
-    for bid, act in acts.items():
-        b_parts.setdefault(act, []).append(bid)
+    prim["_SDLp_nh"] = {"s": RS.static(loads=C_sdlp_nh["loads"])}
+    prim["_SDLp_nhb"] = {"s": RS.static(loads=C_sdlp_nhb["loads"])}
+    if "SDLs" in prim:
+        C_sdls_nb = sdl_case(doc, geo, mdl, allow_proposed=True, part="SDLs", barrier_part=BARRIER_DEAD_PART)
+        prim["_SDLs_nb"] = {"s": RS.static(loads=C_sdls_nb["loads"])}
+    # each barrier's ADR-048 action, read from the DEFAULT case (not the switched one, where all read DLb)
+    acts = sdl_case(doc, geo, mdl, allow_proposed=True)["barrier_actions"]
 
     def row(name, terms):
         return {"ls": "ULS", "name": name, "t": terms}
 
-    # the platform's own permanent terms, then one change at a time
     perm = [("DLc", f_dlc), ("SDLp", f_sdlp)] + ([("SDLs", f_sdls)] if "SDLs" in prim else [])
-    hn = -(f_sdlp - HIS["dead"])                       # haunch: out of SDLp 2.0, into dead 1.2
+    # haunch at his dead-load factor: SDLp without it, plus it at 1.2
+    perm_h = [("DLc", f_dlc), ("_SDLp_nh", f_sdlp), ("_HAUNCH", HIS["dead"])] \
+        + ([("SDLs", f_sdls)] if "SDLs" in prim else [])
+    # and the barriers likewise: every SDL part without them, plus them at 1.2
+    perm_hb = [("DLc", f_dlc), ("_SDLp_nhb", f_sdlp), ("_HAUNCH", HIS["dead"]),
+               ("_BARRIER", HIS["barrier"])] + ([("_SDLs_nb", f_sdls)] if "SDLs" in prim else [])
     steps = [
         ("S1  HLP400 alone, platform factors", perm + [("HLP", g_uls)]),
         ("S2  + his HLP factor 1.98", perm + [("HLP", HIS["HLP"])]),
-        ("S3  + haunch at 1.2 (A04)", perm + [("HLP", HIS["HLP"]), ("_HAUNCH", hn)]),
-        ("S4  + barriers at 1.2 (A20) = HIS BASIS",
-         perm + [("HLP", HIS["HLP"]), ("_HAUNCH", hn)]
-         + [("_BARRIER", -((f_sdls if act == "SDLs" else f_sdlp) - HIS["barrier"]))
-            for act in sorted(b_parts)]),
+        ("S3  + haunch at 1.2 (A04)", perm_h + [("HLP", HIS["HLP"])]),
+        ("S4  + barriers at 1.2 (A20) = HIS BASIS", perm_hb + [("HLP", HIS["HLP"])]),
     ]
     out = {nm: combine([row(nm, t)], prim)["ULS"] for nm, t in steps}
 

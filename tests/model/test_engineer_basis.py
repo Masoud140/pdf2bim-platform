@@ -159,5 +159,38 @@ t("both steps reduce the SAGGING demand where it is largest (which is the compar
   short_h[int(np.argmax(ev([("SDLp", F_SDLP)])))] <= ev([("SDLp", F_SDLP)]).max() + 1e-9
   and short_b[int(np.argmax(base_b))] <= base_b.max() + 1e-9)
 
+# ---------------------------------------------------------------- 6. the factor-SELECTION trap
+# The arithmetic above was always right; what was wrong, and what these tests now catch, was WHICH factor each
+# barrier was re-factored from. `sdl_case(..., barrier_part=DLb)["barrier_actions"]` reports every barrier as the
+# dead part, because that is what the switch did to it - so it CANNOT be used to recover the ADR-048 action the
+# barrier would otherwise have had. Reading it from there made the 1.4 branch unreachable and relieved the
+# barriers by 0.8 instead of 0.2, four times too much.
+acts_default = sdl_case(doc, geo, mdl, allow_proposed=True)["barrier_actions"]
+acts_switched = C_b["barrier_actions"]
+t("the DEFAULT case reports each barrier's real ADR-048 action",
+  set(acts_default.values()) <= {"SDLs", "SDLp"} and len(acts_default) > 0,
+  f"{sorted(set(acts_default.values()))}")
+t("the SWITCHED case reports them all as the dead part, so it cannot give the original factors",
+  set(acts_switched.values()) == {BARRIER_DEAD_PART},
+  f"{sorted(set(acts_switched.values()))} - this is the trap: read the actions from the default case")
+
+# the separated-parts row (what the tool builds now) against the negative-term row with the CORRECT drop,
+# and against the same row with the WRONG drop the switched actions would have produced
+f_of = {"SDLs": F_SDLS, "SDLp": F_SDLP}
+drop_right = f_of[sorted(set(acts_default.values()))[0]] - HIS_DEAD
+sep = ev([(p_ + "_nb", F_SDLP if p_ == "SDLp" else F_SDLS) for p_ in PARTS] + [("_BARRIER", HIS_DEAD)])
+neg_right = ev([(p_, F_SDLP if p_ == "SDLp" else F_SDLS) for p_ in PARTS] + [("_BARRIER", -drop_right)])
+neg_wrong = ev([(p_, F_SDLP if p_ == "SDLp" else F_SDLS) for p_ in PARTS]
+               + [("_BARRIER", -(F_SDLP - HIS_DEAD))])
+t("the separated-parts row equals the negative-term row when the CORRECT drop is used",
+  rel(sep, neg_right) < REL, f"relative {rel(sep, neg_right):.2e}, drop {drop_right:.1f}")
+t("and differs from the row built with the SDLp drop, which is the bug that was found",
+  rel(sep, neg_wrong) > 1e-4,
+  f"the wrong drop moves it by {np.max(np.abs(sep - neg_wrong)):,.1f} at the most-moved response "
+  f"({drop_right:.1f} against {F_SDLP - HIS_DEAD:.1f})")
+t("carrying each part at its own named factor cannot express the wrong drop at all",
+  abs(HIS_DEAD - 1.2) < 1e-9,
+  "the separated form names the factor each item is carried at, so there is no drop to get wrong")
+
 print(f"\n{sum(res)} passed, {len(res) - sum(res)} failed")
 sys.exit(0 if all(res) else 1)

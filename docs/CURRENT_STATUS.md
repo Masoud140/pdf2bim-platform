@@ -1,5 +1,27 @@
 # Current status — 2026-11-10
 
+## 2026-12-21 (6) — A20 full envelope re-run: caveat discharged, and it found a bug in my own T2 tool
+- **The confirmation ADR-089 and ADR-091 both recorded as not done is now done.** `tools/switches_envelope.py`
+  runs the complete `combined_actions` twice on SB42 from the same code state, both switches off then both on
+  (in memory only). **Governing row and governing response are unchanged** on M* and V*, so the single-row
+  ladder was measuring the row the envelope governs at. Full-envelope effect: M* 16,354 → 15,777 (−3.53 %),
+  V* 2,403.6 → 2,325.5 (−3.25 %).
+- **It found a bug, which is the point of running it.** The envelope said the switches are worth −577.0 kNm; my
+  ladder's steps said −1,108.1. Cause: `engineer_load_basis.py` read each barrier's original factor from the
+  case built **with the barrier switch on**, where every barrier already reports `DLb`, so the SDLs branch was
+  unreachable and the barriers were relieved by **0.8 instead of 0.2** — four times too much.
+- **So the T2 numbers reported to the owner were wrong and are corrected.** S4 on M* is **+4.9 %**, not +1.4 %;
+  on V* **−1.2 %**, not −5.2 %. S1 to S3 unaffected. The conclusion holds in kind, weaker in degree: his load
+  basis explains **42 %** of the M* gap, not 84 %, and still brings the shear essentially onto his figure. A
+  **+4.9 % residual on M* is unexplained**, so A20 does not close on its own.
+- **The two routes now agree exactly** — ladder −577.0 kNm / −78.1 kN, envelope −577.0 kNm / −78.1 kN.
+- **Why the tests missed it:** they pinned the re-factoring arithmetic, which was always right, not the
+  selection of which factor each item was re-factored from. Four tests added for that class, and the tool is
+  restructured so each term names the factor it is carried at, leaving no drop to get wrong.
+- **Tests:** `test_engineer_basis.py` **16/16**; `test_barrier_part.py` 24/24, `test_haunch_part.py` 19/19,
+  `test_loads.py` 25/25 green.
+- **Not done:** the same envelope confirmation on the other bridges; ADR-089's shifts there remain single-row.
+
 ## 2026-12-21 (5) — T6: the owner accepted D-4 and D-5 on SB02; SB02 now has no proposed records
 - **Accepted by the owner in session, 2026-12-21**, recorded with `schema/accept_decision.py --by "Masoud"`
   (revisions 5 and 6, previous states in `projects/B12453/history/`). D-4: the three dimensioned bottom bar rows
@@ -56,12 +78,15 @@
 - **Next: Q4b and T5 are the owner's. On our side, the remaining A20 item** — the full envelope re-run with the
   switches on — is the largest unfinished piece.
 
-## 2026-12-21 (2) — T2 done: on the engineer's load basis the SB42 M* and V* differences both close
+## 2026-12-21 (2) — T2: SB42 M* and V* on the engineer's load basis (S4 figures CORRECTED, see entry 6)
 - **A20 answered by measurement.** `tools/engineer_load_basis.py` compares the girder ULS demand CASE BY CASE on
   his basis instead of envelope against envelope, walking from the platform's governing ULS row to his one change
-  at a time. On 42-S1-05: **M\* +8.4 % → +1.4 %** against the report's 15,089 kNm, and **V\* +24.9 % → +0.1 % at
-  S3 / −5.2 % at S4** against his 1,923.8 kN. Full ladder in ADR-091.
-- **A07 effectively closed.** The SB42 shear difference, open since A06, is a **live-load basis difference**: his
+  at a time. On 42-S1-05: **M\* +8.4 % → +4.9 %** against the report's 15,089 kNm, and **V\* +24.9 % → +0.1 % at
+  S3 / −1.2 % at S4** against his 1,923.8 kN. Full ladder in ADR-091.
+  **CORRECTION:** as first published the S4 figures read +1.4 % and −5.2 %. A barrier-factor bug, found the same
+  day by the full-envelope run, made them wrong — see entry (6) below and ADR-096. The corrected values are
+  above; S1 to S3 are unaffected, and a **+4.9 % residual on M* is unexplained**, so A20 does not close alone.
+- **A07 effectively closed** (unchanged by the correction: −1.2 % at S4). The SB42 shear difference, open since A06, is a **live-load basis difference**: his
   girder ULS live load is HLP400 alone at 1.98 where the platform envelopes five models and carries HLP at 1.5.
   The arc offset (A16) and the critical-section reading (A06) were already bounded and ruled out; this is what was
   left, and it is scope, not a model error.
