@@ -71,6 +71,26 @@ There is a related open item: on SB41 EB the report's table 4-32 gives a transfe
 is 0.6 × 40, while drawing 0700 gives f'cp = 35 MPa for that girder. We read the limit as 20.9 MPa. **Which f'cp
 applies at transfer?**
 
+**SHARPENED 2026-12-22 — this one is a pass/fail, not a provenance footnote.** The platform's transfer compression
+on 41A-S3-04 is **22.46 MPa**, and that figure does not move with your answer. The limit does, and it straddles it:
+
+| f'cp | Clause factor | Limit | Platform 22.46 MPa | Verdict |
+|---|---|---|---|---|
+| **35** — drawing 0700, tagged Direct | 0.6 (triangular) | 21.00 MPa | utilisation **1.070** | **FAILS transfer** |
+| **40** — implied by the report's 24 MPa | 0.6 (triangular) | 24.00 MPa | utilisation 0.936 | passes |
+| 35 | 0.5 (uniform) | 17.50 MPa | utilisation 1.283 | fails |
+| 40 | 0.5 (uniform) | 20.00 MPa | utilisation 1.123 | fails |
+
+So SB41 EB passes the transfer check on exactly one of the four readings — the report's implied f'cp 40 with the
+triangular factor — and fails on the value the drawings actually print. One of three things is true and only you can
+say which: the drawing's 35 is superseded, or the report's 24 was taken at the wrong strength, or the girder is
+genuinely close at transfer and the platform's 22.46 MPa is the number to look at. **Nothing is adopted either way,
+and the platform keeps reading 35 from the drawing.**
+
+Note that the clause factor itself (`AS5100.5:transfer:compression_limit`, 0.5 uniform / 0.6 triangular) is a
+**transcribed-unverified** standards entry — so this check needs *both* this answer and the licensed AS 5100 folder
+(gate 1) before it means anything. The two T6 items are coupled.
+
 **Also relevant to our side.** The platform's prestress losses are still generic development inputs (jacking force,
 ages, environment), not the drawings' own values, so some of this difference is ours. We are replacing them with the
 printed jacking force and ages where they are given. The combination and the limit basis we cannot derive.
@@ -200,11 +220,29 @@ SLS concrete soffit stress at mid-span?** Nothing will be changed either way unt
 **Recorded by it:** drawing 0201 table 1 is a **soft benchmark** — possibly not updated, only "close". So the pile
 rows cannot be closed tighter than that, and the last few per cent against table 1 are not worth chasing. ADR-094.
 
-**Still open, and it is one word:** is table 1's per-pile value a **SHARED** pier-line reaction or a **WORST-pile**
-value? Shared reads −5.5 % to +8.2 % against it; worst-pile reads +37 % to +50 %. Your own "should be close to
-the actual results" fits the shared reading and not the worst-pile one, so the answer is probably *shared* — but
-that is our inference from a qualitative remark, not your definition, and the platform does not adopt its own
-inferences. The rows stay on the conservative worst-pile reading until you say.
+**REFRAMED 2026-12-22 by measurement — and the leaning has reversed (ADR-101).** Yesterday this was put to you as
+a free choice between SHARED and WORST-pile, with your "should be close" pointing at shared. The A10 runs
+(ADR-100) have since tested the same table at the **abutments**, where it gives its values per pile RANGE, so each
+range is a direct test of what the tabulated number is. Three ranges, both limit states, pile-head axial:
+
+| Range | Table 1 SLS/ULS | Worst pile | Range total ("shared") | Mean per pile |
+|---|---|---|---|---|
+| A-01..A-08 (8 piles) | 4,686 / 6,606 | **−34.1 % / −31.4 %** | +324 % / +355 % | −46.9 % / −43.2 % |
+| A-09..A-13 (5 piles) | 3,702 / 4,931 | **−21.3 % / −13.6 %** | +162 % / +201 % | −47.6 % / −39.9 % |
+| B-05..B-10 (6 piles) | 5,189 / 7,840 | **−28.5 % / −25.6 %** | +275 % / +275 % | −37.5 % / −37.5 % |
+
+A shared or total reading is out by a factor of 2.6 to 4.6 on every range — not a difference of interpretation but
+an impossibility. **At the abutments table 1 can only be a per-pile value.**
+
+So the question to you is no longer "which of the two", and it is still one word:
+
+> **Is drawing 0201 table 1 a per-pile value at the PIER as well as at the abutments — yes or no?**
+
+If yes, the pier rows' +37 to +50 % is a real over-read, and its cause is already identified and is **ours to fix,
+not yours**: a per-pile envelope at a pier is an upper bound by construction (ADR-094 — the four P2 piles carry
+3,149 kN in total under the governing state while their separate envelopes sum to 7,042 kN). If no — if the pier
+rows are tabulated differently from the abutment rows — we need to know that, because nothing else in the set says
+so. The rows stay on the conservative worst-pile reading until you answer, and no number has moved.
 
 ## Still open from earlier, lower priority
 

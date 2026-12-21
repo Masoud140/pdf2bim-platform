@@ -996,6 +996,45 @@
 
 > **Numbering note (2026-12-21).** ADR-090 and ADR-091 were each used twice: on 2026-12-17 for the design-engine and agent-team decisions, and again on 2026-12-21 for the barrier load case and the engineer-load-basis measurement. The 21 December entries are the ones referred to throughout the 21 December work and sit lower in this file. The numbers are left as issued rather than renumbered, because two sessions' text and several commit messages already cite them; read ADR-090 / ADR-091 in a 21 December context as the barrier switch and the engineer load basis.
 
+## ADR-101 A23 / T5: the abutment ranges say drawing 0201 table 1 is PER PILE, which reverses the standing leaning (2026-12-22)
+
+- **Where this comes from:** the A10 runs (ADR-100), used for a purpose they were not built for. Table 1 gives its
+  values per pile RANGE at the abutments, so each range is a direct test of what the tabulated number *is* — and
+  unlike the pier, the abutment test does not depend on any inference from a qualitative remark.
+- **The three readings, measured on all three ranges** (pile-head axial, both limit states):
+
+| Range | Table 1 SLS/ULS | Worst pile | Range total ("shared") | Mean per pile |
+|---|---|---|---|---|
+| A-01..A-08 (8 piles) | 4,686 / 6,606 | **−34.1 % / −31.4 %** | +324 % / +355 % | −46.9 % / −43.2 % |
+| A-09..A-13 (5 piles) | 3,702 / 4,931 | **−21.3 % / −13.6 %** | +162 % / +201 % | −47.6 % / −39.9 % |
+| B-05..B-10 (6 piles) | 5,189 / 7,840 | **−28.5 % / −25.6 %** | +275 % / +275 % | −37.5 % / −37.5 % |
+
+- **Finding:** at the abutments the tabulated value can only be a **per-pile** quantity. A shared or total reading is
+  out by a factor of 2.6 to 4.6 on every range and in both limit states — not a difference of interpretation but an
+  impossibility. The worst-pile reading is the only one of the right order, and it reads 13.6 % to 34.1 % below.
+- **This REVERSES the leaning recorded in ADR-094.** That entry noted the owner's "should be close to the actual
+  results" fits the pier's shared reading (−5.5 to +8.2 %) and not its worst-pile reading (+37 to +50 %), so the
+  answer "points at shared". On the same table, at the abutments, the evidence points the other way and does so
+  quantitatively rather than by inference. One qualitative remark against three measured ranges.
+- **What follows if table 1 is per pile throughout** — stated as a consequence, not adopted: the pier rows' +37 to
+  +50 % is a real over-read rather than a scope mismatch, and its cause is already identified and unchanged — a
+  per-pile ENVELOPE at a pier is an upper bound by construction, because no single load position produces every
+  pile's maximum at once (ADR-094: the four P2 piles carry 3,149 kN in total under the governing state while their
+  separate envelopes sum to 7,042 kN). The platform would then be comparing an unattainable per-pile envelope
+  against an attainable per-pile design value, which is a reporting definition on our side and fixable without the
+  designer.
+- **Nothing adopted.** The platform's rows stay on the conservative worst-pile reading, exactly as before, and no
+  number moves. ADR-005 forbids adopting this: it is still the designer's to state which quantity table 1 holds, and
+  the question put to him is now sharper rather than answered — the choice is no longer free, because "shared" is
+  excluded at the abutments by measurement.
+- **Caveat that bounds all of it:** table 1 remains a SOFT benchmark (ADR-094) — possibly not updated, only "close".
+  A few per cent against it means nothing. The readings separated here differ by factors, which is why it still
+  discriminates.
+- **Evidence:** the three runs in `docs/A10_SHARED_ABUTMENT_GROUP.md`; arithmetic above reproducible from the per-pile
+  tables there. No new tool and no new test — this is a reading of runs already pinned by
+  `tests/model/test_pile_reading_definitions.py` 7/7 and `tests/model/test_pile_head_axial.py` 9/9.
+- **Status:** OPEN with the designer, reframed. Supersedes ADR-094's leaning, not its facts.
+
 ## ADR-100 A10: the shared abutment compared as one group, and two readings of "pile axial force" found (2026-12-22)
 
 - **A10 run, at last (`tools/abutment_pile_group.py`, written 2026-12-21, never executed until today).** Abutment A
