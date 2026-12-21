@@ -1,4 +1,4 @@
-# Current status — 2026-11-10
+# Current status — 2026-12-22
 
 ## 2026-12-21 (6) — A20 full envelope re-run: caveat discharged, and it found a bug in my own T2 tool
 - **The confirmation ADR-089 and ADR-091 both recorded as not done is now done.** `tools/switches_envelope.py`
