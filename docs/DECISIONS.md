@@ -994,21 +994,7 @@
 - **Status:** PROVISIONAL. P8.1 (the decision catalogue) needs no owner input and may start; P8.5 cannot start until the owner states the optimisation objective and the hard constraints.
 - **Evidence / scope:** eight bridges, seven of them Super-T, spans 11.87 to 33.44 m, 4 to 91 lines, one project and one design office — recorded as a real limit on how far any extracted rule generalises.
 
-## ADR-096 The ADR-091 switch caveat is discharged: the governing rows do not change (2026-12-21)
-
-- **What was outstanding.** ADR-089 and ADR-091 both carried the same caveat: their arithmetic evaluated ONE combination row, so a different row might govern once the haunch and barrier switches were on. `tools/switch_envelope_rerun.py` sets both switches in memory on a copy of the description and generates and evaluates the WHOLE combination set twice.
-- **Measured on SB42 42-S1-05, 710 ULS rows each way:**
-
-| | M* (kNm) | governing row | V* (kN) | governing row |
-|---|---|---|---|---|
-| Switches OFF | 16,354 | ULS-B-0156 | −2,404 | ULS-B-0162 |
-| Switches ON | 15,777 | ULS-B-0156 | −2,326 | ULS-B-0162 |
-| Change | −577 (−3.53 %) | **unchanged** | +78 (−3.25 %) | **unchanged** |
-
-- **Verdict:** the governing rows are unchanged, so moving the haunch and the barriers to the dead-load factor does not re-order the envelope and the single-row arithmetic in ADR-089 and ADR-091 stands as the full-envelope answer **for the switch part**.
-- **What is NOT discharged, and the distinction matters.** This re-run turns on the two permanent switches only; it keeps the platform's full live envelope. ADR-091's ladder ALSO substituted the engineer's live model (HLP400 alone at 1.98), which is not a switch and cannot be re-enveloped without building his live model into the platform — which would be adopting his basis, not measuring it. So: the permanent-factor part of the caveat is discharged over the full envelope; the live-model substitution remains a single-row measurement.
-- **Consistency check between the two, which is a useful read in itself:** with his permanent factors and the platform's own live envelope, M* is **+4.6 %** against his 15,089 (from +8.4 %) and V* **+20.9 %** against his 1,923.8 (from +24.9 %). So the permanent switches account for roughly 3.5 points of the 8.4 % M* difference and 4 points of the shear, and the remainder is the live model — exactly what ADR-091's ladder attributed to it.
-- **Nothing adopted:** both switches set in memory on a copy; no project file touched, no switch on anywhere, no platform result moved.
+> **Numbering note (2026-12-21).** ADR-090 and ADR-091 were each used twice: on 2026-12-17 for the design-engine and agent-team decisions, and again on 2026-12-21 for the barrier load case and the engineer-load-basis measurement. The 21 December entries are the ones referred to throughout the 21 December work and sit lower in this file. The numbers are left as issued rather than renumbered, because two sessions' text and several commit messages already cite them; read ADR-090 / ADR-091 in a 21 December context as the barrier switch and the engineer load basis.
 
 ## ADR-097 A14: the assumed inputs cannot explain the B12626 hog difference (2026-12-21)
 
@@ -1057,6 +1043,9 @@
 - **The two routes now agree exactly.** Ladder S2→S4 −577.0 kNm and −78.1 kN; full envelope base→switched −577.0 kNm and −78.1 kN. Two independent constructions, the same numbers.
 - **Why the tests did not catch it.** `test_engineer_basis.py` pinned the re-factoring *arithmetic* — which was always correct — but not the *selection* of which factor each item was re-factored from. Four tests are added for that class: the default case reports real ADR-048 actions, the switched case reports only the dead part and so cannot recover them, the separated-parts row matches the negative-term row at the correct drop, and differs from it at the wrong one. 16/16.
 - **Fix, and it removes the class rather than the instance.** The tool no longer re-factors by negative terms at all: each SDL part is taken *without* the item, and the item is added at the factor it is carried at, so every term names its own factor and there is no drop to get wrong. This is also exactly what the switched envelope does, which is why the two now reconcile.
+- **What is NOT discharged, and the distinction matters.** This run turns on the two permanent switches only; it keeps the platform's full live envelope. ADR-091's ladder ALSO substitutes the engineer's live model (HLP400 alone at 1.98), which is not a switch and cannot be re-enveloped without building his live model into the platform — which would be adopting his basis rather than measuring it. So the permanent-factor part of the caveat is discharged over the full envelope; the **live-model substitution remains a single-row measurement**.
+- **A useful cross-read from the same run:** with his permanent factors but the platform's own live envelope, M* is +4.6 % against his 15,089 (from +8.4 %) and V* +20.9 % against his 1,923.8 (from +24.9 %). So the permanent switches carry about 3.5 points of the M* difference and the live model the rest — which is what ADR-091's ladder attributes to it.
+- **Duplicate work, recorded so it is not repeated.** A second session wrote `tools/switch_envelope_rerun.py` for the same purpose and reached the same figures independently before the two were reconciled. That tool is removed and `tools/switches_envelope.py` is the one kept; the agreement between the two constructions is itself a check on the result.
 - **Status:** ADR-089's and ADR-091's caveat is closed for SB42. The same run has not been done on the other bridges; ADR-089's measured shifts there remain single-row.
 
 ## ADR-092 A set-wide report value is compared against the SET maximum, not each bridge's own girder (2026-12-21)

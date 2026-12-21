@@ -81,9 +81,12 @@ is the **A20 full envelope re-run with the switches on**.
 **Ours, in order — none of these needs anyone else:**
 1. ~~**T1 (A08)**~~ — **DONE 2026-12-21.** The 55 mm of overlay is worth +0.668 to +0.755 MPa and moves the gap
    the wrong way, so it is ruled out. `tools/sls_depth_band.py`, `tests/design/test_sls_depth_band.py` 10/10.
-2. ~~**T2 (A20, carries A07)**~~ — **DONE 2026-12-21.** M* +8.4 % → +1.4 %, V* +24.9 % → +0.1 % / −5.2 % on his
-   basis. ADR-090 (barrier switch) and ADR-091 (the measurement). A07 effectively closed: it was the live-load
-   model. Remaining: the full envelope re-run with the switches on.
+2. ~~**T2 (A20, carries A07)**~~ — **DONE 2026-12-21**, figures **corrected** the same day: M* +8.4 % → **+4.9 %**
+   and V* +24.9 % → **−1.2 %** on his basis (as first published they read +1.4 % and −5.2 %, from a
+   barrier-factor bug found by the full-envelope run — ADR-096). ADR-090 (barrier switch) and ADR-091 (the
+   measurement). A07 is effectively closed: it was the live-load model. **A20 is not** — a +4.9 % residual on
+   M* is unexplained, so his basis accounts for 42 % of that gap, not all of it. The full envelope re-run is
+   done for SB42; not for the other bridges.
 3. ~~**T3 (A05)**~~ — **DONE 2026-12-21** (ADR-092). SB02's −10.3 % withdrawn as a gap: SB01's G01-01 is the
    set's critical girder at −2.1 %. SB01's girder spread is +17.3 %.
 
