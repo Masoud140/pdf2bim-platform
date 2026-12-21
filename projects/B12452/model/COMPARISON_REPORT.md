@@ -9,11 +9,11 @@ Run `runSB01h`; INDICATIVE: missing inputs are the generic proposals D-1 (ADR-05
 | Girder ULS shear V* (kN) | 2,157 | report table 4-6 ('equivalent shear', incl. torsion) | 2,282 | G01-01 | +5.8 % |
 | Girder ULS capacity φMu at midspan (kNm) | 17,057 | report table 4-6 | 14,486 | G01-02 | -15.1 % |
 | Bearing SLS N max (kN) | 2,015 | report table 4-10 | 1,873 | A01-01 | -7.1 % |
-| Pile SLS N max, abutment A1 (kN) | 3,491 | drawing 0201 table 1 (report 5-5: 3573 / 3515) | 3,024 | A01-11 | -13.4 % |
-| Pile ULS N max, abutment A1 (kN) | 4,210 | drawing 0201 table 1 / report 5-5 | 4,492 | A01-11 | +6.7 % |
+| Pile SLS N max, abutment A1 (kN) | 3,491 | drawing 0201 table 1 (report 5-5: 3573 / 3515) | 3,024 | A01-11 | -13.4 % **[ADR-100, 2026-12-22: this row is on the WHOLE-PILE maximum (the toe, which carries the shaft's own weight) and drawing 0201 table 1 is at the pile HEAD. On SB42 the two differ by exactly one pile self weight, 307 kN. Row to be re-issued on the head reading; grouped like-for-like figures in ADR-100.]** |
+| Pile ULS N max, abutment A1 (kN) | 4,210 | drawing 0201 table 1 / report 5-5 | 4,492 | A01-11 | +6.7 % **[ADR-100, 2026-12-22: this row is on the WHOLE-PILE maximum (the toe, which carries the shaft's own weight) and drawing 0201 table 1 is at the pile HEAD. On SB42 the two differ by exactly one pile self weight, 307 kN. Row to be re-issued on the head reading; grouped like-for-like figures in ADR-100.]** |
 | Pile ULS moment, abutment A1 (kNm) | 1,771 | drawing 0201 table 1 | 980 | A01-10 | -44.7 % |
-| Pile SLS N max, abutment B1 (kN) | 2,791 | drawing 0201 table 1 (report 5-5: 3573 / 3515) | 3,102 | B01-11 | +11.1 % |
-| Pile ULS N max, abutment B1 (kN) | 4,210 | drawing 0201 table 1 / report 5-5 | 4,590 | B01-11 | +9.0 % |
+| Pile SLS N max, abutment B1 (kN) | 2,791 | drawing 0201 table 1 (report 5-5: 3573 / 3515) | 3,102 | B01-11 | +11.1 % **[ADR-100, 2026-12-22: this row is on the WHOLE-PILE maximum (the toe, which carries the shaft's own weight) and drawing 0201 table 1 is at the pile HEAD. On SB42 the two differ by exactly one pile self weight, 307 kN. Row to be re-issued on the head reading; grouped like-for-like figures in ADR-100.]** |
+| Pile ULS N max, abutment B1 (kN) | 4,210 | drawing 0201 table 1 / report 5-5 | 4,590 | B01-11 | +9.0 % **[ADR-100, 2026-12-22: this row is on the WHOLE-PILE maximum (the toe, which carries the shaft's own weight) and drawing 0201 table 1 is at the pile HEAD. On SB42 the two differ by exactly one pile self weight, 307 kN. Row to be re-issued on the head reading; grouped like-for-like figures in ADR-100.]** |
 | Pile ULS moment, abutment B1 (kNm) | 1,765 | drawing 0201 table 1 | 988 | B01-11 | -44.0 % |
 
 **Capacity on the other basis (added 2026-12-15, action A02).** `projects/B12452/model/B12452.girder_checks.md`, a fresh

@@ -996,6 +996,56 @@
 
 > **Numbering note (2026-12-21).** ADR-090 and ADR-091 were each used twice: on 2026-12-17 for the design-engine and agent-team decisions, and again on 2026-12-21 for the barrier load case and the engineer-load-basis measurement. The 21 December entries are the ones referred to throughout the 21 December work and sit lower in this file. The numbers are left as issued rather than renumbered, because two sessions' text and several commit messages already cite them; read ADR-090 / ADR-091 in a 21 December context as the barrier switch and the engineer load basis.
 
+## ADR-100 A10: the shared abutment compared as one group, and two readings of "pile axial force" found (2026-12-22)
+
+- **A10 run, at last (`tools/abutment_pile_group.py`, written 2026-12-21, never executed until today).** Abutment A
+  of the Sydney Gateway set is ONE structure whose piles run A-01 to A-13 across three bridge models — confirmed
+  from the models' own pile ids: SB42 (B12461-S1) A-01..A-04, SB41 WB (B12459-S1) A-05..A-10, SB41 EB (B12460-S1)
+  A-11..A-13 — and drawing 0201 table 1 gives design values per PILE RANGE, which do not respect the model
+  boundaries. Every group maximum below is taken across all the models of the range together, read at the pile head.
+
+| Range (0201 table 1) | Models | SLS group max | vs table 1 | ULS group max | vs table 1 |
+|---|---|---|---|---|---|
+| A-01 .. A-08, SLS 4,686 / ULS 6,606 | SB42 + SB41 WB | 3,089 (A-08, WB) | **−34.1 %** | 4,535 (A-04, SB42) | **−31.3 %** |
+| A-09 .. A-13, SLS 3,702 / ULS 4,931 | SB41 WB + SB41 EB | 2,914 (A-09, WB) | **−21.3 %** | 4,260 (A-09, WB) | **−13.6 %** |
+| B-05 .. B-10, SLS 5,189 / ULS 7,840 | SB41 WB + SB41 EB | 3,710 (B-05, WB) | **−28.5 %** | 5,833 (B-05, WB) | **−25.6 %** |
+
+- **Finding 1 — grouping is real and material, and it is NOT the explanation.** Where the governing pile of the
+  range sits in a model other than the one being reported, grouping moves the row a long way: SB41 EB's A-09..A-13
+  row goes from **−40.0 % to −21.3 %** on SLS and **−36.4 % to −13.6 %** on ULS (18.7 and 22.8 percentage points),
+  and its B-05..B-10 row from −38.3 % to −28.5 %. Where the governing pile is already in the reported model,
+  grouping changes nothing at all (SB41 WB, every range). So the comparison WAS low by construction, as A10
+  supposed — but every group still reads **13 to 34 % below** table 1 after the correction. A10 is a like-for-like
+  fix, not a closure, and the residual under-read is unexplained.
+- **Finding 2, larger than A10 itself — the platform has TWO readings of "pile axial force", and the comparison
+  reports use the wrong one for this benchmark.** `pdf2bim.model.combinations.schedule` summarises
+  `piles[<id>][ls]["N"]["max"]` as the maximum over EVERY response row of the pile, every element and both ends;
+  under gravity that is the **toe**, which carries the shaft's own weight as well as what the superstructure
+  delivers. `pile_head_axial` (ADR-094, pinned by `tests/model/test_pile_head_axial.py`) reads the **head**, which
+  is where the owner stated on 2026-12-21 that table 1's values are. Every `Pile ... N max` row in every
+  `COMPARISON_REPORT.md` was produced by the first and compared against the second.
+- **Measured exactly, and the arithmetic closes to the kilonewton.** SB42 A-03 SLS: whole-pile maximum 3,175 kN
+  (the reports), pile head 2,868 kN (this run), difference **307 kN**; the pile is 900 mm diameter from RL 2.1 to
+  RL −17.2, so its self weight is π × 0.45² × 19.3 × 25 = **307 kN**. The difference is the shaft's own weight. Both
+  readings are correct for their own purpose; comparing one against a benchmark stated on the other is not.
+- **Code state ruled out as the cause before anything else was concluded.** The same tool was re-run at commit
+  a6bdf3f (17 Dec, when those reports were written) in a separate worktree: A-03 SLS **2,868 kN**, identical to
+  today to the kilonewton. Nothing in the load or model layer moved the number — the two figures are two
+  definitions, not a regression.
+- **Consequence, and it goes the wrong way.** Because the reports read at the toe, they read HIGH relative to the
+  like-for-like comparison. The abutment under-reads are therefore **worse** than the published rows say, by one
+  pile self weight each, and A10's grouping gain is partly offset by it. The pier rows (+33 to +94 %) are affected
+  in the opposite direction, but the recent pier work (ADR-094, `tools/pier_pile_breakdown.py`) already reads at
+  the head, so those ADR figures stand; it is the COMPARISON_REPORT.md rows that are on the wrong definition.
+- **Nothing adopted, no description written, no report row rewritten.** The affected rows are marked in place as
+  being on the whole-pile definition, with this ADR cited. Re-issuing them needs a full re-run per bridge (about
+  ten minutes each) and is the next A10 action, not a silent edit.
+- **Evidence:** `tests/model/test_pile_reading_definitions.py` **7/7** (new) pins the two readings apart at unit
+  level, including that their difference is the pile self weight on the SB42 datum; `tests/model/test_pile_head_axial.py`
+  9/9 unchanged. Runs: `tools/abutment_pile_group.py` on the three ranges above, logs retained for the session.
+- **Status:** A10 **PART DONE** — the like-for-like comparison exists and is measured; the residual is open. The
+  definition finding is **new and open**, and is the reason the pile programme cannot be called closed.
+
 ## ADR-097 A14: the assumed inputs cannot explain the B12626 hog difference (2026-12-21)
 
 - **Finding.** `tools/hog_sensitivity.py` brackets the hog over every input the drawings do not give — age at transfer, age at deck cast, k4, Tav, chi — and over the **creep model itself** (`meth`, detailed step-by-step against the simplified one-step method), each varied alone at source. On B12626 against drawing 109201 Table 1's 60 mm at 90 days (girder self weight only):
