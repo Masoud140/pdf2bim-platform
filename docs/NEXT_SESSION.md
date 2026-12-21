@@ -1,6 +1,26 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-21, end of day. Branch `p4-verification`; `main` untouched at `dfbcb30`. **T1, T2, T3 done; T4 and T5 answered in part; T6's two decisions accepted.** SB02 now has zero proposed records and its −6.3 % capacity is verified unchanged. Left with the owner: **Q4b** (which table carries the in-service SLS concrete soffit stress), **shared-vs-worst-pile**, and T6's three provenance items. **Next on our side: A10, the shared-abutment pile group** — `tools/abutment_pile_group.py` exists on this branch but has never been run, has no test and no recorded result, so it is the last comparison gap still ours. The A20 full-envelope re-run is DONE on SB42 (ADR-096); what is left there is the same run on the other bridges.
+**Last updated:** 2026-12-22. Branch `p4-verification`; `main` untouched at `dfbcb30`. **All three of my items for
+22 Dec are done: A10 run (ADR-100), the A20 envelope caveat finished on SB41 EB and SB01 (ADR-102), and the ADR ids
+made unique and pinned.** Two new findings came out of them — the platform has **two readings of pile axial force**
+and 28 comparison rows are on the wrong one for the benchmark (ADR-100 finding 2), and the T5 leaning is **reversed**
+by measurement (ADR-101). `docs/P9_AGENT_IMPLEMENTATION_PLAN.md` is written, at the owner's request.
+
+**Left with the owner, all three still open and none closable here:** **Q4b** (which table carries the in-service SLS
+concrete soffit stress), **T5** (now: is table 1 per-pile at the PIER as well — "shared" is excluded at the abutments
+by measurement), and **T6** (the AS 5100 folder and the SB41 EB transfer f'cp, now known to be *coupled* and a
+pass/fail; plus the fpb 1,695 / E 205 provenance).
+
+**Next on our side, in order:**
+1. **Re-issue the 28 marked pile rows on the head reading** (ADR-100). Needs one full re-run per bridge, about ten
+   minutes each, and it makes every abutment under-read *worse* by one pile self weight. Nobody else needed.
+2. **P9.0 + P9.1 — the agent harness and the Checker**, if the owner accepts the plan's §3. Gate is open.
+3. **P8.2 constraint model** — the stage the execution plan has next and which needs no owner input.
+4. A20's live-model substitution and the +4.9 % M* residual at SB42: needs the HLP factor answer, not a run.
+
+**Do not repeat:** the A10 group runs, the SB41 EB / SB01 envelope runs, and the a6bdf3f control run are all done
+and their output is committed under `docs/`. Each is 10 to 50 minutes of compute. The control run already proved the
+code did not move the pile numbers — do not re-litigate that.
 
 **Standing rule (owner, 2026-11-17):** update every rule in both the repository and the Project knowledge in the same session (`DEVELOPMENT_PRINCIPLES.md` §5 item 8; index: `docs/project_knowledge/README_PROJECT_INDEX.md`).
 

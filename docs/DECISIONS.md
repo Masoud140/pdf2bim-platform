@@ -996,6 +996,41 @@
 
 > **Numbering note (2026-12-21).** ADR-090 and ADR-091 were each used twice: on 2026-12-17 for the design-engine and agent-team decisions, and again on 2026-12-21 for the barrier load case and the engineer-load-basis measurement. The 21 December entries are the ones referred to throughout the 21 December work and sit lower in this file. The numbers are left as issued rather than renumbered, because two sessions' text and several commit messages already cite them; read ADR-090 / ADR-091 in a 21 December context as the barrier switch and the engineer load basis.
 
+## ADR-102 A20: the full-envelope confirmation completed on the other bridges — the caveat is discharged everywhere tested (2026-12-22)
+
+- **What this finishes.** ADR-096 discharged the single-row caveat on SB42 only; ADR-089's measured haunch shifts on
+  SB41 EB and SB01, and ADR-099's ladder, were still single-row. `tools/switches_envelope.py` has now been run on
+  both, each a complete `combined_actions` twice from the same code state — both switches off, then
+  `analysis.haunch_as_dead_load` and `analysis.barrier_as_dead_load` both true, set in memory only.
+
+| Bridge | ULS responses | M* base | M* switched | shift | V* base | V* switched | shift | governing row |
+|---|---|---|---|---|---|---|---|---|
+| SB42 42-S1-05 (ADR-096) | 710 | 16,354 | 15,777 | −577.0 (−3.53 %) | 2,403.6 | 2,325.5 | −78.1 (−3.25 %) | unchanged |
+| **SB41 EB 41A-S3-04** | 1,474 | 10,304.2 | 10,091.2 | **−213.0 (−2.07 %)** | 2,040.7 | 2,003.0 | **−37.7 (−1.85 %)** | **unchanged** |
+| **SB01 G01-01** | 8,234 | 15,587.7 | 15,314.1 | **−273.6 (−1.76 %)** | 2,281.7 | 2,242.4 | **−39.3 (−1.72 %)** | **unchanged** |
+
+- **The caveat is discharged on every bridge tested.** On all three the governing ROW and the governing RESPONSE are
+  unchanged by the switches — SB41 EB stays at ULS-B-0156 / M2 of element 46 and ULS-B-0162 / V1 of element 42, SB01
+  at ULS-B-0156 / M2 of element 8 and ULS-B-0138 / V1 of element 2. So the single-row ladder was measuring the row
+  the envelope governs at on each of them, and ADR-089's and ADR-099's figures stand as like-for-like.
+- **Against the reports, with both switches on** (stated, not adopted): SB41 EB M* +14.20 % → **+11.84 %** and V*
+  +1.78 % → **−0.10 %**; SB01 G01-01 M* −2.11 % → **−3.83 %**. SB01 moves FURTHER from the report, exactly as
+  ADR-089 found from the single row — the switches are not a tuning knob and on a bridge where the platform already
+  reads below the report they make it read lower still. That is the point of recording the sign.
+- **The implied barrier contribution, which had never been measured on these two bridges.** Against ADR-089's
+  haunch-only single-row shifts, the both-switch envelope leaves: SB42 −181.5 kNm, SB41 EB −109.4 kNm, SB01
+  −121.9 kNm. These are **differences of two separately measured quantities, not a run of the barrier switch alone**,
+  so they are indicative of its order only and are not quoted as the barrier effect. Measuring it directly needs a
+  third run per bridge and has not been done.
+- **What is still NOT discharged**, and it is the part that matters for A20: the **live-model substitution**. His
+  girder ULS live load is HLP400 alone at 1.98 where the platform envelopes M1600 / S1600 / HLP400 / A160 / W80 and
+  carries HLP at 1.5. That is not a switch and cannot be confirmed this way. A20's **+4.9 % residual on M* at SB42
+  remains unexplained** (ADR-099) and this run does not touch it.
+- **Nothing adopted.** No switch is on in any project, no description was written, no platform result replaced. The
+  runs are in `docs/A20_SWITCHES_ENVELOPE.md`.
+- **Status:** the ADR-089 / ADR-096 / ADR-099 caveat is **CLOSED** on SB42, SB41 EB and SB01. A20 itself stays
+  **PART DONE** on the live-load residual.
+
 ## ADR-101 A23 / T5: the abutment ranges say drawing 0201 table 1 is PER PILE, which reverses the standing leaning (2026-12-22)
 
 - **Where this comes from:** the A10 runs (ADR-100), used for a purpose they were not built for. Table 1 gives its

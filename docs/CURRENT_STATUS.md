@@ -1,5 +1,44 @@
 # Current status — 2026-12-22
 
+## 2026-12-22 — A10 run, the A20 caveat finished, two pile readings found, and the agent plan
+
+- **A10 run at last (ADR-100, `docs/A10_SHARED_ABUTMENT_GROUP.md`).** `tools/abutment_pile_group.py` had sat on the
+  branch unexecuted. Three ranges of drawing 0201 table 1 compared as one group across the models each straddles,
+  read at the pile head. **Grouping is real and material but is not the explanation:** SB41 EB's A-09..A-13 row moves
+  −40.0 % → **−21.3 %** (SLS) and −36.4 % → **−13.6 %** (ULS); where the governing pile already sits in the reported
+  model it changes nothing. Every group still reads **13 to 34 % below** table 1.
+- **Bigger finding, and it affects five bridges (ADR-100 finding 2).** The platform has **two readings of pile axial
+  force**. `schedule()` — behind every `Pile ... N max` row in every comparison report — takes the maximum over every
+  element of the pile, which under gravity is the **toe**. `pile_head_axial` reads the **head**, which is where the
+  owner confirmed table 1's values are. On SB42 A-03 SLS the two differ by **307 kN** and the pile's own self weight
+  (900 mm dia, RL 2.1 to −17.2, 25 kN/m³) is **307 kN** — to the kilonewton. Code state was ruled out first: the same
+  tool at commit a6bdf3f (17 Dec) gives 2,868 kN, identical. **28 rows across six reports are marked in place, not
+  rewritten**; re-issuing them needs a full re-run per bridge and is the next A10 action.
+- **A23 / T5 leaning REVERSED (ADR-101).** The same runs test table 1 at the abutments, where it is given per pile
+  RANGE. A shared or total reading is out by a factor of **2.6 to 4.6** on every range and both limit states; the
+  worst-pile reading is the only one of the right order. So at the abutments table 1 can only be **per pile**, the
+  opposite of the leaning ADR-094 recorded from "should be close". ADR-094's facts stand; its leaning does not.
+  Nothing adopted — the rows stay on the conservative worst-pile reading. T5 is reframed, and it is still one word.
+- **A20's full-envelope caveat is now discharged everywhere tested (ADR-102, `docs/A20_SWITCHES_ENVELOPE.md`).**
+  SB41 EB M* −213.0 kNm (−2.07 %), V* −37.7 kN (−1.85 %); SB01 M* −273.6 kNm (−1.76 %), V* −39.3 kN (−1.72 %).
+  **Governing row and response unchanged on both**, so the single-row ladder measured the right row on every bridge.
+  Against the reports: SB41 EB M* +14.20 % → +11.84 %, V* +1.78 % → −0.10 %; SB01 −2.11 % → **−3.83 %**, further
+  away, as ADR-089 found. **Not discharged:** the live-model substitution, and A20's +4.9 % M* residual at SB42.
+- **T6's f'cp item sharpened to a pass/fail.** 41A-S3-04 transfer compression is 22.46 MPa and does not move with the
+  answer; the limit does — 21.00 MPa on drawing 0700's f'cp 35 (**utilisation 1.070, fails**) against 24.00 MPa on
+  the report's implied 40 (0.936, passes). The clause factor is itself transcribed-unverified, so this needs the
+  AS 5100 folder too: the two T6 items are coupled.
+- **ADR ids made unique.** Two decisions were numbered ADR-090 and two ADR-091; the 2026-12-21 pair is now ADR-098
+  and ADR-099 and every citation is moved by meaning. `tests/schema/test_adr_ids.py` 8/8 (new).
+- **`docs/P9_AGENT_IMPLEMENTATION_PLAN.md`** — how to implement the agent team, at the owner's request. One
+  substantive proposal, provisional: build the **Checker first**, before P8.3, because its gate is already open and
+  its value is the only one this project has demonstrated. Today's pile-reading finding is its best test fixture:
+  no test fails when that defect is present.
+- **Tests:** `test_adr_ids.py` 8/8 (new), `test_pile_reading_definitions.py` 7/7 (new), `test_pile_head_axial.py`
+  9/9 unchanged. Both new tests registered in `tools/run_suite.py`.
+- **Owner items: all three still open and none can be closed here** — Q4b, T5 (reframed), T6 (two coupled items plus
+  the fpb provenance). They are definitions and provenance; ADR-005 forbids the platform adopting its own inference.
+
 ## 2026-12-21 (6) — A20 full envelope re-run: caveat discharged, and it found a bug in my own T2 tool
 - **The confirmation ADR-089 and ADR-099 both recorded as not done is now done.** `tools/switches_envelope.py`
   runs the complete `combined_actions` twice on SB42 from the same code state, both switches off then both on

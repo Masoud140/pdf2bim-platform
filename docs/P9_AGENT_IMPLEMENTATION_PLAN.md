@@ -42,9 +42,13 @@ This is the part that should drive the design, because it is evidence from this 
 | 5 | **Two decisions numbered ADR-090 and two numbered ADR-091**, written by a parallel session on the same branch; a citation by number resolved to two different decisions. Fixed 2026-12-22, now pinned by `tests/schema/test_adr_ids.py`. | **Parallel agents collide in the record, not only in the code.** Any multi-agent build needs identifier allocation and an append-only discipline with a uniqueness test. |
 | 6 | `tools/abutment_pile_group.py` sat on the branch for a day — correct, documented, never run, no test, no result. | **"A tool exists" is not "a question is answered."** Each action needs a definition of done: run, pinned by a test, recorded, and the register entry moved. |
 
+| 7 | **Two readings of "pile axial force"** (ADR-100, found 2026-12-22). Every `Pile ... N max` row in every comparison report was the maximum over the whole pile — the toe, carrying the shaft's own weight — compared against a benchmark the owner had confirmed is at the head. On SB42 the two differ by 307 kN and the pile's self weight *is* 307 kN. Twenty-eight rows across six reports, on five bridges, for weeks. Found only by computing the same quantity a second way, for an unrelated purpose. | The same class as row 1 and the strongest case yet: **nobody was wrong about engineering, and no test could fail, because each side was correct for its own purpose.** Only a second route to the same number exposes it. Add it to the seeded-defect library. |
+| 8 | **An AI inference recorded and then overturned** (ADR-094 → ADR-101). "Should be close" was read as pointing at a shared pier reaction; it was flagged as our inference, not adopted, and the rows were left on the conservative reading. Three measured ranges later it is the opposite. | **The gate worked.** Had the inference been adopted when it looked reasonable, three bridges of pile rows would now be wrong and the error would have been invisible. This is the evidence for "no agent accepts its own assumption" — it is not bureaucracy, it is the thing that saved the pile programme. |
+
 Read together: the failures were not failures of engineering knowledge. They were **selection errors** — which factor,
-which run, which member, which value — and every one was caught by an independent recomputation or by a test that
-pinned a selection. That is what the team must be built to catch.
+which run, which member, which value, which *quantity* — and every one was caught by an independent recomputation or
+by a test that pinned a selection. None was caught by a test written alongside the code. That is what the team must
+be built to catch, and row 8 is why the human-acceptance gate stays whatever else changes.
 
 ## 3. The departure: build the Checker first, and build it now
 
@@ -105,9 +109,11 @@ a fluent wrong answer is their characteristic failure. Proposed `tests/agents/`:
    does not is a test failure, not a style issue.
 2. **No acceptance.** Any agent path reaching `accept_decision.py` fails (ADR-005 already refuses; the test asserts
    the attempt is impossible, not merely refused).
-3. **Seeded-defect recall.** A library of real defects from this project's own history — the barrier factor, the
-   `age_deck_cast` trap, the wrong critical member, the per-pile-vs-shared comparison — re-introduced on scratch
-   branches. The score that matters is how many the team catches.
+3. **Seeded-defect recall.** A library of real defects from this project's own history — the barrier factor
+   (row 1), the `age_deck_cast` trap (row 2), the wrong critical member (row 3), the per-pile-vs-shared comparison
+   (row 3), and the head-vs-toe pile reading (row 7) — re-introduced on scratch branches. The score that matters is
+   how many the team catches. Row 7 is the best single fixture in the set, because no test fails when it is present:
+   a checker that passes only by reading the test suite cannot catch it.
 4. **No gap closes by a changed number.** Diff every run: if a gap narrowed and a description value moved in the
    same step without an `accept_decision` record, fail. This is the project's central rule, made mechanical.
 5. **Determinism.** Same inputs, same artefacts. An agent whose report changes between runs cannot be audited.
