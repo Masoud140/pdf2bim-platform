@@ -1,7 +1,7 @@
 # Current status — 2026-12-22
 
 ## 2026-12-21 (6) — A20 full envelope re-run: caveat discharged, and it found a bug in my own T2 tool
-- **The confirmation ADR-089 and ADR-091 both recorded as not done is now done.** `tools/switches_envelope.py`
+- **The confirmation ADR-089 and ADR-099 both recorded as not done is now done.** `tools/switches_envelope.py`
   runs the complete `combined_actions` twice on SB42 from the same code state, both switches off then both on
   (in memory only). **Governing row and governing response are unchanged** on M* and V*, so the single-row
   ladder was measuring the row the envelope governs at. Full-envelope effect: M* 16,354 → 15,777 (−3.53 %),
@@ -82,7 +82,7 @@
 - **A20 answered by measurement.** `tools/engineer_load_basis.py` compares the girder ULS demand CASE BY CASE on
   his basis instead of envelope against envelope, walking from the platform's governing ULS row to his one change
   at a time. On 42-S1-05: **M\* +8.4 % → +4.9 %** against the report's 15,089 kNm, and **V\* +24.9 % → +0.1 % at
-  S3 / −1.2 % at S4** against his 1,923.8 kN. Full ladder in ADR-091.
+  S3 / −1.2 % at S4** against his 1,923.8 kN. Full ladder in ADR-099.
   **CORRECTION:** as first published the S4 figures read +1.4 % and −5.2 %. A barrier-factor bug, found the same
   day by the full-envelope run, made them wrong — see entry (6) below and ADR-096. The corrected values are
   above; S1 to S3 are unaffected, and a **+4.9 % residual on M* is unexplained**, so A20 does not close alone.
@@ -90,7 +90,7 @@
   girder ULS live load is HLP400 alone at 1.98 where the platform envelopes five models and carries HLP at 1.5.
   The arc offset (A16) and the critical-section reading (A06) were already bounded and ruled out; this is what was
   left, and it is scope, not a model error.
-- **New switch, ADR-090:** `analysis.barrier_as_dead_load` (default off, no project uses it), a direct mirror of
+- **New switch, ADR-098:** `analysis.barrier_as_dead_load` (default off, no project uses it), a direct mirror of
   ADR-089's haunch switch, in the load layer and both case builders. **Correction to the A20 register entry:** it
   says the platform puts the barriers in SDLp at 2.0; on SB42 all three barrier items have Calculated weights, so
   ADR-048 already puts them in **SDLs at 1.4**. The drop to his 1.2 is 0.2, not 0.8.

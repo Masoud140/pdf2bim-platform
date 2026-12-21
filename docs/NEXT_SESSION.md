@@ -25,7 +25,7 @@ depth: a shallower section has a smaller lever arm, so adopting his 1,745 mm mak
 ## Where the SB42 girder ULS gap stands (2026-12-21, after T2)
 
 Compared case by case on the engineer's basis rather than envelope against envelope (`tools/engineer_load_basis.py`,
-`tests/model/test_engineer_basis.py` 11/11; full ladder in ADR-091):
+`tests/model/test_engineer_basis.py` 11/11; full ladder in ADR-099):
 
 | Step | M* vs his 15,089 kNm | V* vs his 1,923.8 kN |
 |---|---|---|
@@ -33,7 +33,7 @@ Compared case by case on the engineer's basis rather than envelope against envel
 | HLP400 alone, platform factors | −5.9 % | −9.4 % |
 | + his HLP factor 1.98 (was 1.5) | +8.7 % | +2.9 % |
 | + haunch at 1.2 (ADR-089) | +6.1 % | **+0.1 %** |
-| + barriers at 1.2 (ADR-090) = his basis | **+4.9 %** | **−1.2 %** |
+| + barriers at 1.2 (ADR-098) = his basis | **+4.9 %** | **−1.2 %** |
 
 The largest single difference is the **live-load model**: his girder ULS live load is HLP400 alone at 1.98, where
 the platform envelopes M1600 / S1600 / HLP400 / A160 / W80 and carries HLP at 1.5. The S4 figures above are the
@@ -83,7 +83,7 @@ is the **A20 full envelope re-run with the switches on**.
    the wrong way, so it is ruled out. `tools/sls_depth_band.py`, `tests/design/test_sls_depth_band.py` 10/10.
 2. ~~**T2 (A20, carries A07)**~~ — **DONE 2026-12-21**, figures **corrected** the same day: M* +8.4 % → **+4.9 %**
    and V* +24.9 % → **−1.2 %** on his basis (as first published they read +1.4 % and −5.2 %, from a
-   barrier-factor bug found by the full-envelope run — ADR-096). ADR-090 (barrier switch) and ADR-091 (the
+   barrier-factor bug found by the full-envelope run — ADR-096). ADR-098 (barrier switch) and ADR-099 (the
    measurement). A07 is effectively closed: it was the live-load model. **A20 is not** — a +4.9 % residual on
    M* is unexplained, so his basis accounts for 42 % of that gap, not all of it. The full envelope re-run is
    done for SB42; not for the other bridges.

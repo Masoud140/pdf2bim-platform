@@ -1073,16 +1073,18 @@
 - **Q4b raised, and nothing is assumed:** his own wording describes table 4-28 as a *steel stress increment, SLS at transfer* and the text before table 4-30 as *ULS combinations*, while the platform's comparison takes 3.15 MPa from table 4-30 as a concrete soffit tensile stress against a 3.16 MPa limit — and 3.16 is exactly 0.5√40, a serviceability cracking limit. The two readings disagree. Either 4-30 is an SLS concrete stress table and the gap has no remaining explanation at all, or it is not a concrete soffit stress and A08 has been comparing the wrong quantity throughout. **Which it is, is the designer's to state.** No platform number is changed either way, and the row stays as it reads.
 - **Status:** Q4 closed; Q4b open with the designer. A08 remains open pending Q4b, but its cause list is now empty on the modelling side.
 
-## ADR-090 Barrier load case selectable; ADR-048 stays the default (2026-12-21)
+## ADR-098 Barrier load case selectable; ADR-048 stays the default (2026-12-21)
+
+> **RENUMBERED 2026-12-22.** These two decisions were first written as ADR-090 and ADR-091, numbers already used by the two decisions of 2026-12-17 (agent-team roles; design engine and optimisation). Two decisions shared each number, so a citation by number resolved to two different things. The 2026-12-21 pair is renumbered to ADR-098 and ADR-099, the 2026-12-17 pair keeps 090 and 091, and every citation in the repository has been moved to match its meaning. `tests/schema/test_adr_ids.py` now fails if an ADR id is ever used twice.
 
 - **Decision (provisional, AI, pending the designer's answer):** the barriers (and the footpath barrier item) can be carried either in SDL — ADR-048, SDLs 1.4 where the weight is accurately known, otherwise SDLp 2.0, the default, every existing project unchanged — or with the dead load at 1.2, chosen per description by `analysis.barrier_as_dead_load` (default false). Implemented in the load layer (`pdf2bim/model/loads.py`: `barrier_as_dead_load`, `sdl_case(..., barrier_part=...)`, part `DLb`) and honoured by both the single-span and the continuous case builders. Deliberately a direct mirror of ADR-089 so the two read and behave the same way.
 - **Why:** action A20. The engineer's own ASBD load export factors the barrier at 1.2, his dead-load factor; which is correct is the designer's definition of the load, not something the platform should decide, and no number is tuned to the report either way. The switch moves EVERY barrier, SDLs and SDLp alike, because his export carries one barrier factor.
 - **Status:** PROVISIONAL and opt-in. No project has it turned on. ADR-048 remains the platform's position.
 - **Correction to the A20 register entry:** that entry says the platform puts "barriers, surfacing AND the haunch in SDLp at 2.0". On SB42 that is wrong for the barriers — all three items (`barrier_left`, `barrier_right`, `footpath`, 1,240 kN) have Calculated weights, so ADR-048 already puts them in **SDLs at 1.4**. The factor drop to his 1.2 is therefore 0.2, not 0.8, and the barrier step is worth correspondingly less than the register implied.
-- **Measured effect** — see ADR-091, which is what the switch was built for.
+- **Measured effect** — see ADR-099, which is what the switch was built for.
 - **Evidence:** `tests/model/test_barrier_part.py` 24/24 (the switch moves every barrier between cases and changes nothing else: node by node the split cases add back to the combined case, and the two switches do not collide); regression `test_loads.py` 25/25, `test_combinations.py` 35/35, `test_continuous.py` 12/12, `test_haunch_part.py` 19/19 unchanged.
 
-## ADR-091 SB42 girder ULS compared on the engineer's load basis: M* and V* both close (2026-12-21)
+## ADR-099 SB42 girder ULS compared on the engineer's load basis: M* and V* both close (2026-12-21)
 
 - **Finding (measurement, nothing adopted):** compared CASE BY CASE on the engineer's stated basis instead of envelope against envelope, the SB42 42-S1-05 girder ULS difference largely disappears. `tools/engineer_load_basis.py` walks from the platform's own governing ULS row to his basis one change at a time, each step a real combination row evaluated by `pdf2bim.model.combinations.combine` on the platform's own primitives.
 
@@ -1092,7 +1094,7 @@
 | S1 — HLP400 alone, platform factors | 14,196 | −5.9 % | 1,743 | −9.4 % |
 | S2 — + his HLP factor 1.98 (was 1.5) | 16,406 | +8.7 % | 1,979 | +2.9 % |
 | S3 — + haunch at 1.2 (ADR-089) | 16,006 | +6.1 % | 1,927 | **+0.1 %** |
-| S4 — + barriers at 1.2 (ADR-090) = **his basis** | **15,829** | **+4.9 %** | **1,901** | **−1.2 %** |
+| S4 — + barriers at 1.2 (ADR-098) = **his basis** | **15,829** | **+4.9 %** | **1,901** | **−1.2 %** |
 
 > **CORRECTED 2026-12-21 (see ADR-096).** The S4 row first published here read 15,297 (+1.4 %) and 1,824 (−5.2 %). Those were wrong: the tool took each barrier's original load factor from the SWITCHED case, where every barrier already reads `DLb`, so the SDLs branch never matched and the barriers were relieved by 0.8 instead of their real 0.2 — four times too much. The corrected S4 is above. S1 to S3 are unaffected. The conclusion is unchanged in kind and weaker in degree: his basis explains 42 % of the M* gap (not 84 %) and brings the shear to −1.2 % (not −5.2 %).
 
