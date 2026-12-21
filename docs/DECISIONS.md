@@ -994,6 +994,31 @@
 - **Status:** PROVISIONAL. P8.1 (the decision catalogue) needs no owner input and may start; P8.5 cannot start until the owner states the optimisation objective and the hard constraints.
 - **Evidence / scope:** eight bridges, seven of them Super-T, spans 11.87 to 33.44 m, 4 to 91 lines, one project and one design office — recorded as a real limit on how far any extracted rule generalises.
 
+## ADR-092 A set-wide report value is compared against the SET maximum, not each bridge's own girder (2026-12-21)
+
+- **Decision (AI, measurement-led, reversible):** where a report table gives ONE value for a set of bridges, the platform's like-for-like comparison is against the **set maximum** over the modelled bridges, or against the report's own named girder where it names one — never against each bridge's own critical girder in turn. `tools/report_critical_girder.py` prints the ULS sagging M* and largest |V| for every girder of every description given, names the critical girder per bridge and the critical bridge across the set, and sets the report's single value against each reading.
+- **Why:** action A05. RPT-000001 table 4-6's 15,924 kNm is "the critical element over SB01 / SB02 / SB03". The platform compared it against SB01's G01-01 (−2.1 %) **and** against SB02's G02-01 (−10.3 %), and carried both as gaps. Only one of them can be like for like.
+- **Measured (2026-12-21):**
+
+| Bridge | Girders | Critical girder | M* (kNm) | vs report 15,924 |
+|---|---|---|---|---|
+| SB01 (B12452) | 14 | G01-01 | 15,588 | −2.1 % |
+| SB02 (B12453) | 4 | G02-01 | 14,281 | −10.3 % |
+| **Set maximum** | | **G01-01 on SB01** | **15,588** | **−2.1 %** |
+
+- **Consequence:** SB02's −10.3 % is **withdrawn as a gap**. It is a scope artefact: SB02 is not the set's critical bridge, so its own girder is simply a smaller member than the one the report tabulated. The comparison to carry for this set is −2.1 %. This was already suspected in `projects/B12453/model/COMPARISON_REPORT.md` ("the report's critical girder is probably on SB01"); it is now measured rather than suspected. SB03 is not modelled, so the set maximum is over the two bridges that are — if SB03 is larger than SB01, the set maximum would rise and −2.1 % would narrow further, never widen.
+- **General finding worth carrying:** on SB01 the girder-to-girder spread of M* is **+17.3 %** (G01-09 13,289 to G01-01 15,588), on SB02 only +3.1 %. So on a wide bridge, comparing the wrong girder is worth more than most of the differences being chased. Every girder-level comparison in the set should name its member.
+- **Status:** the tool and the finding stand; the comparison files are updated to state which girder each row is for. No description is changed and no platform result moves.
+- **Evidence:** `tools/report_critical_girder.py`; `tests/design/test_critical_girder.py` 10/10 (pins the selection logic on a hand-built model: sagging max for M, largest magnitude for V, the two located independently, no leakage between girders, non-girder responses never picked up).
+
+## ADR-093 Q4 answered: the staging convention is the platform's own, so the SLS candidate list is now empty (2026-12-21)
+
+- **Owner's answer, 2026-12-21** (recorded verbatim in `docs/DESIGNER_QUERIES.md`): at transfer means the **non-composite** section; ULS means the **composite** section. Total depth 1,515 + 230 = 1,745 mm, with his girder section given explicitly (ASBD "User Defined PC Beam", shape library "Super-T T4 Open", 1,515 mm deep).
+- **What it settles:** his staging convention **is the platform's own** — girder self weight and wet deck on the bare girder, everything after the deck hardens on the composite section. So the staging split, which carried 5.144 MPa and was the last candidate large enough to explain the SB42 SLS soffit difference, is **withdrawn, not confirmed**. (b) confirms the depth, which T1 had already measured and ruled out.
+- **Consequence — and it is the point:** every candidate for the SLS row is now measured and ruled out. The limit (Cl 8.6.2.1, tests 12/12), the combination (98.9 % of the platform's envelope), the losses (A09 band, 0.894 MPa), the depth (T1, +0.67 to +0.76 MPa and in the wrong direction) and now the staging convention. **Nothing is left that could carry a 3.97 MPa exceedance.** With every modelling candidate exhausted while every other row on the bridge agrees within a few per cent, the weight of evidence points at the COMPARISON rather than at the model.
+- **Q4b raised, and nothing is assumed:** his own wording describes table 4-28 as a *steel stress increment, SLS at transfer* and the text before table 4-30 as *ULS combinations*, while the platform's comparison takes 3.15 MPa from table 4-30 as a concrete soffit tensile stress against a 3.16 MPa limit — and 3.16 is exactly 0.5√40, a serviceability cracking limit. The two readings disagree. Either 4-30 is an SLS concrete stress table and the gap has no remaining explanation at all, or it is not a concrete soffit stress and A08 has been comparing the wrong quantity throughout. **Which it is, is the designer's to state.** No platform number is changed either way, and the row stays as it reads.
+- **Status:** Q4 closed; Q4b open with the designer. A08 remains open pending Q4b, but its cause list is now empty on the modelling side.
+
 ## ADR-090 Barrier load case selectable; ADR-048 stays the default (2026-12-21)
 
 - **Decision (provisional, AI, pending the designer's answer):** the barriers (and the footpath barrier item) can be carried either in SDL — ADR-048, SDLs 1.4 where the weight is accurately known, otherwise SDLp 2.0, the default, every existing project unchanged — or with the dead load at 1.2, chosen per description by `analysis.barrier_as_dead_load` (default false). Implemented in the load layer (`pdf2bim/model/loads.py`: `barrier_as_dead_load`, `sdl_case(..., barrier_part=...)`, part `DLb`) and honoured by both the single-span and the continuous case builders. Deliberately a direct mirror of ADR-089 so the two read and behave the same way.

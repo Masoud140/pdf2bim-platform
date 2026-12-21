@@ -9,6 +9,8 @@ Every figure below is a measured platform run, recorded in the per-bridge compar
 
 Reports referred to: **RPT-000001 rev E** (SB01, SB02, SB03) and **RPT-410001 rev D** (SB41 EB, SB41 WB, SB42, SB43).
 
+**Status 2026-12-21: Q4 is ANSWERED (see below), and one short follow-up Q4b is raised from the answer.**
+
 **Status 2026-12-17.** **Q1 is closed** — answered from the engineer's own SB01 program output (the report column is phiMu), and the capacity gap behind it has since closed to within a few per cent on four of the five bridges by adding the girder reinforcement from the drawings. Q1 has been moved to the closed section at the foot of this file and is **not** part of what goes out. **Outstanding: Q2 and Q3** (plus the lower-priority Q4-Q8).
 
 **Owner decision 2026-12-16, still standing: these are not being sent to the design engineer for now — the owner is settling Q2 and Q3 from the report and drawings himself.** A self-check pack was issued to him on 2026-12-16 (Word document, not committed: generated output): every report-vs-platform result in the set, the arithmetic that narrows each query (implied phi, implied nominal at phi = 0.8, the report's own printed utilisation; the 3.16 / 24 MPa limits against f'cp), and the report tables and drawing sheets to open for each. Nothing in it is new engineering — it is the recorded runs plus arithmetic shown in full.
@@ -133,6 +135,59 @@ tension a little, so the figures are an upper bound in the tensile direction.
 The platform's own treatment — girder self weight and the wet deck on the bare girder, everything after the deck
 hardens on the composite section — is the conventional one and has not been changed. Nothing here is adopted: the
 split is yours to state.
+
+## Q4 — ANSWERED by the owner, 2026-12-21
+
+**His answer, as given (Word document, `Answer2.docx`; the design-file screenshot it carries is a FactorySoft /
+ASBD "User Defined PC Beam" dialog, shape library name "Super-T T4 Open"):**
+
+> **(a)** in the report it is stated "The maximum steel stress increment SLS at transfer is presented in
+> Table 4‑28". When it is said at transfer that means non composite section.
+> Before table 4-30 it is stated: "The critical ULS combinations includes the loads and load factors defined in
+> Section 2, with the critical combination PE + road traffic loads + wind load (35m/s) and includes the
+> following: …" when it is said ULS it means composite section.
+>
+> **(b)** In the design file it is used the below [section dialog]. Total depth: 1515 + 230 = 1745 mm.
+
+**What this settles.**
+
+1. **The staging convention is the platform's own.** Transfer on the non-composite section, in-service on the
+   composite section, is exactly what the platform does: girder self weight and the wet deck on the bare girder,
+   everything after the deck hardens on the composite section. **So the staging split is NOT the explanation of
+   the SLS difference** — the candidate that carried 5.144 MPa is withdrawn, not confirmed.
+2. **(b) confirms the depth**, 1,515 mm girder + 230 mm overlay = 1,745 mm, and the girder depth matches the
+   platform's exactly. T1 had already measured that the 55 mm of overlay is worth +0.67 to +0.76 MPa and moves
+   the gap the WRONG way, so this closes (b) with no change to any platform number.
+3. His section is given explicitly — coordinates, 1,515 mm deep, top flange tips at ±1,115.5 / +1,123.5 mm — so
+   it is available as a Direct comparison against the platform's girder section whenever that is wanted.
+
+**What it opens, and it is now the whole SLS row.** Every candidate is now measured and ruled out: the limit
+(settled, Cl 8.6.2.1), the combination (98.9 % of the platform's envelope), the losses (A09 band, 0.894 MPa), the
+depth (T1, +0.67 to +0.76 MPa and the wrong way) and now the staging split (his convention is ours). Nothing is
+left that could carry a 3.97 MPa exceedance. **That points away from a modelling difference and at the comparison
+itself**, and his own wording is what points there: he describes table 4-28 as a *steel stress increment, SLS at
+transfer*, and the text before table 4-30 as *ULS combinations*. The platform's comparison file takes 3.15 MPa
+from table 4-30 as a **concrete soffit tensile stress** against a 3.16 MPa limit.
+
+### Q4b — the one follow-up, and it is short
+
+**Is table 4-30's 3.15 MPa a concrete soffit tensile stress, and under which combination?**
+
+The two readings of your answer disagree and we cannot settle it from the document:
+
+- the limit beside it, **3.16 MPa, is exactly 0.5√40** — a Cl 8.6.2.1 *serviceability* cracking limit, which is
+  what the platform compares against and which is why the row was read as an SLS concrete stress;
+- but the text you quote before that table describes **ULS** combinations, and a concrete tensile stress is not
+  normally checked at ULS.
+
+So either (i) 4-30 is an SLS concrete stress table and the ULS sentence belongs to a neighbouring table, in which
+case the platform is comparing the right quantity and the SLS gap has no remaining explanation at all and becomes
+a genuine open question; or (ii) 4-30 is not a concrete soffit stress, in which case **the platform has been
+comparing against the wrong quantity for the whole of A08** and the −112 % to +218 % spread is not a gap.
+
+Case (ii) is the more likely reading of a +180 % difference on one row while every other row on the bridge agrees
+within a few per cent, but it is yours to state, not ours to assume. **Which table, if any, carries the in-service
+SLS concrete soffit stress at mid-span?** Nothing will be changed either way until you say.
 
 ## Still open from earlier, lower priority
 

@@ -1,6 +1,6 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-21, after T1 and T2. Branch `p4-verification`; `main` untouched at `dfbcb30`. **T1 and T2 are both done.** T1: the total depth is ruled out, so A08 is wholly the designer's (Q4). T2: on the engineer's load basis the SB42 M* and V* differences both close (ADR-091), which effectively closes A07 as well. Next on our side is **T3 (A05)**.
+**Last updated:** 2026-12-21, after T1, T2 and T3, and after the owner answered Q4. Branch `p4-verification`; `main` untouched at `dfbcb30`. **All three of our items are done, and Q4 came back.** The answer withdraws the last SLS candidate rather than confirming it, so the SB42 SLS row now has an EMPTY modelling cause list and the open question is whether the comparison is of the same quantity at all (Q4b, the designer's). Nothing on our side is blocked; the largest unfinished piece is the A20 full envelope re-run.
 
 **Standing rule (owner, 2026-11-17):** update every rule in both the repository and the Project knowledge in the same session (`DEVELOPMENT_PRINCIPLES.md` §5 item 8; index: `docs/project_knowledge/README_PROJECT_INDEX.md`).
 
@@ -40,10 +40,38 @@ envelopes M1600 / S1600 / HLP400 / A160 / W80 and carries HLP at 1.5. **Not done
 switches on (tens of minutes per bridge) — the ladder asks what his basis gives at the response the platform's
 envelope governs, and another row could govern under his factors. Nothing adopted; neither switch is on anywhere.
 
-## Today's list (2026-12-21, dashboard `today` v36)
+## The SB42 SLS row after Q4 (2026-12-21) — every modelling candidate is now exhausted
 
-**T1 and T2 are both DONE** (see above). T3 carries over and is next on our side. All four of the owner's items
-are still open, and Q4 (T4) matters more after T1, not less: it is the only candidate left on the SLS row.
+| Candidate | Measured | Worth at the soffit | Verdict |
+|---|---|---|---|
+| The limit | Cl 8.6.2.1, 0.5√min(f'c 60, f'cp 40) = 3.162 MPa | — | Settled, tests 12/12 |
+| The combination | His PE + Transient + 0.7 Thermal = 98.9 % of ours | — | Ruled out |
+| The prestress losses | A09 band 1,083.8–1,125.7 MPa | 0.894 MPa | Ruled out |
+| The total depth | His 1,745 vs our 1,800, same 1,515 mm girder | +0.67 to +0.76, WRONG WAY | Ruled out, T1 |
+| **The staging split** | **Owner 2026-12-21: transfer non-composite, ULS composite** | **was 5.144 MPa** | **WITHDRAWN — his convention is ours** |
+
+Exceedance 3.966 MPa, and nothing is left to carry it, while every other row on the bridge agrees within a few per
+cent. **Q4b** is the one question left: his wording calls table 4-28 a *steel stress increment, SLS at transfer*
+and the text before 4-30 *ULS*, yet the platform reads 3.15 MPa from 4-30 as a concrete soffit tensile stress
+against a 3.16 = 0.5√40 serviceability limit. Either A08 has been comparing the wrong quantity throughout, or the
+gap has no explanation at all. His to state. No platform number changes either way.
+
+## A05 settled for the SB01/SB02/SB03 set (2026-12-21, ADR-092)
+
+| Bridge | Critical girder | M* (kNm) | vs report 15,924 |
+|---|---|---|---|
+| SB01 (B12452), 14 girders | G01-01 | 15,588 | −2.1 % |
+| SB02 (B12453), 4 girders | G02-01 | 14,281 | −10.3 % — **withdrawn, not the set's critical bridge** |
+
+SB01's girder-to-girder spread is **+17.3 %**, so naming the member matters more than most of the gaps being
+chased. `tools/report_critical_girder.py`, `tests/design/test_critical_girder.py` 10/10.
+
+## Today's list (2026-12-21, dashboard `today` v37)
+
+**T1, T2 and T3 are all DONE, and T4 (Q4) came back answered.** Left with the owner: **Q4b** (new, raised from
+his own answer — which table carries the in-service SLS concrete soffit stress), **T5** (shared or worst pile)
+and **T6** (accept D-4 / D-5, the AS 5100 folder, the fpb provenance). On our side the largest unfinished piece
+is the **A20 full envelope re-run with the switches on**.
 
 **Ours, in order — none of these needs anyone else:**
 1. ~~**T1 (A08)**~~ — **DONE 2026-12-21.** The 55 mm of overlay is worth +0.668 to +0.755 MPa and moves the gap
@@ -51,9 +79,8 @@ are still open, and Q4 (T4) matters more after T1, not less: it is the only cand
 2. ~~**T2 (A20, carries A07)**~~ — **DONE 2026-12-21.** M* +8.4 % → +1.4 %, V* +24.9 % → +0.1 % / −5.2 % on his
    basis. ADR-090 (barrier switch) and ADR-091 (the measurement). A07 effectively closed: it was the live-load
    model. Remaining: the full envelope re-run with the switches on.
-3. **T3 (A05)** — identify the report's own critical girder per bridge from its tables and compare that girder, not
-   the set-wide envelope. With A04's haunch shift measured this is the leading candidate for the rest of the SB42
-   and SB41 EB M* gap.
+3. ~~**T3 (A05)**~~ — **DONE 2026-12-21** (ADR-092). SB02's −10.3 % withdrawn as a gap: SB01's G01-01 is the
+   set's critical girder at −2.1 %. SB01's girder spread is +17.3 %.
 
 **Owner's (Masoud's), all carried over:**
 4. **T4 (A08 / Q4)** — the one that matters most on the SLS row: at what stage does the deck act compositely in the

@@ -1,5 +1,29 @@
 # Current status — 2026-11-10
 
+## 2026-12-21 (3) — T3 done, and the owner answered Q4: the SLS candidate list is now EMPTY
+- **T3 / A05 done (ADR-092).** `tools/report_critical_girder.py` prints every girder of every bridge given.
+  RPT-000001 table 4-6's 15,924 kNm is the critical element over SB01/SB02/SB03; the set's critical girder is
+  **SB01 G01-01 at 15,588 (−2.1 %)**, and SB02's G02-01 at 14,281 (−10.3 %) is a smaller member on a bridge that
+  is not the set's critical one. **SB02's −10.3 % is withdrawn as a gap** — scope, not accuracy.
+- **Worth carrying:** SB01's girder-to-girder M* spread is **+17.3 %** (13,289 to 15,588) against SB02's +3.1 %.
+  On a wide bridge, comparing the wrong girder is worth more than most of the differences being chased.
+- **Q4 ANSWERED by the owner (ADR-093), and it withdraws the last SLS candidate.** His answer: at transfer means
+  the non-composite section, ULS means the composite section; total depth 1,515 + 230 = 1,745 mm. **That staging
+  convention is the platform's own**, so the staging split — which carried 5.144 MPa and was the only term left
+  large enough — is withdrawn, not confirmed. (b) confirms the depth T1 had already ruled out.
+- **So every modelling candidate for the SB42 SLS row is now exhausted:** limit, combination, losses, depth,
+  staging. Nothing is left that could carry a 3.97 MPa exceedance, while every other row on the bridge agrees
+  within a few per cent. **Q4b raised:** his wording calls table 4-28 a steel stress increment at transfer and the
+  text before 4-30 ULS, yet the platform reads 3.15 MPa from 4-30 as a concrete soffit tensile stress against a
+  3.16 = 0.5√40 serviceability limit. Either the platform is comparing the wrong quantity throughout A08, or the
+  gap has no explanation at all. **His to state; nothing changed either way.**
+- **Tests run:** `tests/design/test_critical_girder.py` **10/10** (new, hand-built model: sagging max for M,
+  largest magnitude for V, located independently, no leakage between girders, non-girder responses never picked
+  up). The T3 analysis run itself took about 25 minutes for the two bridges and was run in the background.
+- `projects/B12453/model/COMPARISON_REPORT.md` updated: the −10.3 % row is marked NOT A GAP with the reason.
+- **Next: Q4b and T5 are the owner's. On our side, the remaining A20 item** — the full envelope re-run with the
+  switches on — is the largest unfinished piece.
+
 ## 2026-12-21 (2) — T2 done: on the engineer's load basis the SB42 M* and V* differences both close
 - **A20 answered by measurement.** `tools/engineer_load_basis.py` compares the girder ULS demand CASE BY CASE on
   his basis instead of envelope against envelope, walking from the platform's governing ULS row to his one change

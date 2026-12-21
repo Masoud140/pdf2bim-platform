@@ -4,7 +4,7 @@ Run `20261105-071140`; INDICATIVE: development inputs D-1 PROPOSED (soil springs
 
 | Item | Report / drawing | Source | Platform | Where (governing row) | Difference |
 |---|---|---|---|---|---|
-| Girder ULS sagging moment M* (kNm) | 15,924 | report table 4-6 | 14,281 | G02-01 ULS-B-0318 | -10.3 % |
+| Girder ULS sagging moment M* (kNm) | 15,924 | report table 4-6 (critical over SB01/SB02/SB03) | 14,281 | G02-01 ULS-B-0318 | -10.3 % | **NOT A GAP (A05, ADR-092, 2026-12-21):** the report value is the critical element over the three bridges and SB01's G01-01 is the set's critical girder (15,588, -2.1 %). SB02's own girder is a smaller member; the like-for-like comparison for this set is -2.1 %, carried on SB01 |
 | Girder SLS moment (kNm) | 10,528 | report table 4-4 | 10,217 | G02-01 SLS-S-0091 | -3.0 % |
 | Girder ULS shear V* (kN) | 2,157 | report table 4-6 ('equivalent shear', incl. torsion) | 2,006 | G02-01 | -7.0 % |
 | Girder ULS capacity φMu at midspan (kNm) | 17,057 | report table 4-6 | 14,002 | G02-02 | -17.9 % |
@@ -66,3 +66,18 @@ above stand on that basis and the acceptance is the owner's to give.
 **Also now computed:** SB02's SLS soffit stress at mid-span is 5.27 MPa (G02-01 6.15) against the Cl 8.6.2.1 limit
 of 0.5 √40 = 3.162 MPa — a utilisation of 1.67. The report gives no SLS soffit stress for SB02 to compare, so this
 is a platform figure without a counterpart, and it carries the same open SLS-combination question as the rest.
+
+## A05 measured, 2026-12-21 (`tools/report_critical_girder.py`, ADR-092)
+
+The scope note above — "the report's critical girder is probably on SB01" — is now measured rather than suspected.
+Every girder of both modelled bridges, ULS sagging M*:
+
+| Bridge | Girders | Critical girder | M* (kNm) | Spread across the bridge | vs report 15,924 |
+|---|---|---|---|---|---|
+| SB01 (B12452) | 14 | G01-01 | 15,588 | +17.3 % (G01-09 13,289 to G01-01) | −2.1 % |
+| SB02 (B12453) | 4 | G02-01 | 14,281 | +3.1 % | −10.3 % |
+
+**SB01 carries the set's critical girder**, so the −2.1 % is the comparison to carry and SB02's −10.3 % is
+withdrawn as a gap. SB03 is not modelled; if it were larger than SB01 the set maximum would rise and −2.1 % would
+narrow, never widen. Note the +17.3 % spread on SB01: on a wide bridge, comparing the wrong girder is worth more
+than most of the differences being chased, so every girder-level row should name its member.
