@@ -5136,7 +5136,7 @@
         "view": "girder reinforcement section",
         "text": "G3 1-N28-S-EF, 65 from the soffit (owner-supplied crop, 2026-12-17; the sheet number is not legible in the crop and is taken from the request it answers)"
        },
-       "status": "proposed",
+       "status": "accepted",
        "decision": "D-4",
        "original": {
         "cells": {
@@ -5168,7 +5168,7 @@
         "view": "girder reinforcement section",
         "text": "G4 1-N24-S-EF, 100 above G3 (owner-supplied crop, 2026-12-17; sheet number not legible in the crop)"
        },
-       "status": "proposed",
+       "status": "accepted",
        "decision": "D-4",
        "original": {
         "cells": {
@@ -5200,7 +5200,7 @@
         "view": "girder reinforcement section",
         "text": "G5 1-N28-S-EF, 100 above G4 (owner-supplied crop, 2026-12-17; sheet number not legible in the crop)"
        },
-       "status": "proposed",
+       "status": "accepted",
        "decision": "D-4",
        "original": {
         "cells": {
@@ -14290,7 +14290,7 @@
      "source": {
       "note": "same basis as SB01 / SB42 / SB41 EB S3 (owner decision D-3 on those projects, 2026-12-16); proposed here so SB02's capacity is comparable. Not an extracted value: a modelling option"
      },
-     "status": "proposed",
+     "status": "accepted",
      "decision": "D-5",
      "original": {
       "cells": {
@@ -15356,17 +15356,17 @@
   }
  },
  "revision": {
-  "number": 4,
-  "parent_hash": "sha256:46a14331ba41747c349e95a3ff14a44b724875f7dfdbbdad51d3787b9feb5beb",
-  "created": "2026-12-18T00:30:00+00:00",
-  "author": "AI",
-  "note": "D-5 proposed: 1 new record(s)",
+  "number": 6,
+  "parent_hash": "sha256:c3fc88243ff99b8f64f7c41e61cbc75719e7f106c4fc8bb126a6bcd19f9654a4",
+  "created": "2026-12-21T04:31:32+00:00",
+  "author": "Masoud",
+  "note": "D-5 accepted by Masoud: Accepted by the owner in the Claude Code session of 2026-12-21, in answer to the T6 explanation of what each decision carries.",
   "decision_log_sha256": null
  },
  "hash": {
   "algorithm": "sha256",
   "covers": "document-without-hash",
   "canonicalisation": "pdf2bim-c14n/1",
-  "value": "sha256:f5c847fcb84e40a2b0d04a78848d4ccd17cb479baab27497712691464f4fa621"
+  "value": "sha256:2b0b3392b82daff7427f07eea38dfd7956a798cc72cb34add3c5083e99f6963f"
  }
 }

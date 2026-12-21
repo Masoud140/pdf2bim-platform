@@ -1,5 +1,22 @@
 # Current status — 2026-11-10
 
+## 2026-12-21 (5) — T6: the owner accepted D-4 and D-5 on SB02; SB02 now has no proposed records
+- **Accepted by the owner in session, 2026-12-21**, recorded with `schema/accept_decision.py --by "Masoud"`
+  (revisions 5 and 6, previous states in `projects/B12453/history/`). D-4: the three dimensioned bottom bar rows
+  from his SB02 reinforcement section, Missing-Flagged → Direct. D-5: `deck_bars_in_uls = true`, so SB02 is on
+  the same basis as the other three bridges.
+- **Effect:** **zero records remain `proposed`** in SB02. Nothing behind its capacity result rests on an AI
+  proposal any more — it is drawings plus owner-accepted inputs. SB02's capacity stays a **lower bound**: the web
+  and top-flange bar rows are still absent because their heights are not dimensioned in that section.
+- **Verified:** `tools/girder_checks.py` re-run gives G02-02 mid-span **φMu 15,988 kNm**, unchanged, so
+  **−6.3 % against the report's 17,057 stands**. Measured, not assumed.
+- **CORRECTION to what was told to the owner.** The T6 explanation said SB02's capacity "stands only on
+  `--allow-proposed` until these are accepted". Wrong attribution: SB02 still carries **155 Missing-Flagged
+  records** (the D-1 development inputs, deliberately left open), and an `allow_proposed=False` build still fails
+  on the first of them. Acceptance changed the **provenance** of the result, not the flag it runs under. ADR-095.
+- **Still outstanding with T6:** the licensed AS 5100 folder (gate 1), the SB41 EB transfer f'cp, and the fpb
+  1,695 / E 205 provenance (A18). None of them is affected by the acceptance.
+
 ## 2026-12-21 (4) — T5 partly answered: pile head confirmed and pinned; 0201 table 1 downgraded to a soft benchmark
 - **Owner, 2026-12-21:** drawing 0201 table 1's loads are *"at the top of the piles"*, and *"there is high chance
   they are not updated based on latest changes but it should be close to the actual results"*.

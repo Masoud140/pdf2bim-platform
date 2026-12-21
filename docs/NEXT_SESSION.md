@@ -1,6 +1,6 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-21, end of day. Branch `p4-verification`; `main` untouched at `dfbcb30`. **T1, T2 and T3 are done; T4 (Q4) and T5 came back, both partly.** Q4's answer withdrew the last SLS candidate instead of confirming it, leaving Q4b. T5 confirmed the pile-head reading (now pinned) and downgraded drawing 0201 table 1 to a soft benchmark, leaving shared-vs-worst still open. **Next on our side: the A20 full envelope re-run with the switches on** — the largest unfinished piece, and it needs nobody.
+**Last updated:** 2026-12-21, end of day. Branch `p4-verification`; `main` untouched at `dfbcb30`. **T1, T2, T3 done; T4 and T5 answered in part; T6's two decisions accepted.** SB02 now has zero proposed records and its −6.3 % capacity is verified unchanged. Left with the owner: **Q4b** (which table carries the in-service SLS concrete soffit stress), **shared-vs-worst-pile**, and T6's three provenance items. **Next on our side: the A20 full envelope re-run with the switches on** — the largest unfinished piece, and it needs nobody.
 
 **Standing rule (owner, 2026-11-17):** update every rule in both the repository and the Project knowledge in the same session (`DEVELOPMENT_PRINCIPLES.md` §5 item 8; index: `docs/project_knowledge/README_PROJECT_INDEX.md`).
 
@@ -93,7 +93,10 @@ is the **A20 full envelope re-run with the switches on**.
    no number moved) and is a soft benchmark, possibly stale and only "close". Still open, one word: SHARED
    pier-line reaction or WORST-pile value? His "should be close" fits shared (−5.5 % to +8.2 %) and not
    worst-pile (+37 % to +50 %), but that is our inference, not his definition.
-6. **T6 (A17, with A18)** — accept decisions D-4 / D-5 on SB02 (`schema/accept_decision.py` refuses the AI by
+6. **T6 (A17, with A18)** — **D-4 / D-5 ACCEPTED by the owner 2026-12-21** (ADR-095): SB02 has zero proposed
+   records and φMu 15,988 / −6.3 % is verified unchanged. Note the correction: this did NOT remove the need for
+   `--allow-proposed`, which is gated by 155 Missing-Flagged records, not by these decisions. Still open:
+   accept decisions D-4 / D-5 on SB02 (`schema/accept_decision.py` refuses the AI by
    design, ADR-005), and the licensed AS 5100 folder (gate 1), the SB41 EB transfer f'cp and the fpb 1,695 / E 205
    provenance.
 
