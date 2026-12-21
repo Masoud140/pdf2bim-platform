@@ -128,8 +128,18 @@ t("accepts: superseding OV-1 by OV-2 (append) and marking OV-1 superseded", chec
 b01, b02 = ld("projects/BR13A/BR13A.bridge.json"), ld("projects/BR13A/BR13A.bridge.0.2.json")
 bd = log("projects/BR13A/BR13A.decisions.jsonl")
 t("BR13A 0.1 file still valid under the 0.1 schema", list(S01.iter_errors(b01)) == [])
-t("BR13A 0.1 file unchanged by P0.2 (same as at P0.1 commit 0d36579)",
-  subprocess.run(["git", "diff", "--quiet", "0d36579", "--", "projects/BR13A/BR13A.bridge.json"], cwd=R).returncode == 0)
+# This check shells out to git, so it is only meaningful where the reference commit is in the clone. A shallow
+# clone (git clone --depth 1, which is how a scheduled run or CI usually fetches) does NOT have it, and git then
+# exits non-zero for a missing object exactly as it does for a changed file. Reported as a FAIL either way - a check
+# that cannot be evaluated must not claim to pass - but the message must say which, or a false red trains the reader
+# to ignore reds. Observed 2026-12-22 in a --depth 1 clone.
+_ref = "0d36579"
+_have_ref = subprocess.run(["git", "cat-file", "-e", _ref + "^{commit}"], cwd=R,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+t("BR13A 0.1 file unchanged by P0.2 (same as at P0.1 commit %s)" % _ref,
+  _have_ref and subprocess.run(["git", "diff", "--quiet", _ref, "--", "projects/BR13A/BR13A.bridge.json"],
+                               cwd=R).returncode == 0,
+  "" if _have_ref else "CANNOT EVALUATE: commit %s is not in this clone (shallow?) - run: git fetch --unshallow" % _ref)
 t("BR13A 0.2 file valid (schema + rules)", valid(b02, bd), str(list(S.iter_errors(b02))[:1]) + str(check(b02, bd)[:2]))
 b1 = ld("projects/BR13A/history/BR13A.bridge.0.2.r1.json")          # the migration result (revision 1)
 a, b = dict(records(b01)), dict(records(b1))

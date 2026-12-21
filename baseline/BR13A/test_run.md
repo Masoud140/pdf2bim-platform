@@ -1,16 +1,14 @@
-# Test run record — 2026-10-28 (suite on 50fae83; format_0_2 + takeoff fixed post-run)
+# Test run record — 2026-12-21T23:18:45+00:00
 
-- Suite run commit: `50fae83a4b9253245ae526a7f1c2ba6207502cf0` (pre-fix)
-- Fix commit: adds D-47 + corrects girder_J_factor record source structure in BR13A.bridge.0.2.json
+- Commit: `8001eb6c7fba00dbe2fd7132b1b8bc84514a154e`
 - Dashboard: `dist/BR13A_grillage_dashboard.html`
 - Command: `python3 tools/run_suite.py`
-- **Post-fix re-run (format 0.2, takeoff import):** 48/48 PASS, 10/10 PASS (both regressions fixed)
 
 **Meaning of the outcome column.** 'prints' scripts show values next to hand/target values and do not assert; 'ran, no JS errors' means only that they completed. It is NOT a pass of an engineering check. 'asserts' scripts report their own PASS/FAIL. 'environment error' = the sandbox blocked an external resource (net::ERR_TUNNEL_CONNECTION_FAILED, e.g. a web font); it is listed but not counted as a software error.
 
 | Script | Command | Type | Exit | Time (s) | JS errors | Outcome |
 |---|---|---|---|---|---|---|
-| sub_t | `node tests/sub_t.js` | prints | 1 | 2 | - | ERROR (exit 1, js errors None) |
+| sub_t | `node tests/sub_t.js` | prints | 1 | 1 | - | ERROR (exit 1, js errors None) |
 | sl_t | `node tests/sl_t.js` | prints | 1 | 1 | - | ERROR (exit 1, js errors None) |
 | soil_t | `node tests/soil_t.js` | prints | 1 | 1 | - | ERROR (exit 1, js errors None) |
 | tm_t | `node tests/tm_t.js` | prints | 1 | 1 | - | ERROR (exit 1, js errors None) |
@@ -29,38 +27,40 @@
 | dsg_t4 | `node tests/engine/dsg_t4.js` | prints | 0 | 0 | - | ran, no JS errors |
 | dsg_t5 | `node tests/engine/dsg_t5.js` | prints | 0 | 0 | - | ran, no JS errors |
 | schema | `python3 tests/schema/test_schema.py` | asserts | 0 | 0 | - | 17 PASS / 0 FAIL |
-| format 0.2 | `python3 tests/schema/test_format_0_2.py` | asserts | 1 | 1 | - | 46 PASS / 2 FAIL (exit 1) |
+| format 0.2 | `python3 tests/schema/test_format_0_2.py` | asserts | 0 | 1 | - | 48 PASS / 0 FAIL |
 | standards data | `python3 tests/standards/test_standards.py` | asserts | 0 | 1 | - | 30 PASS / 0 FAIL |
-| geometry P1 | `python3 tests/geometry/test_geometry.py` | asserts | 0 | 0 | - | 37 PASS / 0 FAIL |
-| sections P2 | `python3 tests/sections/test_sections.py` | asserts | 0 | 29 | - | 26 PASS / 0 FAIL |
-| solver P3 | `python3 tests/model/test_solver.py` | asserts | 0 | 1 | - | 11 PASS / 0 FAIL |
-| model builder P3 | `python3 tests/model/test_builder.py` | asserts | 0 | 70 | - | 17 PASS / 0 FAIL |
-| substructure P3b | `python3 tests/model/test_substructure.py` | asserts | 0 | 68 | - | 37 PASS / 0 FAIL |
-| loads P3b | `python3 tests/model/test_loads.py` | asserts | 0 | 52 | - | 25 PASS / 0 FAIL |
-| mct writer P3b | `python3 tests/model/test_mct.py` | asserts | 1 | 35 | - | 13 PASS / 1 FAIL (exit 1) |
+| geometry P1 | `python3 tests/geometry/test_geometry.py` | asserts | 0 | 0 | - | 38 PASS / 0 FAIL |
+| sections P2 | `python3 tests/sections/test_sections.py` | asserts | 0 | 19 | - | 26 PASS / 0 FAIL |
+| solver P3 | `python3 tests/model/test_solver.py` | asserts | 0 | 0 | - | 13 PASS / 0 FAIL |
+| model builder P3 | `python3 tests/model/test_builder.py` | asserts | 0 | 46 | - | 20 PASS / 0 FAIL |
+| substructure P3b | `python3 tests/model/test_substructure.py` | asserts | 0 | 44 | - | 39 PASS / 0 FAIL |
+| loads P3b | `python3 tests/model/test_loads.py` | asserts | 0 | 32 | - | 25 PASS / 0 FAIL |
+| mct writer P3b | `python3 tests/model/test_mct.py` | asserts | 1 | 56 | - | 21 PASS / 1 FAIL (exit 1) |
 | modes P3b | `python3 tests/model/test_modes.py` | asserts | 0 | 1 | - | 10 PASS / 0 FAIL |
-| traffic P3c | `python3 tests/model/test_traffic.py` | asserts | 0 | 38 | - | 20 PASS / 0 FAIL |
-| thermal P3c | `python3 tests/model/test_thermal.py` | asserts | 0 | 36 | - | 20 PASS / 0 FAIL |
-| horizontal P3c | `python3 tests/model/test_horizontal.py` | asserts | 0 | 35 | - | 22 PASS / 0 FAIL |
-| wind P3c | `python3 tests/model/test_wind.py` | asserts | 0 | 33 | - | 14 PASS / 0 FAIL |
+| traffic P3c | `python3 tests/model/test_traffic.py` | asserts | 0 | 49 | - | 29 PASS / 0 FAIL |
+| thermal P3c | `python3 tests/model/test_thermal.py` | asserts | 0 | 22 | - | 20 PASS / 0 FAIL |
+| horizontal P3c | `python3 tests/model/test_horizontal.py` | asserts | 0 | 21 | - | 22 PASS / 0 FAIL |
+| wind P3c | `python3 tests/model/test_wind.py` | asserts | 0 | 24 | - | 14 PASS / 0 FAIL |
 | earthquake P3c | `python3 tests/model/test_earthquake.py` | asserts | 0 | 1 | - | 16 PASS / 0 FAIL |
-| combinations P3c | `python3 tests/model/test_combinations.py` | asserts | 0 | 34 | - | 35 PASS / 0 FAIL |
-| concurrent P4.1-P4.3 | `python3 tests/model/test_concurrent.py` | asserts | 0 | 87 | - | 17 PASS / 0 FAIL |
-| MIDAS compare P4.4 | `python3 tests/model/test_midas_compare.py` | asserts | 0 | 33 | - | 10 PASS / 0 FAIL |
-| run records P5.1 | `python3 tests/schema/test_runrecord.py` | asserts | 0 | 3 | - | 12 PASS / 0 FAIL |
+| combinations P3c | `python3 tests/model/test_combinations.py` | asserts | 0 | 32 | - | 35 PASS / 0 FAIL |
+| concurrent P4.1-P4.3 | `python3 tests/model/test_concurrent.py` | asserts | 0 | 75 | - | 17 PASS / 0 FAIL |
+| MIDAS compare P4.4 | `python3 tests/model/test_midas_compare.py` | asserts | 0 | 21 | - | 10 PASS / 0 FAIL |
+| run records P5.1 | `python3 tests/schema/test_runrecord.py` | asserts | 0 | 2 | - | 12 PASS / 0 FAIL |
 | query register P5.2 | `python3 tests/schema/test_register.py` | asserts | 0 | 0 | - | 8 PASS / 0 FAIL |
-| takeoff import P5.3 | `python3 tests/schema/test_takeoff.py` | asserts | 1 | 1 | - | 9 PASS / 1 FAIL (exit 1) |
-| decisions P5.4 | `python3 tests/schema/test_accept.py` | asserts | 0 | 3 | - | 11 PASS / 0 FAIL |
+| takeoff import P5.3 | `python3 tests/schema/test_takeoff.py` | asserts | 0 | 1 | - | 10 PASS / 0 FAIL |
+| decisions P5.4 | `python3 tests/schema/test_accept.py` | asserts | 0 | 2 | - | 11 PASS / 0 FAIL |
+| ADR ids | `python3 tests/schema/test_adr_ids.py` | asserts | 0 | 0 | - | 8 PASS / 0 FAIL |
+| pile readings | `python3 tests/model/test_pile_reading_definitions.py` | asserts | 0 | 0 | - | 7 PASS / 0 FAIL |
 | flexure P4.5 | `python3 tests/design/test_flexure.py` | asserts | 0 | 0 | - | 13 PASS / 0 FAIL |
-| SLS + N-M P4.5 | `python3 tests/design/test_sls_nm.py` | asserts | 0 | 1 | - | 13 PASS / 0 FAIL |
+| SLS + N-M P4.5 | `python3 tests/design/test_sls_nm.py` | asserts | 0 | 0 | - | 13 PASS / 0 FAIL |
 | shear P4.5 | `python3 tests/design/test_shear.py` | asserts | 0 | 0 | - | 11 PASS / 0 FAIL |
-| design benchmark P4.5 | `python3 tests/design/test_benchmark.py` | asserts | 0 | 1 | - | 4 PASS / 0 FAIL |
-| design stations P4.5 | `python3 tests/design/test_stations.py` | asserts | 0 | 97 | - | 11 PASS / 0 FAIL |
-| prestress losses P4.5 | `python3 tests/design/test_prestress.py` | asserts | 0 | 2 | - | 13 PASS / 0 FAIL |
-| prestress inputs P4.5 | `python3 tests/design/test_prestress_inputs.py` | asserts | 0 | 65 | - | 12 PASS / 0 FAIL |
-| girder flexure P4.5 | `python3 tests/design/test_girder_flexure.py` | asserts | 0 | 33 | - | 8 PASS / 0 FAIL |
-| girder SLS P4.5 | `python3 tests/design/test_girder_sls.py` | asserts | 1 | 49 | - | 6 PASS / 0 FAIL (exit 1) |
-| girder checks P4.5 | `python3 tests/design/test_girder_checks.py` | asserts | 1 | 36 | - | 3 PASS / 0 FAIL (exit 1) |
+| design benchmark P4.5 | `python3 tests/design/test_benchmark.py` | asserts | 0 | 0 | - | 4 PASS / 0 FAIL |
+| design stations P4.5 | `python3 tests/design/test_stations.py` | asserts | 0 | 60 | - | 11 PASS / 0 FAIL |
+| prestress losses P4.5 | `python3 tests/design/test_prestress.py` | asserts | 0 | 1 | - | 13 PASS / 0 FAIL |
+| prestress inputs P4.5 | `python3 tests/design/test_prestress_inputs.py` | asserts | 0 | 40 | - | 12 PASS / 0 FAIL |
+| girder flexure P4.5 | `python3 tests/design/test_girder_flexure.py` | asserts | 0 | 20 | - | 8 PASS / 0 FAIL |
+| girder SLS P4.5 | `python3 tests/design/test_girder_sls.py` | asserts | 1 | 30 | - | 6 PASS / 0 FAIL (exit 1) |
+| girder checks P4.5 | `python3 tests/design/test_girder_checks.py` | asserts | 0 | 22 | - | 10 PASS / 0 FAIL |
 | girder shear P4.5 | `python3 tests/design/test_girder_shear.py` | asserts | 1 | 0 | - | 0 PASS / 0 FAIL (exit 1) |
 | baseline (fast) | `python3 tests/baseline/test_baseline.py` | asserts | 0 | 0 | - | 8 PASS / 0 FAIL |
 
@@ -80,7 +80,7 @@ Call log:
   name: 'Error'
 }
 
-Node.js v22.23.4
+Node.js v22.23.5
 ```
 
 ### sl_t
@@ -97,7 +97,7 @@ Call log:
   name: 'Error'
 }
 
-Node.js v22.23.4
+Node.js v22.23.5
 ```
 
 ### soil_t
@@ -114,7 +114,7 @@ Call log:
   name: 'Error'
 }
 
-Node.js v22.23.4
+Node.js v22.23.5
 ```
 
 ### tm_t
@@ -131,7 +131,7 @@ Call log:
   name: 'Error'
 }
 
-Node.js v22.23.4
+Node.js v22.23.5
 ```
 
 ### tg_t
@@ -148,7 +148,7 @@ Call log:
   name: 'Error'
 }
 
-Node.js v22.23.4
+Node.js v22.23.5
 ```
 
 ### wd_t
@@ -165,7 +165,7 @@ Call log:
   name: 'Error'
 }
 
-Node.js v22.23.4
+Node.js v22.23.5
 ```
 
 ### eq_t
@@ -182,7 +182,7 @@ Call log:
   name: 'Error'
 }
 
-Node.js v22.23.4
+Node.js v22.23.5
 ```
 
 ### rx_t
@@ -199,7 +199,7 @@ Call log:
   name: 'Error'
 }
 
-Node.js v22.23.4
+Node.js v22.23.5
 ```
 
 ### x_t
@@ -216,7 +216,7 @@ Call log:
   name: 'Error'
 }
 
-Node.js v22.23.4
+Node.js v22.23.5
 ```
 
 ### gw_t
@@ -233,7 +233,7 @@ Call log:
   name: 'Error'
 }
 
-Node.js v22.23.4
+Node.js v22.23.5
 ```
 
 ### dg36_t
@@ -250,7 +250,7 @@ Call log:
   name: 'Error'
 }
 
-Node.js v22.23.4
+Node.js v22.23.5
 ```
 
 ### dgxl_t
@@ -267,7 +267,7 @@ Call log:
   name: 'Error'
 }
 
-Node.js v22.23.4
+Node.js v22.23.5
 ```
 
 ### dgdoc_t
@@ -284,7 +284,7 @@ Call log:
   name: 'Error'
 }
 
-Node.js v22.23.4
+Node.js v22.23.5
 ```
 
 ### dsg_test
@@ -390,15 +390,15 @@ PASS rejects: accepted decision without approver
 PASS accepts: superseding OV-1 by OV-2 (append) and marking OV-1 superseded
 PASS BR13A 0.1 file still valid under the 0.1 schema
 PASS BR13A 0.1 file unchanged by P0.2 (same as at P0.1 commit 0d36579)
-FAIL BR13A 0.2 file valid (schema + rules)  [[<ValidationError: "Additional properties are not allowed ('replace_with' was unexpected)">]['hash: value does not match the canonical content (document changed after stamping, or not stamped)', 'analysis.grillage.rows[4]: R3: record source does not belong to the current entry original']]
+PASS BR13A 0.2 file valid (schema + rules)
 PASS BR13A round trip: all 928 records of the 0.1 file keep value / unit / tag / status
-FAIL BR13A: records added after migration (95) all carry a decision id, and none was accepted by the agent (proposed, or accepted by a named person)  [['analysis.grillage.rows[4]']]
+PASS BR13A: records added after migration (97) all carry a decision id, and none was accepted by the agent (proposed, or accepted by a named person)
 PASS BR13A migration: only the D-6 girder lengths get reconstructed originals (key matches the record path exactly)
 PASS BR13A: reconstructed originals keep unit = null (not recorded in 0.1, not guessed)
 PASS BR13A: no significance invented
 PASS migration refuses a non-0.1 input
 
-46 passed, 2 failed
+48 passed, 0 failed
 ```
 
 ### standards data
@@ -430,9 +430,9 @@ PASS BR13A vs dashboard model: G2 (closest to the control line) bearing centres 
 PASS BR13A: straight chords sit about 0.265 m inside the girder-line curve at midspan (known gap C-2 confirmed)
 PASS BR13A vs dashboard gwWidth: deck width per girder at all 44 stations within 3 mm (independent implementation)
 PASS BR13A: inner girder flange width grows from A to B (non-parallel chords between parallel skew lines on a curve)
-PASS engine code contains no BR13A constants
+PASS engine code contains no BR13A / B12626 constants
 
-37 passed, 0 failed
+38 passed, 0 failed
 ```
 
 ### sections P2
@@ -455,8 +455,6 @@ PASS BR13A: closed-cell composite J ≫ girder-alone J (> 20x)
 ### solver P3
 
 ```
-PASS SS beam: midspan deflection 5wL⁴/384EI
-PASS SS beam: midspan moment wL²/8 (end force of the element starting at midspan)
 PASS SS beam: equilibrium residual < 1e-9 of the load
 PASS cantilever (along Y), tip load: PL³/3EI and root moment PL
 PASS Timoshenko cantilever: PL³/3EI + PL/(G·As)
@@ -465,33 +463,33 @@ PASS zero-length elastic link: u = F/k
 PASS unsupported structure is refused (mechanism), not solved
 PASS BR13A integrated model (2730 dof, links, springs): displacements equal the dashboard solver to 1e-8 relative (V5)
 PASS BR13A integrated model: equilibrium residual < 1e-6 of the self weight
+PASS rigid end offsets: offset beam equals explicit stiff stubs (axial load creates bending through the eccentricity)
+PASS moment release: released end carries no My, its reaction = 3wL/8 (propped cantilever), fixed end My = wL^2/8
 
-11 passed, 0 failed
+13 passed, 0 failed
 ```
 
 ### model builder P3
 
 ```
-PASS only girders and cross girders carry weight (deck strips 0: deck is inside the composite girders)
-PASS 8 bearings (4 girders x 2 supports), each on its girder's bearing-centre node
-PASS transverse spacing within 1 % of the target (uniform stations between the skewed deck ends)
 PASS solid-zone boundaries are nodes on every girder (no mesh quantisation)
 PASS cross girders form a continuous line across the deck on each support line
+PASS cross girders only between the Super-Ts: each support line's cross girder ends on the outer web lines; outside = massless nominal links
 PASS web lines at the dashboard web offset (web centreline at the girder top) 0.4718 m
 PASS vs frozen: total self weight within 2 %
 PASS vs frozen: every bearing reaction within 15 % (explained model differences)
 PASS vs frozen: midspan deflection of every girder within 5 %
 PASS both models carry the most load at the obtuse corners (A-G1, B-G4): skew behaviour reproduced
+PASS deck-top reference: every node raised by the slab thickness; setting 0 = no offsets (Option A)
+PASS deck-top reference: slab strips offset -t/2, cross girders -depth/2, girders to the composite centroid (between -D-t and -t)
 
-17 passed, 0 failed
+20 passed, 0 failed
 ```
 
 ### substructure P3b
 
 ```
-PASS sill centroid line = pile-head (soffit) RL + depth / 2 at every pile (within 1 mm)
-PASS bearing links: local x vertical (seat -> bearing top), local z along the girder chord A -> B
-PASS bearing links: seat at the seat RL, top at the girder soffit (girder line node - D)
+PASS bearing links: seat at the seat RL, top at the girder soffit (girder line node - node height above the girder top - D)
 PASS r14: geometry check flags the seat-to-soffit gap that disagrees with the Assumed bearing height (F-6)
 PASS current revision (F-6 resolved, RL X = top of bearing): 8 top-of-bearing checks, all below the soffit  [[125, 119, 100, 109, 118, 121, 110, 127]]
 PASS inputs record keeps the tags (rock_kh and bearing plan size are Assumed)  [{'Assumed'}]
@@ -499,8 +497,10 @@ PASS pile head lateral stiffness (rock springs only) within 3 % of the Hetenyi h
 PASS Hetenyi hand formula: column length 0 gives k / (2 beta) (closed form)
 PASS no rock / soil stiffness: the model is refused as a mechanism (not solved)
 PASS vs frozen integrated model: bearing Rz within 10 %, pile toe Rz within 5 %, midspan uz within 1 mm (recorded run)
+PASS filled steel tube pile: A, I transformed by n = Es / Ec; weight = concrete + steel; MCT scale on the gross circle
+PASS solid concrete pile unchanged (BR13A): gross circle, shape ('circle', D)
 
-37 passed, 0 failed
+39 passed, 0 failed
 ```
 
 ### loads P3b
@@ -523,18 +523,18 @@ PASS vs dashboard: pile toes within 10 %, midspan within 0.6 mm (recorded run)
 ### mct writer P3b
 
 ```
-PASS nodal loads are not written (no documented *CONLOAD syntax) and the report says so
-FAIL dashboard parser ran  [Expecting value: line 1 column 1 (char 0); -platform/dist/BR13A_grillage_dashboard.html", waiting until "load"[22m
-
-    at /home/claude/pdf2bim-platform/tools/check_mct_dashboard.js:12:40 {
   log: [
     '  - navigating to "file:///home/claude/pdf2bim-platform/dist/BR13A_grillage_dashboard.html", waiting until "load"'
   ],
   name: 'Error'
 }
 ]
+PASS load cases (SDL, braking, earth pressure, wind) written as *CONLOAD: totals equal, every translation equal to 1e-5 from the file  [8.2e-06]
+PASS temperature (TU+/-), shrinkage (SCR) as *ELTEMPER and gradients (TGP/TGN) as one *BSTEMPER band: same response from the file to 1e-5  [1.5e-06]
+PASS combinations: every exportable AS 5100.2 row written as a plain additive row (no envelope combinations); their ULS / SLS envelopes equal combine()  [3.8e-10 m, 171 rows]
+PASS earthquake: spectrum = platform Sa(T); EQ_L / EQ_T; 16 rows with RS terms; mass = SDL + member self weight (SW_mass beam loads = total self weight, not combined)  [Sa err 4.5e-11, SW_mass 8417.8 kN]
 
-13 passed, 1 failed
+21 passed, 1 failed
 ```
 
 ### modes P3b
@@ -557,28 +557,28 @@ PASS vs frozen: total translational mass within 1 % (same mass rules)
 ### traffic P3c
 
 ```
-PASS lane factors: the last factor repeats for more lanes
-PASS BR13A: 2 lanes of 3.2 m on the 8.4 m carriageway; sweep has 21 positions (0.1 m)  [2, 21]
-PASS BR13A: the sweep envelope contains the left-packed layout (every response, both signs)
-PASS BR13A: results carry the UNVERIFIED standards label and list the traffic entries used
-PASS BR13A: bearing traffic reactions are compressive maxima (max > 0) and M1600 > S1600 at every bearing
-PASS BR13A: the result carries the model's provisional list (empty: D-39 ... D-41 accepted, ADR-040)
-PASS no traffic model switched on: refused with the field name
+PASS HLP positions: the governing state reproduces the envelope value
+PASS HLP positions: a position outside every carriageway refused
+PASS manual lane layout: mode 'manual', one layout equal to the typed lanes; envelope within the sweep's and equal to it where layout 1 governs
+PASS manual lane layout: a lane outside the carriageway and overlapping lanes are refused with the layout name
+PASS traffic states: UDL strips merge into one band over the lane, wheels stay points, total load kept
+PASS traffic states: headstock My and pile-head N for every support, each state equal to its envelope value  [28 responses, ['headstock A', 'headstock B', 'piles A', 'piles B'], max gap 1.50e-11]
+PASS traffic states: substructure plan position on the support line (BR13A skewed: ch from the bearing fit)
 PASS engine check: with the dashboard's distribution rule the P3c engine reproduces the dashboard (girder M 0.1 %, bearings 1 %)
 PASS H-5: without the one-node bearing lines the dashboard rule agrees with the P3c triangulation (bearings within 1 %)
 PASS P3c on the P3b model vs the dashboard (sweep): girder max M within 10 % (recorded run)  [G1 -2.2 %, G2 +1.4 %, G3 +0.5 %, G4 +5.6 %]
 
-20 passed, 0 failed
+29 passed, 0 failed
 ```
 
 ### thermal P3c
 
 ```
 PASS BR13A G1 composite: exact band integration equals a 1 mm brute-force fibre integration (1e-6)  [1.012895e-04 vs 1.012895e-04]
-PASS BR13A: every imposed-strain case is self-equilibrated (toe reactions and spring forces sum to zero)  [TU+ 2.1e-06, TU- 1.3e-06, SCR 2.6e-06, TGP 8.8e-06, TGN 4.3e-06]
-PASS TU+: relative movement B - A along each girder chord within 5 % of free expansion alpha dT L  [1.005, 1.000, 0.997, 0.998]
-PASS TGP (top hotter): every girder cambers UPWARD at midspan, peak within 10 % of the dashboard's (13.9 mm)  [13.63, 13.51, 13.61, 13.70 mm vs 13.88]
-PASS TGP imposition is pure bending + axial on every girder element: K u0 has no end shear (|V| L / |M| < 1e-9)  [3.3e-16]
+PASS BR13A: every imposed-strain case is self-equilibrated (toe reactions and spring forces sum to zero)  [TU+ 1.5e-07, TU- 6.7e-08, SCR 1.8e-07, TGP 1.7e-05, TGN 8.5e-06]
+PASS TU+: relative movement B - A along each girder chord within 5 % of free expansion alpha dT L  [0.992, 0.999, 1.003, 1.006]
+PASS TGP (top hotter): every girder cambers UPWARD at midspan, peak within 10 % of the dashboard's (13.9 mm)  [13.52, 13.44, 13.54, 13.60 mm vs 13.88]
+PASS TGP imposition is pure bending + axial on every girder element: K u0 has no end shear (|V| L / |M| < 1e-9)  [1.9e-16]
 PASS missing T_max is refused with the item name
 PASS a gradient profile with one point is refused
 PASS results carry the model's provisional list (empty: decisions accepted, ADR-040)
@@ -663,9 +663,9 @@ PASS P4.2 concurrent row: a 'parts' term uses the whole governing part (negative
 PASS P4.3 concurrent row with earthquake terms: value = envelope, admissible, no flag (most probable concurrent values)
 PASS P4.3 ellipse resultant: max |s0 + x| over the Minkowski sum of the direction ellipses = brute force (1e-4)  [15.45000 vs 15.45000]
 PASS P4.3 ellipse resultant: refused (None) for a row with a non-earthquake envelope term
-PASS BR13A (M1600, S1600; 13 responses incl. a bearing, max and min): the rebuilt state reproduces the envelope (1e-9)  [1.1e-15]
-PASS BR13A: concurrent responses within their own envelopes (1e-9 relative)  [1.1e-15]
-PASS BR13A: equilibrium of each state — total bearing force = load on the deck (1e-6, T4)  [8.8e-09]
+PASS BR13A (M1600, S1600; 13 responses incl. a bearing, max and min): the rebuilt state reproduces the envelope (1e-9)  [8.7e-16]
+PASS BR13A: concurrent responses within their own envelopes (1e-9 relative)  [8.7e-16]
+PASS BR13A: equilibrium of each state — total bearing force = load on the deck (1e-6, T4)  [7.9e-09]
 PASS record (tools/concurrent_traffic.py): each state reproduces its extreme; concurrent V, T within the section envelopes; concurrent pile resultant <= the separate-envelope bound
 PASS record (tools/combined_actions.py): every concurrent item reproduces its envelope value (1e-9); earthquake-governed items flagged  [52 items]
 PASS record: pile concurrent items no longer flagged; ellipse resultant <= sqrt bound and >= every earthquake-row concurrent resultant (1e-5: angle grid)
@@ -676,7 +676,7 @@ PASS record: pile concurrent items no longer flagged; ellipse resultant <= sqrt 
 ### MIDAS compare P4.4
 
 ```
-PASS platform tables: total vertical reaction = model self weight (1e-6)  [8488.0 kN]
+PASS platform tables: total vertical reaction = model self weight (1e-6)  [8417.8 kN]
 PASS round trip through MIDAS-style CSV: every reaction, member end force and paired period identical, pass  [888 reaction / 8352 force values]
 PASS a reaction 5 % off is caught (outside the 2 % tolerance), comparison fails
 PASS a member moment 5 % off is caught
@@ -702,7 +702,7 @@ PASS changed standards data makes the output stale
 PASS an output without a run record is 'unknown'
 PASS an older engine commit is reported as engine changed (state unaffected)
 PASS every tool layer set uses decision 'affects' values of the decision schema
-PASS tools/stale.py lists the example project's outputs with a state each  [1 current, 4 stale, 14 without a run record.]
+PASS tools/stale.py lists the example project's outputs with a state each  [0 current, 5 stale, 14 without a run record.]
 
 12 passed, 0 failed
 ```
@@ -710,7 +710,7 @@ PASS tools/stale.py lists the example project's outputs with a state each  [1 cu
 ### query register P5.2
 
 ```
-PASS counts equal the description's: missing = Missing-Flagged, assumed = Assumed, standard = Standard-verify, proposed = values with status proposed  [{'missing': 51, 'assumed': 222, 'standard': 64, 'proposed': 0}]
+PASS counts equal the description's: missing = Missing-Flagged, assumed = Assumed, standard = Standard-verify, proposed = values with status proposed  [{'missing': 51, 'assumed': 222, 'standard': 64, 'proposed': 1}]
 PASS every item has a path, a 'needed from', affects from the decision schema and outputs from the run-record layers
 PASS a proposed record (D-42 loss inputs) carries its decision, reason, affects and the outputs it touches (girder checks, not geometry)  [29 rows]
 PASS no item without an open category (Direct / Calculated accepted values are not listed)
@@ -725,18 +725,18 @@ PASS tools/query_register.py writes the register equal to build() (JSON items)
 ### takeoff import P5.3
 
 ```
-PASS the same value found on the drawing for an Assumed field: tag upgrade proposal (Assumed -> Direct)
-PASS refused: Direct without source ref, Calculated without derivation, Missing with a value, unknown Data Source  [Direct value without a source ref; Calculated value without its derivation in Notes; Missing — Flagged with a value; unknown Data Source 'guess']
-PASS Missing — Flagged ("NOT FOUND") where the description has a Direct value: a query
-PASS a unit different from the description's is refused (no silent conversion)
-PASS an unknown path is listed as a new path for the engineer, not written
-PASS a workbook without the Values sheet is refused, naming its sheets
-FAIL --apply: the override is proposed through propose_override (next revision, decision D-98 proposed); the current value is unchanged  [ schema: Additional properties are not allowed ('replace_with' was unexpected) at analysis/grillage/rows/4/original/source
-  schema: 'replace_with' is a required property at analysis/grillage/rows/4
+
+## Refused rows
+
+
+## Paths not in the description
+
+
+Applied: 1 proposal(s) under D-98 (status proposed).
 
 ]
 
-9 passed, 1 failed
+10 passed, 0 failed
 ```
 
 ### decisions P5.4
@@ -745,15 +745,44 @@ FAIL --apply: the override is proposed through propose_override (next revision, 
 PASS the girder-check record (layers incl. design.supert) is now stale, the geometry record is not  [r15 D-42 affects ['design.supert']]
 PASS the Query Register drops the accepted proposals (D-42 rows no longer 'proposed')
 PASS a decision already accepted cannot be decided again
-PASS accept D-34 (override proposal): the override becomes current (value, tag), approval recorded, rules pass  [/tmp/tmp2f3641ul/BR13A.bridge.0.2.json: revision 16: D-34 accepted by Test Engineer (2 override(s), 0 record(s)); previous kept at ../../../tmp/tmp2f3641ul/history/BR13A.bridge.0.2.r15.json
+PASS accept D-34 (override proposal): the override becomes current (value, tag), approval recorded, rules pass  [/tmp/tmpfrhg44dh/BR13A.bridge.0.2.json: revision 16: D-34 accepted by Test Engineer (2 override(s), 0 record(s)); previous kept at ../../../tmp/tmpfrhg44dh/history/BR13A.bridge.0.2.r15.json
 ]
-PASS reject D-39: approval rejected, current value unchanged, log entry rejected  [/tmp/tmp2f3641ul/BR13A.bridge.0.2.json: revision 17: D-39 rejected by Test Engineer (0 override(s), 8 record(s)); previous kept at ../../../tmp/tmp2f3641ul/history/BR13A.bridge.0.2.r16.json
+PASS reject D-39: approval rejected, current value unchanged, log entry rejected  [/tmp/tmpfrhg44dh/BR13A.bridge.0.2.json: revision 17: D-39 rejected by Test Engineer (0 override(s), 8 record(s)); previous kept at ../../../tmp/tmpfrhg44dh/history/BR13A.bridge.0.2.r16.json
 ]
 PASS register after the decisions: no item proposed under D-34 / D-39 / D-42
 PASS history keeps every previous revision
 PASS decision review page: lists the proposed decisions with their values and accept / reject commands; decided ones drop out  [10 -> 7]
 
 11 passed, 0 failed
+```
+
+### ADR ids
+
+```
+PASS the decision log has headings at all  [102 found]
+PASS no ADR id is used twice  [all unique]
+PASS every ADR heading is ADR-nnn  [all well formed]
+PASS every ADR cited in the repository exists in the decision log  [102 distinct ids cited, all resolve]
+PASS ADR-090 is the one decision it should be  [Design engine and optimisation: the example bridges are vali]
+PASS ADR-091 is the one decision it should be  [Agent team: roles are defined by what each agent may not dec]
+PASS ADR-098 is the one decision it should be  [Barrier load case selectable; ADR-048 stays the default (202]
+PASS ADR-099 is the one decision it should be  [SB42 girder ULS compared on the engineer's load basis: M* an]
+
+8/8 passed
+```
+
+### pile readings
+
+```
+PASS pile_head_axial reads the TOPMOST element, not the largest value  [got 2,868, head 2,868, largest along the shaft 3,175]
+PASS the head reading is NOT the whole-pile maximum  [head 2,868 vs whole-pile max 3,175]
+PASS the whole-pile summary reads the TOE under gravity  [3,175 at the toe element]
+PASS difference between the readings = pile self weight (SB42 A-03 datum)  [307 kN measured, 307 kN computed]
+PASS head reading is independent of row order [2, 1, 0]
+PASS head reading is independent of row order [1, 0, 2]
+PASS an absent pile raises rather than returning a number
+
+7/7 passed
 ```
 
 ### flexure P4.5
@@ -910,18 +939,18 @@ subprocess.CalledProcessError: Command '['node', '-e', "\nglobal.DSG=require(pro
 ### girder checks P4.5
 
 ```
+PASS free strains of the record: deck differential shrinkage = the losses analysis value; gradient factor from the governing SLS row (TGP > 0)  [eps -79.6e-6, f_TGP 0.5]
 PASS midspan G2: the recorded staged SLS / minimum strength / ULS result is reproduced live from its recorded actions (1e-9)  [0.0e+00]
+PASS hogging capacity (top face in tension, N = 0) is reported whatever the demand: negative, smaller than the sagging Muo, phi between 0.6 and 0.8 (A19)  [Muo_hog0 -1680, phiMu_hog0 -1344, sagging Muo 18612]
+PASS deck_bars: N16 @150 over 2,400 mm = 17 bars per face (int(2400 / 150) + 1), centres 69 below the top / above the soffit of a 200 deck, Es / fsy carried  [[69.0, 131.0]]
 PASS Mnc at midspan = SLS factor x simple-span moment of (rho A + wd) on the bearings (closed form, 1e-9)  [2920.8 kN m]
-Traceback (most recent call last):
-  File "/home/claude/pdf2bim-platform/tests/design/test_girder_checks.py", line 66, in <module>
-    all(abs(x["sag"]["uS"] - x["sag"]["Ms"] / x["sag"]["Mal"]) < 1e-12 and abs(x["sag"]["uB"] - abs(x["sag"]["Mu"]) / x["sag"]["phiMu"]) < 1e-12
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        and abs(x["sag"]["Muo_min"] - kmin * x["sag"]["Mcr"]) < 1e-9 and x["sag"]["uncracked"] == (x["sag"]["soffit_sls"] <= fct) for _, x in rows))
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/claude/pdf2bim-platform/tests/design/test_girder_checks.py", line 66, in <genexpr>
-    all(abs(x["sag"]["uS"] - x["sag"]["Ms"] / x["sag"]["Mal"]) < 1e-12 and abs(x["sag"]["uB"] - abs(x["sag"]["Mu"]) / x["sag"]["phiMu"]) < 1e-12
-            ~~~~~~~~^^^^^^
-KeyError: 'uS'
+PASS every station: uS = Ms / Mal, uB = M* / phi Mu, Muo,min = k Mcr, uncracked flag = soffit <= k sqrt(f'c)
+PASS every station: 0 < Mdec < Mal and Mdec < Mcr - Mnc (decompression before cracking)
+PASS Mnc symmetric about midspan and largest there (simple span)
+PASS the governing ULS station of each girder lies in the middle half  [{'G1': 0.5, 'G2': 0.5, 'G3': 0.5, 'G4': 0.5}]
+PASS record carries the provisional inputs, the unverified-standards label and the not-checked notes
+
+10 passed, 0 failed
 ```
 
 ### girder shear P4.5

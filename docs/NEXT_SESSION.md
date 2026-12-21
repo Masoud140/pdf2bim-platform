@@ -18,6 +18,25 @@ pass/fail; plus the fpb 1,695 / E 205 provenance).
 3. **P8.2 constraint model** — the stage the execution plan has next and which needs no owner input.
 4. A20's live-model substitution and the +4.9 % M* residual at SB42: needs the HLP factor answer, not a run.
 
+## Suite reds in a fresh clone are the ENVIRONMENT, not the code (run down in full, 2026-12-22)
+
+A fresh container shows roughly seventeen reds, **two of them in the design path**, and not one is a code defect.
+All four causes were traced today and three are fixed. This matters beyond tidiness: false reds in the design suites
+are exactly what trains a reader — or an agent — to stop looking at reds.
+
+| Red | Cause | State |
+|---|---|---|
+| `format 0.2` — "BR13A 0.1 file unchanged … commit 0d36579" | The check shells out to `git diff <commit>`, and a **shallow clone** (`--depth 1`, how a scheduled run fetches) does not hold that commit. `git` exits non-zero for a missing object exactly as for a changed file. | **Fixed to be legible.** It now reports `CANNOT EVALUATE: commit … is not in this clone (shallow?) — run: git fetch --unshallow`. Still a FAIL, because a check that cannot be evaluated must not claim to pass. **48/48** with full history. |
+| `standards data` — "committed data files equal a fresh extraction" | One entry's `implementation.used_by` line-number pointer was stale: `traffic.py:249` → `:255` after the 21 Dec load-layer work. **No value, status, clause or review field differed on any of the 66 entries** — checked entry by entry, not assumed. | **Fixed** by re-running `standards/extract_from_code.py`. One line changed in one file. **30/30**. |
+| `girder shear P4.5` (0 PASS / 0 FAIL), `girder SLS P4.5` (rc=1 after 6 passes), and the whole `*_t` JS block | **`dist/BR13A_grillage_dashboard.html` is build output and is not committed** — `dist/` holds only a README. Every test that evals JS out of the built dashboard dies on a missing file, and the two design suites die *silently*: one reports no failures at all, the other stops mid-run. | **Fixed by `./build.sh`.** Then girder shear **5/5**, girder SLS **11/11**, and every `*_t` green. **Run `./build.sh` before the suite in any fresh clone.** |
+| `mct writer P3b` — "dashboard parser ran" | The only genuinely environmental one: `tools/viewer/head.html` loads **fonts.googleapis.com**, and where the sandbox allowlist refuses that host the page never fires `load`, so the Playwright wait times out. `run_suite.py` already labels this "external resource blocked by sandbox". | **Open, NOT fixed, deliberately.** Self-hosting the font or waiting on `domcontentloaded` would clear it, but neither is validated as sufficient for those parsers and masking a genuine load failure is worse than a labelled false red. |
+
+Net, and worth remembering: **`git fetch --unshallow` and `./build.sh`, then the suite is green except the one
+font-blocked check.** A correction worth recording too — the `*_t` and design reds were *first* attributed here to
+the blocked font, on the strength of the proxy log, before `dist/` was checked. The proxy log was real and the
+attribution was wrong; it took looking at the actual missing file. The same mistake as T6's and this is the second
+time this month.
+
 **Do not repeat:** the A10 group runs, the SB41 EB / SB01 envelope runs, and the a6bdf3f control run are all done
 and their output is committed under `docs/`. Each is 10 to 50 minutes of compute. The control run already proved the
 code did not move the pile numbers — do not re-litigate that.
