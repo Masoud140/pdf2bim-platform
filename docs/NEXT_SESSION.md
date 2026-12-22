@@ -1,6 +1,10 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-22. Branch `p4-verification`; `main` untouched at `dfbcb30`. **All three of my items for
+**Last updated:** 2026-12-23 (morning list only; no code changed). Branch `p4-verification` head `0ada284`;
+`main` untouched at `dfbcb30`. Working tree clean, and the remote agrees with both. The head commit is itself
+the post-build suite run record: **625 PASS / 1 FAIL** across 37 python suites plus every `*_t` JS suite green,
+the single failure being the font-blocked `mct writer P3b` check described below. Notes checked against the
+repository this morning; the only correction needed was naming that head commit and its run record here. **All three of my items for
 22 Dec are done: A10 run (ADR-100), the A20 envelope caveat finished on SB41 EB and SB01 (ADR-102), and the ADR ids
 made unique and pinned.** Two new findings came out of them — the platform has **two readings of pile axial force**
 and 28 comparison rows are on the wrong one for the benchmark (ADR-100 finding 2), and the T5 leaning is **reversed**
@@ -110,7 +114,21 @@ gap has no explanation at all. His to state. No platform number changes either w
 SB01's girder-to-girder spread is **+17.3 %**, so naming the member matters more than most of the gaps being
 chased. `tools/report_critical_girder.py`, `tests/design/test_critical_girder.py` 10/10.
 
-## Today's list (2026-12-21, dashboard `today` v37)
+## Today's list (2026-12-23, dashboard `today` v42)
+
+**Mine, in order, none needs anyone else:** **T1** re-issue the 28 marked pile rows on the HEAD reading (ADR-100) —
+one full re-run per bridge, about ten minutes each, and it makes every abutment under-read *worse* by one pile self
+weight; **T2** finish **A14**, the creep / age-at-loading band beside B12626's drawing hog of 60 mm (simplified
+method already 94 mm, transfer at 3 d 100 mm) — the last part-done gap action needing nobody; **T3** start **P8.2**,
+the constraint model, the execution plan's next stage. **P9.0 / P9.1 are deliberately not on the list** — building
+the Checker before P8.3 is the P9 plan's §3 *provisional* proposal and awaits the owner.
+
+**Masoud's, all three carried over unchanged:** **T7** Q4b (fourth day; the whole SLS row now rests on it),
+**T5** one word on whether 0201 table 1 is per-pile at the *pier* too — 2 min, and the best value on the list,
+because a yes makes the pier piles' +37 to +50 % ours to fix — and **T6** the AS 5100 folder, coupled to the
+SB41 EB transfer f'cp pass/fail, plus the fpb 1,695 / E 205 provenance.
+
+## Superseded — today's list (2026-12-21, dashboard `today` v37)
 
 **T1, T2 and T3 are all DONE, and T4 (Q4) came back answered.** Left with the owner: **Q4b** (new, raised from
 his own answer — which table carries the in-service SLS concrete soffit stress), **T5** (shared or worst pile)
