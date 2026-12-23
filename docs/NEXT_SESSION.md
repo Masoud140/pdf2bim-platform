@@ -1,26 +1,30 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-23 (morning list only; no code changed). Branch `p4-verification` head `0ada284`;
-`main` untouched at `dfbcb30`. Working tree clean, and the remote agrees with both. The head commit is itself
-the post-build suite run record: **625 PASS / 1 FAIL** across 37 python suites plus every `*_t` JS suite green,
-the single failure being the font-blocked `mct writer P3b` check described below. Notes checked against the
-repository this morning; the only correction needed was naming that head commit and its run record here. **All three of my items for
-22 Dec are done: A10 run (ADR-100), the A20 envelope caveat finished on SB41 EB and SB01 (ADR-102), and the ADR ids
-made unique and pinned.** Two new findings came out of them — the platform has **two readings of pile axial force**
-and 28 comparison rows are on the wrong one for the benchmark (ADR-100 finding 2), and the T5 leaning is **reversed**
-by measurement (ADR-101). `docs/P9_AGENT_IMPLEMENTATION_PLAN.md` is written, at the owner's request.
+**Last updated:** 2026-12-24 (morning list only; no code changed). Branch `p4-verification` head `321283d`;
+`main` untouched at `dfbcb30`. Working tree clean, and the remote agrees with both.
+
+**Nothing ran on 23 Dec.** There is no commit after the 23 Dec morning notes, so **every one of the six items on
+that list carries over unchanged**, and none of them is part done. The suite run record still belongs to `0ada284`,
+the commit before last: **625 PASS / 1 FAIL** across 37 python suites plus every `*_t` JS suite green, the single
+failure being the font-blocked `mct writer P3b` check described below.
+
+**Correction to the notes (third time this month).** Both this file and `CURRENT_STATUS.md` recorded head
+`0ada284` — the commit *before* the one that wrote them. The same slip was recorded on 19 and 20 Dec. Both files
+now name `321283d`, and the run record is attributed to `0ada284` where it belongs. Nothing else in either file
+disagreed with the repository.
 
 **Left with the owner, all three still open and none closable here:** **Q4b** (which table carries the in-service SLS
-concrete soffit stress), **T5** (now: is table 1 per-pile at the PIER as well — "shared" is excluded at the abutments
-by measurement), and **T6** (the AS 5100 folder and the SB41 EB transfer f'cp, now known to be *coupled* and a
-pass/fail; plus the fpb 1,695 / E 205 provenance).
+concrete soffit stress — fifth day), **T5** (is table 1 per-pile at the PIER as well — "shared" is excluded at the
+abutments by measurement), and **T6** (the AS 5100 folder and the SB41 EB transfer f'cp, now known to be *coupled*
+and a pass/fail; plus the fpb 1,695 / E 205 provenance).
 
 **Next on our side, in order:**
 1. **Re-issue the 28 marked pile rows on the head reading** (ADR-100). Needs one full re-run per bridge, about ten
    minutes each, and it makes every abutment under-read *worse* by one pile self weight. Nobody else needed.
-2. **P9.0 + P9.1 — the agent harness and the Checker**, if the owner accepts the plan's §3. Gate is open.
+2. **Finish A14** — the creep and age-at-loading band beside the drawing's 60 mm hog. Nobody else needed.
 3. **P8.2 constraint model** — the stage the execution plan has next and which needs no owner input.
-4. A20's live-model substitution and the +4.9 % M* residual at SB42: needs the HLP factor answer, not a run.
+4. **P9.0 + P9.1 — the agent harness and the Checker**, only if the owner accepts the plan's §3. Not started.
+5. A20's live-model substitution and the +4.9 % M* residual at SB42: needs the HLP factor answer, not a run.
 
 ## Suite reds in a fresh clone are the ENVIRONMENT, not the code (run down in full, 2026-12-22)
 

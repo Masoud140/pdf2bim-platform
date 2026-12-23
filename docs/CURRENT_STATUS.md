@@ -1,18 +1,23 @@
-# Current status — 2026-12-23
+# Current status — 2026-12-24
 
-## 2026-12-23 — repository state confirmed, today's list issued (no code changed)
+## 2026-12-24 — nothing ran yesterday; notes corrected, today's list issued (no code changed)
 
 - **State, checked not assumed:** `main` `dfbcb30` (the owner-authorised merge of 17 Dec, untouched),
-  `p4-verification` head **`0ada284`**, working tree clean, remote agreeing with both.
-- **The head commit is the post-build suite run record: 625 PASS / 1 FAIL**, 37 python suites plus every `*_t` JS
-  suite green. The one failure is `mct writer P3b`, the deliberately unfixed font-blocked check (see
+  `p4-verification` head **`321283d`**, working tree clean, remote agreeing with both.
+- **Nothing ran on 23 Dec.** `321283d` *is* the 23 Dec morning notes commit and it touched no code; there is no
+  commit after it. So **all six items on the 23 Dec list carry over unchanged** and none is part done. No stage
+  changed state and no gap action moved.
+- **The suite run record belongs to `0ada284`, not to the head**: 625 PASS / 1 FAIL, 37 python suites plus every
+  `*_t` JS suite green. The one failure is `mct writer P3b`, the deliberately unfixed font-blocked check (see
   `docs/NEXT_SESSION.md`). A fresh clone still needs `git fetch --unshallow` and `./build.sh` before the suite.
-- **Correction to the notes:** neither this file nor `NEXT_SESSION.md` named that head commit or its run record.
-  Both now do. Nothing else in either file disagreed with the repository.
-- **Today's list (dashboard `today` v42):** mine — re-issue the 28 marked pile rows on the head reading (A10 /
+- **Correction to the notes, third time this month.** Both this file and `NEXT_SESSION.md` recorded head
+  `0ada284` — the commit *before* the one that wrote them, the same slip recorded on 19 and 20 Dec. Both now name
+  `321283d` and attribute the run record to `0ada284`. Nothing else in either file disagreed with the repository.
+- **Today's list (dashboard `today` v43):** mine — re-issue the 28 marked pile rows on the head reading (A10 /
   ADR-100), finish A14's creep band beside the 60 mm hog, start P8.2 the constraint model. Masoud's three carry
-  over unchanged: Q4b, the per-pile-at-the-pier word (A23), and the AS 5100 folder with the SB41 EB transfer
-  pass/fail (A17 / A18). Of the open gap actions only three are ours to run, so the bottleneck is still answers.
+  over: the per-pile-at-the-pier word (A23, now listed ahead of Q4b because two minutes of his buys a day of ours),
+  Q4b on its fifth day (A08), and the AS 5100 folder with the SB41 EB transfer pass/fail (A17 / A18). Of the open
+  gap actions only three are ours to run, so the bottleneck is still answers, not effort.
 
 ## 2026-12-22 — A10 run, the A20 caveat finished, two pile readings found, and the agent plan
 
