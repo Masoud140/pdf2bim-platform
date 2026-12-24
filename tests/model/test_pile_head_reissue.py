@@ -98,5 +98,28 @@ t("a shorter shaft weighs less, and in proportion to its length",
   short is not None and short < sw and abs(short / sw - L_short / L_full) < 1e-9,
   f"{short:,.1f} kN over {L_short:.1f} m against {sw:,.1f} kN over {L_full:.1f} m")
 
+# --- 4. the --drop what-if (ADR-106) -----------------------------------------------------------------------
+# It settled the two flagged SB41 WB rows by reproducing their recorded figures exactly. Its one dangerous
+# failure mode is removing nothing and looking identical, so that is what these pin.
+import json as _json   # noqa: E402
+
+DOC = {"loads": {"hlp_positions": {"rows": [{"cells": {"name": "left", "offset": -13.319}}]},
+                 "other": 1},
+       "deck": {"slab_thickness": 180}}
+
+d2 = T.drop_field(DOC, "loads.hlp_positions")
+t("drop_field removes the named field", "hlp_positions" not in d2["loads"])
+t("and leaves its siblings alone", d2["loads"].get("other") == 1 and d2["deck"]["slab_thickness"] == 180)
+t("and does not touch the description it was given",
+  "hlp_positions" in DOC["loads"], "the original still has the field")
+
+for bad in ("loads.nonexistent", "nosuch.field", "deck.slab_thickness.deeper"):
+    try:
+        T.drop_field(DOC, bad)
+        t(f"drop_field REFUSES an absent path {bad!r} rather than removing nothing", False,
+          "returned a copy instead of raising, so the run would have been an ordinary one in disguise")
+    except SystemExit:
+        t(f"drop_field REFUSES an absent path {bad!r} rather than removing nothing", True)
+
 print(f"\n{sum(res)}/{len(res)} passed")
 sys.exit(0 if all(res) else 1)

@@ -198,4 +198,107 @@ python3 tools/pile_head_reissue.py --continuous \
 
 The governing pile is the same on both readings in all 28 rows, so nothing here is a change of member — only of where on that member the force is read.
 
-**Two rows do not reproduce (marked ⚠ above), and they are flagged rather than explained away.** Both are SLS rows of the simply supported SB41 WB report, whose whole-pile figures were written on 2026-11-18 (`44311e6`): A-09/A-10 recorded 3,213 kN against 3,236 kN now (+23 kN, +0.7 %) and B-05..B-08 recorded 3,945 against 4,044 (+99 kN, +2.5 %). The ULS rows of the same two groups reproduce exactly, as do all six rows of the continuous report. The dated candidate is that the simply supported report predates `loads.hlp_positions` being added to the SB41 WB description (`ef0a283`, 2026-11-20 09:57, two days after the report) while the continuous report was run after it (`5257ac8`, 2026-11-20 15:41) and does reproduce. That dating is consistent on both sides but the mechanism has NOT been isolated to the HLP positions, so it stays an open flag on those two rows. It does not touch the re-issued head figures, which come from the 2026-12-25 runs throughout.
+**The two rows marked ⚠ above are now RESOLVED (2026-12-25, ADR-106), and the cause is confirmed rather than
+dated.** Both are SLS rows of the simply supported SB41 WB report, whose whole-pile figures were written on
+2026-11-18 (`44311e6`): A-09/A-10 recorded 3,213 kN against 3,236 kN on the current code, and B-05..B-08
+recorded 3,945 against 4,044. Removing `loads.hlp_positions` from the description and re-running reproduces
+**both recorded figures exactly, to the kilonewton**:
+
+```
+python3 tools/pile_head_reissue.py --drop loads.hlp_positions projects/B12459-S1/B12459-S1.bridge.0.2.json
+python3 tools/pile_head_reissue.py --drop loads.hlp_positions projects/B12459-S2/B12459-S2.bridge.0.2.json
+```
+
+| Row | Recorded 2026-11-18 | Current code | With `loads.hlp_positions` removed | Verdict |
+|---|---|---|---|---|
+| A-09/A-10 SLS, whole pile | 3,213 kN | 3,236 kN | **3,213 kN** | exact |
+| B-05..B-08 SLS, whole pile | 3,945 kN | 4,044 kN | **3,945 kN** | exact |
+
+That field was added on 2026-11-20 (`ef0a283`), **two days after the report was written**, so the recorded
+figures were pre-change runs and never a discrepancy. It also explains why only these two rows moved: the HLP
+positions change where the heavy load platform sits transversely, and the ULS rows of the same groups are
+governed by a combination the shift does not move — which is why they reproduced exactly all along, as did all
+six rows of the continuous report, run after the field was added. The head figures in the table above are the
+current ones (A-09 2,914 kN, B-05 3,710 kN); without the HLP positions they would read 2,892 and 3,610.
+
+**Nothing was adopted to reach this.** `--drop` is a what-if: it works on a copy, labels its own output as not
+current, and refuses outright if the named field is absent, so a run of this mode cannot be mistaken for a
+platform result.
+
+## The HLP-positions what-if that resolved the two flagged rows (2026-12-25, ADR-106)
+
+```
+
+PILE AXIAL FORCE, TWO READINGS — B12459-S1  (projects/B12459-S1/B12459-S1.bridge.0.2.json)
+   *** WHAT-IF: `loads.hlp_positions` REMOVED from the description for this run. These are NOT current platform figures. ***
+   concrete density used for the shaft self weight: 25.0 kN/m3
+
+   SLS
+   pile        HEAD N max  whole-pile  difference self weight     check
+   A-05             1,499       1,793         294         294        OK
+   A-06             2,885       3,179         294         294        OK
+   A-07             3,034       3,329         294         294        OK
+   A-08             3,089       3,383         294         294        OK
+   A-09             2,892       3,213         321         321        OK
+   A-10             2,060       2,381         321         321        OK
+   P2-01            3,685       4,136         451         451        OK
+   P2-02            3,304       3,755         451         451        OK
+   P2-03            4,251       4,702         451         451        OK
+   P2-04            4,406       4,859         454         454        OK
+      worst pile on the HEAD reading       : P2-04 4,406 kN
+      worst pile on the whole-pile reading : P2-04 4,859 kN
+
+   ULS
+   pile        HEAD N max  whole-pile  difference self weight     check
+   A-05             2,559       2,912         353         294    x1.200
+   A-06             4,282       4,635         353         294    x1.200
+   A-07             4,422       4,775         353         294    x1.200
+   A-08             4,499       4,852         353         294    x1.200
+   A-09             4,260       4,645         386         321    x1.200
+   A-10             3,382       3,768         386         321    x1.200
+   P2-01            5,906       6,447         541         451    x1.200
+   P2-02            4,924       5,465         541         451    x1.200
+   P2-03            6,368       6,909         541         451    x1.200
+   P2-04            6,628       7,173         545         454    x1.200
+      worst pile on the HEAD reading       : P2-04 6,628 kN
+      worst pile on the whole-pile reading : P2-04 7,173 kN
+
+   Nothing adopted, no description written. Drawing 0201 table 1 is a SOFT benchmark (ADR-094): the owner states it may not be updated for the latest changes and is only 'close to the actual results'.
+
+written: /tmp/claude-0/-home-claude-pdf2bim-platform/1fb8098e-573b-54f1-9136-f9ce23fb562a/scratchpad/runs/B12459-S1_nohlp.json
+
+
+PILE AXIAL FORCE, TWO READINGS — B12459-S2  (projects/B12459-S2/B12459-S2.bridge.0.2.json)
+   *** WHAT-IF: `loads.hlp_positions` REMOVED from the description for this run. These are NOT current platform figures. ***
+   concrete density used for the shaft self weight: 25.0 kN/m3
+
+   SLS
+   pile        HEAD N max  whole-pile  difference self weight     check
+   P2-01            2,350       2,801         451         451        OK
+   P2-02            2,604       3,055         451         451        OK
+   P2-03            3,633       4,084         451         451        OK
+   P2-04            4,185       4,639         454         454        OK
+   B-05             3,610       3,945         334         334        OK
+   B-06             3,377       3,712         334         334        OK
+   B-07             3,224       3,559         334         334        OK
+   B-08             3,358       3,692         334         334        OK
+      worst pile on the HEAD reading       : P2-04 4,185 kN
+      worst pile on the whole-pile reading : P2-04 4,639 kN
+
+   ULS
+   pile        HEAD N max  whole-pile  difference self weight     check
+   P2-01            3,594       4,135         541         451    x1.200
+   P2-02            3,905       4,446         541         451    x1.200
+   P2-03            5,388       5,929         541         451    x1.200
+   P2-04            6,415       6,959         545         454    x1.200
+   B-05             5,833       6,234         401         334    x1.200
+   B-06             4,787       5,188         401         334    x1.200
+   B-07             4,722       5,123         401         334    x1.200
+   B-08             5,221       5,622         401         334    x1.200
+      worst pile on the HEAD reading       : P2-04 6,415 kN
+      worst pile on the whole-pile reading : P2-04 6,959 kN
+
+   Nothing adopted, no description written. Drawing 0201 table 1 is a SOFT benchmark (ADR-094): the owner states it may not be updated for the latest changes and is only 'close to the actual results'.
+
+written: /tmp/claude-0/-home-claude-pdf2bim-platform/1fb8098e-573b-54f1-9136-f9ce23fb562a/scratchpad/runs/B12459-S2_nohlp.json
+```

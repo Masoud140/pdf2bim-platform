@@ -21,6 +21,7 @@ tools/abutment_pile_group.py and tools/pier_pile_breakdown.py, pinned by tests/m
 tests/model/test_pile_reading_definitions.py.
 """
 import argparse
+import copy
 import json
 import math
 import os
@@ -28,6 +29,32 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
+
+
+def drop_field(doc, dotted):
+    """A copy of `doc` with one field removed, named by a dotted path (e.g. `loads.hlp_positions`).
+
+    This is a what-if, for one question only: did adding this field cause a recorded figure to change? A
+    comparison report is written from a run, so a report row and today's code can disagree simply because a
+    description field was added after the report was written - and the way to settle that is to take the field
+    back out and see whether the recorded figure returns. Nothing is adopted and the description on disk is not
+    touched; the removal is printed in the report header so no output of this mode can be mistaken for a
+    current result.
+    """
+    d = copy.deepcopy(doc)
+    parts = dotted.split(".")
+    node = d
+    for k in parts[:-1]:
+        if not isinstance(node, dict) or k not in node:
+            raise SystemExit(f"--drop {dotted}: the description has no {k!r}, so nothing would have been removed "
+                             "and the run would have silently been an ordinary one")
+        node = node[k]
+    last = parts[-1]
+    if not isinstance(node, dict) or last not in node:
+        raise SystemExit(f"--drop {dotted}: the description has no {last!r}, so nothing would have been removed "
+                         "and the run would have silently been an ordinary one")
+    node.pop(last)
+    return d
 
 
 def _v(x):
@@ -88,7 +115,7 @@ def concrete_density(doc):
         return None
 
 
-def analyse(path, density_override=None, continuous_with=()):
+def analyse(path, density_override=None, continuous_with=(), drop=None):
     """One description, or several joined continuous over their shared supports (ADR-082) when
     `continuous_with` is given — the same join `tools/combined_actions.py` makes for a continuous run, so a
     continuous comparison report's rows can be re-issued on the model they were actually produced on."""
@@ -104,6 +131,8 @@ def analyse(path, density_override=None, continuous_with=()):
     for q in paths:
         qp = q if os.path.isabs(q) else os.path.join(ROOT, q)
         d_ = json.load(open(qp))
+        if drop:
+            d_ = drop_field(d_, drop)
         g_ = build_geometry(d_, allow_proposed=True)
         S_ = build_sections(d_, g_, allow_proposed=True)
         spans.append((d_, g_, S_, build_integrated(d_, g_, S_, std, allow_proposed=True)))
@@ -125,7 +154,7 @@ def analyse(path, density_override=None, continuous_with=()):
     density = density_override if density_override is not None else concrete_density(doc)
 
     out = {"project": pid, "description": path, "continuous_with": list(continuous_with),
-           "density_kN_m3": density, "piles": {}}
+           "dropped_field": drop, "density_kN_m3": density, "piles": {}}
     for sid, s in mdl["supports"].items():
         for pile in (s.get("piles") or []):
             pile_id = pile["id"]
@@ -158,6 +187,9 @@ def analyse(path, density_override=None, continuous_with=()):
 
 def report(out):
     print(f"\nPILE AXIAL FORCE, TWO READINGS — {out['project']}  ({out['description']})")
+    if out.get("dropped_field"):
+        print(f"   *** WHAT-IF: `{out['dropped_field']}` REMOVED from the description for this run. These are "
+              f"NOT current platform figures. ***")
     dens = out["density_kN_m3"]
     print(f"   concrete density used for the shaft self weight: "
           + (f"{dens} kN/m3" if dens is not None else "NOT IN THE DESCRIPTION — self weight not computed"))
@@ -204,6 +236,9 @@ def main():
     ap.add_argument("--json", help="also write the figures to this path")
     ap.add_argument("--density", type=float, default=None,
                     help="concrete density kN/m3 if the description does not carry one")
+    ap.add_argument("--drop", metavar="dotted.path",
+                    help="what-if: remove this description field before running, to test whether adding it is "
+                         "what moved a recorded comparison figure. Output is labelled and nothing is adopted")
     ap.add_argument("--continuous", action="store_true",
                     help="join every description given as ONE continuous model (ADR-082) instead of running "
                          "each on its own — the configuration a COMPARISON_REPORT_CONTINUOUS.md was produced on")
@@ -212,12 +247,12 @@ def main():
     if a.continuous:
         if len(a.descriptions) < 2:
             ap.error("--continuous needs at least two descriptions, in span order")
-        out = analyse(a.descriptions[0], a.density, continuous_with=a.descriptions[1:])
+        out = analyse(a.descriptions[0], a.density, continuous_with=a.descriptions[1:], drop=a.drop)
         report(out)
         results.append(out)
     else:
         for d_ in a.descriptions:
-            out = analyse(d_, a.density)
+            out = analyse(d_, a.density, drop=a.drop)
             report(out)
             results.append(out)
     if a.json:
