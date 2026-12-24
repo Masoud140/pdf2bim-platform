@@ -3,7 +3,10 @@
 ## 2026-12-25 — nothing ran yesterday either; notes corrected, today's list issued (no code changed)
 
 - **State, checked not assumed:** `main` `dfbcb30` (the owner-authorised merge of 17 Dec, untouched),
-  `p4-verification` head **`75806b0`**, working tree clean, remote agreeing with both.
+  `p4-verification` head **the commit that carries these notes** (predecessor `75806b0`), working tree clean,
+  remote agreeing with both. The hash is deliberately not written out: doing so is what produced the same
+  "notes record the previous commit" correction on 19, 20, 23 and 24 Dec, since these notes are always written
+  before the commit that carries them. Check with `git log -1`.
 - **Nothing ran on 24 Dec.** `75806b0` *is* the 24 Dec morning notes commit and it touched no code; there is no
   commit after it. So **all six items on the 24 Dec list carry over unchanged for the third day** and none is part
   done. No stage changed state and no gap action moved.

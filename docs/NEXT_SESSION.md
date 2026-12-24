@@ -1,7 +1,11 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-25 (morning list only; no code changed). Branch `p4-verification` head `75806b0`;
-`main` untouched at `dfbcb30`. Working tree clean, and the remote agrees with both.
+**Last updated:** 2026-12-25 (morning list only; no code changed). Branch `p4-verification` head: **the commit
+that carries these notes**, whose predecessor is `75806b0`; `main` untouched at `dfbcb30`. Working tree clean, and
+the remote agrees with both. *(Wording fixed deliberately: naming a hash here is what produced the same "notes
+record the previous commit" correction on 19, 20, 23 and 24 Dec — the notes are always written before the commit
+that carries them, so the hash cannot be known when they are written. Check the head with `git log -1`, not from
+this line.)*
 
 **Nothing ran on 24 Dec, and nothing ran on 23 Dec.** There is no commit after the 24 Dec morning notes, so **every
 one of the six items on that list carries over unchanged for the third day running**, and none of them is part done.
