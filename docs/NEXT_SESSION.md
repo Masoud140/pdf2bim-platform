@@ -1,17 +1,21 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-24 (morning list only; no code changed). Branch `p4-verification` head `321283d`;
+**Last updated:** 2026-12-25 (morning list only; no code changed). Branch `p4-verification` head `75806b0`;
 `main` untouched at `dfbcb30`. Working tree clean, and the remote agrees with both.
 
-**Nothing ran on 23 Dec.** There is no commit after the 23 Dec morning notes, so **every one of the six items on
-that list carries over unchanged**, and none of them is part done. The suite run record still belongs to `0ada284`,
-the commit before last: **625 PASS / 1 FAIL** across 37 python suites plus every `*_t` JS suite green, the single
-failure being the font-blocked `mct writer P3b` check described below.
+**Nothing ran on 24 Dec, and nothing ran on 23 Dec.** There is no commit after the 24 Dec morning notes, so **every
+one of the six items on that list carries over unchanged for the third day running**, and none of them is part done.
+Worth naming as a pattern rather than as three separate days: on 23, 24 and 25 Dec the only commit on this branch is
+the morning-notes commit, so the list is being issued and not worked. The suite run record still belongs to
+`0ada284`: **625 PASS / 1 FAIL** across 37 python suites plus every `*_t` JS suite green, the single failure being
+the font-blocked `mct writer P3b` check described below.
 
-**Correction to the notes (third time this month).** Both this file and `CURRENT_STATUS.md` recorded head
-`0ada284` — the commit *before* the one that wrote them. The same slip was recorded on 19 and 20 Dec. Both files
-now name `321283d`, and the run record is attributed to `0ada284` where it belongs. Nothing else in either file
-disagreed with the repository.
+**Correction to the notes (fourth time this month).** Both this file and `CURRENT_STATUS.md` recorded head
+`321283d` — the commit *before* the one that wrote them. The same slip was recorded on 19, 20 and 23 Dec; it is now
+the standing failure mode of these notes, because each morning's notes are written before the commit that carries
+them. Both files now name `75806b0`, and the run record stays attributed to `0ada284` where it belongs. Nothing
+else in either file disagreed with the repository: `main` is `dfbcb30`, the branch head and the remote agree, and
+the tree is clean.
 
 **Left with the owner, all three still open and none closable here:** **Q4b** (which table carries the in-service SLS
 concrete soffit stress — fifth day), **T5** (is table 1 per-pile at the PIER as well — "shared" is excluded at the
@@ -118,7 +122,27 @@ gap has no explanation at all. His to state. No platform number changes either w
 SB01's girder-to-girder spread is **+17.3 %**, so naming the member matters more than most of the gaps being
 chased. `tools/report_critical_girder.py`, `tests/design/test_critical_girder.py` 10/10.
 
-## Today's list (2026-12-23, dashboard `today` v42)
+## Today's list (2026-12-25, dashboard `today` v44)
+
+**Mine, in order, none needs anyone else — all three carried over unchanged for the third day:** **T1** re-issue the
+28 marked pile rows on the HEAD reading (A10 / ADR-100) — one full re-run per bridge, about ten minutes each, and it
+makes every abutment under-read *worse* by one pile self weight, which is the honest like-for-like number and not a
+regression; **T2** finish **A14**, the creep / age-at-loading band beside B12626's drawing hog of 60 mm (simplified
+method already 94 mm, transfer at 3 d 100 mm) — still the only part-done gap action needing nobody; **T3** start
+**P8.2**, the constraint model, the execution plan's next stage. **P9.0 / P9.1 are deliberately not on the list** —
+building the Checker before P8.3 is the P9 plan's §3 *provisional* proposal and awaits the owner.
+
+**Reference corrected:** earlier lists tied the P8.2 row to action **A17**, which reads *Done*. P8.2 is a platform
+stage and the `actions` dataset holds no gap action for it, so the row now references `docs/EXECUTION_PLAN.md`
+instead of a closed gap.
+
+**Masoud's, all three carried over unchanged:** **T5** one word on whether 0201 table 1 is per-pile at the *pier*
+too (A23) — 2 min, still the best value on the list and still ahead of Q4b, because a yes makes the pier piles'
++37 to +50 % ours to fix; **T7** Q4b (A08, sixth day; the whole SLS row rests on it); **T6** the AS 5100 folder
+coupled to the SB41 EB transfer f'cp pass/fail, plus the fpb 1,695 / E 205 provenance (A17). **It is Christmas Day,
+so none of his is expected today.**
+
+## Superseded — today's list (2026-12-23, dashboard `today` v42)
 
 **Mine, in order, none needs anyone else:** **T1** re-issue the 28 marked pile rows on the HEAD reading (ADR-100) —
 one full re-run per bridge, about ten minutes each, and it makes every abutment under-read *worse* by one pile self

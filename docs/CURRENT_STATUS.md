@@ -1,9 +1,39 @@
-# Current status — 2026-12-24
+# Current status — 2026-12-25
+
+## 2026-12-25 — nothing ran yesterday either; notes corrected, today's list issued (no code changed)
+
+- **State, checked not assumed:** `main` `dfbcb30` (the owner-authorised merge of 17 Dec, untouched),
+  `p4-verification` head **`75806b0`**, working tree clean, remote agreeing with both.
+- **Nothing ran on 24 Dec.** `75806b0` *is* the 24 Dec morning notes commit and it touched no code; there is no
+  commit after it. So **all six items on the 24 Dec list carry over unchanged for the third day** and none is part
+  done. No stage changed state and no gap action moved.
+- **The pattern, named rather than repeated:** on 23, 24 and 25 Dec the only commit on this branch is the
+  morning-notes commit. The list is being issued and not worked. Three items on it need nobody — T1 (A10), T2 (A14)
+  and T3 (P8.2) — so the hold is not the answer bottleneck on those three.
+- **The suite run record belongs to `0ada284`, not to the head**: 625 PASS / 1 FAIL, 37 python suites plus every
+  `*_t` JS suite green. The one failure is `mct writer P3b`, the deliberately unfixed font-blocked check (see
+  `docs/NEXT_SESSION.md`). A fresh clone still needs `git fetch --unshallow` and `./build.sh` before the suite.
+- **Correction to the notes, fourth time this month.** Both this file and `NEXT_SESSION.md` recorded head
+  `321283d` — the commit *before* the one that wrote them, the same slip recorded on 19, 20 and 23 Dec. It is the
+  standing failure mode of these notes: each morning's notes are written before the commit that carries them. Both
+  now name `75806b0` and attribute the run record to `0ada284`. Nothing else in either file disagreed with the
+  repository.
+- **Dashboard correction:** the `actions` dataset still shows **A05 as Open**, but it was settled on 21 Dec
+  (ADR-092) — SB01's G01-01 is the set's critical girder at −2.1 % and SB02's −10.3 % is withdrawn as a gap. The
+  row text is unchanged; the dataset note now carries the correction, and A05 is to be read as Done.
+- **Today's list (dashboard `today` v44):** mine — re-issue the 28 marked pile rows on the head reading (A10 /
+  ADR-100), finish A14's creep band beside the 60 mm hog, start P8.2 the constraint model. The P8.2 row's reference
+  is changed from A17 (which reads Done) to `docs/EXECUTION_PLAN.md`, since no gap action covers a platform stage.
+  Masoud's three carry over: the per-pile-at-the-pier word (A23, still ahead of Q4b because two minutes of his buys
+  a day of ours), Q4b on its sixth day (A08), and the AS 5100 folder with the SB41 EB transfer pass/fail
+  (A17 / A18). It is Christmas Day, so none of his is expected today. Of the open gap actions only three are ours
+  to run, so the bottleneck is still answers, not effort.
 
 ## 2026-12-24 — nothing ran yesterday; notes corrected, today's list issued (no code changed)
 
 - **State, checked not assumed:** `main` `dfbcb30` (the owner-authorised merge of 17 Dec, untouched),
-  `p4-verification` head **`321283d`**, working tree clean, remote agreeing with both.
+  `p4-verification` head **`321283d`** (as recorded that morning; the commit carrying those notes was in fact
+  `75806b0` — see the 25 Dec entry), working tree clean, remote agreeing with both.
 - **Nothing ran on 23 Dec.** `321283d` *is* the 23 Dec morning notes commit and it touched no code; there is no
   commit after it. So **all six items on the 23 Dec list carry over unchanged** and none is part done. No stage
   changed state and no gap action moved.
