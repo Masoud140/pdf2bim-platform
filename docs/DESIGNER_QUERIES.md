@@ -291,3 +291,26 @@ Every platform run is marked **indicative**. Soil springs, bearing elastomer, te
 are still generic development inputs; the standards values in the platform are code-extracted and unverified; and no
 run is a statement that a bridge is safe or compliant. The figures are offered to locate differences, not to
 contradict a design.
+
+
+## Q5 — the abutment above the sill, and the fill on it (raised 2026-12-25, ADR-107)
+
+Raised by T8, the attribution of the abutment pile under-read. The platform's pile axial force at every Sydney
+Gateway abutment reads 28 to 40 % below drawing 0201 table 1, and the bearing seats there sit **4.96 to 6.11 m
+above the top of the sill the model carries**. That much abutment — the Ø900 / Ø1200 column extensions and the
+headstock — is in neither our model nor the comparison. On SB01 and SB02, where the seat sits on the sill and
+there is nothing above it, the under-read is only 4 to 18 %.
+
+1. **What is the abutment sill length and section** on each of the six Sydney Gateway abutments?
+   `headstock.length` is absent from all six descriptions, so the weight above the sill cannot be totalled and we
+   will not invent the dimension. This is the one input that turns a bound into a number.
+2. **Does the reinforced soil wall carry its own fill, or does fill bear on the buried abutment sill?** This
+   decides whether the large term is real at all: the column extensions are certain either way, but they are only
+   4 to 14 % of the gap, while fill on the sill would carry 35 to 86 % of it.
+3. **Does your table 1 pile value include the abutment above the sill and the fill on it?** If it does and ours
+   does not, most of the abutment under-read is a completeness gap of exactly the kind A12 closed at the piers —
+   a like-for-like difference, not a model error.
+
+Nothing has been adopted and no comparison row has been changed on the strength of this: the figures are a bound
+with the fill density Assumed (D-1, 20 kN/m³ against the 22 the descriptions' own notes cite from report table
+2-4). See `docs/A10_ABUTMENT_STACK.md`.
