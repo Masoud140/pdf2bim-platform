@@ -67,6 +67,14 @@ skew, fixed levels).
 - Output: a constraint module with tests, and for each decision the list of binding checks.
 - **Blocked for code-compliance claims by gate 1** (63 unverified standards entries, licensed codes not located).
   The module can be built and tested against the entries as they stand, clearly labelled unverified.
+- **STAGE 1 DONE 2026-12-25 (ADR-105).** `pdf2bim/design/constraints.py` + `tools/constraint_report.py` →
+  `docs/CONSTRAINT_MODEL.md`; `tests/design/test_constraints.py` 20/20, registered in the suite. 15 decisions
+  bounded, binding to 14 code entries of which **0 are verified**, so `feasible()` returns `compliant = None`
+  everywhere with the reason. Clause bounds carry the standards entry **id** and never a value of their own; the
+  product library is **observed** from the example descriptions and labelled as not a catalogue; decisions with
+  no declared bound are listed with their reason rather than omitted. Still to do in P8.2: the owner's reading of
+  which clauses bound which choice, and substructure bounds once the geotechnical report and AS 5100.3 data
+  exist.
 
 ### P8.3 — Forward design engine v1, Super-T girder only
 
