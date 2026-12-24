@@ -1,25 +1,21 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-25 (morning list only; no code changed). Branch `p4-verification` head: **the commit
-that carries these notes**, whose predecessor is `75806b0`; `main` untouched at `dfbcb30`. Working tree clean, and
-the remote agrees with both. *(Wording fixed deliberately: naming a hash here is what produced the same "notes
-record the previous commit" correction on 19, 20, 23 and 24 Dec — the notes are always written before the commit
-that carries them, so the hash cannot be known when they are written. Check the head with `git log -1`, not from
-this line.)*
+**Last updated:** 2026-12-25, after the work. Branch `p4-verification` head: **the commit that carries these
+notes**, whose predecessor is `26b0482` (T3); `main` untouched at `dfbcb30`. Working tree clean, remote agrees.
+*(Wording fixed deliberately: naming a hash here is what produced the same "notes record the previous commit"
+correction on 19, 20, 23 and 24 Dec — the notes are always written before the commit that carries them, so the
+hash cannot be known when they are written. Check the head with `git log -1`, not from this line.)*
 
-**Nothing ran on 24 Dec, and nothing ran on 23 Dec.** There is no commit after the 24 Dec morning notes, so **every
-one of the six items on that list carries over unchanged for the third day running**, and none of them is part done.
-Worth naming as a pattern rather than as three separate days: on 23, 24 and 25 Dec the only commit on this branch is
-the morning-notes commit, so the list is being issued and not worked. The suite run record still belongs to
-`0ada284`: **625 PASS / 1 FAIL** across 37 python suites plus every `*_t` JS suite green, the single failure being
-the font-blocked `mct writer P3b` check described below.
+**T1, T2 and T3 are DONE — all three of the items that needed nobody.** The owner said "do yours" on 25 Dec after
+three days in which the only commits were morning-notes commits. Commits: `071f4b2` (T1, ADR-103), `5527822`
+(T2, ADR-104), `26b0482` (T3, ADR-105), all pushed. **Suite executed on the finished work: 676 PASS / 1 FAIL**,
+the one failure being the font-blocked `mct writer P3b` check; the previous record of 625/1 plus exactly the 51
+assertions of the three new suites. Full account in `CURRENT_STATUS.md` 2026-12-25.
 
-**Correction to the notes (fourth time this month).** Both this file and `CURRENT_STATUS.md` recorded head
-`321283d` — the commit *before* the one that wrote them. The same slip was recorded on 19, 20 and 23 Dec; it is now
-the standing failure mode of these notes, because each morning's notes are written before the commit that carries
-them. Both files now name `75806b0`, and the run record stays attributed to `0ada284` where it belongs. Nothing
-else in either file disagreed with the repository: `main` is `dfbcb30`, the branch head and the remote agree, and
-the tree is clean.
+**What this changes about the picture, and it is the thing to carry forward:** on the head reading **not one of
+the 28 pile rows reads above drawing 0201 table 1** — six used to, and SB01 and SB02 looked like agreement. The
+abutment under-read is wider than recorded, on every bridge, and neither A10 fix identifies its cause. And with
+A14 bounded exhaustively and moved to the designer, **only one gap action is still ours to run.**
 
 **Left with the owner, all three still open and none closable here:** **Q4b** (which table carries the in-service SLS
 concrete soffit stress — fifth day), **T5** (is table 1 per-pile at the PIER as well — "shared" is excluded at the
@@ -27,12 +23,20 @@ abutments by measurement), and **T6** (the AS 5100 folder and the SB41 EB transf
 and a pass/fail; plus the fpb 1,695 / E 205 provenance).
 
 **Next on our side, in order:**
-1. **Re-issue the 28 marked pile rows on the head reading** (ADR-100). Needs one full re-run per bridge, about ten
-   minutes each, and it makes every abutment under-read *worse* by one pile self weight. Nobody else needed.
-2. **Finish A14** — the creep and age-at-loading band beside the drawing's 60 mm hog. Nobody else needed.
-3. **P8.2 constraint model** — the stage the execution plan has next and which needs no owner input.
+1. ~~**Re-issue the 28 marked pile rows on the head reading**~~ — **DONE 2026-12-25 (ADR-103, `071f4b2`).**
+2. ~~**Finish A14**~~ — **DONE 2026-12-25 (ADR-104, `5527822`).** Exhaustive combined bound: no combination of
+   the unknowns reaches 60 mm, closest 84.6 mm (+41.0 %). A14 now needs the designer, not us.
+3. **P8.2 constraint model** — **STAGE 1 DONE 2026-12-25 (ADR-105, `26b0482`).** Still open in P8.2: the owner's
+   reading of which clauses bound which choice (the declarations are ours and open to correction; none is a
+   clause value), and substructure bounds, which need the geotechnical report (A13) and AS 5100.3 standards data
+   the platform does not hold at all.
 4. **P9.0 + P9.1 — the agent harness and the Checker**, only if the owner accepts the plan's §3. Not started.
 5. A20's live-model substitution and the +4.9 % M* residual at SB42: needs the HLP factor answer, not a run.
+6. **The abutment pile under-read itself.** A10 is now like-for-like on both of its parts — grouping (ADR-100)
+   and the reading location (ADR-103) — and every group still reads 13 to 40 % below table 1 with no identified
+   cause. This is the one gap action still ours, and nothing in the two fixes points at what it is.
+7. **The two flagged SB41 WB SLS rows** (ADR-103): isolate whether `loads.hlp_positions` is the mechanism, or
+   re-run that report wholesale so the whole file is one state. Small, and it clears a standing ⚠.
 
 ## Suite reds in a fresh clone are the ENVIRONMENT, not the code (run down in full, 2026-12-22)
 

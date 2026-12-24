@@ -1,5 +1,51 @@
 # Current status — 2026-12-25
 
+## 2026-12-25 — T1, T2 and T3 all DONE: the three items that needed nobody are closed (ADR-103, ADR-104, ADR-105)
+
+- **The owner said "do yours" and all three were run.** `p4-verification` advanced `75806b0` → `a81dec5`
+  (notes) → `071f4b2` (T1) → `5527822` (T2) → `26b0482` (T3), all pushed; `main` untouched at `dfbcb30`.
+- **Suite executed on the finished work: 676 PASS / 1 FAIL** (`python3 tools/run_suite.py`, after
+  `git fetch --unshallow` and `./build.sh`; dashboard hash `710b259d2c7117d0…` unchanged). The one failure is
+  `mct writer P3b`, the deliberately unfixed font-blocked check. The previous record was 625 PASS / 1 FAIL and
+  the three new suites add exactly 51 (16 + 15 + 20), so nothing regressed.
+- **T1 — A10 / ADR-103: the 28 marked pile rows re-issued on the HEAD reading.** Nine runs (one per model plus
+  the joined continuous SB41 WB model) with the new `tools/pile_head_reissue.py`, which prints both readings
+  with the shaft self weight from the model the run built, so each row checks itself. **The check held on all
+  66 piles**: SLS difference = shaft weight to the kilonewton, ULS = that weight at ×1.200.
+  **The finding: before the re-issue six of the 28 rows read ABOVE drawing 0201 table 1** (SB01 A1 ULS +6.7 %,
+  B1 SLS +11.1 % / ULS +9.0 %; SB02 A2 SLS +0.9 % / ULS +8.3 %, B2 ULS +10.4 %), so SB01 and SB02 could be read
+  as agreeing with the drawing. **On the head reading not one row reads above it** — all 28 fall between
+  −4.2 % and −40.0 %. The apparent agreement was the pile's own weight on our side of a benchmark that does not
+  include it, and the abutment under-read is **wider** than recorded. Governing pile unchanged in all 28 rows.
+  **Two rows flagged, not explained:** the simply supported SB41 WB SLS rows do not reproduce (A-09/A-10 3,213 →
+  3,236; B-05..B-08 3,945 → 4,044) while their ULS rows and all six continuous rows reproduce exactly. Dated
+  candidate: that report predates `loads.hlp_positions` on the SB41 WB description (`ef0a283`, two days after
+  it) and the continuous report postdates it; mechanism not isolated. Table and raw output in
+  `docs/A10_SHARED_ABUTMENT_GROUP.md`. Tests `test_pile_head_reissue.py` **16/16**.
+- **T2 — A14 / ADR-104: the exhaustive combined bound; A14 leaves our side.** ADR-097 varied each unknown
+  alone, which cannot support its own conclusion. `tools/hog_sensitivity.py --stack` now runs the full product
+  of age at transfer, age at deck cast, k4, Tav, chi and the creep method — **432 runs per girder, 864 in all**.
+  **No combination reaches the drawing's 60 mm**: with every unknown at its most favourable value at once the
+  90-day hog is still **84.6 mm, +41.0 %**. The inputs are not independent (stacking buys 9.6 mm beyond the best
+  single-input value and the minimising case carries chi 0.9 *with* the simplified method), so a greedy stack
+  would have been a guess. Deck ages at or before 90 days stay excluded: they reach 67.1 mm by changing the
+  quantity, not the input. **A14 moves from "ours to run" to "needs the designer"** — which creep and shrinkage
+  model his 60 mm was computed on. `docs/A14_HOG_BAND.md`; `test_hog_stack_bound.py` **15/15**.
+- **T3 — P8.2 stage 1 / ADR-105: the constraint model.** `pdf2bim/design/constraints.py` declares what bounds
+  each catalogue decision; `tools/constraint_report.py` writes `docs/CONSTRAINT_MODEL.md`. A clause bound holds
+  the **id** of a standards entry and no value of its own, so gate 1 shows through: **15 decisions, 14 code
+  entries, 0 verified** — no decision is bounded by a verified clause and `feasible()` returns
+  `compliant = None` everywhere, as a verdict and never a boolean. The product library is **observed** from the
+  descriptions and labelled not-a-catalogue. **A bug the tests caught on the day:** a decision with no clause
+  bound reported "every binding clause is verified" — true and useless; it now reports a gap, not a pass.
+  `test_constraints.py` **20/20**. P8.3 stays gated.
+- **Masoud's three are untouched and still the bottleneck:** T5 (A23, per-pile at the pier — and T1 has raised
+  its value again, because every abutment row now under-reads), T7 (Q4b, sixth day), T6 (the AS 5100 folder
+  coupled to the SB41 EB transfer pass/fail, plus the fpb provenance). **With A14 moved across, only ONE gap
+  action is still ours to run** (A10's remaining under-read has no identified cause on either fix).
+- **Nothing adopted anywhere in this session:** no description changed, no value accepted, no engineering number
+  moved to suit a report. Standards entries remain code-extracted-unverified.
+
 ## 2026-12-25 — nothing ran yesterday either; notes corrected, today's list issued (no code changed)
 
 - **State, checked not assumed:** `main` `dfbcb30` (the owner-authorised merge of 17 Dec, untouched),
