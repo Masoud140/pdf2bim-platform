@@ -1,5 +1,46 @@
 # Current status — 2026-12-25
 
+## 2026-12-25 (later) — T8 started and partly attributed, and the two flagged rows resolved (ADR-106, ADR-107)
+
+- **State:** `p4-verification` advanced `26b0482` → `d597fa4` (handover) → `baf6a87` (ADR-106) → `3f6fea4`
+  (ADR-107), all pushed; `main` untouched at `dfbcb30`; tree clean. **Suite re-executed: 701 PASS / 1 FAIL**,
+  the one failure still the font-blocked `mct writer P3b`. 676 + 19 (the new abutment suite) + 6 (new
+  `drop_field` assertions) = 701 exactly, so nothing regressed.
+- **ADR-106 — the two flagged SB41 WB rows are RESOLVED, and confirmed rather than dated.** Removing
+  `loads.hlp_positions` and re-running reproduces **both recorded figures exactly**: A-09/A-10 SLS whole pile
+  **3,213 kN** and B-05..B-08 **3,945 kN**, to the kilonewton. So those figures were pre-change runs and never a
+  discrepancy — the field was added 2026-11-20 (`ef0a283`), two days after the report. It also explains why only
+  those two rows moved: the HLP positions shift the vehicle transversely, the ULS rows of the same groups are
+  governed by a combination the shift does not move, and the continuous report was run after the field landed.
+  Method: `tools/pile_head_reissue.py --drop <dotted.path>`, which labels its own output as not current and
+  **refuses outright if the named field is absent**. Flags cleared in the report rows with the evidence in them.
+- **ADR-107 — T8: part of the abutment under-read is now attributed, the first time it has been.** At the six
+  Sydney Gateway abutments the bearing seats sit **4.96 to 6.11 m above the top of the modelled sill**: five to
+  six metres of abutment, in neither the model nor the comparison. **This is the A12 fix, never applied at an
+  abutment** — `tools/pier_weight.py` exists because the model carries the sill and nothing above it, and adding
+  the pier stack duly widened every pier row.
+  **The correlation across the set is the strongest part of it:** SB01's seats are **0.53 m BELOW** its sill top
+  and SB02's 0.010 m above, so nothing is unmodelled on either — and those are the two bridges with the smallest
+  under-reads. Five metres of unmodelled abutment goes with 28 to 40 %; none goes with 4 to 18 %.
+  **Bounded share of the gap** (kN/pile, Direct values): SB42 A ≥ 35.5 %, SB42 B ≥ 85.9 %, SB41 WB A ≥ 44.7 %,
+  SB41 WB B ≥ 72.9 %, SB41 EB A ≥ 46.0 %, SB41 EB B ≥ 38.4 %. The **column extensions are certain** (4.3 to
+  14.4 % on their own); the fill on the buried sill is the large term, bounded from below by the pile line the
+  sill must at least span, from the piles' own Direct coordinates.
+- **What ADR-107 does NOT establish, and it matters:** whether fill bears on the buried sill is **conditional on
+  the construction detail** — a reinforced soil wall may carry its own fill, and if it does the explained share
+  falls back to the column term and T8 is substantially still open. The fill density is **Assumed** (D-1 20
+  kN/m³ against the 22 the descriptions' own notes cite). The **abutment sill length is not dimensioned in any
+  of the six**, so no total is produced. SB01 keeps an unexplained −25.0 % with no stack at all, so the cause is
+  bridge-specific.
+- **No comparison row was changed by the T8 analysis**, deliberately: adding a conditional load to the numbers
+  would put an unverified assumption into them, which is the opposite of what this week's work was for. Three
+  questions go to the designer instead, recorded as **Q5** in `docs/DESIGNER_QUERIES.md`: the abutment sill
+  length and section; whether the wall carries its own fill or fill bears on the sill; and whether his table 1
+  value includes the abutment above the sill.
+- **Where that leaves the queue:** of the gap actions, A14 has moved to the designer, A10 is attributed in part
+  with a new owner question, and the owner's three (A23, Q4b, the AS 5100 folder) plus the new Q5 are now the
+  whole bottleneck. Nothing adopted anywhere today.
+
 ## 2026-12-25 — T1, T2 and T3 all DONE: the three items that needed nobody are closed (ADR-103, ADR-104, ADR-105)
 
 - **The owner said "do yours" and all three were run.** `p4-verification` advanced `75806b0` → `a81dec5`

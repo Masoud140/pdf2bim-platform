@@ -6,7 +6,10 @@ notes**, whose predecessor is `26b0482` (T3); `main` untouched at `dfbcb30`. Wor
 correction on 19, 20, 23 and 24 Dec — the notes are always written before the commit that carries them, so the
 hash cannot be known when they are written. Check the head with `git log -1`, not from this line.)*
 
-**T1, T2 and T3 are DONE — all three of the items that needed nobody.** The owner said "do yours" on 25 Dec after
+**T1, T2, T3 and T8 are all DONE or advanced, and the two flagged rows are resolved.** Latest commits: `baf6a87`
+(ADR-106, the flags) and `3f6fea4` (ADR-107, T8's attribution). **Suite re-executed: 701 PASS / 1 FAIL.**
+
+**T1, T2 and T3 were DONE first — all three of the items that needed nobody.** The owner said "do yours" on 25 Dec after
 three days in which the only commits were morning-notes commits. Commits: `071f4b2` (T1, ADR-103), `5527822`
 (T2, ADR-104), `26b0482` (T3, ADR-105), all pushed. **Suite executed on the finished work: 676 PASS / 1 FAIL**,
 the one failure being the font-blocked `mct writer P3b` check; the previous record of 625/1 plus exactly the 51
@@ -32,11 +35,18 @@ and a pass/fail; plus the fpb 1,695 / E 205 provenance).
    the platform does not hold at all.
 4. **P9.0 + P9.1 — the agent harness and the Checker**, only if the owner accepts the plan's §3. Not started.
 5. A20's live-model substitution and the +4.9 % M* residual at SB42: needs the HLP factor answer, not a run.
-6. **The abutment pile under-read itself.** A10 is now like-for-like on both of its parts — grouping (ADR-100)
-   and the reading location (ADR-103) — and every group still reads 13 to 40 % below table 1 with no identified
-   cause. This is the one gap action still ours, and nothing in the two fixes points at what it is.
-7. **The two flagged SB41 WB SLS rows** (ADR-103): isolate whether `loads.hlp_positions` is the mechanism, or
-   re-run that report wholesale so the whole file is one state. Small, and it clears a standing ⚠.
+6. **The abutment pile under-read — PARTLY ATTRIBUTED 2026-12-25 (ADR-107, `3f6fea4`).** At the six Sydney
+   Gateway abutments the seats sit 4.96 to 6.11 m above the modelled sill: unmodelled abutment structure, the
+   A12 fix never applied at an abutment, bounding **≥ 35 to 86 %** of the gap. SB01 / SB02 have nothing above
+   the sill and have the smallest under-reads, which is the result's own corroboration. **Still ours to do:**
+   nothing, until Q5 comes back — the sill length is the one input that turns the bound into a number, and
+   whether fill bears on the buried sill decides whether the large term is real at all. Do not change a
+   comparison row on the strength of a conditional load.
+7. ~~**The two flagged SB41 WB SLS rows**~~ — **RESOLVED 2026-12-25 (ADR-106, `baf6a87`).** Removing
+   `loads.hlp_positions` reproduces both recorded figures exactly, so they were pre-change runs and never a
+   discrepancy. `--drop` is the method, and it is the cheapest way to settle the same question next time.
+8. **SB01's own abutment under-read (−25.0 % at A1 SLS)** — it has no stack to account for any of it, so its
+   cause is bridge-specific and is not touched by ADR-107. Not started.
 
 ## Suite reds in a fresh clone are the ENVIRONMENT, not the code (run down in full, 2026-12-22)
 
