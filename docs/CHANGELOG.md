@@ -2,6 +2,16 @@
 
 Meaningful project changes, newest first. Details are in the linked documents and commits.
 
+## 2026-12-25 — T8: part of the abutment pile under-read attributed, and the two flagged rows resolved (ADR-106, ADR-107)
+- **ADR-107 (T8).** The Sydney Gateway bearing seats sit **4.96 to 6.11 m above the top of the modelled sill**: unmodelled abutment structure, the A12 pier fix never applied at an abutment. Bounds **≥ 35 to 86 %** of A10's remaining gap from Direct values — the column extensions certain (4.3 to 14.4 %), the fill on the buried sill the large term, bounded from below by the pile line. SB01 (seats 0.53 m *below* the sill top) and SB02 (0.010 m) have nothing unmodelled and the smallest under-reads, which is the result's own corroboration. Conditional on whether fill bears on the buried sill; the sill length is not dimensioned in any of the six. **No comparison row changed.** `tools/abutment_stack_gap.py`, `docs/A10_ABUTMENT_STACK.md`, Q5 in `docs/DESIGNER_QUERIES.md`; tests 19/19.
+- **ADR-106.** The two rows ADR-103 flagged are resolved: removing `loads.hlp_positions` reproduces both recorded figures **exactly** (3,213 and 3,945 kN), so they were pre-change runs, not a discrepancy. New `--drop <dotted.path>` what-if, which refuses if the field is absent.
+- **Suite:** 701 PASS / 1 FAIL (the font-blocked `mct writer P3b`). Nothing adopted.
+
+## 2026-12-25 — the 28 pile rows re-issued, A14 bounded exhaustively, P8.2 started (ADR-103, ADR-104, ADR-105)
+- **ADR-103 (A10).** All 28 marked pile axial rows re-issued on the **pile HEAD** reading across six comparison reports; nine runs, and the self-weight check held on **all 66 piles** (SLS = the shaft weight to the kilonewton, ULS = that weight at ×1.200). **Six rows that read above drawing 0201 table 1 now read below it** — the apparent SB01 / SB02 agreement was the shaft's own weight on our side of a benchmark that excludes it, so the under-read is wider than recorded. New `tools/pile_head_reissue.py`; tests 16/16.
+- **ADR-104 (A14).** `tools/hog_sensitivity.py --stack` — the exhaustive combined bound, **864 runs**. No combination of the unknown inputs reaches drawing 109201's 60 mm hog (closest **84.6 mm, +41.0 %**), and the inputs are not independent, so a greedy stack would have been a guess. **A14 moves to the designer.** `docs/A14_HOG_BAND.md`; tests 15/15.
+- **ADR-105 (P8.2 stage 1).** `pdf2bim/design/constraints.py` + `tools/constraint_report.py` → `docs/CONSTRAINT_MODEL.md`. 15 design decisions bound to 14 code entries, **0 verified**, so `feasible()` returns `compliant = None` everywhere with its reason — a clause bound carries the standards entry **id** and never a value of its own. Tests 20/20.
+
 ## 2026-12-15 — SB01 girder capacity on both bases (gap-closure action A02)
 - Muo 18,076 vs report 17,057 = +6.0 %, against phiMu -15.2 %. All five report-checked bridges now on one basis.
 
