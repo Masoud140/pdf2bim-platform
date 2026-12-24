@@ -30,6 +30,7 @@ point of a band is to say how much of a difference the unknowns could account fo
 Standards entries remain code-extracted-unverified.
 """
 import argparse
+import itertools
 import json
 import os
 import sys
@@ -47,6 +48,19 @@ EXTRA = {"meth": ([1, 0], "the creep model itself: 1 = detailed step-by-step int
                                   "under the simplified one, so it is reported under both")}
 
 DRAWING = {"Transfer": 41.0, "28 days": 53.0, "90 days": 60.0}   # 109201 Table 1, girder self weight only
+
+# The drawing's 90-day hog is girder self weight only, so a deck cast by 90 days is a different QUANTITY and not
+# a different input. Only ages after 90 days may enter a stacked bound; see the guard in main().
+ON_BASIS_DECK_AGES = [v for v in (100, 180)]
+
+
+def _patch_many(doc, assignment):
+    """A copy of the description with EVERY input of `assignment` changed at source, applied one at a time
+    through the same `_patch` the single-input band uses (each call returns its own deep copy, so they chain)."""
+    d = doc
+    for k, v in assignment.items():
+        d = _patch(d, k, v)
+    return d
 
 
 def hog_at(doc, geo, S, girder, std):
@@ -81,6 +95,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("description")
     ap.add_argument("girders", nargs="+")
+    ap.add_argument("--stack", action="store_true",
+                    help="also run the EXHAUSTIVE combined bound: every combination of the unknown inputs at "
+                         "once, not one at a time, to settle whether they can together reach the drawing")
     a = ap.parse_args()
     from pdf2bim.geometry.bridge import build_geometry
     from pdf2bim.sections.girder import build_sections
@@ -152,10 +169,81 @@ def main():
                   f"band look far better for the wrong reason.)\n")
         allr[g] = (b, lo, hi)
 
-    print("Each input was varied ALONE from the baseline, so the band is the spread of single-input variations "
-          "and not a worst-case stack-up of all of them together; stacking them would widen it. Nothing is "
-          "adopted, no description is written, and the inputs stay Missing-Flagged with their D-1 values. "
-          "Standards entries remain code-extracted-unverified.")
+    if a.stack:
+        stack_bound(doc, geo, S, a.girders, std)
+
+    print("Each input was varied ALONE from the baseline, so the band above is the spread of single-input "
+          "variations and not a worst-case stack-up of all of them together."
+          + ("" if a.stack else " Run again with --stack for the exhaustive combined bound.")
+          + " Nothing is adopted, no description is written, and the inputs stay Missing-Flagged with their D-1 "
+          "values. Standards entries remain code-extracted-unverified.")
+
+
+def stack_bound(doc, geo, S, girders, std):
+    """The EXHAUSTIVE combined bound: every combination of the unknown inputs, not one at a time.
+
+    Why this and not a greedy stack. The single-input band answers "how much can any one unknown move the hog";
+    it does NOT answer "can the unknowns TOGETHER reach the drawing's figure", which is the question A14 actually
+    turns on. Picking each input's hog-minimising value from the single-input runs and combining them would
+    assume the inputs act independently and monotonically, and the creep integration gives no reason to assume
+    either - chi, for one, does nothing under the detailed method and a great deal under the simplified one. So
+    every combination is run and the minimum is taken from the runs themselves.
+
+    Only `age_deck_cast` values AFTER 90 days are admitted, for the reason in the module docstring: an earlier
+    deck pour changes the quantity rather than the input, and a bound built on a different quantity is not a
+    bound at all."""
+    grid = {"age_at_transfer": RANGES["age_at_transfer"][0],
+            "age_deck_cast": ON_BASIS_DECK_AGES,
+            "k4": RANGES["k4"][0],
+            "Tav": RANGES["Tav"][0],
+            "chi": EXTRA["chi"][0],
+            "meth": EXTRA["meth"][0]}
+    keys = list(grid)
+    combos = list(itertools.product(*(grid[k] for k in keys)))
+    print(f"\nEXHAUSTIVE COMBINED BOUND - every combination of the unknowns at once, {len(combos)} runs per "
+          f"girder")
+    print("   inputs: " + "; ".join(f"{k} {grid[k]}" for k in keys))
+    print(f"   age_deck_cast is restricted to {ON_BASIS_DECK_AGES} (after 90 d): an earlier pour puts the deck "
+          f"on the girder and the 90-day hog stops being the drawing's girder-self-weight-only quantity")
+    for g in girders:
+        got = []
+        for c in combos:
+            asg = dict(zip(keys, c))
+            try:
+                h2, m2 = hog_at(_patch_many(doc, asg), geo, S, g, std)
+            except SystemExit as e:
+                print(f"   {g}: combination skipped ({e})")
+                continue
+            except Exception as e:
+                print(f"   {g}: combination skipped ({type(e).__name__}: {e})")
+                continue
+            q = pick(h2).get("90 days")
+            if q is not None:
+                got.append((q, asg, m2))
+        if not got:
+            print(f"   {g}: no combination ran")
+            continue
+        got.sort(key=lambda x: x[0])
+        lo, hi = got[0], got[-1]
+        D = DRAWING["90 days"]
+        print(f"\n   {g}: {len(got)} combinations ran")
+        print(f"      MINIMUM hog {lo[0]:.1f} mm ({100 * (lo[0] / D - 1):+.1f} % vs the drawing's {D:.0f} mm), "
+              f"{lo[2]} method, at " + ", ".join(f"{k} = {v}" for k, v in lo[1].items()))
+        print(f"      MAXIMUM hog {hi[0]:.1f} mm ({100 * (hi[0] / D - 1):+.1f} %), {hi[2]} method, at "
+              + ", ".join(f"{k} = {v}" for k, v in hi[1].items()))
+        reach = [x for x in got if x[0] <= D]
+        if reach:
+            print(f"      *** {len(reach)} combination(s) REACH the drawing's {D:.0f} mm or below. The unknown "
+                  f"inputs CAN account for the difference when stacked, and ADR-097's conclusion that they "
+                  f"cannot is too strong - it was drawn from single-input variation only. ***")
+        else:
+            print(f"      NO combination reaches {D:.0f} mm: the closest is {lo[0]:.1f} mm, still "
+                  f"{100 * (lo[0] / D - 1):+.1f} %. So the unknown inputs cannot account for the difference "
+                  f"even all together and in the most favourable direction at once - which is a stronger "
+                  f"statement than the single-input band, and it leaves the creep and shrinkage MODEL as the "
+                  f"remaining cause (ADR-097).")
+        print(f"      Nothing is adopted: these are what-if runs, the description is unchanged, and every one "
+              f"of these inputs stays Missing - Flagged at its D-1 value.")
 
 
 if __name__ == "__main__":
