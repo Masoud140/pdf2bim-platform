@@ -314,3 +314,32 @@ there is nothing above it, the under-read is only 4 to 18 %.
 Nothing has been adopted and no comparison row has been changed on the strength of this: the figures are a bound
 with the fill density Assumed (D-1, 20 kN/m³ against the 22 the descriptions' own notes cite from report table
 2-4). See `docs/A10_ABUTMENT_STACK.md`.
+
+## Q6 — which SLS pile value governs at SB01 B1 and SB02: the drawing or your report table 5-5? (raised 2026-12-26, ADR-108)
+
+Raised by T10. On SB01 and SB02 — the two bridges where nothing sits above the sill, so Q5's explanation cannot
+apply — **every ULS pile row agrees with drawing 0201 table 1 within 4.2 to 5.5 %**, and the whole of the
+apparent under-read is in the SLS rows (−5.5 to −25.0 %). Two things about the SLS side do not add up, and both
+are on the benchmark's own numbers:
+
+- table 1's ULS value is **4,210 kN at both SB01 abutments** and its ULS moments differ by 6 kNm, so the drawing
+  treats A1 and B1 as the same structure — yet its SLS values differ by **700 kN (25.1 %)**. Our model's own
+  ULS/SLS ratio is 1.530 at A1 and 1.529 at B1, and its permanent load path at the two abutments is symmetric to
+  0.4 %;
+- each description already records a second value for the same quantity, from **report table 5-5**: SLS 3,573
+  (SB01 A) / 3,515 (SB01 B) / 3,281 (SB02). The drawing agrees with the report at SB01 A1 (−2.3 %) and
+  disagrees at the other three by 12 to 21 %.
+
+1. **Which value governs at SB01 B1 and at both SB02 abutments — drawing 0201 table 1 (2,791 / 2,713 / 2,885) or
+   report table 5-5 (3,515 / 3,281 / 3,281)?** Our figure reads −5.5 % against one and −25.0 % against the other,
+   so this single answer decides whether SB01 has a residual gap at all. If table 5-5 governs, we under-read by a
+   consistent 25 to 29 % at all four abutments and the gap is real, uniform, and ours to pursue.
+2. **Why is table 1's SLS value 700 kN higher at SB01 A1 than at B1 when its ULS value is 4,210 kN at both?** If
+   A1's SLS figure covers a load case or a construction stage that B1's does not, it is not the quantity our
+   in-service SLS envelope should be set against.
+3. **Is table 1's SLS value at these abutments derived from the ULS value rather than from an SLS analysis?**
+   4,210 / 1.2 = 3,508, which is 0.5 % from A1's 3,491. That is an observation about two numbers and is not
+   evidence on its own, but it would explain a ratio of 1.206 on one row and 1.508 on its twin, and it can be
+   answered in a word.
+
+Nothing has been adopted and no comparison row has been changed. See `docs/T10_SB01_ABUTMENT.md`.
