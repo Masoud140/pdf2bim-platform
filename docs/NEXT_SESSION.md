@@ -1,56 +1,74 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-25, after the work; **verified against the repository 2026-12-26 (morning), nothing
-changed since.** Branch `p4-verification` head is **`03f671c`** (the changelog commit for the 25 Dec entries),
-whose predecessors are `3f6fea4` (ADR-107) and `baf6a87` (ADR-106); these notes themselves were written at
-`d597fa4`, two commits earlier, which is why the paragraph below says what it says. `main` untouched at
-`dfbcb30`. Working tree clean, remote agrees. No commits on 26 Dec.
+**Last updated:** 2026-12-26, after the work. Branch `p4-verification` head is **the commit that carries these
+notes**, whose predecessor is `eb74928` (T10 + T11, ADR-108 and ADR-109); before that `a467314` (morning notes).
+`main` untouched at `dfbcb30`. Working tree clean, remote agrees. Check the head with `git log -1`, not from
+this line — see the note below, which has now been earned five mornings running.
 
 *(Wording fixed deliberately: naming a hash here is what produced the same "notes record the previous commit"
 correction on 19, 20, 23 and 24 Dec — the notes are always written before the commit that carries them, so the
 hash cannot be known when they are written. Check the head with `git log -1`, not from this line.)*
 
-**T1, T2, T3 and T8 are all DONE or advanced, and the two flagged rows are resolved.** Latest commits: `baf6a87`
-(ADR-106, the flags) and `3f6fea4` (ADR-107, T8's attribution). **Suite re-executed: 701 PASS / 1 FAIL.**
+**T10 and T11 are DONE, and they were the last two items on our side. Nothing on our side is runnable now.**
+Commits: `a467314` (morning notes, the stale head reference corrected) and `eb74928` (T10 + T11), both pushed.
+**Suite re-executed on the finished work: 721 PASS / 1 FAIL** — 701 plus exactly the 20 assertions of the new
+suite, so nothing regressed; the one failure is still the deliberately unfixed font-blocked `mct writer P3b`.
+Full account in `CURRENT_STATUS.md` 2026-12-26.
 
-**T1, T2 and T3 were DONE first — all three of the items that needed nobody.** The owner said "do yours" on 25 Dec after
-three days in which the only commits were morning-notes commits. Commits: `071f4b2` (T1, ADR-103), `5527822`
-(T2, ADR-104), `26b0482` (T3, ADR-105), all pushed. **Suite executed on the finished work: 676 PASS / 1 FAIL**,
-the one failure being the font-blocked `mct writer P3b` check; the previous record of 625/1 plus exactly the 51
-assertions of the three new suites. Full account in `CURRENT_STATUS.md` 2026-12-25.
+**What this changes about the picture, and it is the thing to carry forward.** T10 did not find a cause for
+SB01's −25.0 %; it found that **the question was pointed the wrong way**. On SB01 and SB02 — the two bridges
+with nothing above the sill — **every ULS row agrees with drawing 0201 table 1 within 4.2 to 5.5 %** and the whole
+apparent under-read sits in the SLS rows. Table 1's ULS value is **4,210 kN at BOTH SB01 abutments** while its
+SLS values differ by **700 kN**; the platform's own ratio is 1.530 and 1.529 and its permanent load path at the
+two is symmetric to 0.4 %. And both descriptions already carried a **second benchmark** in a note — report table
+5-5, SLS 3,573 / 3,515 / 3,281 — against which the platform under-reads by a consistent **25 to 29 % at all four
+abutments**, the drawing agreeing with the report at SB01 A1 and disagreeing at the other three by 12 to 21 %.
+**So the SLS benchmark is the disputed quantity, and which of the two sources governs is Q6, the designer's to
+settle.** If table 5-5 governs, the gap is real, uniform and still ours — that reading has to carry equal weight
+and the notes must not be read as though T10 closed anything.
 
-**What this changes about the picture, and it is the thing to carry forward:** on the head reading **not one of
-the 28 pile rows reads above drawing 0201 table 1** — six used to, and SB01 and SB02 looked like agreement. The
-abutment under-read is wider than recorded, on every bridge, and neither A10 fix identifies its cause. And with
-A14 bounded exhaustively and moved to the designer, **only one gap action is still ours to run.**
+**It also corroborated ADR-107 on evidence that was not an input to it:** the six abutments with an unmodelled
+stack read **−13.6 to −38.3 % at ULS**, SB01 and SB02 read **−4.2 to −5.5 %**. Unmodelled structure is permanent
+weight and must appear at ULS too — and it appears on exactly the six abutments that have it.
 
-**Left with the owner, all three still open and none closable here:** **Q4b** (which table carries the in-service SLS
-concrete soffit stress — fifth day), **T5** (is table 1 per-pile at the PIER as well — "shared" is excluded at the
-abutments by measurement), and **T6** (the AS 5100 folder and the SB41 EB transfer f'cp, now known to be *coupled*
-and a pass/fail; plus the fpb 1,695 / E 205 provenance).
+**Left with the owner, now five, and together they are the entire bottleneck:** **T5** (is table 1 per-pile at the
+PIER as well — one word; "shared" is excluded at the abutments by measurement), **Q5 / T9** (the abutment sill
+length and section, whether the reinforced soil wall carries its own fill, and whether table 1 includes the
+abutment above the sill), **Q6 / T12 — NEW 26 Dec** (which SLS value governs at SB01 B1 and both SB02
+abutments, the drawing's or report table 5-5's; they differ by 12 to 21 % and this decides whether SB01 has a
+residual gap at all), **Q4b / T7** (which table carries the in-service SLS concrete soffit stress — eighth day),
+and **T6** (the AS 5100 folder and the SB41 EB transfer f'cp, *coupled* and a pass/fail; plus the fpb 1,695 /
+E 205 provenance).
 
 **Next on our side, in order:**
 1. ~~**Re-issue the 28 marked pile rows on the head reading**~~ — **DONE 2026-12-25 (ADR-103, `071f4b2`).**
 2. ~~**Finish A14**~~ — **DONE 2026-12-25 (ADR-104, `5527822`).** Exhaustive combined bound: no combination of
    the unknowns reaches 60 mm, closest 84.6 mm (+41.0 %). A14 now needs the designer, not us.
-3. **P8.2 constraint model** — **STAGE 1 DONE 2026-12-25 (ADR-105, `26b0482`).** Still open in P8.2: the owner's
-   reading of which clauses bound which choice (the declarations are ours and open to correction; none is a
-   clause value), and substructure bounds, which need the geotechnical report (A13) and AS 5100.3 standards data
-   the platform does not hold at all.
-4. **P9.0 + P9.1 — the agent harness and the Checker**, only if the owner accepts the plan's §3. Not started.
+3. **P9.0 + P9.1 — the agent harness and the Checker.** Not started, and **now the only thing that could put work
+   back on our side**, because it needs the owner's acceptance of §3 of `docs/P9_AGENT_IMPLEMENTATION_PLAN.md`
+   rather than any engineering input. If he says yes to nothing else, ask for that.
+4. **P8.2 constraint model** — **STAGE 1 DONE 2026-12-25 (ADR-105, `26b0482`).** Still open: the owner's reading
+   of which clauses bound which choice (the declarations are ours and open to correction; none is a clause
+   value), and substructure bounds, which need the geotechnical report (A13) and AS 5100.3 standards data the
+   platform does not hold at all. Gate 1 also blocks any compliance claim the design engine would make.
 5. A20's live-model substitution and the +4.9 % M* residual at SB42: needs the HLP factor answer, not a run.
-6. **The abutment pile under-read — PARTLY ATTRIBUTED 2026-12-25 (ADR-107, `3f6fea4`).** At the six Sydney
-   Gateway abutments the seats sit 4.96 to 6.11 m above the modelled sill: unmodelled abutment structure, the
-   A12 fix never applied at an abutment, bounding **≥ 35 to 86 %** of the gap. SB01 / SB02 have nothing above
-   the sill and have the smallest under-reads, which is the result's own corroboration. **Still ours to do:**
+6. **The abutment pile under-read — PARTLY ATTRIBUTED 2026-12-25 (ADR-107, `3f6fea4`).** Still ours to do:
    nothing, until Q5 comes back — the sill length is the one input that turns the bound into a number, and
-   whether fill bears on the buried sill decides whether the large term is real at all. Do not change a
-   comparison row on the strength of a conditional load.
+   whether fill bears on the buried sill decides whether the large term is real at all. **Do not change a
+   comparison row on the strength of a conditional load.**
 7. ~~**The two flagged SB41 WB SLS rows**~~ — **RESOLVED 2026-12-25 (ADR-106, `baf6a87`).** Removing
    `loads.hlp_positions` reproduces both recorded figures exactly, so they were pre-change runs and never a
    discrepancy. `--drop` is the method, and it is the cheapest way to settle the same question next time.
-8. **SB01's own abutment under-read (−25.0 % at A1 SLS)** — it has no stack to account for any of it, so its
-   cause is bridge-specific and is not touched by ADR-107. Not started.
+8. ~~**SB01's own abutment under-read (−25.0 % at A1 SLS)**~~ — **RE-FRAMED 2026-12-26 (ADR-108, `eb74928`).**
+   Not a model error we can identify: its ULS rows agree within 4.9 %, the SLS benchmark disagrees with its own
+   ULS value, its twin abutment and its own design report. **Still ours to do: nothing until Q6 comes back.** The
+   only unmodelled items SB01's description flags at both abutments — `curtain_wall` ("0302 / 0303 sections not
+   read") and `backfill` — are Missing — Flagged with no dimensions, so neither can be bounded without drawing
+   0302. If table 5-5 governs, the curtain wall is the first thing to dimension.
+9. ~~**The full-envelope switch caveat on SB02 and SB41 WB**~~ — **DONE 2026-12-26 (ADR-109, `eb74928`).** Five
+   bridges, 16,526 ULS responses evaluated twice each, governing row and response unchanged on every one. The
+   caveat every A04 / A20 figure has carried since ADR-089 is discharged across the set. **Do not re-run these:**
+   SB41 WB alone is about twenty minutes and the output is committed in `docs/A20_SWITCHES_ENVELOPE.md`.
 
 ## Suite reds in a fresh clone are the ENVIRONMENT, not the code (run down in full, 2026-12-22)
 

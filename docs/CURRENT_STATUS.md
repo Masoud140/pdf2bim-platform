@@ -1,5 +1,97 @@
 # Current status — 2026-12-26
 
+## 2026-12-26 — T10 and T11 both DONE: SB01's residue is a BENCHMARK question, and the switch caveat is discharged on the whole set (ADR-108, ADR-109)
+
+- **State:** `p4-verification` advanced `03f671c` → `a467314` (morning notes) → `eb74928` (T10 + T11), pushed;
+  `main` untouched at `dfbcb30`; tree clean. **Suite re-executed on the finished work: 721 PASS / 1 FAIL**
+  (`python3 tools/run_suite.py`, after `git fetch --unshallow` and `./build.sh`; dashboard hash
+  `710b259d2c7117d0…` unchanged). That is **701 + exactly the 20 assertions of the new suite**, so nothing
+  regressed; the one failure is still the deliberately unfixed font-blocked `mct writer P3b`.
+- **Both of the items that needed nobody are closed.** They were the only two on our side of the list.
+
+### T10 / A10 / ADR-108 — SB01's own under-read is in the SLS BENCHMARK, not in an identified model error
+
+- **The question that had not been asked**, and it costs one division: *does the benchmark agree with itself?*
+  Table 1 gives an SLS and a ULS design axial for the same abutment; their ratio is a property of the load mix
+  and the partial factors, not of the platform. The model's ratio is **independent of any uniform scale error in
+  it** — were the platform light by a quarter, both its numbers would be light by a quarter and the ratio
+  unchanged. Where the two ratios disagree, the two sides are not describing the same quantity.
+- **On SB01 and SB02 — the two bridges with nothing above the sill, where ADR-107 cannot apply — every ULS row
+  agrees within 4.2 to 5.5 %**, and the whole of the apparent under-read sits in the SLS rows (−5.5 to −25.0 %).
+
+| Bridge | Abutment | table 1 ratio | platform ratio | ratio diff | SLS row | **ULS row** |
+|---|---|---|---|---|---|---|
+| SB01 | A1 | **1.206** | 1.530 | **−21.2 %** | −25.0 % | **−4.9 %** |
+| SB01 | B1 | 1.508 | 1.529 | −1.3 % | −5.5 % | **−4.2 %** |
+| SB02 | A2 | 1.299 | 1.427 | −9.0 % | −13.9 % | **−5.5 %** |
+| SB02 | B2 | 1.221 | 1.418 | −13.9 % | −18.3 % | **−5.2 %** |
+
+- **Three things make that hard to read as a model error.** (1) A model error large enough to cost a quarter at
+  SLS would have to **vanish at ULS** — one model, the same permanent loads, carried at a *higher* factor in the
+  ULS combination. (2) The benchmark is **not self-consistent between SB01's twin abutments**: table 1's ULS value
+  is **4,210 kN at both** and its ULS moments differ by 6 kNm, so the drawing treats them as the same structure,
+  yet its SLS values differ by **700 kN (25.1 %)**. (3) The platform's **permanent load path at the two abutments
+  is symmetric to 0.4 %** — characteristic permanent head N 1,266.4 kN at A01-11 against 1,261.3 kN at B01-11.
+- **The second benchmark both descriptions already recorded.** A note against their table 1 rows cites **report
+  table 5-5** — SLS 3,573 (SB01 A) / 3,515 (SB01 B) / 3,281 (SB02) — and the tool prints it verbatim rather than
+  leaving it in the file. Against those the platform under-reads by **−26.8 / −25.0 / −28.8 / −28.2 %**:
+  consistently, at all four abutments. The drawing agrees with the report at SB01 A1 (−2.3 %) and disagrees at the
+  other three (−20.6 / −17.3 / −12.1 %), so **B1's apparent −5.5 % agreement is against a drawing value its own
+  design report contradicts by a fifth.**
+- **It corroborates ADR-107 on evidence that was not an input to it.** Split the 28 re-issued rows by whether the
+  abutment has an unmodelled stack and the ULS rows separate cleanly: the six Sydney Gateway abutments (stack 4.96
+  to 6.11 m) read **−13.6 % to −38.3 %** at ULS; SB01 and SB02 read **−4.2 % to −5.5 %**. Unmodelled structure is
+  permanent weight, so it must show at ULS too — and it shows on exactly the six abutments that have it.
+- **What it does NOT establish, and the alternative carries equal weight.** It does not say which SLS value is
+  right. The report's values are **higher** than the drawing's at B1 and both SB02 abutments, so **if report table
+  5-5 governs, the platform under-reads by 25 to 29 % at all four abutments uniformly and the gap is entirely
+  real** — just not asymmetric. The **implied-SLS diagnostic is an arithmetic identity with the ULS row, not
+  evidence**, and the tool labels it as one; its only use is to put the inconsistency in kilonewtons (A1: 3,491
+  against an implied 2,751, a difference of 740 kN).
+- **Nothing adopted; no comparison row changed.** Three questions go to the designer as **Q6** in
+  `docs/DESIGNER_QUERIES.md`. Run and reasoning in `docs/T10_SB01_ABUTMENT.md`;
+  `tests/model/test_benchmark_ratio_check.py` **20/20**, registered in the suite.
+- **What is left on SB01 after this:** nothing we can run. The only unmodelled items its own description flags at
+  both abutments — `curtain_wall` ("0302 / 0303 sections not read") and `backfill` — are **Missing — Flagged with
+  no dimensions recorded**, so neither can be bounded without drawing 0302. Those are data requests. If table 5-5
+  turns out to govern, the curtain wall is the first thing to dimension.
+
+### T11 / A20 / A04 / ADR-109 — the full-envelope switch caveat is discharged across the set
+
+- `tools/switches_envelope.py` run on **SB02 (G02-01)** and **SB41 WB (41B-S1-09)**, the two bridges it had never
+  been run on. **Governing row and governing response unchanged on both**, as on the other three.
+
+| Bridge | Girder | ULS responses | M* shift | V* shift | governing row / response |
+|---|---|---|---|---|---|
+| SB42 (ADR-096) | 42-S1-05 | 710 | −577.0 (−3.53 %) | −78.1 (−3.25 %) | unchanged |
+| SB41 EB (ADR-102) | 41A-S3-04 | 1,474 | −213.0 (−2.07 %) | −37.7 (−1.85 %) | unchanged |
+| SB01 (ADR-102) | G01-01 | 8,234 | −273.6 (−1.76 %) | −39.3 (−1.72 %) | unchanged |
+| **SB02** | G02-01 | 2,246 | **−175.7 (−1.23 %)** | **−23.0 (−1.15 %)** | **unchanged** |
+| **SB41 WB** | 41B-S1-09 | 3,862 | **−615.4 (−3.63 %)** | **−75.7 (−3.32 %)** | **unchanged** |
+
+- **Five bridges, 16,526 ULS responses evaluated twice each.** The single-row caveat every A04 and A20 figure has
+  carried since ADR-089 is now discharged on the whole example set rather than a subset of it, so those ladders
+  stand as like-for-like.
+- **Each base run reproduces its own committed comparison row**, a check the runs carry on themselves: SB02 base
+  M* 14,280.7 against the report row's 14,281 and V* 2,005.7 against 2,006; SB41 WB base M* 16,940.5 against
+  16,941 and V* 2,278.4 against 2,278 — figures produced weeks earlier from the same code path.
+- **A caveat closed, not a gap.** No gap-closure action changes state, no comparison row moves, **no switch is on
+  in any project**, no description on disk was touched. No code change was needed and none was made.
+
+### Where the queue stands now
+
+- **Nothing on our side is runnable.** T10 and T11 were the last two items that needed nobody. A14 has left our
+  side (ADR-104), A10 is attributed in part (ADR-107) and re-framed at SB01 (ADR-108) with its remaining questions
+  on the designer's side, A08 rests on Q4b alone, A20's residual waits on the HLP factor answer, and P8.2's next
+  stage plus the whole design engine sit behind gate 1.
+- **The bottleneck is the owner's questions, now five:** T5 (is table 1 per-pile at the pier — one word), T9/Q5
+  (the abutment sill length, the soil wall's fill, what table 1 includes), **T12/Q6 (which SLS value governs at
+  SB01 B1 and SB02 — new today)**, T7/Q4b (the SLS soffit stress table, seventh day) and T6 (the AS 5100 folder,
+  which gate 1 now needs twice over).
+- **Unblocked by none of them, and the next thing worth starting:** P9.0 + P9.1, the agent harness and the
+  Checker, which need the owner's acceptance of §3 of `docs/P9_AGENT_IMPLEMENTATION_PLAN.md` rather than any
+  engineering input. That acceptance is the one decision that would put work back on our side.
+
 ## 2026-12-26 (morning) — position verified against the repository; no work yet, one stale note corrected
 
 - **Nothing has moved since 25 Dec.** `p4-verification` head is **`03f671c`** (the changelog commit for the
