@@ -1,4 +1,27 @@
-# Current status — 2026-12-25
+# Current status — 2026-12-26
+
+## 2026-12-26 (morning) — position verified against the repository; no work yet, one stale note corrected
+
+- **Nothing has moved since 25 Dec.** `p4-verification` head is **`03f671c`** (the changelog commit for the
+  25 Dec entries), `main` untouched at **`dfbcb30`**, working tree clean, remote agrees, **no commits on
+  26 Dec**. The **701 PASS / 1 FAIL** record of 25 Dec therefore stands as the current one; the suite was not
+  re-executed this morning because no code changed (a fresh clone still needs `git fetch --unshallow` and
+  `./build.sh` first).
+- **Correction to `NEXT_SESSION.md`.** Its header named `26b0482` (T3) as the head's predecessor. That was three
+  commits stale: the actual chain is `26b0482` → `d597fa4` (the handover notes themselves) → `baf6a87` (ADR-106)
+  → `3f6fea4` (ADR-107) → `03f671c` (changelog). The body of the notes already named `baf6a87` and `3f6fea4`
+  correctly, so only the header was wrong. It now states the verified position and says when it was verified.
+- **The queue as it now stands, and it is the thing to note:** after 25 Dec **only one gap action is still ours
+  to run** — T10, SB01's own −25.0 % abutment under-read, which ADR-107 does not touch and which is the smallest
+  remaining gap of the set. A14 has left our side (ADR-104, bounded exhaustively), A10 is partly attributed with
+  its remaining questions on the designer's side (Q5), A08 rests on Q4b alone, and P8.2's next stage plus the
+  whole design engine sit behind gate 1. **The bottleneck is now almost entirely the owner's four questions**
+  (T5, T9, T7, T6), of which T5 is one word.
+- **Added to today's list as T11, and it needs nobody:** the full-envelope switch confirmation
+  (`tools/switches_envelope.py`) has been run on SB42 (ADR-096), SB41 EB and SB01 (ADR-102) but **never on SB02
+  or SB41 WB**, so the single-row caveat behind every A04 / A20 statement is still formally open across the set.
+  It writes nothing and turns no switch on in any project; it closes a caveat, not a gap.
+- **Nothing adopted:** no description changed, no value accepted, no engineering number moved to suit a report.
 
 ## 2026-12-25 (later) — T8 started and partly attributed, and the two flagged rows resolved (ADR-106, ADR-107)
 

@@ -1,7 +1,11 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-25, after the work. Branch `p4-verification` head: **the commit that carries these
-notes**, whose predecessor is `26b0482` (T3); `main` untouched at `dfbcb30`. Working tree clean, remote agrees.
+**Last updated:** 2026-12-25, after the work; **verified against the repository 2026-12-26 (morning), nothing
+changed since.** Branch `p4-verification` head is **`03f671c`** (the changelog commit for the 25 Dec entries),
+whose predecessors are `3f6fea4` (ADR-107) and `baf6a87` (ADR-106); these notes themselves were written at
+`d597fa4`, two commits earlier, which is why the paragraph below says what it says. `main` untouched at
+`dfbcb30`. Working tree clean, remote agrees. No commits on 26 Dec.
+
 *(Wording fixed deliberately: naming a hash here is what produced the same "notes record the previous commit"
 correction on 19, 20, 23 and 24 Dec — the notes are always written before the commit that carries them, so the
 hash cannot be known when they are written. Check the head with `git log -1`, not from this line.)*
