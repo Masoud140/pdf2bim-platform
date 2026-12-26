@@ -343,3 +343,18 @@ are on the benchmark's own numbers:
    answered in a word.
 
 Nothing has been adopted and no comparison row has been changed. See `docs/T10_SB01_ABUTMENT.md`.
+
+---
+
+## Sent as one letter, 2026-12-26
+
+Q4b, Q5, Q6, the pier per-pile question (A23) and T6's two engineering items (the SB41 EB transfer f'cp and the
+fpb / E provenance) were consolidated into **`docs/QUERY_LETTER_2026-12-26.md`** — one document, six questions,
+ordered cheapest-to-answer first, each stated with the evidence that prompted it and each answerable in a word or
+a line. The letter asks the designer to agree with nothing: where our figure differs from his we have left our
+figure alone and asked which quantity his is.
+
+The two items that are **not** the designer's are deliberately absent from it: the location of the licensed
+AS 5100 folder (gate 1, the owner's to supply, and nobody else can) and the acceptance of §3 of
+`docs/P9_AGENT_IMPLEMENTATION_PLAN.md` (the owner's decision).
+
