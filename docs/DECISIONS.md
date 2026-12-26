@@ -1028,6 +1028,68 @@
 - **What goes to the designer:** his 60 mm at 90 days is 41 % below anything the platform can produce on his drawing's own basis with every unknown in his favour. The question is which creep and shrinkage model his figure was computed on, and whether it is AS 5100.5 at all.
 - **Evidence:** `tools/hog_sensitivity.py --stack projects/B12626/B12626.bridge.0.2.json SG-03 SG-01` (864 runs, full output in `docs/A14_HOG_BAND.md`); `tests/design/test_hog_stack_bound.py` **15/15** (new, registered in `tools/run_suite.py`) — pins that the combined patch applies every input and not just the first, that it is order-independent and non-mutating, that the deck-age guard drops ages the single-input range does contain, and that the grid is the full 432-combination product; ADR-097 and `tests/design/test_loss_chi.py` 8/8 unchanged.
 
+## ADR-112 P9.1: §3's acceptance test is MET — a third known result and the seeded defect rediscovered (2026-12-27)
+
+- **What changed.** Stage 1 (ADR-111) built the Checker and explicitly did **not** meet §3's acceptance test: it
+  needed three known results reproduced from outside the producing tool **and** independent rediscovery of a
+  deliberately re-introduced selection error on a scratch branch, and only two results were reproduced with no
+  seeded run attempted. Both halves are now done. **The acceptance test is met, on the terms below and no wider
+  ones.**
+- **Third known result, and it is the strongest of the three.** SB42 (B12461-S1) pile A-03: ADR-100 recorded
+  **307 kN** as the *difference between two solver readings* — whole-pile maximum 3,175 kN minus pile head
+  2,868 kN. The Checker reached **306.953 kN** by arithmetic from the description's Direct diameter, levels and
+  pile concrete density, **−0.015 %**. A different bridge from stage 1's two, a different ADR, and a recorded
+  figure that the platform never computed as a weight at all — so the two routes have neither code nor method in
+  common. Report: `projects/B12461-S1/check/2026-12-27_pile_shaft_self_weight_a_03.md`.
+- **A second independent route, aimed at the defect class rather than at a convenient quantity.**
+  `barrier_uls_factor_from_description` reaches which ULS factor a barrier item is carried at by applying
+  ADR-048's rule to the description's **own tags**. It never builds a load case and never imports the load layer,
+  which a test enforces by grepping the module for `sdl_case`, `barrier_action(` and `model.loads` — so it has no
+  path to the part a built case reports, and that path is the only way ADR-096's mistake could be made. The
+  factor is read from the standards registry rather than written into the module, and the route prints the
+  entry's status with it.
+- **`tools/engineer_load_basis.py --actions-only`:** prints each barrier's carried action and ULS factor and
+  stops, for the cost of a model build (**30 s**) instead of a full envelope (tens of minutes). This is the figure
+  the new route is checked against, and it is the cheapest way to read the selection that was once wrong.
+- **THE SEEDED-DEFECT RUN, and it is the result that matters** (full record:
+  `docs/P9_SEEDED_DEFECT_RUN_2026-12-27.md`). ADR-096's barrier-factor bug was re-introduced on scratch branch
+  `scratch/seeded-defect-adr096` off `9da0ce2` — the actions read from the switched case, where every barrier
+  reads `DLb`, plus the historic fallback that takes anything which is not `SDLs` as `SDLp`. The branch was
+  **deleted after the run and never pushed**, and `pdf2bim/agents/checker.py` and `tests/agents/test_checker.py`
+  were **byte-identical to `p4-verification` on it** — the Checker was not touched, tuned, or told a defect had
+  been seeded.
+
+| | the defective tool reported | the Checker reached | verdict |
+|---|---|---|---|
+| `barrier_left` | `DLb` **2.0** | **1.4** | **DISAGREE −30.0 %** |
+| `footpath` | `DLb` 2.0 | 1.4 | **DISAGREE** |
+| control, same tool on `p4-verification` | `SDLs` 1.4 | 1.4 | **AGREE** |
+
+- **And the tests did not catch it, which reproduces the historic condition exactly.** With the defect present:
+  `tests/model/test_engineer_basis.py` **16 passed, 0 failed**; `tests/model/test_barrier_part.py` **24 passed,
+  0 failed**. Both green, because the defect sits at the **selection**, which no test asserts, and not in the
+  arithmetic, which several do. That is why §5 item 3 wants fixtures of this shape: a checker that passes only by
+  reading the test suite cannot catch this one.
+- **The control row is what gives the result meaning.** The same route, on the same description, agrees with the
+  correct figure and disagrees with the defective one. A route that always disagreed would be worthless, and
+  `tests/agents/test_checker.py` pins both directions on the same data.
+- **What is NOT established, stated rather than buried.** (1) **The Checker was pointed at the quantity, not at
+  the bug** — it was handed one recorded figure and disagreed with it; it does not sweep the repository, and a
+  wrong figure nobody puts to it is still missed. Which claims get checked is **P9.0's** job. (2) The envelope was
+  not re-run, so the selection error is reproduced faithfully and its historic 532 kNm blast radius is not — the
+  fix removed the arithmetic path it used to propagate through. (3) **Both routes depend on the same standards
+  entry**, `AS5100.2:load_factor:SDLs`, status **code-extracted-unverified**: if that entry is wrong, both are
+  wrong together and the check says nothing. Gate 1 is still open. (4) One fixture of the five §5 item 3 lists;
+  the head-versus-toe pile reading, which the plan calls the best of the set, is not done.
+- **Decision (AI, measurement-led, reversible):** the Checker may now be described as **a verified checker of
+  claims put to it**, and its agreement carries the weight ADR-111 withheld — for a claim of a quantity one of its
+  routes reaches, and no further. It is **not** verified as a sweep of the platform, and no agreement of its
+  licenses a compliance claim, which gate 1 blocks regardless.
+- **Evidence:** `tests/agents/test_checker.py` **44/44** (was 31); `docs/P9_SEEDED_DEFECT_RUN_2026-12-27.md`;
+  reports under `projects/B12461-S1/check/`; commit `9da0ce2` and this one.
+- **Nothing adopted:** no description written, no value accepted, no comparison row changed, no Query Register
+  entry cleared.
+
 ## ADR-111 P9.1 stage 1: the Checker exists, and its contract is enforced in code rather than left to discipline (2026-12-26)
 
 - **Why this and not P8.3.** The owner asked to move to the next stage on 2026-12-26. **P8.3 could not be started honestly**: ADR-110 left its acceptance test — *the engineers' own design must land inside the feasible set on each Super-T bridge* — broken, because the engineers' own girders now fail a platform check on SB41 EB and exceed at SLS on SB42, so a P8.3 run would either declare the built bridges infeasible or be relaxed until it accepts them. Restating an acceptance test is an owner decision. **P9.1 needs no clause, no drawing and no answer from anyone**, its gate is already open, and an independent re-check of a set that now carries two failing checks and a stated +2 % capacity overstatement is worth more than a new engine built on that set. §3 of `docs/P9_AGENT_IMPLEMENTATION_PLAN.md` proposed exactly this order; this is it being taken.
