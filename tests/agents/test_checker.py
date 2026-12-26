@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""P9.1 — `pdf2bim/agents/checker.py`, the Checker's contract (ADR-111, stage 1).
+
+A Checker's only value is that it cannot be talked into agreeing. Everything that would let it agree wrongly, or
+present someone else's number as its own, is pinned here:
+
+  1. **A route never sees the claim.** It is handed the description only, so it cannot read the answer it is meant
+     to reach independently. If a route could see the recorded figure, nothing it returned would be evidence.
+  2. **A route cannot return a figure it did not compute.** `Finding.state` admits only `own` or `recorded`, and
+     `check()` rejects a route that returns a `recorded` figure — that is the exact shape of a Checker that
+     "reproduces" a number by passing it through.
+  3. **It must actually DISAGREE.** A tool that always agrees is the failure mode that matters most, so the
+     disagreement path is tested on the same real pile as the agreement path.
+  4. **It refuses rather than assumes.** A missing diameter, level or density must produce no figure and a stated
+     reason — never a substituted "typical" value.
+  5. **A verdict needs both figures in the same unit**, and a claim with nothing recorded cannot be agreed with.
+  6. **The report labels whose every figure is**, so a reader cannot mistake the recorded figure for a reproduction.
+  7. The arithmetic itself, against the real SB01 piles recorded in ADR-103.
+
+The real figures are the 2026-12-26 runs in `projects/B12452/check/`. No bridge is built and no solver runs here.
+"""
+import math
+import os
+import sys
+
+R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, R)
+
+from pdf2bim.agents import checker as C
+
+res = []
+
+
+def t(name, ok, info=""):
+    res.append(bool(ok))
+    print(("PASS " if ok else "FAIL ") + name + (f"  [{info}]" if info else ""))
+
+
+def doc_for(D=1050.0, top=7.306, toe=-11.5, gamma=25.0, pile_id="A01-11"):
+    pile = {"id": {"value": pile_id}}
+    if D is not None:
+        pile["diameter"] = {"value": D, "tag": "Direct"}
+    if top is not None:
+        pile["rl_top"] = {"value": top, "tag": "Direct"}
+    if toe is not None:
+        pile["rl_toe"] = {"value": toe, "tag": "Direct"}
+    conc = {"rows": []}
+    if gamma is not None:
+        conc["rows"].append({"cells": {"element": "piles", "density": gamma},
+                             "source": {"doc": "DRG-0250"}, "tag": "Direct"})
+    return {"supports": [{"id": {"value": "A"}, "piles": {"rows": [pile]}}], "materials": {"concrete": conc}}
+
+
+RT = C.ROUTES["shaft_self_weight_arithmetic"]
+CLAIM = C.Claim(quantity="pile shaft self weight", recorded=407.0, unit="kN",
+                source="docs/A10_SHARED_ABUTMENT_GROUP.md, ADR-103", subject="A01-11")
+
+# --- 1. a route never sees the claim -----------------------------------------------------------------------------
+seen = {}
+
+
+@C.route("spy_route", "pile shaft self weight", "a test route that records what it was given")
+def _spy(doc, subject):
+    seen["args"] = (doc, subject)
+    return C.Finding(1.0, "kN")
+
+
+C.check(C.Claim(quantity="pile shaft self weight", recorded=999.0, unit="kN", source="x", subject="A01-11"),
+        C.ROUTES["spy_route"], doc_for())
+t("a route is handed the description and the subject only — never the claim",
+  set(seen["args"][0]) == {"supports", "materials"} and seen["args"][1] == "A01-11"
+  and not any(isinstance(x, C.Claim) for x in seen["args"]))
+t("so it cannot read the recorded figure it is meant to reach independently",
+  "999" not in str(seen["args"]))
+
+# --- 2. a route cannot pass a recorded figure off as its own -------------------------------------------------------
+def _try(f):
+    """True if calling f() raises — used to pin the refusals."""
+    try:
+        f()
+        return False
+    except Exception:
+        return True
+
+
+t("Finding refuses any provenance but own or recorded",
+  _try(lambda: C.Finding(1.0, "kN", state="verified")))
+t("and a route that produces no figure must say why it refused",
+  _try(lambda: C.Finding(None, "kN")))
+
+
+@C.route("passthrough_route", "pile shaft self weight", "a route that returns the claim's own figure")
+def _pass(doc, subject):
+    return C.Finding(407.0, "kN", state="recorded")
+
+
+t("check() rejects a route that returns a figure it did not compute — the passthrough failure mode",
+  _try(lambda: C.check(CLAIM, C.ROUTES["passthrough_route"], doc_for())))
+
+# --- 3. it must actually disagree ----------------------------------------------------------------------------------
+agree = C.check(CLAIM, RT, doc_for())
+t("the real SB01 A01-11 claim of 407 kN is AGREED, within 0.03 %",
+  agree["verdict"] == C.AGREE and abs(agree["difference_pct"]) < 0.05,
+  f"{agree['finding'].value:,.1f} kN, {agree['difference_pct']:+.3f} %")
+wrong = C.check(C.Claim(quantity="pile shaft self weight", recorded=520.0, unit="kN", source="wrong on purpose",
+                        subject="A01-11"), RT, doc_for())
+t("the SAME route DISAGREES with a wrong figure for the same pile",
+  wrong["verdict"] == C.DISAGREE and abs(wrong["difference_pct"] + 21.7) < 0.1,
+  f"{wrong['difference_pct']:+.2f} %")
+edge = C.check(C.Claim(quantity="pile shaft self weight", recorded=407.104 * 1.02, unit="kN", source="2 % out",
+                       subject="A01-11", tolerance_pct=1.0), RT, doc_for())
+t("a figure 2 % out fails a 1 % tolerance, so the tolerance is applied rather than decorative",
+  edge["verdict"] == C.DISAGREE, f"{edge['difference_pct']:+.2f} %")
+t("and a tolerance of zero or less is refused outright",
+  _try(lambda: C.Claim(quantity="q", recorded=1.0, unit="kN", source="s", tolerance_pct=0.0)))
+
+# --- 4. it refuses rather than assumes --------------------------------------------------------------------------------
+for field, kw in (("diameter", {"D": None}), ("rl_top", {"top": None}), ("rl_toe", {"toe": None}),
+                  ("pile concrete density", {"gamma": None})):
+    out = C.check(CLAIM, RT, doc_for(**kw))
+    t(f"a missing {field} produces NO figure and a stated reason",
+      out["finding"].value is None and field in (out["reason"] or "") and out["verdict"] == C.CANNOT_EVALUATE)
+absent = C.check(C.Claim(quantity="pile shaft self weight", recorded=407.0, unit="kN", source="s",
+                         subject="Z99-99"), RT, doc_for())
+t("a pile that is not in the description is refused, not invented",
+  absent["finding"].value is None and "not in this description" in absent["reason"])
+inverted = C.check(CLAIM, RT, doc_for(top=-11.5, toe=7.306))
+t("a toe above the head is refused rather than returning a negative weight",
+  inverted["finding"].value is None and "not above" in inverted["reason"])
+
+# --- 5. a verdict needs two comparable figures ---------------------------------------------------------------------
+nores = C.check(C.Claim(quantity="pile shaft self weight", recorded=None, unit="kN", source="s", subject="A01-11"),
+                RT, doc_for())
+t("a claim with nothing recorded cannot be agreed with",
+  nores["verdict"] == C.CANNOT_EVALUATE and "no recorded figure" in nores["reason"])
+unit = C.check(C.Claim(quantity="pile shaft self weight", recorded=407.0, unit="kip", source="s",
+                       subject="A01-11"), RT, doc_for())
+t("figures in different units are not compared",
+  unit["verdict"] == C.CANNOT_EVALUATE and "units differ" in unit["reason"])
+t("a route cannot be run against a claim about a different quantity",
+  _try(lambda: C.check(C.Claim(quantity="something else", recorded=1.0, unit="kN", source="s"), RT, doc_for())))
+
+# --- 6. the report labels whose every figure is -----------------------------------------------------------------------
+md = C.report_markdown(agree, "B12452", when="2026-12-26")
+t("the report marks the Checker's figure as its own and the claim's as the platform's",
+  "**the Checker's own**" in md and "the platform's, from" in md)
+t("it states the verdict and the route that produced it",
+  "**Verdict: AGREE**" in md and "shaft_self_weight_arithmetic" in md)
+t("it says agreement is not a guarantee, and names the shared-input risk",
+  "not a guarantee" in md and "Assumed" in md)
+dmd = C.report_markdown(wrong, "B12452", when="2026-12-26")
+t("a disagreement is reported as a finding and not as a correction",
+  "a finding, not a correction" in dmd and "has changed neither" in dmd)
+t("the report shows the workings, so the arithmetic can be checked by hand",
+  "pi/4D^2" in md and "25.0 kN/m3" in md)
+t("the report path is per project and per date",
+  C.report_path("B12452", "pile shaft self weight A01-11", when="2026-12-26", root=".")
+  .endswith(os.path.join("projects", "B12452", "check", "2026-12-26_pile_shaft_self_weight_a01_11.md")))
+
+# --- 7. the arithmetic itself ------------------------------------------------------------------------------------------
+f = RT.fn(doc_for(), "A01-11")
+expect = math.pi / 4.0 * 1.050 ** 2 * (7.306 + 11.5) * 25.0
+t("the weight is pi/4 x D^2 x L x gamma on the Direct values", abs(f.value - expect) < 1e-9,
+  f"{f.value:,.3f} kN")
+t("a diameter in millimetres is taken as millimetres and one in metres as metres",
+  abs(RT.fn(doc_for(D=1.050), "A01-11").value - f.value) < 1e-9)
+t("the density actually used is reported, so an Assumed one cannot pass unseen",
+  "25.0 kN/m3" in " ".join(f.workings) and "DRG-0250" in " ".join(f.workings))
+t("halving the density halves the weight, so the density is not a constant in the route",
+  abs(RT.fn(doc_for(gamma=12.5), "A01-11").value - f.value / 2.0) < 1e-9)
+t("SB01 B01-11's recorded 465 kN is reproduced within 0.03 %",
+  abs(RT.fn(doc_for(top=7.476, toe=-14.0, pile_id="B01-11"), "B01-11").value - 465.0) / 465.0 * 100 < 0.03,
+  f"{RT.fn(doc_for(top=7.476, toe=-14.0, pile_id='B01-11'), 'B01-11').value:,.1f} kN")
+
+# --- 8. the Checker writes nothing but its own report ---------------------------------------------------------------------
+src = open(os.path.join(R, "pdf2bim", "agents", "checker.py")).read()
+t("the module cannot write a description, accept a value or clear a register entry",
+  not any(k in src for k in ("accept(", "write_description", "register.accept", "json.dump")))
+t("and it says so in the report it produces",
+  "no description is written, no value accepted" in md)
+
+print(f"\n{sum(res)}/{len(res)} passed")
+sys.exit(0 if all(res) else 1)

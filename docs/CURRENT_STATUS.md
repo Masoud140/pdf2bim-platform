@@ -1,5 +1,52 @@
 # Current status — 2026-12-26
 
+## 2026-12-26 (later still) — P9.1 stage 1 built: the Checker exists and demonstrably disagrees (ADR-111)
+
+- **State:** `p4-verification` advanced `af6b7f5` → this commit; `main` untouched at `dfbcb30`; tree clean.
+  **Suite executed on the finished work: 752 PASS / 1 FAIL** — 721 plus exactly the 31 assertions of the new
+  suite, so nothing regressed; the one failure is still the deliberately unfixed font-blocked `mct writer P3b`.
+- **Why the Checker and not P8.3.** The owner asked to move to the next stage. **P8.3 could not be started
+  honestly:** ADR-110 broke its acceptance test, because the engineers' own girders now fail a platform check on
+  SB41 EB and exceed at SLS on SB42, so a P8.3 run would either declare the built bridges infeasible or be
+  relaxed until it accepts them — and relaxing a check to make a benchmark pass is the one thing the design engine
+  must never do. **Restating an acceptance test is the owner's decision, so P8.3 was left alone**, recorded, and
+  the proposed departure in §3 of `docs/P9_AGENT_IMPLEMENTATION_PLAN.md` taken instead. P9.1 needs no clause, no
+  drawing and no answer from anyone.
+- **What exists now:** `pdf2bim/agents/checker.py` and `tools/checker.py`. Input is a description plus **one
+  recorded figure**; the Checker reaches the same quantity by an **independent route** and reports AGREE /
+  DISAGREE / CANNOT EVALUATE with both figures attached and the arithmetic printed, at
+  `projects/<id>/check/<date>_<quantity>.md`.
+- **Two parts of the contract are enforced by the code rather than by discipline**, because a checker that can be
+  talked into agreeing is worse than none: a route is handed the description and the subject **only, never the
+  claim**, so it cannot read the answer it is meant to reach independently; and every figure carries provenance
+  (`own` / `recorded`), with `check()` **rejecting outright** a route that returns the recorded figure as its own.
+- **First route — `shaft_self_weight_arithmetic`:** π/4 · D² · (rl_top − rl_toe) · γ from the pile's Direct
+  diameter, levels and the pile concrete density. **No model is built, no section library consulted and no solver
+  run**, so it shares no code with the engine that produced the figure under test. It **refuses rather than
+  assumes**: a missing diameter, level or density, a pile absent from the description, or a toe above the head
+  each produce no figure and a stated reason.
+- **Executed against two known ADR-103 results and reproduced both from outside the producing tool:** SB01
+  **A01-11 recorded 407 kN → 407.104 kN (+0.025 %)** and **B01-11 recorded 465 kN → 464.903 kN (−0.021 %)**.
+  ADR-103 had verified this on all 66 piles *with* the producing tool; this is the first time it has been reached
+  from outside it.
+- **It disagrees when it should, which is the property that matters.** The same route against a deliberately wrong
+  520 kN for the same pile returns **DISAGREE at −21.7 %**, and a figure 2 % out fails a 1 % tolerance. A
+  disagreement is reported as **a finding, not a correction** — both figures stated, neither changed.
+- **What agreement is worth, printed in the report itself:** two routes concurring is evidence about the recorded
+  figure and **not the same as the quantity being correct** — both can share a wrong input, and inputs the route
+  depends on may themselves be Assumed. The report prints the density it used and its source drawing for exactly
+  that reason.
+- **Stage 1 only, and the acceptance test is NOT met.** §3 requires three known results reproduced **and**
+  independent rediscovery of a deliberately re-introduced selection error (the barrier-factor bug the obvious
+  fixture). Two are reproduced; no seeded-defect run has been attempted. **The Checker is not yet a verified
+  checker and nothing may be inferred from its agreement beyond this.** P9.0, the harness that would run it
+  unattended, is not started.
+- **Still the owner's, and unchanged by any of today's work:** gate 1 (the licensed AS 5100 folder), A13 (the
+  geotechnical report), **P8.3's acceptance test**, and §7's two open items on agent runs — the per-run compute
+  ceiling and the branch policy.
+- **Nothing adopted:** no description written, no value accepted, no comparison row changed, no Query Register
+  entry cleared. The module cannot do any of those and a test pins that it cannot.
+
 ## 2026-12-26 (later) — the six designer queries closed UNANSWERED; the queue is clear and the engineering is not (ADR-110)
 
 - **Owner instruction:** *"Don't have access to the designer in this time, close the questions for this bridge."*
