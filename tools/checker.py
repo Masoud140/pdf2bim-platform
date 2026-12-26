@@ -25,6 +25,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
 
 from pdf2bim.agents import checker as C  # noqa: E402
+from pdf2bim.agents import harness as H  # noqa: E402
 
 
 def main():
@@ -38,7 +39,11 @@ def main():
     ap.add_argument("--tolerance", type=float, default=1.0, help="agreement tolerance, per cent (default 1.0)")
     ap.add_argument("--write", action="store_true", help="write the report under projects/<id>/check/")
     ap.add_argument("--list", action="store_true", help="list the registered independent routes")
+    ap.add_argument("--ceiling", type=float, default=None,
+                    help=f"per-run compute ceiling in seconds (P9.0 default {H.DEFAULT_CEILING_S:g})")
     a = ap.parse_args()
+    if a.ceiling is None:
+        a.ceiling = H.DEFAULT_CEILING_S
 
     if a.list:
         print("\nRegistered independent routes\n")
@@ -56,14 +61,23 @@ def main():
     project = os.path.basename(os.path.dirname(path))
     claim = C.Claim(quantity=rt.quantity, recorded=a.recorded, unit=a.unit,
                     source=a.source or "not stated", subject=a.subject, tolerance_pct=a.tolerance)
-    out = C.check(claim, rt, doc)
-    md = C.report_markdown(out, project)
+
+    # Every Checker run goes through the P9.0 harness (ADR-113), so the allowlist, the compute ceiling and the
+    # run record apply by construction rather than by remembering to ask for them.
+    run = H.Run(role=H.CHECKER, project=project, ceiling_s=a.ceiling, root=ROOT).note_input(path)
+    out = run.call("pdf2bim.agents.checker.check", C.check, claim, rt, doc)
+    md = run.call("pdf2bim.agents.checker.report_markdown", C.report_markdown, out, project)
     print(md)
     if a.write:
         p = C.report_path(project, f"{rt.quantity} {a.subject}".strip(), root=ROOT)
         os.makedirs(os.path.dirname(p), exist_ok=True)
         open(p, "w").write(md)
+        run.note_artefact(p).finish()
+        rp = run.write_record(root=ROOT)
         print(f"written: {os.path.relpath(p, ROOT)}")
+        print(f"run record: {os.path.relpath(rp, ROOT)}")
+    else:
+        run.finish(require_artefact=False)
     sys.exit(0 if out["verdict"] != C.DISAGREE else 2)
 
 

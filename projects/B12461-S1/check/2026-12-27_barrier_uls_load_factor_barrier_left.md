@@ -6,7 +6,7 @@ Produced by the Checker (P9.1, ADR-111). It was given the description and **one 
 
 | | figure | whose |
 |---|---|---|
-| recorded, under test | 1.400 - | the platform's, from tools/engineer_load_basis.py --actions-only on this description, 2026-12-27; the corrected reading of ADR-096 / ADR-098 |
+| recorded, under test | 1.400 - | the platform's, from tools/engineer_load_basis.py --actions-only on this description, 2026-12-27 |
 | this check | 1.400 - | **the Checker's own**, by `barrier_uls_factor_from_description` |
 | difference | +0.000 - (+0.000 %) | tolerance ±1 % |
 

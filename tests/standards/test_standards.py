@@ -158,5 +158,21 @@ def fresh_equals_committed():
 
 t("committed data files equal a fresh extraction (inventory not edited by hand)", fresh_equals_committed())
 
+# --- gate 1, made mechanical (ADR-114) ------------------------------------------------------------------------
+# T6 is closed as a queue item and NOT as engineering: no licensed AS 5100 copy has been supplied, so every entry
+# the shipped registry holds is still unverified and the platform may make no compliance claim about any bridge.
+# That consequence is asserted here rather than only written in a document, so it cannot quietly stop being true.
+_LIVE = Standards()
+_shipped = list(_LIVE.entries.values())
+t("gate 1 is open: NOT ONE shipped standards entry is approved",
+  not any(e.get("status") == "approved" for e in _shipped),
+  f"{len(_shipped)} entries, statuses {sorted({e.get('status') for e in _shipped})}")
+t("nor checked — no entry has been read against an authorised copy",
+  not any(e.get("status") == "checked" for e in _shipped))
+t("no shipped entry names an authorised source, which is what a licensed copy would give it",
+  not any((e.get("reference") or {}).get("authorised_source") for e in _shipped))
+t("so a result that uses any shipped entry is UNVERIFIED, and no compliance claim can rest on it",
+  (lambda S: (S.get(sorted(S.entries)[0]), S.result_status())[1])(Standards()) == UNVERIFIED)
+
 print(f"\n{sum(res)} passed, {len(res) - sum(res)} failed")
 sys.exit(0 if all(res) else 1)

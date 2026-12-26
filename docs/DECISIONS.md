@@ -1028,6 +1028,121 @@
 - **What goes to the designer:** his 60 mm at 90 days is 41 % below anything the platform can produce on his drawing's own basis with every unknown in his favour. The question is which creep and shrinkage model his figure was computed on, and whether it is AS 5100.5 at all.
 - **Evidence:** `tools/hog_sensitivity.py --stack projects/B12626/B12626.bridge.0.2.json SG-03 SG-01` (864 runs, full output in `docs/A14_HOG_BAND.md`); `tests/design/test_hog_stack_bound.py` **15/15** (new, registered in `tools/run_suite.py`) — pins that the combined patch applies every input and not just the first, that it is order-independent and non-mutating, that the deck-age guard drops ages the single-input range does contain, and that the grid is the full 432-combination product; ADR-097 and `tests/design/test_loss_chi.py` 8/8 unchanged.
 
+## ADR-114 The owner's three remaining items closed on the carried conservative reading — as a queue, not as engineering (2026-12-27)
+
+- **Owner instruction, 2026-12-27:** *"Do yours after that close all of mine at assume conservative approach and
+  close and move on."* Done. **The distinction ADR-110 drew is kept exactly:** these are closed as a **queue**, so
+  that nothing is waiting on an answer that is not coming, and **not one of them is closed as engineering**. No
+  value is accepted, no clause is assumed, no description is written, no comparison row is changed, and
+  `tools/query_register.py` still refuses AI acceptance. In each case the conservative reading is **the one the
+  platform already carries**, which is why closing cost nothing and changed no number.
+- **Read this before reading the three.** Closing an item removes a question from the queue. It does **not** build
+  what the question was blocking, and on two of the three the conservative reading is *the limitation standing
+  permanently* rather than anything being unblocked. A reader who takes "closed" to mean "resolved" will get all
+  three wrong.
+
+### T17 — P8.3's acceptance test: HELD, and P8.3 stays unbuilt
+
+- The test reads *the engineers' own design must land inside the feasible set on each Super-T bridge*. ADR-110
+  broke it: on two of the five bridges the engineers' own girders fail a platform check — **SB41 EB 41A-S3-04
+  transfer compression u = 1.07** on drawing 0700's own f'cp 35, and **SB42 42-S1-05 SLS soffit tension 7.13
+  against the 3.16 MPa limit**, unexplained.
+- Two options were recorded on 2026-12-26: (a) accept the engineers' design as feasible **except** on the named
+  checks, or (b) **hold P8.3** until gate 1 and those two checks resolve.
+- **The conservative reading is (b), and it is taken.** (a) relaxes the benchmark so that designs failing a
+  platform check are admitted into the feasible set, and *relaxing a check to make a benchmark pass is the one
+  thing the design engine must never do* — ADR-090 already calls cheaper-because-a-check-was-relaxed a defect.
+  Between holding a stage and weakening a check, holding is the only conservative direction there is.
+- **Consequence, stated plainly: this closure does not unblock P8.3 — it confirms P8.3 is blocked.** The queue
+  item is closed; the stage is not started; **P9.4, the design engineer, stays gated behind it**. An AI did not
+  restate the acceptance test, which was never its to restate. If P8.3 is to be built, the owner restates the
+  test, and reopening this is one sentence from him.
+
+### T6 — gate 1, the licensed AS 5100 folder: CLOSED AS PERMANENTLY UNANSWERED, and the limitation becomes load-bearing
+
+- No licensed copy has been supplied, and **no conservative default substitutes for a verified clause** — a
+  substituted factor would be exactly the invented value ADR-001 forbids. There is no reading of this item that
+  closes it as engineering, so the conservative closure is to **stop asking and carry the consequence in full**.
+- **What is now a standing statement rather than a pending question:** every one of the shipped standards entries
+  is `code-extracted-unverified`; not one is approved, not one is checked, and not one names an authorised
+  source. Therefore **the platform makes no compliance claim about any of the five bridges, and none about any
+  decision the P8.2 constraint model binds** (15 decisions, 14 code entries, zero verified). Every output keeps
+  **preliminary — not for construction**, and that label is load-bearing on all five bridges, not a formality.
+- **Made mechanical in the same session, so it cannot quietly stop being true:** four assertions added to
+  `tests/standards/test_standards.py` (**34 passed**) pin that no shipped entry is approved or checked, that none
+  carries an authorised source, and that any result using one is `UNVERIFIED`. The day a licensed copy arrives and
+  an entry is reviewed **by a person**, those assertions are what will have to be revisited — deliberately.
+- Reopening is also one sentence: the path to the PDFs.
+
+### T18 — A13, the geotechnical report: CLOSED on the approved assumption, every pile moment still flagged
+
+- The owner already approved assumed soil spring values on **2026-12-17**, flagged, as a data request rather than
+  a blocker. The conservative reading is that approval unchanged: the springs stay **D-1 placeholders**, every
+  pile moment in the set stays **Missing — Flagged**, and the **−44 to −53 %** pile-moment differences against
+  drawing 0201 table 1 **are not carried as a platform gap and are not attributed to the model** — they sit
+  outside comparison until real spring values exist. Nothing is adopted and no row moves.
+- **Not closed:** `docs/QUERY_LETTER_2026-12-26.md` is written and **unsent**. The six designer queries
+  (T5 per-pile at the pier, Q5 the sill length and section, Q6 which SLS value governs, Q4b the soffit stress
+  table) remain closed-unanswered under ADR-110 and **every one reopens the moment the designer answers**. Q6
+  alone decides whether SB01 has a residual gap at all. Closing T18 does not send the letter.
+
+### What this leaves
+
+- **Nothing is now waiting on the owner.** The queue is clear and, as on 26 December, **the engineering is not**:
+  two checks still do not pass, gate 1 is still open and now permanently load-bearing, six queries are closed
+  unanswered, and §6's design gate is met on **no bridge in this set**. A green suite says nothing about any of
+  that, and no test failure corresponds to either failing check.
+- **Status:** accepted as a queue closure on the owner's instruction. **Not** an engineering resolution of
+  anything, and every item above reopens on one sentence from him.
+
+## ADR-113 P9.0: the agent harness, and §7's two open items answered conservatively (2026-12-27)
+
+- **Decision (AI, provisional and reversible), on the owner's instruction of 2026-12-27** — *"do yours… then close
+  all of mine at assume conservative approach"*. P9.0 is built, and the two open items §7 of
+  `docs/P9_AGENT_IMPLEMENTATION_PLAN.md` put to the owner are taken at their conservative reading rather than left
+  blocking. **Both are settings, not engineering values**, which is why they can be taken this way at all: neither
+  touches a load, a capacity, a clause or a comparison row.
+- **§7 item 1, the per-run compute ceiling — 600 s, and deliberately too small for an envelope.** A single SB42
+  envelope is tens of minutes. The conservative reading is the one that will **not** admit one: an unattended run
+  cannot start an envelope by itself, and a run that passes the ceiling is stopped at its next tool call and
+  recorded as stopped. Raising it is per run and explicit. The expensive direction is the one that needs a person.
+- **§7 item 2, the branch policy — a scratch branch per run, deleted after it, never pushed.** The conservative
+  reading over one shared agent branch, and the one T15 already used in practice
+  (`scratch/seeded-defect-adr096`, deleted). Plan §2 row 5 is why: two parallel sessions on one branch produced
+  two ADR-090s and two ADR-091s, and a citation by number resolved to two different decisions. A per-run branch
+  that never outlives its run cannot collide in the record.
+- **What P9.0 is, and §4's acceptance test.** `pdf2bim/agents/harness.py`: a **role** is a tool allowlist, a
+  forbidden-output contract and a required artefact; a **run** is the only way a role calls anything. §4 asks that
+  *a role attempting a forbidden tool fails, and the attempt is recorded* — both halves are pinned on a tool that
+  really exists in the repository (`tools/girder_checks.py`).
+- **Four things are enforced in code rather than left to the agent's good behaviour:**
+  1. **The allowlist is a whitelist.** An unnamed tool is refused, so a role gains no reach when a new tool lands
+     in the repository. The attempt is recorded **before** the refusal is raised — a refusal nobody can see
+     afterwards is not evidence.
+  2. **Acceptance is unreachable, not merely refused** (§5 item 2). `schema/accept_decision.py` already refuses an
+     AI (ADR-005); here no role may even **name** it, `Role` refusing such an allowlist at construction. There is
+     therefore no run in which the attempt could be made, which is the difference §5 item 2 asks for.
+  3. **The ceiling stops a run** rather than letting it spend, tested on an injected clock so the test is free.
+  4. **Every run is recorded, pass, refusal or stop**, with the tools called and their wall times, the inputs'
+     and artefacts' content hashes, repo-relative paths so the record is the same in any clone (§5 item 5), and
+     an append-only filename rule — two records in the same second do not overwrite each other.
+- **A run without its artefact is `incomplete`, not `done`** — plan §2 row 6, where a correct, documented tool sat
+  on the branch for a day, never run, no result. "A tool exists" is not "a question is answered".
+- **The Checker now runs through it by construction.** `tools/checker.py` routes every check through a
+  `Run` of the `CHECKER` role, so the allowlist, the ceiling and the run record apply without anyone remembering
+  to ask for them. Three real runs are recorded under `projects/B12461-S1/agent_runs/`.
+- **What this does NOT do, and it is the residual risk named in ADR-112.** The harness constrains **what a role may
+  call**. It does not decide **which claims are worth checking**, and a wrong figure nobody puts to the Checker is
+  still missed. The harness makes an unattended Checker run *safe*; it does not make it *complete*. No sweep of
+  the platform's recorded figures has been run, and none is claimed.
+- **Also not done, deliberately:** no role but the Checker exists. P9.2 (like-for-like auditor) and P9.3
+  (extractor) are unbuilt, and P9.4 (design engineer) stays gated behind P8.3, which ADR-114 holds.
+- **Evidence:** `tests/agents/test_harness.py` **43/43** (new, registered in `tools/run_suite.py` as "harness
+  P9.0"); `tests/agents/test_checker.py` **44/44**; run records under `projects/B12461-S1/agent_runs/`.
+- **Nothing adopted:** the harness has no method that writes a description, accepts a value, clears a register
+  entry or produces a design, and a test walks the module's syntax tree to pin that it imports no such module and
+  defines no such method.
+
 ## ADR-112 P9.1: §3's acceptance test is MET — a third known result and the seeded defect rediscovered (2026-12-27)
 
 - **What changed.** Stage 1 (ADR-111) built the Checker and explicitly did **not** meet §3's acceptance test: it
