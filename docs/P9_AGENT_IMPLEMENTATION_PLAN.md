@@ -134,15 +134,36 @@ team would have caught what we actually got wrong.
 
 ## 7. Open items this puts to the owner
 
-1. **Agent runs cost money per run.** A seeded-defect suite re-runs full envelopes; a single SB42 envelope run is
-   tens of minutes of compute. A ceiling, or a cadence (nightly / weekly / on demand), is an owner call.
-2. **Branch policy for agents.** Scratch branches per agent run, or one shared agent branch? Evidence row 5 says
-   whatever is chosen needs identifier allocation.
-3. Already open and still gating the later stages: **the licensed codes' location**, the **rate basis**, and the
-   **Revit drawing conventions**.
+> **ANSWERED 2026-12-27 (ADR-113).** The owner's instruction was *"close all of mine at assume conservative
+> approach"*, so items 1 and 2 are taken at their conservative reading. Both are **settings, not engineering
+> values** — neither touches a load, a capacity, a clause or a comparison row — which is the only reason they
+> could be taken this way. Item 3 is covered by **ADR-114**: the licensed codes are closed as **permanently
+> unanswered** and the limitation now stands rather than pending.
+
+1. ~~**Agent runs cost money per run.**~~ **ANSWERED: a 600 s per-run ceiling** (`harness.DEFAULT_CEILING_S`), and
+   deliberately too small to admit an SB42 envelope, which is tens of minutes. The conservative reading is the one
+   that will **not** let an unattended run start an envelope by itself; a run that passes the ceiling is stopped at
+   its next tool call and recorded as stopped. Raising it is per run and explicit. **No cadence is set** — runs are
+   on demand, because a nightly cadence would be the expensive direction.
+2. ~~**Branch policy for agents.**~~ **ANSWERED: a scratch branch per run, deleted after it, never pushed.**
+   Conservative over one shared agent branch, and the policy T15 used in practice
+   (`scratch/seeded-defect-adr096`, deleted). Evidence row 5 is why: two sessions on one branch produced two
+   ADR-090s and two ADR-091s, and a branch that never outlives its run cannot collide in the record. Identifier
+   allocation is therefore not needed for runs; it is still needed for any ADR a run leads a human to write.
+3. **The licensed codes' location — CLOSED UNANSWERED (ADR-114), and the consequence is now standing**: no shipped
+   standards entry is approved or checked, so **no compliance claim is possible about any of the five bridges** or
+   about any decision the P8.2 constraint model binds. Pinned by four assertions in
+   `tests/standards/test_standards.py`. The **rate basis** and the **Revit drawing conventions** are untouched and
+   still gate P9.5 and P9.6.
 
 ---
 
-**Status:** PROVISIONAL, written by AI, not approved. Nothing in it changes an engineering number, a role definition,
-or a gate. The one substantive proposal is §3 — Checker first, before P8.3 — and it is the owner's to accept or
-reject.
+**Status, updated 2026-12-27.** §3's departure — **Checker first, before P8.3** — was **taken, on the owner's
+instruction of 2026-12-26** ("move to the next stage") and carried out: **P9.1's acceptance test is met**
+(ADR-112) and **P9.0 is built** (ADR-113). Read what that does and does not mean in those two decisions and in
+`docs/P9_SEEDED_DEFECT_RUN_2026-12-27.md`: the Checker is verified **for claims put to it**, not as a sweep of the
+platform, and **one of §5 item 3's five fixtures is done**. §7 items 1 and 2 are answered above.
+
+The rest of this plan remains **PROVISIONAL and written by AI**. P9.2, P9.3 and P9.5 to P9.7 are unbuilt, **P9.4
+stays gated behind P8.3, which ADR-114 holds**, and nothing here has ever changed an engineering number, a role
+definition or a gate.
