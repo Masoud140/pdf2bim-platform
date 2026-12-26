@@ -179,5 +179,63 @@ t("the module cannot write a description, accept a value or clear a register ent
 t("and it says so in the report it produces",
   "no description is written, no value accepted" in md)
 
+# --- 9. route 2: the barrier ULS factor, the SELECTION that ADR-096 got wrong ----------------------------------------
+# A route that reaches a factor by applying ADR-048's rule to the description's own tags. The bug it exists to
+# catch read each barrier's part from a case built WITH the barrier switch on, where every barrier reads DLb, so
+# the SDLs branch was unreachable and every barrier was re-factored from 2.0 instead of 1.4. These pin that this
+# route cannot acquire the defect the same way, and that it DISAGREES when handed the defective figure.
+BRT = C.ROUTES["barrier_uls_factor_from_description"]
+
+
+def bdoc(tag="Calculated", weight=12.4, item="barrier_left", setting=None, dead=False):
+    b = {"id": item}
+    if weight is not None:
+        b["weight"] = {"value": weight, "tag": tag}
+    d = {"deck": {"barriers": [b]}}
+    if setting is not None:
+        d["combinations"] = {"settings": {"rows": [{"item": "barrier_sdl_action", "value": setting}]}}
+    if dead:
+        d["analysis"] = {"barrier_as_dead_load": {"value": True}}
+    return d
+
+
+t("a Calculated barrier weight is carried in SDLs, so the route reaches 1.4",
+  abs(BRT.fn(bdoc(), "barrier_left").value - 1.4) < 1e-12,
+  f"{BRT.fn(bdoc(), 'barrier_left').value:g}")
+t("a Direct weight reaches the same part", abs(BRT.fn(bdoc(tag="Direct"), "barrier_left").value - 1.4) < 1e-12)
+t("an Assumed weight is NOT accurately known, so it is SDLp at 2.0",
+  abs(BRT.fn(bdoc(tag="Assumed"), "barrier_left").value - 2.0) < 1e-12)
+t("a barrier with no recorded weight is SDLp, never silently SDLs",
+  abs(BRT.fn(bdoc(weight=None), "barrier_left").value - 2.0) < 1e-12)
+t("a barrier_sdl_action = SDLp project setting overrides an accurately known weight",
+  abs(BRT.fn(bdoc(setting="SDLp"), "barrier_left").value - 2.0) < 1e-12)
+t("the route refuses rather than guessing when the description opts the barriers into the dead-load case",
+  BRT.fn(bdoc(dead=True), "barrier_left").value is None
+  and "dead-load" in (BRT.fn(bdoc(dead=True), "barrier_left").refused or ""))
+t("a barrier absent from the description produces no figure and says which items there are",
+  BRT.fn(bdoc(), "barrier_middle").value is None
+  and "barrier_left" in (BRT.fn(bdoc(), "barrier_middle").refused or ""))
+t("the factor is read from the standards registry and its status is printed with it",
+  "AS5100.2:load_factor:SDLs" in " ".join(BRT.fn(bdoc(), "barrier_left").workings)
+  and "code-extracted-unverified" in " ".join(BRT.fn(bdoc(), "barrier_left").workings))
+t("the route does not import the load layer, so it cannot inherit a built case's part",
+  "model.loads" not in src and "barrier_action(" not in src and "sdl_case" not in src)
+
+# the defect itself: the figure a tool reports when it reads the part from the switched case
+BCLAIM_OK = C.Claim(quantity="barrier ULS load factor", recorded=1.4, unit="-",
+                    source="tools/engineer_load_basis.py --actions-only", subject="barrier_left")
+BCLAIM_BUG = C.Claim(quantity="barrier ULS load factor", recorded=2.0, unit="-",
+                     source="tools/engineer_load_basis.py --actions-only, barrier switch seeded",
+                     subject="barrier_left")
+t("against the correct recorded 1.4 the route AGREES",
+  C.check(BCLAIM_OK, BRT, bdoc())["verdict"] == C.AGREE)
+ob = C.check(BCLAIM_BUG, BRT, bdoc())
+t("against the DEFECTIVE recorded 2.0 the same route DISAGREES — the ADR-096 selection error, caught",
+  ob["verdict"] == C.DISAGREE, f"{ob['difference_pct']:+.1f} %")
+t("and it disagrees by the real size of that error, a 0.6 drop on 1.4",
+  abs(ob["difference"] + 0.6) < 1e-12 and abs(ob["difference_pct"] + 30.0) < 1e-9)
+t("a route that always agreed would fail here: the same route agrees and disagrees on the same description",
+  C.check(BCLAIM_OK, BRT, bdoc())["verdict"] == C.AGREE and ob["verdict"] == C.DISAGREE)
+
 print(f"\n{sum(res)}/{len(res)} passed")
 sys.exit(0 if all(res) else 1)

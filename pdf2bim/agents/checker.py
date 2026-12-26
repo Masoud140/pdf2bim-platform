@@ -235,3 +235,114 @@ def shaft_self_weight(doc, pile_id):
         + (f", {gdoc}" if gdoc else "") + ")",
         f"weight        : {area:.4f} x {L:.3f} x {float(gamma):.1f} = {w:,.1f} kN",
     ])
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Route 2 — which ULS load factor a barrier item is carried at, read off the DESCRIPTION's own tags.
+#
+# Deliberately aimed at the defect class of ADR-096: a SELECTION error, not an arithmetic one. The tool that got
+# it wrong read each barrier's part from a load case that had already been built with the barrier switch on, where
+# every barrier reports `DLb`, so the SDLs branch was unreachable and every barrier was re-factored from 2.0
+# instead of its real 1.4. The tests passed throughout, because they pinned the re-factoring arithmetic, which was
+# always right.
+#
+# This route never builds a case and never imports the load layer: it applies ADR-048's rule to the description's
+# own barrier rows. A barrier whose weight is Direct, Calculated or Confirmed-Engineer is carried in SDLs; any
+# other barrier, and any barrier with no recorded weight, is carried in SDLp; a `barrier_sdl_action = SDLp`
+# project setting puts every barrier in SDLp whatever its tag. The ULS factor itself is read from the standards
+# registry rather than written in here, and the route prints that entry's status, which is
+# code-extracted-unverified while gate 1 is open.
+# --------------------------------------------------------------------------------------------------------------
+
+_KNOWN_WEIGHT = ("Direct", "Calculated", "Confirmed-Engineer")
+
+
+def _barrier_rows(doc):
+    return _rows((doc.get("deck") or {}).get("barriers"))
+
+
+def _barrier(doc, item_id):
+    for b in _barrier_rows(doc):
+        if _v(b.get("id")) == item_id:
+            return b
+    return None
+
+
+def _tag_of(rec):
+    """The tag of the value actually in use. A proposed override carries its own tag."""
+    if not isinstance(rec, dict):
+        return None
+    cur = rec.get("current")
+    if cur and isinstance(rec.get(cur), dict) and rec[cur].get("tag"):
+        return rec[cur]["tag"]
+    return rec.get("tag")
+
+
+def _uls_factor(part):
+    """The ULS factor for an action part, from the standards registry — never written in this module."""
+    try:
+        from standards.accessor import Standards
+    except Exception as exc:                                             # pragma: no cover - import guard
+        return None, None, f"the standards registry could not be read ({exc})"
+    try:
+        v = Standards().get(f"AS5100.2:load_factor:{part}")
+    except Exception as exc:
+        return None, None, f"no standards entry for {part!r} ({exc})"
+    val = v.value["uls"] if isinstance(v.value, dict) else v.value
+    if val is None:
+        return None, None, f"the {part} entry carries no ULS factor"
+    return float(val), v.status, None
+
+
+@route("barrier_uls_factor_from_description", "barrier ULS load factor",
+       "Which ULS load factor a barrier item is carried at, reached from the description's own tags by ADR-048's "
+       "rule — a barrier whose weight is Direct, Calculated or Confirmed-Engineer is SDLs, any other is SDLp, and "
+       "a barrier_sdl_action = SDLp setting puts every barrier in SDLp. No load case is built, the load layer is "
+       "not imported and no solver is run, so this route cannot inherit the part a built case reports. The factor "
+       "itself is read from the standards registry and its status is printed with it.")
+def barrier_uls_factor(doc, item_id):
+    b = _barrier(doc, item_id)
+    if b is None:
+        have = ", ".join(str(_v(x.get("id"))) for x in _barrier_rows(doc)) or "none"
+        return Finding(None, "-", refused=f"barrier item {item_id!r} is not in this description (it has: {have})")
+
+    if bool(_v((doc.get("analysis") or {}).get("barrier_as_dead_load"))):
+        return Finding(None, "-", refused="this description opts the barriers into the dead-load case "
+                                          "(analysis.barrier_as_dead_load, ADR-098), so the factor is the "
+                                          "dead-load one and not an SDL part; this route reaches only the "
+                                          "ADR-048 SDL selection and does not supply a factor it was not given")
+
+    forced = False
+    for r in _rows((doc.get("combinations") or {}).get("settings")):
+        c = r.get("cells") or r
+        if str(c.get("item", "")).strip() == "barrier_sdl_action" and str(c.get("value", "")).strip() == "SDLp":
+            forced = True
+
+    rec = b.get("weight")
+    tag = _tag_of(rec)
+    if forced:
+        part, why = "SDLp", "combinations.settings barrier_sdl_action = SDLp — every barrier is SDLp whatever its tag"
+    elif rec is None:
+        part, why = "SDLp", "no weight recorded for this item, so its weight is not accurately known"
+    elif tag in _KNOWN_WEIGHT:
+        part, why = "SDLs", f"the weight in use is tagged {tag} — accurately known"
+    else:
+        part, why = "SDLp", f"the weight in use is tagged {tag or 'untagged'} — not accurately known"
+
+    f, status, refused = _uls_factor(part)
+    if f is None:
+        return Finding(None, "-", refused=refused)
+
+    w = _v(rec) if rec is not None else None
+    return Finding(f, "-", workings=[
+        f"barrier item   : {item_id}",
+        f"recorded weight: {'none' if w is None else f'{float(w):.3f} kN/m'}"
+        + (f"   (tag {tag})" if tag else ""),
+        f"ADR-048 rule   : {why}",
+        f"action part    : {part}",
+        f"ULS factor     : {f:g}   (standards entry AS5100.2:load_factor:{part}, status {status})",
+        "",
+        "No load case was built and the load layer was not imported, so this factor cannot have been inherited",
+        "from the part a built case reports — which is the exact way ADR-096's barrier-factor bug arose.",
+        f"The factor is only as good as the standards entry behind it: {status} while gate 1 is open.",
+    ])

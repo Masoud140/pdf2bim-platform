@@ -51,6 +51,10 @@ def main():
     ap.add_argument("girder")
     ap.add_argument("--report-M", type=float, default=None, help="the report's girder ULS sagging M* (kNm)")
     ap.add_argument("--report-V", type=float, default=None, help="his design shear at the girder end (kN)")
+    ap.add_argument("--actions-only", action="store_true",
+                    help="print each barrier's carried ADR-048 action and ULS factor and stop, without the "
+                         "envelope. The cheapest way to read the SELECTION this tool once got wrong (ADR-096), "
+                         "and the figure P9.1's barrier route is checked against.")
     a = ap.parse_args()
 
     from pdf2bim.geometry.bridge import build_geometry
@@ -67,6 +71,21 @@ def main():
     geo = build_geometry(doc, allow_proposed=True)
     S = build_sections(doc, geo, allow_proposed=True)
     mdl = build_integrated(doc, geo, S, std, allow_proposed=True)
+
+    if a.actions_only:
+        # The selection only, with no envelope: which SDL part each barrier is carried in, and the ULS factor
+        # that follows. This is the quantity ADR-096's bug got wrong, and it costs a model build rather than
+        # tens of minutes of envelope. The case is built the DEFAULT way here, exactly as below.
+        acts_only = sdl_case(doc, geo, mdl, allow_proposed=True)["barrier_actions"]
+        for b in sorted(acts_only):
+            part = acts_only[b]
+            try:
+                f = std.get(f"AS5100.2:load_factor:{part}").value["uls"]
+            except Exception:
+                f = None
+            print(f"{b}\t{part}\t{'' if f is None else f}")
+        return
+
     CA = combined_actions(doc, geo, S, mdl, std, allow_proposed=True)
 
     Pr = CA["primitives"]
