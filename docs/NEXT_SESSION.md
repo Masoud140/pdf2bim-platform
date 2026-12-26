@@ -1,99 +1,89 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-26, after P9.1 stage 1. Branch `p4-verification` head is **the commit that carries
-these notes**; today's chain is `a467314` → `eb74928` (T10 + T11) → `39e67bb` → `cafecd9` (query letter) →
-`af6b7f5` (ADR-110, the closure) → this. `main` untouched at `dfbcb30`. Tree clean. **Suite 752 PASS / 1 FAIL.**
+**Last updated:** 2026-12-27, after P9.0 + P9.1's acceptance test + the owner's queue closure. Branch
+`p4-verification` head is **the commit that carries these notes**; today's chain is `9da0ce2` (T14) → `ea93e64`
+(T15, ADR-112) → `a393771` (ADR-113 + ADR-114) → this. `main` untouched at `dfbcb30`. Tree clean. **Suite 812 PASS / 1 FAIL** (44 python suites, every `*_t`
+JS suite green; the one failure is the font-blocked `mct writer P3b`). **Run `git fetch --unshallow`
+and `./build.sh` before the suite in a fresh clone** — both were needed today and both are covered below.
 Check the head with `git log -1`, not from this line.
 
 *(Wording fixed deliberately: naming a hash here is what produced the same "notes record the previous commit"
-correction on 19, 20, 23 and 24 Dec — the notes are always written before the commit that carries them, so the
-hash cannot be known when they are written. Check the head with `git log -1`, not from this line.)*
+correction on 19, 20, 23, 24 and 26 Dec — the notes are always written before the commit that carries them, so the
+hash cannot be known when they are written.)*
 
-**P9.1 STAGE 1 IS BUILT AND IT IS NOT YET A VERIFIED CHECKER (ADR-111).** `pdf2bim/agents/checker.py` +
-`tools/checker.py`: a description plus one recorded figure in, an independent route out, AGREE / DISAGREE /
-CANNOT EVALUATE with both figures and the workings. It reproduced two known ADR-103 results **from outside the
-producing tool** (A01-11 407 → 407.104 kN, B01-11 465 → 464.903 kN) and **disagrees at −21.7 % with a
-deliberately wrong figure for the same pile**. Two parts of the contract are enforced in code: a route never sees
-the claim, and a route that returns the recorded figure as its own is rejected outright.
+## What happened on 27 December, and what it does and does not mean
 
-**§3's acceptance test is NOT met and must not be reported as met:** it needs **three** known results reproduced
-*and* independent rediscovery of a deliberately re-introduced selection error on a scratch branch — the
-barrier-factor bug (ADR-096) is the obvious fixture. Two are reproduced and **no seeded-defect run has been
-attempted.** Until that run passes, the Checker's agreement is worth only what ADR-111 says it is worth.
+**The owner's instruction was:** *"Do yours after that close all of mine at assume conservative approach and close
+and move on."* All three of his items are closed and all three of ours are done. **Nothing is now waiting on
+anyone.** That is a statement about the QUEUE. The engineering is a different matter and §6's design gate is still
+met on **no bridge in this set**.
 
-**Next on our side, and all three are runnable without anyone:**
-1. **A third independent route and a third known result**, to finish the first half of the acceptance test. The
-   obvious candidates are a hand check of a girder section modulus against the P2 library, or the pile-head vs
-   whole-pile difference reached from the recorded figures alone.
-2. **The seeded-defect run** — re-introduce the barrier-factor bug on a scratch branch and see whether the
-   Checker finds it unaided. **A checker that cannot rediscover the bug we actually had is not a checker**, so
-   this is the test that decides whether any of this was worth building.
-3. **P9.0, the harness**, only after 1 and 2. Running an unverified checker unattended is the wrong order.
+**P9.1's acceptance test is MET (ADR-112), and the seeded-defect run is why.** ADR-096's barrier-factor bug was
+re-introduced on a scratch branch (`scratch/seeded-defect-adr096`, **deleted after the run, never pushed**) with
+`checker.py` and its tests byte-identical to this branch. The defective tool reported `DLb` **2.0**; the Checker,
+handed that one figure and nothing else, reached **1.4** and returned **DISAGREE −30.0 %**. The control is what
+makes it mean something: the same route against the correct 1.4 **AGREES**. And **the tests did not catch it** —
+`test_engineer_basis` 16/16 and `test_barrier_part` 24/24 both green with the defect present, because it sits at
+the *selection* no test asserts and not in the arithmetic several do. Full record:
+`docs/P9_SEEDED_DEFECT_RUN_2026-12-27.md`.
 
-**Still the owner's, and nothing we can do moves any of them:** gate 1 (the licensed AS 5100 folder — no
-compliance claim is possible without it), A13 (the geotechnical report), **P8.3's acceptance test, which ADR-110
-broke and which must be restated before P8.3 is built**, and §7's two open items on agent runs (the per-run
-compute ceiling and the branch policy).
+**Three known results are now reproduced from outside the producing tool:** SB01 A01-11 407 → 407.104 kN,
+SB01 B01-11 465 → 464.903 kN, and the new one, **SB42 A-03 307 → 306.953 kN**, where ADR-100's 307 was the
+*difference between two solver readings* and was never computed as a weight at all.
 
-**Do NOT start P8.3.** Its acceptance test reads *the engineers' own design must land inside the feasible set on
-each Super-T bridge*, and after ADR-110 their own girders fail a platform check on SB41 EB and exceed at SLS on
-SB42. A run would either declare the built bridges infeasible or be relaxed until it accepts them, and relaxing a
-check to make a benchmark pass is the one thing the design engine must never do.
+**What the Checker is NOT verified as, and this is the residual risk — carry it forward.** It was **pointed at the
+quantity, not at the bug**. It does not sweep the repository, and **a wrong figure nobody puts to it is still
+missed**. Which claims get checked is the harness's job, and the harness constrains *what a role may call*, not
+*what is worth checking*. **No sweep of the platform's recorded figures has been run and none is claimed.** Both
+routes also lean on the same `code-extracted-unverified` standards entry, so if that entry is wrong both are wrong
+together. One of §5 item 3's five fixtures is done — the head-versus-toe pile reading, which the plan calls the
+best of the set, is not.
 
-**What this changes about the picture, and it is the thing to carry forward.** T10 did not find a cause for
-SB01's −25.0 %; it found that **the question was pointed the wrong way**. On SB01 and SB02 — the two bridges
-with nothing above the sill — **every ULS row agrees with drawing 0201 table 1 within 4.2 to 5.5 %** and the whole
-apparent under-read sits in the SLS rows. Table 1's ULS value is **4,210 kN at BOTH SB01 abutments** while its
-SLS values differ by **700 kN**; the platform's own ratio is 1.530 and 1.529 and its permanent load path at the
-two is symmetric to 0.4 %. And both descriptions already carried a **second benchmark** in a note — report table
-5-5, SLS 3,573 / 3,515 / 3,281 — against which the platform under-reads by a consistent **25 to 29 % at all four
-abutments**, the drawing agreeing with the report at SB01 A1 and disagreeing at the other three by 12 to 21 %.
-**So the SLS benchmark is the disputed quantity, and which of the two sources governs is Q6, the designer's to
-settle.** If table 5-5 governs, the gap is real, uniform and still ours — that reading has to carry equal weight
-and the notes must not be read as though T10 closed anything.
+**P9.0 is built (ADR-113).** A role is a tool allowlist + a forbidden-output contract + a required artefact; a run
+is the only way a role calls anything. §4's test is met on a tool that really exists (`tools/girder_checks.py`):
+it fails **and** the attempt is recorded. Acceptance is **unreachable rather than refused** — no role may even
+*name* `accept_decision`, refused at `Role` construction. §7's two open items taken conservatively, both settings
+and neither an engineering value: **ceiling 600 s**, deliberately too small for an SB42 envelope so an unattended
+run cannot start one by itself, and **a scratch branch per run, deleted after, never pushed**.
+`tools/checker.py` routes every check through the harness by construction.
 
-**It also corroborated ADR-107 on evidence that was not an input to it:** the six abutments with an unmodelled
-stack read **−13.6 to −38.3 % at ULS**, SB01 and SB02 read **−4.2 to −5.5 %**. Unmodelled structure is permanent
-weight and must appear at ULS too — and it appears on exactly the six abutments that have it.
+## The owner's three items: closed as a QUEUE, and what each closure actually did (ADR-114)
 
-**Left with the owner, now five, and together they are the entire bottleneck:** **T5** (is table 1 per-pile at the
-PIER as well — one word; "shared" is excluded at the abutments by measurement), **Q5 / T9** (the abutment sill
-length and section, whether the reinforced soil wall carries its own fill, and whether table 1 includes the
-abutment above the sill), **Q6 / T12 — NEW 26 Dec** (which SLS value governs at SB01 B1 and both SB02
-abutments, the drawing's or report table 5-5's; they differ by 12 to 21 % and this decides whether SB01 has a
-residual gap at all), **Q4b / T7** (which table carries the in-service SLS concrete soffit stress — eighth day),
-and **T6** (the AS 5100 folder and the SB41 EB transfer f'cp, *coupled* and a pass/fail; plus the fpb 1,695 /
-E 205 provenance).
+**A reader who takes "closed" to mean "resolved" will get all three wrong.**
 
-**Next on our side, in order:**
-1. ~~**Re-issue the 28 marked pile rows on the head reading**~~ — **DONE 2026-12-25 (ADR-103, `071f4b2`).**
-2. ~~**Finish A14**~~ — **DONE 2026-12-25 (ADR-104, `5527822`).** Exhaustive combined bound: no combination of
-   the unknowns reaches 60 mm, closest 84.6 mm (+41.0 %). A14 now needs the designer, not us.
-3. **P9.0 + P9.1 — the agent harness and the Checker.** Not started, and **now the only thing that could put work
-   back on our side**, because it needs the owner's acceptance of §3 of `docs/P9_AGENT_IMPLEMENTATION_PLAN.md`
-   rather than any engineering input. If he says yes to nothing else, ask for that.
-4. **P8.2 constraint model** — **STAGE 1 DONE 2026-12-25 (ADR-105, `26b0482`).** Still open: the owner's reading
-   of which clauses bound which choice (the declarations are ours and open to correction; none is a clause
-   value), and substructure bounds, which need the geotechnical report (A13) and AS 5100.3 standards data the
-   platform does not hold at all. Gate 1 also blocks any compliance claim the design engine would make.
-5. A20's live-model substitution and the +4.9 % M* residual at SB42: needs the HLP factor answer, not a run.
-6. **The abutment pile under-read — PARTLY ATTRIBUTED 2026-12-25 (ADR-107, `3f6fea4`).** Still ours to do:
-   nothing, until Q5 comes back — the sill length is the one input that turns the bound into a number, and
-   whether fill bears on the buried sill decides whether the large term is real at all. **Do not change a
-   comparison row on the strength of a conditional load.**
-7. ~~**The two flagged SB41 WB SLS rows**~~ — **RESOLVED 2026-12-25 (ADR-106, `baf6a87`).** Removing
-   `loads.hlp_positions` reproduces both recorded figures exactly, so they were pre-change runs and never a
-   discrepancy. `--drop` is the method, and it is the cheapest way to settle the same question next time.
-8. ~~**SB01's own abutment under-read (−25.0 % at A1 SLS)**~~ — **RE-FRAMED 2026-12-26 (ADR-108, `eb74928`).**
-   Not a model error we can identify: its ULS rows agree within 4.9 %, the SLS benchmark disagrees with its own
-   ULS value, its twin abutment and its own design report. **Still ours to do: nothing until Q6 comes back.** The
-   only unmodelled items SB01's description flags at both abutments — `curtain_wall` ("0302 / 0303 sections not
-   read") and `backfill` — are Missing — Flagged with no dimensions, so neither can be bounded without drawing
-   0302. If table 5-5 governs, the curtain wall is the first thing to dimension.
-9. ~~**The full-envelope switch caveat on SB02 and SB41 WB**~~ — **DONE 2026-12-26 (ADR-109, `eb74928`).** Five
-   bridges, 16,526 ULS responses evaluated twice each, governing row and response unchanged on every one. The
-   caveat every A04 / A20 figure has carried since ADR-089 is discharged across the set. **Do not re-run these:**
-   SB41 WB alone is about twenty minutes and the output is committed in `docs/A20_SWITCHES_ENVELOPE.md`.
+| Item | Closed as | What it actually means |
+|---|---|---|
+| **T17** P8.3's acceptance test | **HELD** | **P8.3 is still blocked and is NOT started.** Holding is the only conservative direction when the alternative relaxes a check to admit designs that fail one (ADR-090). **P9.4 stays gated behind it.** An AI did not restate the test. One sentence from the owner reopens it. |
+| **T6** gate 1, the AS 5100 folder | **Permanently unanswered** | No conservative default substitutes for a verified clause, so the **limitation is now load-bearing**: no shipped entry is approved or checked, none names an authorised source, and **no compliance claim is possible about any of the five bridges** or any decision P8.2 binds. Now **mechanical**: four assertions in `tests/standards/test_standards.py` pin it, and they are what must be revisited the day a person reviews an entry. |
+| **T18** A13, the geotechnical report | **On the 17 Dec approval** | Springs stay **D-1 placeholders**, every pile moment stays **Missing — Flagged**, and the **−44 to −53 %** differences are **not carried as a platform gap**. `docs/QUERY_LETTER_2026-12-26.md` is still **UNSENT** and all six designer queries reopen the moment he answers — **Q6 alone decides whether SB01 has a residual gap at all.** |
+
+## The two checks that still do not pass — unchanged by anything today
+
+- **SB41 EB 41A-S3-04 transfer compression u = 1.07**, FAILS on drawing 0700's own f'cp 35.
+- **SB42 42-S1-05 SLS soffit tension 7.13 MPa** against the 3.16 MPa limit, unexplained, every modelling candidate
+  exhausted.
+
+**No test failure corresponds to either**, and a green suite says nothing about them. A **+2 % flexural capacity
+overstatement** is recorded on every capacity comparison (ADR-110, the strand property) rather than corrected,
+because changing a two-source Direct value to match an undocumented one is forbidden.
+
+## Next on our side, and nothing here is blocked
+
+1. **The rest of the seeded-defect library** — §5 item 3 lists five fixtures and one is done. The
+   **head-versus-toe pile reading (ADR-100)** is the plan's own pick for best of the set, because no test fails
+   when it is present. Then the `age_deck_cast` trap (ADR-097), the wrong critical member (ADR-092) and the
+   per-pile-versus-shared comparison (ADR-094 → ADR-101). Each needs a route the Checker does not yet have.
+2. **A sweep, which is the thing that would reduce the residual risk above.** The Checker is verified for claims
+   put to it; nothing has put the platform's own recorded figures to it in bulk. The pile rows are the obvious
+   first set — 66 piles across nine runs, all within the 600 s ceiling because the shaft route builds no model.
+3. **P9.2, the like-for-like auditor.** Its gate is P9.0, which now exists. Its acceptance test — re-derive
+   ADR-092 and ADR-094 from the record without being told the answer — needs nobody, and evidence row 3 says most
+   apparent gaps are scope rather than accuracy.
+4. **NOT P8.3 and NOT P9.4.** ADR-114 holds both. Do not start either on the strength of "the queue is clear".
+
+**Still nobody's but the owner's, and only by his own choice:** the AS 5100 folder, the geotechnical report,
+P8.3's acceptance test, and sending the query letter. All four are closed in the queue and all four reopen on one
+sentence.
 
 ## Suite reds in a fresh clone are the ENVIRONMENT, not the code (run down in full, 2026-12-22)
 
@@ -187,7 +177,7 @@ gap has no explanation at all. His to state. No platform number changes either w
 SB01's girder-to-girder spread is **+17.3 %**, so naming the member matters more than most of the gaps being
 chased. `tools/report_critical_girder.py`, `tests/design/test_critical_girder.py` 10/10.
 
-## Today's list (2026-12-25, dashboard `today` v44)
+## Superseded — today's list (2026-12-25, dashboard `today` v44)
 
 **Mine, in order, none needs anyone else — all three carried over unchanged for the third day:** **T1** re-issue the
 28 marked pile rows on the HEAD reading (A10 / ADR-100) — one full re-run per bridge, about ten minutes each, and it

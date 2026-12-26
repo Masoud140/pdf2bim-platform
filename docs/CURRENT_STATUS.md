@@ -1,4 +1,67 @@
-# Current status — 2026-12-26
+# Current status — 2026-12-27
+
+## 2026-12-27 — P9.1's acceptance test MET, P9.0 built, and the owner's three items closed as a queue (ADR-112, ADR-113, ADR-114)
+
+- **Owner instruction, 2026-12-27:** *"Do yours after that close all of mine at assume conservative approach and
+  close and move on."* All three of ours are done and all three of his are closed. **Nothing is waiting on anyone.
+  That is a statement about the queue, not about the engineering** — §6's design gate is met on **no bridge in this
+  set** and the two failing checks are untouched.
+- **State:** `p4-verification` advanced `a60a2a3` → `9da0ce2` → `ea93e64` → `a393771` → this commit; `main`
+  untouched at `dfbcb30`; tree clean. **Suite executed on the finished work: **812 PASS / 1 FAIL** across 44 python suites, every `*_t` JS suite green — 752 plus exactly the 60 new assertions (harness 43, Checker 31 → 44, standards 30 → 34), so nothing regressed; the one failure is still the deliberately unfixed font-blocked `mct writer P3b`.**
+- **T14 — a third known result and a second independent route (`9da0ce2`).** SB42 A-03: ADR-100 recorded **307 kN**
+  as the *difference between two solver readings* (whole-pile 3,175 minus head 2,868); the Checker reached
+  **306.953 kN** from Direct values, **−0.015 %**. A different bridge, a different ADR, and a figure the platform
+  never computed as a weight — so the two routes share neither code nor method. The second route,
+  `barrier_uls_factor_from_description`, reaches which ULS factor a barrier is carried at from the description's
+  own tags; it never builds a case and never imports the load layer, which a test enforces, so it has no path to
+  the thing ADR-096 got wrong. `tools/engineer_load_basis.py --actions-only` reads that selection for 30 s
+  instead of an envelope's tens of minutes.
+- **T15 — THE SEEDED-DEFECT RUN, and it is the result of the day (ADR-112,** `ea93e64`**).** ADR-096's
+  barrier-factor bug re-introduced on `scratch/seeded-defect-adr096`, **deleted after the run and never pushed**,
+  with `checker.py` and its tests **byte-identical** to this branch on it. The defective tool reported `DLb`
+  **2.0**; the Checker, handed that one figure, reached **1.4** and returned **DISAGREE −30.0 %**. Control: the
+  same route against the correct 1.4 **AGREES**, which is what makes the result mean anything.
+- **And the tests did not catch it.** With the defect present, `test_engineer_basis` **16/16** and
+  `test_barrier_part` **24/24**, both green — the historic condition exactly, because the defect sits at the
+  **selection** no test asserts and not in the arithmetic several do. Record:
+  `docs/P9_SEEDED_DEFECT_RUN_2026-12-27.md`.
+- **What the Checker is NOT verified as, and this is the residual risk.** It was **pointed at the quantity, not at
+  the bug**: it does not sweep the repository, and **a wrong figure nobody puts to it is still missed**. The
+  envelope was not re-run, so the selection error is reproduced and its historic 532 kNm blast radius is not. Both
+  routes lean on the same `code-extracted-unverified` standards entry, so if that entry is wrong both are wrong
+  together. **One of §5 item 3's five fixtures is done**, and the head-versus-toe pile reading — the plan's own
+  pick for best of the set — is not.
+- **T16 — P9.0, the harness (ADR-113,** `a393771`**).** §4's acceptance test met on a tool that really exists: a
+  role attempting a forbidden tool **fails and the attempt is recorded**. The allowlist is a whitelist, so a role
+  gains no reach when a new tool lands. **Acceptance is unreachable rather than refused** — no role may even
+  *name* `accept_decision`, refused at `Role` construction, which is §5 item 2's "impossible, not merely refused".
+  Every run is recorded pass, refusal or stop, with content hashes, repo-relative paths and an append-only
+  filename rule; a run without its artefact is `incomplete`, not `done`. `tools/checker.py` now routes every check
+  through it by construction — three real runs under `projects/B12461-S1/agent_runs/`.
+- **§7's two open items taken conservatively, both settings and neither an engineering value:** ceiling **600 s**,
+  deliberately too small for an SB42 envelope so an unattended run cannot start one by itself; **a scratch branch
+  per run, deleted after, never pushed** (plan §2 row 5 — two sessions on one branch produced two ADR-090s).
+- **The owner's three items, closed as a QUEUE and not as engineering (ADR-114).** A reader who takes "closed" to
+  mean "resolved" will get all three wrong:
+  - **T17 — P8.3 HELD.** Of the two recorded options, holding the stage is the only conservative direction, because
+    the alternative admits into the feasible set designs that fail a platform check, and ADR-090 already calls
+    cheaper-because-a-check-was-relaxed a defect. **This closure does not unblock P8.3; it confirms P8.3 is
+    blocked, and P9.4 stays gated behind it.** No AI restated the acceptance test.
+  - **T6 — gate 1 closed as permanently unanswered**, because no conservative default substitutes for a verified
+    clause. The limitation is now **load-bearing and mechanical**: four assertions in
+    `tests/standards/test_standards.py` pin that no shipped entry is approved or checked, that none names an
+    authorised source, and that any result using one is `UNVERIFIED`. **No compliance claim is possible about any
+    of the five bridges** or any decision P8.2 binds.
+  - **T18 — A13 closed on the owner's 17 Dec approval.** Springs stay **D-1 placeholders**, every pile moment stays
+    **Missing — Flagged**, and the **−44 to −53 %** differences are **not carried as a platform gap**.
+    `docs/QUERY_LETTER_2026-12-26.md` is still **UNSENT**; all six designer queries reopen the moment he answers,
+    and **Q6 alone decides whether SB01 has a residual gap at all.**
+- **Unchanged and still true:** SB41 EB 41A-S3-04 transfer compression **u = 1.07** FAILS on drawing 0700's own
+  f'cp 35; SB42 42-S1-05 SLS soffit tension **7.13** against **3.16 MPa**, unexplained. **No test failure
+  corresponds to either**, and a green suite says nothing about them. The **+2 %** flexural capacity overstatement
+  from the strand property stands recorded rather than corrected.
+- **Nothing adopted:** no description written, no value accepted, no comparison row changed, no Query Register
+  entry cleared; `tools/query_register.py` still refuses AI acceptance, and the harness has no method that could.
 
 ## 2026-12-26 (later still) — P9.1 stage 1 built: the Checker exists and demonstrably disagrees (ADR-111)
 
