@@ -1,5 +1,45 @@
 # Current status — 2026-12-26
 
+## 2026-12-26 (later) — the six designer queries closed UNANSWERED; the queue is clear and the engineering is not (ADR-110)
+
+- **Owner instruction:** *"Don't have access to the designer in this time, close the questions for this bridge."*
+  Done, and the distinction is kept everywhere: **closed as a queue, not as engineering.** Not one query has been
+  answered. Each was closed on **the reading the platform already carried**, which is why it cost nothing —
+  in five of six that reading is already the conservative one. **Nothing adopted:** no value accepted, no
+  description written, no comparison row changed, `tools/query_register.py` still refuses AI acceptance.
+- **State:** `p4-verification` advanced to `cafecd9` (the query letter) then this commit; `main` untouched at
+  `dfbcb30`; tree clean. **Documentation only — no code changed**, so the suite stands at **721 PASS / 1 FAIL**
+  from this morning; the two guards that read documentation were re-run (ADR ids **8/8**, Query Register **8/8**).
+- **The exception, stated rather than buried:** on the strand property the carried reading is the **less**
+  conservative one. Our fpb 1,860 / Ep 195,000 is Direct from report table 2-3 *and* the drawings; the engineer's
+  1,695 / 205 is undocumented, and changing a two-source Direct value to match an undocumented one is forbidden.
+  So a **+2 % flexural capacity overstatement** is now recorded on every capacity comparison in this set rather
+  than corrected.
+- **Two checks that do not pass are now standing findings:**
+  - **SB41 EB 41A-S3-04 — transfer compression u = 1.07, FAILS** on DRG-0700's own f'cp 35 MPa (it would pass at
+    0.936 on the report's implied 40; which applies is unanswered). Already reported as EXCEEDS in
+    `projects/B12460/model/B12460-S3.girder_checks.md`.
+  - **SB42 42-S1-05 — SLS soffit tension 7.13 MPa against the 3.16 MPa limit**, exceedance 3.97 MPa, every
+    modelling candidate measured and ruled out. **The platform does not claim this girder satisfies SLS.**
+- **No test failure corresponds to either, and that is the point.** The suite is 721 PASS / 1 FAIL and is
+  irrelevant to them. Software tests passing says nothing about whether these structures are safe or compliant,
+  and with gate 1 open the platform cannot say either way. **§6's design gate in `VERIFICATION_STRATEGY.md` is met
+  on no bridge in this set**; *"preliminary — not for construction"* is load-bearing on all five.
+- **Not closable by any reading, and the designer's absence is irrelevant to both:** **gate 1**, the licensed
+  AS 5100 folder (63 code-extracted-unverified entries — no compliance claim is possible about any of these
+  bridges or about any decision the P8.2 constraint model binds), and **A13**, the geotechnical report (every pile
+  moment, −44 to −53 %, stays outside comparison). Both the owner's to supply.
+- **Reversal is cheap and should be taken:** every query reopens the moment the designer answers, and
+  `docs/QUERY_LETTER_2026-12-26.md` is kept ready to send. Closing was a scheduling decision, not a finding.
+- **Flagged for the owner, recorded and NOT decided — it gates the next stage.** P8.3's acceptance test is *the
+  engineers' own design must land inside the feasible set on each Super-T bridge*. That assumed these differences
+  would close as resolved. Closed as unresolved, it breaks specifically: on SB41 EB the engineers' own girder
+  **fails** a platform check and on SB42 it exceeds at SLS, so a P8.3 run would either declare the built bridges
+  infeasible or be relaxed until it accepts them — and relaxing a check to make a benchmark pass is the one thing
+  the design engine must never do. **P8.3's acceptance test must be restated before P8.3 is built.**
+- Full record: `docs/QUERY_CLOSURE_2026-12-26.md`; standing limitations in `docs/VERIFICATION_STRATEGY.md` §7,
+  deliberately apart from the software test results in §5.
+
 ## 2026-12-26 — T10 and T11 both DONE: SB01's residue is a BENCHMARK question, and the switch caveat is discharged on the whole set (ADR-108, ADR-109)
 
 - **State:** `p4-verification` advanced `03f671c` → `a467314` (morning notes) → `eb74928` (T10 + T11), pushed;

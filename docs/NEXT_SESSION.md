@@ -1,19 +1,46 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-26, after the work. Branch `p4-verification` head is **the commit that carries these
-notes**, whose predecessor is `eb74928` (T10 + T11, ADR-108 and ADR-109); before that `a467314` (morning notes).
-`main` untouched at `dfbcb30`. Working tree clean, remote agrees. Check the head with `git log -1`, not from
-this line — see the note below, which has now been earned five mornings running.
+**Last updated:** 2026-12-26, after the queries were closed. Branch `p4-verification` head is **the commit that
+carries these notes**; its predecessors today are `cafecd9` (the query letter), `39e67bb` (notes), `eb74928`
+(T10 + T11, ADR-108/109) and `a467314` (morning notes). `main` untouched at `dfbcb30`. Tree clean, remote agrees.
+Check the head with `git log -1`, not from this line.
+
+**READ THIS FIRST — the queries are closed, the engineering is not (ADR-110).** The owner had no access to the
+designer and asked for the questions to be closed for this bridge set. They were closed **unanswered**, each on
+the reading the platform already carried, and **nothing was adopted**. Two of those closures are checks that **do
+not pass**: SB41 EB 41A-S3-04 transfer compression **u = 1.07 (FAILS)** and SB42 42-S1-05 SLS soffit tension
+**7.13 against 3.16 MPa (unexplained)**. **No test failure corresponds to either** — the suite is 721 PASS / 1 FAIL
+and is irrelevant to them. Do not let a green suite be read as a verified bridge, and do not reopen a closed query
+by quietly adopting a value: the letter that asks them properly is
+`docs/QUERY_LETTER_2026-12-26.md`, ready to send, and every one reopens the moment he answers. Standing
+limitations: `docs/VERIFICATION_STRATEGY.md` §7.
 
 *(Wording fixed deliberately: naming a hash here is what produced the same "notes record the previous commit"
 correction on 19, 20, 23 and 24 Dec — the notes are always written before the commit that carries them, so the
 hash cannot be known when they are written. Check the head with `git log -1`, not from this line.)*
 
-**T10 and T11 are DONE, and they were the last two items on our side. Nothing on our side is runnable now.**
-Commits: `a467314` (morning notes, the stale head reference corrected) and `eb74928` (T10 + T11), both pushed.
-**Suite re-executed on the finished work: 721 PASS / 1 FAIL** — 701 plus exactly the 20 assertions of the new
-suite, so nothing regressed; the one failure is still the deliberately unfixed font-blocked `mct writer P3b`.
-Full account in `CURRENT_STATUS.md` 2026-12-26.
+**T10 and T11 are DONE and the six designer queries are CLOSED, so the whole of the owner's queue is cleared
+except two things only he can supply.** Nothing on our side is blocked on the designer any more; what blocks us
+now is **gate 1** (the licensed AS 5100 folder — no compliance claim is possible without it) and **the next-stage
+decision** below.
+
+**THE NEXT-STAGE DECISION IS THE LIVE QUESTION, and it is not ours.** The owner said it is time to move to the
+next stage. Two readings, and they lead different ways:
+
+- **P8.3, the forward design engine** — the roadmap's next number, but **its acceptance test is now broken.** It
+  reads *the engineers' own design must land inside the feasible set on each Super-T bridge*, and after ADR-110
+  the engineers' own girders **fail** a platform check on SB41 EB and exceed at SLS on SB42. A P8.3 run on this
+  set would either declare the built bridges infeasible or be relaxed until it accepts them, and relaxing a check
+  to make a benchmark pass is the one thing the design engine must never do. **P8.3's acceptance test has to be
+  restated first, and that is an owner decision.** Gate 1 also blocks any compliance claim it would make.
+- **P9.0 + P9.1, the harness and the Checker** — the proposed departure in §3 of
+  `docs/P9_AGENT_IMPLEMENTATION_PLAN.md`. Its gate is already open, it needs no clause and no drawing, it cannot
+  write to a description or produce a design, and its acceptance test is that it independently rediscovers the
+  barrier-factor bug we actually had. **After ADR-110 this is the stronger candidate**, because an independent
+  re-check of a set that now carries two failing checks and a +2 % capacity overstatement is worth more than a new
+  engine built on it.
+
+Do not start either without the owner's word on which. Both were put to him 2026-12-26.
 
 **What this changes about the picture, and it is the thing to carry forward.** T10 did not find a cause for
 SB01's −25.0 %; it found that **the question was pointed the wrong way**. On SB01 and SB02 — the two bridges

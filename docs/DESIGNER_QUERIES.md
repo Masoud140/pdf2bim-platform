@@ -358,3 +358,29 @@ The two items that are **not** the designer's are deliberately absent from it: t
 AS 5100 folder (gate 1, the owner's to supply, and nobody else can) and the acceptance of §3 of
 `docs/P9_AGENT_IMPLEMENTATION_PLAN.md` (the owner's decision).
 
+---
+
+## ALL SIX CLOSED UNANSWERED, 2026-12-26 (ADR-110)
+
+Owner instruction: no access to the designer in this period, close the questions for this bridge set. **Closed as a
+queue, not as engineering — not one has been answered.** Each was closed on the reading the platform already
+carried, with the resulting difference converted from a pending query into a permanent stated limitation. Nothing
+was adopted: no value accepted, no description written, no comparison row changed.
+
+| Query | Closed on | Carried forward as |
+|---|---|---|
+| **A23** — pier per-pile? | worst pile (the conservative reading) | pier **+37 to +50 %**, unresolved scope difference |
+| **Q6** — which SLS pile value? | both: table 1 **and** report table 5-5 | SB01 / SB02 **−25.0 to −28.8 %** against the report |
+| **Q5** — the abutment above the sill | sill only; fill **not counted** | **−13.6 to −38.3 % ULS**, only the column term certain |
+| **Q4b** — the SLS soffit stress table | 4-30 as a concrete soffit stress | **SB42 unexplained 3.97 MPa exceedance; no SLS claim made** |
+| **T6** — which f'cp at transfer | **35 MPa**, Direct DRG-0700 | **SB41 EB 41A-S3-04 FAILS transfer, u = 1.07** |
+| **A18** — the strand property | **fpb 1,860 / Ep 195,000**, Direct, two sources | **+2 % capacity overstatement**, stated not corrected |
+
+**Every one reopens the moment the designer answers**, and `docs/QUERY_LETTER_2026-12-26.md` is the letter that asks
+them, kept ready to send. Closing was a scheduling decision, not a finding. See `docs/QUERY_CLOSURE_2026-12-26.md`
+and `docs/VERIFICATION_STRATEGY.md` §7.
+
+**Not closable by any reading, and not the designer's:** gate 1, the licensed AS 5100 folder (63 unverified
+standards entries — no compliance claim is possible until it exists), and A13, the geotechnical report (every pile
+moment stays outside comparison).
+

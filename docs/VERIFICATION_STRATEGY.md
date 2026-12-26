@@ -172,3 +172,25 @@ A result can be used for design only when:
 - every Assumed / Model input it depends on has an engineer decision.
 
 Until then, every report carries **"preliminary — not for construction"**.
+
+## 7. Standing engineering limitations of the benchmarked set (recorded 2026-12-26, ADR-110)
+
+Kept here, apart from §5's software test results, because they are not test failures and no passing suite bears on
+them. The designer was unavailable and the six open queries were closed **unanswered**, each on the reading the
+platform already carried (`docs/QUERY_CLOSURE_2026-12-26.md`). Nothing was adopted; these are unresolved
+differences carried forward.
+
+| Bridge | Limitation | State |
+|---|---|---|
+| SB41 EB 41A-S3-04 | **Transfer compression u = 1.07 — FAILS** on DRG-0700's own f'cp 35 MPa. On the report's implied 40 it would pass at 0.936; which applies is unanswered. | **Standing finding, not a pending query** |
+| SB42 42-S1-05 | **SLS soffit tension 7.13 MPa against the 3.16 MPa Cl 8.6.2.1 limit — exceedance of 3.97 MPa, unexplained.** Every modelling candidate measured and ruled out; whether table 4-30 is the right quantity is unanswered. | **The platform does not claim this girder satisfies SLS** |
+| SB01, SB02 | Abutment pile SLS **25 to 29 % below report table 5-5**; ULS rows agree within 4.2 to 5.5 %. Which of the designer's two documents governs is unanswered. | Unresolved, cause unidentified |
+| SB41 WB, SB41 EB, SB42 | Abutment pile ULS **−13.6 to −38.3 %**, of which only the column term (4.3 to 14.4 %) is certain; the fill on the buried sill is **not counted** and the sill length is absent from the set. | Bounded, not closed |
+| All five | Pier pile **+37 to +50 %** on the conservative worst-pile reading of drawing 0201 table 1. | Unresolved scope difference |
+| All five | Flexural capacity carries an estimated **+2 % overstatement** against the engineer's strand basis (our fpb 1,860 / Ep 195,000 is Direct from two sources; his 1,695 / 205 is undocumented and was **not** adopted). | Residual, stated on every capacity comparison |
+| All five | Every **pile moment** (−44 to −53 % against table 1) is outside comparison while soil springs are D-1 placeholders (A13). | Flagged, assumption approved 2026-12-17 |
+| All | **Gate 1:** 63 standards entries are code-extracted-unverified. | **No compliance claim is possible about any of these bridges, or about any decision the P8.2 constraint model binds** |
+
+**§6's gate is therefore not met on any bridge in this set**, and *"preliminary — not for construction"* is to be
+read literally on all of them. A passing suite is evidence about the software, not about the structures.
+
