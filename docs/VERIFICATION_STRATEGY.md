@@ -194,3 +194,48 @@ differences carried forward.
 **§6's gate is therefore not met on any bridge in this set**, and *"preliminary — not for construction"* is to be
 read literally on all of them. A passing suite is evidence about the software, not about the structures.
 
+
+## 8. Standing rule — which reading a pile comparison row uses (added 2026-12-28, ADR-115)
+
+**The rule.** The platform carries two readings of a pile's axial force, and they differ by the shaft's own
+weight. A comparison row set against drawing 0201 table 1 uses the **pile HEAD** reading, because that is where
+the drawing's value is stated (the owner, 2026-12-21, ADR-094). A tool that cannot tell the two apart **refuses
+the row**; it does not print the whole-pile figure. The fallback is larger, reads better against the benchmark,
+and is wrong.
+
+**Where it is enforced**, so it is not left to discipline:
+
+| | |
+|---|---|
+| `pdf2bim/model/responses.py` | records each pile element's two node levels, so the head is identifiable at all |
+| `pdf2bim.model.combinations.schedule` | records **both** readings — `max` and `head_max` / `head_z` / `head_gmax` / `head_element` — and leaves the head reading **absent** where no level exists, never defaulted |
+| `tools/pile_row_reading.py` | the single place the choice is made; raises `NoHeadReading` rather than falling back |
+| `tests/model/test_pile_schedule_head.py` | 13/13 — both readings, row order, and the absence case |
+| `tests/model/test_pile_row_reading.py` | 17/17 — the selection, the refusal, the group choice, plus a **repository-level guard** that no `projects/*/compare_report.py` reads `["N"]["max"]` for a pile row |
+
+**Why the guard and not just the rule.** Until 28 December the schedule carried no head reading at all, so all
+five comparison-report writers read the whole-pile maximum, and the 28 published rows were right only because a
+person re-issued them by hand (ADR-103). A re-run would have regenerated the wrong figure under a note saying it
+was the right one, and no test would have failed. The defect was at the **selection**, which nothing asserted —
+the same shape as ADR-096. A rule written down would not have caught it; the guard would.
+
+**Limitation, standing until a run clears it.** The fix is pinned at unit level on synthetic input. **No bridge
+has been re-run against it.** The first run that regenerates any of the five comparison reports must have its
+pile rows checked against `docs/A10_SHARED_ABUTMENT_GROUP.md` before they are read or quoted.
+
+## 9. Verification of the agent roles themselves (added 2026-12-28)
+
+Agent verification is kept apart from engineering verification, because a fluent wrong answer is an agent's
+characteristic failure and a green suite says nothing about it. What exists:
+
+- **P9.1, the Checker** — three known results reproduced from outside the producing tool, one seeded defect
+  caught with a control beside it (ADR-112), and, since 28 December, a **sweep** over the platform's own recorded
+  pile rows with nobody choosing which: 28 of 28 agree (ADR-115). **Two of the five seeded-defect fixtures are
+  done.** The sweep reaches one quantity only; girder M\*, V\*, φMu, SLS stresses, bearing reactions and pile
+  moments have never been swept.
+- **P9.2, the Auditor** — its acceptance test re-derives ADR-092 and ADR-094 from the record without being told
+  the answer (ADR-117), and is made failable by a control (a like-for-like row must raise nothing) and a negative
+  (a scope mismatch on a sub-1 % row must still be flagged). Two tests pin that it states **no engineering number
+  of its own**.
+- **Not verified:** that either role catches what nobody points it at in a quantity it has no route for. That is
+  the standing limit, and the sweep narrows it rather than removing it.
