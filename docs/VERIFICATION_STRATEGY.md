@@ -239,3 +239,24 @@ characteristic failure and a green suite says nothing about it. What exists:
   of its own**.
 - **Not verified:** that either role catches what nobody points it at in a quantity it has no route for. That is
   the standing limit, and the sweep narrows it rather than removing it.
+
+## 10. Standing rule — a cross-METHOD check gets no verdict until a person sets the band (added 2026-12-28, ADR-118)
+
+**The rule.** Where a check compares two different **methods** rather than reproducing one quantity — AS 5100.5
+Cl 8.1.8's approximate method against the platform's strain-compatibility φMu, for instance — the claim carries
+**no agreement band**. The difference is computed and printed; **no AGREE or DISAGREE is stated**. What counts as
+agreement between two methods is an engineering judgement; §4 already holds that a tolerance becomes a gate only
+once a person has reviewed it (ADR-012), and ADR-005 that an AI may not accept its own assumption.
+
+**Choosing a band so that a check passes is the same defect as changing a number to suit a report.**
+
+**Where it is enforced:** `Claim.tolerance_pct` may be `None`, meaning no band is set, and
+`pdf2bim.agents.checker.check()` then returns the difference with the verdict withheld and the reason stated. A
+band set by a person works exactly as before — withholding is not a new default. Pinned by
+`tests/agents/test_checker.py` (the withheld verdict, that the arithmetic is still reported, and that a band set
+by a person restores the verdict).
+
+**Open item for the engineer.** No band has been set for φMu by the approximate method against the platform's
+figure. The one row where both are reachable differs by **+2.12 %** (SB01 G01-02: platform 14,486, approximate
+method 14,793 kNm). The single hand check already in the record — SB42 42-S1-05, `b` 2.4 m — read **2.4 % the
+other way**. Neither is a verdict, and the band is not the platform's to choose.
