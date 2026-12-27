@@ -569,6 +569,22 @@ def schedule(CA):
                         cur["max"], cur["gmax"] = float(E["max"][i]), E["gmax"][i]
                     if E["min"][i] < cur["min"]:
                         cur["min"], cur["gmin"] = float(E["min"][i]), E["gmin"][i]
+                    # BOTH readings, never one (ADR-100, T20). `max` is the maximum over every element of the
+                    # pile and under gravity sits at the TOE, which carries the whole shaft's own weight;
+                    # `head_max` is the reading at the pile HEAD, which is what drawing 0201 table 1 is stated
+                    # at (ADR-094) and therefore what a comparison row against it must use. They are recorded
+                    # side by side so a consumer must CHOOSE, and `head_z` says which level the head reading
+                    # was taken at, so the choice can be audited. Where the response set carries no level for
+                    # this element the head reading is left absent rather than defaulted to the maximum: a
+                    # consumer that cannot tell the two apart must refuse the row, not print the flattering one.
+                    z = meta.get(("P", n[1]), {}).get("z")
+                    if z is not None and n[2] == "N1":
+                        top = max(float(z[0]), float(z[1]))
+                        if cur.get("head_z") is None or top > cur["head_z"]:
+                            cur["head_z"] = top
+                            cur["head_max"], cur["head_gmax"] = float(E["max"][i]), E["gmax"][i]
+                            cur["head_min"], cur["head_gmin"] = float(E["min"][i]), E["gmin"][i]
+                            cur["head_element"] = n[1][1]
                 else:
                     a, v, g = _abs_gov(E, i)
                     if a > d.get(q, {"abs": -1})["abs"]:

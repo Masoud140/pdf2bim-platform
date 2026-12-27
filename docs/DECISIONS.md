@@ -1563,3 +1563,121 @@
 - **Caveats recorded:** the residual is in the unconservative direction (platform above the engineer); the attribution is the owner's judgement, not shown by a run for the deck bars (the SB01 what-if with his deck rows gives +1.6 %) or for rows 48+. His strand MBL (1,695 x 150 = 254 kN) differs from drawing 0600 (279 kN): left open (A18). Deck bar size on 0750 (N16 @150 in the description vs D12 in his table): left open (A22).
 - **Update 2026-12-16 (owner, drawing 0750 label):** the SB01 deck longitudinal bars are `D2 216-N16-S-150 NF` / `D3 216-N16-S-150 FF` (216 bars across the deck, N16 at 150, both faces): the description is right (N16 @150, Direct from 0750). The engineer's table has D12 deck bars for SB01, so this is the one place his model differs from the drawing; the platform follows the drawing. Effect: SB01 hogging phiMu -5,672 with the drawing deck bars against his -4,057 (his deck steel is smaller, so his hogging capacity is lower). A22 closed.
 - **Evidence:** `tools/sb01_engineer_rebar_whatif.py`, `tools/sb42_engineer_rebar_whatif.py`, `tools/sb41eb_s3_engineer_rebar_whatif.py`; `docs/CURRENT_STATUS.md` 2026-12-16 entries; commits 98845fe, e6692f2, 120b966.
+
+## ADR-115 T20: the Checker swept over the platform's own recorded pile figures, and what the sweep found (2026-12-28)
+
+- **Decision (AI, provisional and reversible).** The sweep `docs/NEXT_SESSION.md` named as the residual risk is
+  built and run: `tools/checker_sweep.py` harvests every re-issued pile row from every committed comparison
+  report and puts each one's recorded figure to the Checker through the P9.0 harness, with **nobody choosing
+  which rows get checked**. That is the gap in P9.1's acceptance test — it was met for claims *put to* the
+  Checker, and a wrong figure nobody puts to it is still missed.
+- **What it checks, and the route it needed.** Every re-issued row records three figures of its own: the head
+  reading in the Platform column, the superseded whole-pile maximum, and the difference the note states as the
+  shaft's own weight. A new independent route, `pile_reading_difference_arithmetic` (ADR-116), reaches what that
+  difference **must** be from the pile's Direct diameter and levels, the pile concrete density and the limit
+  state's DLc factor read from the standards registry. It builds no model and imports nothing from the model
+  layer, so it has no path to the reading rule it checks.
+- **THE RESULT ON THE FIGURES: 28 of 28 AGREE**, every one inside ±0.25 %, across all five example bridges and
+  both limit states, and all 28 rows are internally consistent as well (whole-pile − head = the stated
+  difference, to the kilonewton). The re-issue's arithmetic holds on every row of every bridge, reached without a
+  model. Expecting to find nothing and finding nothing is information: it is the first time any of the
+  platform's published comparison rows has been checked in bulk by anything.
+- **THE RESULT THAT MATTERS, AND IT IS A DEFECT THE SWEEP FOUND, NOT A FIGURE.** Having checked the rows, the
+  sweep looked at what *produced* them. `pdf2bim.model.combinations.schedule` recorded **only**
+  `piles[<id>][<ls>]["N"]["max"]` — the maximum over every element of the pile, which under gravity is at the
+  **toe** and carries the whole shaft's own weight. **There was no head reading in the schedule at all.** So not
+  one of the five `projects/*/compare_report.py` writers *could* select one, and every one of them still read
+  `["N"]["max"]`.
+- **What that means. The 28 committed rows are correct only because a human re-issued them by hand** from
+  `tools/pile_head_reissue.py` output (ADR-103). **Re-running any of those five writers would have silently
+  regenerated ADR-100's defect** — the whole-pile figure, printed under the re-issue note that says the row is on
+  the head reading. No test would have failed: no test runs those writers, and the unit tests on
+  `pile_head_axial` and `head_element` pin functions the writers never call. This is ADR-096's shape exactly — a
+  defect at the **selection**, which no test asserts, while the arithmetic several tests do assert stays right.
+- **Fixed, by engineering means, in three parts, and none of them changes a published number.**
+  1. `pdf2bim/model/responses.py` now records each pile element's two node levels, so a consumer can tell the
+     head from the rest of the shaft. Without it a pile response carried no position at all.
+  2. `schedule` now records **both** readings side by side — `max` unchanged, plus `head_max`, `head_z`,
+     `head_gmax` and `head_element` — so a consumer must **choose**, and the choice is auditable from the
+     schedule alone. Where the response set carries no level, the head reading is **absent**, never defaulted to
+     the maximum.
+  3. `tools/pile_row_reading.py` is the single place that choice is made, and all five writers now go through
+     it. On a run that predates this it **refuses** (`NoHeadReading`) rather than falling back: the fallback is
+     larger, reads better against the benchmark, and is wrong.
+- **Tests: 13/13** (`tests/model/test_pile_schedule_head.py`, both readings on a synthetic pile with the levels
+  deliberately out of element order) and **17/17** (`tests/model/test_pile_row_reading.py`, the selection, the
+  refusal, the group choice, plus a **repository-level guard** that no comparison writer reads `["N"]["max"]`
+  for a pile row again). The guard is the part that would have caught this a month ago.
+- **Not verified, and stated rather than left out:** no bridge was re-run. The fix is pinned at unit level on
+  synthetic input, and the committed reports are untouched, so no published figure moves either way. What a
+  re-run now produces for a pile row is **not** confirmed against the A10 runs — the first run that regenerates
+  one of those reports should be checked against `docs/A10_SHARED_ABUTMENT_GROUP.md` before its rows are read.
+- **Evidence:** `tools/checker_sweep.py`, `projects/*/check/2026-12-28_sweep_pile_reading_difference.md`, the
+  harness run records beside them, and `docs/T20_SWEEP_2026-12-28.md`.
+
+## ADR-116 T21: the ADR-100 seeded-defect fixture, and a live instance of the same defect class (2026-12-28)
+
+- **Decision (AI, provisional and reversible).** §5 item 3's second fixture is built: the head-versus-toe pile
+  reading, which the plan calls the best single fixture of the five *because no test fails when it is present*.
+  It needed a route the Checker did not have, and `pile_reading_difference_arithmetic` is it.
+- **The fixture.** A tool that does not distinguish the two readings reports the same figure for both, so the
+  difference it records is **zero** and nothing in the comparison row looks wrong. Put that recorded zero to the
+  route and it **DISAGREES by the whole shaft weight**; put the correct difference to the same route on the same
+  description and it **AGREES**. The control is what makes the result mean anything. A partial version — a row
+  re-issued at the head but with its difference still taken unfactored at ULS — disagrees by the factor.
+- **A correction to how this fixture was expected to run.** The plan's "no test fails when it is present"
+  describes the **historic** state. Seeding it in `pile_head_axial` or `head_element` today would fail
+  `tests/model/test_pile_head_axial.py` and `tests/model/test_pile_reading_definitions.py`, which were written
+  *after* ADR-100 and pin both functions. The defect class is only invisible where it has always been: in which
+  reading a **consumer selects**.
+- **So the fixture was not seeded at all — a LIVE instance was found instead** (ADR-115): all five comparison
+  writers still selected the whole-pile reading, and the schedule carried no other. A live defect the suite did
+  not catch is stronger evidence than a seeded one, and it cost nothing to find once the sweep existed. **Two of
+  five fixtures are now done** (the barrier factor, ADR-112; this one). The `age_deck_cast` trap (ADR-097), the
+  wrong critical member (ADR-092) and the per-pile-versus-shared comparison (ADR-094 → ADR-101) are not.
+- **What it does not prove.** The route reaches the difference between two readings, not either reading itself.
+  A model that got **both** readings wrong by the same amount would still show the right difference and this
+  route would agree. Checking a head reading against the model that produced it needs a route that builds one,
+  and the 600 s ceiling (ADR-113) deliberately will not admit an envelope.
+- **Tests: 13 added to `tests/agents/test_checker.py` (44 → 57).** Evidence: the route's own workings, and the
+  real SB42 and SB41 figures from `docs/A10_SHARED_ABUTMENT_GROUP.md`.
+
+## ADR-117 P9.2: the like-for-like auditor, and its acceptance test met (2026-12-28)
+
+- **Decision (AI, provisional and reversible).** P9.2 is built. Its gate was P9.0, which exists (ADR-113), and
+  its acceptance test needed nobody. `pdf2bim/agents/auditor.py` + `tools/auditor.py`: one question of every
+  comparison row — are the two sides the same quantity, on the same member, at the same location, over the same
+  scope?
+- **Why this role before the others.** Evidence row 3 of the plan is that most apparent gaps on this project
+  turned out to be **scope rather than accuracy**, and in each case the platform's number and the benchmark were
+  both right while the comparison was not. An auditor that catches that before a gap is called real is the
+  cheapest thing left to build.
+- **The rule that makes it an auditor and not an opinion: it states no engineering number of its own.** Every
+  flag carries the **verbatim** text from the record that produced it, so the derivation can be checked rather
+  than trusted. Two tests pin it: no sentence it writes contains a figure, and every figure in a written audit
+  traces to the row it came from. Its harness allowlist is the narrowest in the platform — it may not call the
+  Checker, build a model or run a solver, because an agent that can produce a figure would start comparing
+  figures, which is the thing it exists to question.
+- **§4's ACCEPTANCE TEST IS MET: ADR-092 and ADR-094 are re-derived from the record without being told the
+  answer.** Nothing names either decision to it and no expected row is passed in.
+  - **ADR-092** falls out of the SB01 and SB02 girder rows: the report preamble states its girder and bearing
+    values are *the critical element over the three bridges* while the platform side is one run, so the report's
+    critical girder may sit on a bridge this run does not contain. 5 rows flagged `population`.
+  - **ADR-094** falls out of the pier pile rows: the platform side declares itself *span 1 + span 2 + wall: upper
+    bound for traffic* while the record nowhere states what the benchmark is an aggregation of. 5 rows flagged
+    `aggregation`, 4 of them naming the **benchmark** as the unstated side — which is ADR-094's question to the
+    designer, not an assertion that the value is shared.
+  - Unprompted, it also finds **ADR-100's class** on 20 pile rows: two locations named for one quantity.
+- **What makes the acceptance test failable, and it nearly did fail.** A control runs beside each half: a row
+  rewritten so the two sides *are* like for like must raise nothing, because flagging everything is this role's
+  characteristic failure. The first version flagged **every row of SB01** by applying the report preamble whole;
+  it now reads the preamble **clause by clause** and a clause counts only where it names the row's own subject,
+  so SB01's pile rows — which that preamble says are SB01's own — are correctly not flagged. A negative runs
+  too: a scope mismatch on a row whose difference is under 1 % is still flagged, because scope is not a function
+  of gap size.
+- **Across the five bridges: 39 of 86 comparison rows carry at least one scope flag** (location 20, population
+  12, aggregation 7, member 2). **A flag is not a statement that the platform is right or that a gap is not
+  real** — it says the comparison does not yet mean what it appears to mean, and whether a difference is
+  acceptable remains the engineer's.
+- **Tests: 24/24, `tests/agents/test_auditor.py`.** Evidence: `projects/*/check/2026-12-28_like_for_like_audit.md`
+  and the harness run records beside them.

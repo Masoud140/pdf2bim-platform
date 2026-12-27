@@ -1,0 +1,72 @@
+{
+ "adr": "ADR-113",
+ "allowlist": [
+  "pdf2bim.agents.checker.check",
+  "pdf2bim.agents.checker.report_markdown",
+  "tools/checker.py",
+  "tools/engineer_load_basis.py --actions-only"
+ ],
+ "artefacts": [
+  {
+   "path": "projects/B12453/check/2026-12-28_sweep_pile_reading_difference.md",
+   "sha256_16": "bf86561d0cc1a05b"
+  }
+ ],
+ "calls": [
+  {
+   "raised": null,
+   "s": 0.0,
+   "tool": "pdf2bim.agents.checker.check"
+  },
+  {
+   "raised": null,
+   "s": 0.001,
+   "tool": "pdf2bim.agents.checker.check"
+  },
+  {
+   "raised": null,
+   "s": 0.0,
+   "tool": "pdf2bim.agents.checker.check"
+  },
+  {
+   "raised": null,
+   "s": 0.001,
+   "tool": "pdf2bim.agents.checker.check"
+  }
+ ],
+ "ceiling_s": 600.0,
+ "elapsed_s": 0.018,
+ "forbidden_outputs": [
+  "comparison row edit",
+  "description write",
+  "design production",
+  "register clearance",
+  "value acceptance"
+ ],
+ "harness": "P9.0",
+ "inputs": [
+  {
+   "path": "projects/B12453/B12453.bridge.0.2.json",
+   "sha256_16": "eb5297c9e08ce0c4"
+  },
+  {
+   "path": "projects/B12453/B12453.bridge.0.2.json",
+   "sha256_16": "eb5297c9e08ce0c4"
+  },
+  {
+   "path": "projects/B12453/B12453.bridge.0.2.json",
+   "sha256_16": "eb5297c9e08ce0c4"
+  },
+  {
+   "path": "projects/B12453/B12453.bridge.0.2.json",
+   "sha256_16": "eb5297c9e08ce0c4"
+  }
+ ],
+ "note": "This run produced no engineering number of its own. Every figure in its artefact came from a tool on the allowlist above. No description was written, no value accepted, no Query Register entry cleared: the harness has no method that does any of those.",
+ "project": "B12453",
+ "refusals": [],
+ "required_artefact": "projects/<project>/check/<date>_<quantity>.md",
+ "role": "checker",
+ "state": "done",
+ "when": "2026-12-27T21:12:25+00:00"
+}

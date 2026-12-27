@@ -237,5 +237,81 @@ t("and it disagrees by the real size of that error, a 0.6 drop on 1.4",
 t("a route that always agreed would fail here: the same route agrees and disagrees on the same description",
   C.check(BCLAIM_OK, BRT, bdoc())["verdict"] == C.AGREE and ob["verdict"] == C.DISAGREE)
 
+# --- 8. route 3, the reading difference: the ADR-100 defect class (T21) ------------------------------------------
+# No test of the pile layer fails when the ADR-100 defect is present, which is why §5 item 3 picks it. The
+# difference between the two readings is reachable WITHOUT a model, so a tool that reports the same figure for
+# both readings cannot make this route report zero. Real figures: the B12459-S1 run in
+# docs/A10_SHARED_ABUTMENT_GROUP.md, which prints the difference and the self weight for every pile.
+
+DRT = C.ROUTES["pile_reading_difference_arithmetic"]
+DQ = "pile whole-pile minus head axial difference"
+
+
+def ddoc(pile_id="A-05", D=900.0, top=2.1, toe=-16.4, gamma=25.0):
+    d = doc_for(D=D, top=top, toe=toe, gamma=gamma, pile_id=pile_id)
+    return d
+
+
+def dclaim(recorded, subject, tol=1.0):
+    return C.Claim(quantity=DQ, recorded=recorded, unit="kN", subject=subject, tolerance_pct=tol,
+                   source="docs/A10_SHARED_ABUTMENT_GROUP.md, the B12459-S1 re-issue run, ADR-103")
+
+
+t("the route is registered and reaches its own quantity", DRT.quantity == DQ)
+
+# The real SLS and ULS differences for A-05, 294 and 353 kN, from the committed run.
+o_sls = C.check(dclaim(294.0, "A-05@SLS"), DRT, ddoc())
+t("SLS: the recorded 294 kN difference is reproduced from the description alone",
+  o_sls["verdict"] == C.AGREE, f"{o_sls['finding'].value:.1f} vs 294, {o_sls['difference_pct']:+.2f} %")
+o_uls = C.check(dclaim(353.0, "A-05@ULS"), DRT, ddoc())
+t("ULS: the recorded 353 kN difference is reproduced, so the x1.200 is the registry's DLc factor and not a "
+  "number written into the route",
+  o_uls["verdict"] == C.AGREE, f"{o_uls['finding'].value:.1f} vs 353, {o_uls['difference_pct']:+.2f} %")
+t("and the ULS difference is the SLS one at exactly the registry factor",
+  abs(o_uls["finding"].value / o_sls["finding"].value - 1.2) < 1e-9)
+
+# THE FIXTURE. A tool that does not distinguish the two readings reports the same figure for both, so the
+# difference it records is zero. Nothing in the comparison row looks wrong, and no test of the pile layer fails.
+o_bug = C.check(dclaim(0.0, "A-05@SLS"), DRT, ddoc())
+t("THE ADR-100 FIXTURE: against a recorded difference of ZERO — what a tool that reports the toe reading for "
+  "both readings produces — the route DISAGREES",
+  o_bug["verdict"] == C.DISAGREE, f"recorded 0, route {o_bug['finding'].value:.1f} kN")
+t("and it disagrees by the whole shaft weight, which is the size of the error ADR-100 found",
+  abs(o_bug["difference"] - o_sls["finding"].value) < 1e-9)
+t("the control is what makes it mean anything: the same route, same description, AGREES on the correct 294",
+  o_sls["verdict"] == C.AGREE and o_bug["verdict"] == C.DISAGREE)
+
+# A partial version of the same defect: the row re-issued at the head but the difference still taken at the
+# unfactored weight where the limit state is ULS. 294 recorded against 353 reached.
+o_mix = C.check(dclaim(294.0, "A-05@ULS"), DRT, ddoc())
+t("a ULS difference recorded at the UNFACTORED weight also disagrees, by the factor",
+  o_mix["verdict"] == C.DISAGREE and abs(o_mix["difference_pct"] - (120.0 - 100.0)) < 0.5,
+  f"{o_mix['difference_pct']:+.1f} %")
+
+# It refuses rather than assumes, on both the limit state and the dimensions.
+t("a subject with no limit state is refused, not guessed",
+  C.ROUTES["pile_reading_difference_arithmetic"].fn(ddoc(), "A-05").value is None)
+t("an unknown limit state is refused",
+  DRT.fn(ddoc(), "A-05@FATIGUE").value is None)
+t("a missing level is refused and the reason names it, with no substituted depth",
+  DRT.fn(ddoc(toe=None), "A-05@ULS").value is None
+  and "rl_toe" in (DRT.fn(ddoc(toe=None), "A-05@ULS").refused or ""))
+t("a pile that is not in the description is refused by pile id",
+  DRT.fn(ddoc(), "NOT-A-PILE@SLS").value is None)
+
+# The route is handed the description only, here too.
+dseen = {}
+
+
+def _dspy(doc, subject):
+    dseen["doc"], dseen["subject"] = doc, subject
+    return C.Finding(1.0, "kN")
+
+
+_DSPY = C.Route(name="_dspy_diff", quantity=DQ, describes="spy", fn=_dspy)
+C.check(dclaim(999.0, "A-05@SLS"), _DSPY, ddoc())
+t("route 3 is handed the description and the subject only — the claim's recorded figure never reaches it",
+  dseen["subject"] == "A-05@SLS" and "recorded" not in str(dseen["doc"]))
+
 print(f"\n{sum(res)}/{len(res)} passed")
 sys.exit(0 if all(res) else 1)

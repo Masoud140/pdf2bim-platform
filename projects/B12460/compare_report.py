@@ -18,6 +18,12 @@ CA = [json.load(open(os.path.join(r, "combined_actions.json")))["schedule"] for 
 GC = [json.load(open(os.path.join(r, "girder_checks.json"))) for r in runs]
 rows = []
 
+# ADR-100 / T20: a pile row set against drawing 0201 table 1 must use the HEAD reading. The shared,
+# tested selection refuses rather than falling back to the whole-pile maximum on a run that predates
+# the schedule carrying both readings.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+from pile_row_reading import NoHeadReading, WHOLE, pile_row_N, worst_pile   # noqa: E402
+
 
 def add(item, ref, src, val, where, note=""):
     rows.append((item, ref, src, val, where, None if val is None or not ref else 100 * (val - ref) / ref, note))
@@ -48,8 +54,10 @@ P = [{k: v for k, v in Z["piles"].items()} for Z in CA]
 for s, sls, uls, note in (("A-1", 3702, 4931, "0201 value for A-09 .. A-13"), ("B-", 5189, 7840, "0201 value for B-05 .. B-10")):
     Q = {k: v for d in P for k, v in d.items() if k.startswith(s)}
     if Q:
-        k1 = max(Q, key=lambda q: Q[q]["SLS"]["N"]["max"]); add(f"Pile SLS N max, abutment {s[0]} (kN)", sls, "0201 table 1", Q[k1]["SLS"]["N"]["max"], k1, note)
-        k2 = max(Q, key=lambda q: Q[q]["ULS"]["N"]["max"]); add(f"Pile ULS N max, abutment {s[0]} (kN)", uls, "0201 table 1", Q[k2]["ULS"]["N"]["max"], k2)
+        for ls_, ref_ in (("SLS", sls), ("ULS", uls)):
+            kk_, vv_, gov_ = worst_pile(Q, ls_)
+            add(f"Pile {ls_} N max, abutment {s[0]} (kN)", ref_, "0201 table 1", vv_, f"{kk_} {gov_}",
+                (note + "; " if ls_ == "SLS" else "") + "PILE HEAD reading (ADR-094 / ADR-100), the location 0201 table 1 is stated at")
 # A12: the pier between the top of the modelled sill and the bearing seats is not a member in the model. Its weight
 # is added per pile here, from Direct drawing values (see tools/pier_weight.py for the derivation of each).
 # P3's headstock length is NOT separately dimensioned in this set: the pile cap length is used and the row is flagged.
@@ -66,7 +74,8 @@ for pier, sls, uls in (("P1-", 3641, 5322), ("P2-", 6223, 9078), ("P3-", 3668, 5
         for kk, v in d.items():
             if kk.startswith(pier):
                 o = acc.setdefault(kk, {"SLS": 0.0, "ULS": 0.0})
-                o["SLS"] += v["SLS"]["N"]["max"]; o["ULS"] += v["ULS"]["N"]["max"]
+                for ls_ in ("SLS", "ULS"):
+                    o[ls_] += pile_row_N(v, ls_)[0]        # HEAD reading on both spans, ADR-100
     if acc:
         W = note_w = None
         pid, sup, kw = PIER_STACK[pier]

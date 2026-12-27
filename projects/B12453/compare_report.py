@@ -22,6 +22,12 @@ def mx(d, f):
 
 rows = []
 
+# ADR-100 / T20: a pile row set against drawing 0201 table 1 must use the HEAD reading. The shared,
+# tested selection refuses rather than falling back to the whole-pile maximum on a run that predates
+# the schedule carrying both readings.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+from pile_row_reading import NoHeadReading, WHOLE, pile_row_N, worst_pile   # noqa: E402
+
 
 def add(item, ref, src, val, where, scope):
     d = None if val is None or not ref else 100 * (val - ref) / ref
@@ -43,8 +49,9 @@ v, k = mx(Z["bearings"], lambda b: b["SLS"]["v"]["max"]); add("Bearing SLS N max
 v, k = mx(Z["bearings"], lambda b: -b["SLS"]["v"]["min"]); add("Bearing SLS N min (kN)", 946, "report table 4-10", -v, k, "all bearings, 3 bridges")
 for s, sls, uls, m in (("A", 2713, 3524, 2049), ("B", 2885, 3524, 2031)):
     P = {k: p for k, p in Z["piles"].items() if k.startswith(s)}
-    v, k = mx(P, lambda p: p["SLS"]["N"]["max"]); add(f"Pile SLS N max, abutment {s}2 (kN)", sls, "drawing 0201 table 1 (report 5-5: 3281)", v, k, "per abutment SB02")
-    v, k = mx(P, lambda p: p["ULS"]["N"]["max"]); add(f"Pile ULS N max, abutment {s}2 (kN)", uls, "drawing 0201 table 1 / report 5-5", v, k, "per abutment SB02")
+    for ls_, ref_, src_ in (("SLS", sls, "drawing 0201 table 1 (report 5-5: 3281)"), ("ULS", uls, "drawing 0201 table 1 / report 5-5")):
+        k, v, gov = worst_pile(P, ls_)
+        add(f"Pile {ls_} N max, abutment {s}2 (kN)", ref_, src_, v, f"{k} {gov}", "per abutment SB02; PILE HEAD reading (ADR-094 / ADR-100), the location 0201 table 1 is stated at")
     PR = {k: (ca.get("pile_resultants") or {}).get(k, {}).get("resultant_upper") for k in P}
     k = max(PR, key=lambda q: PR[q] or 0); add(f"Pile ULS moment, abutment {s}2 (kNm)", m, "drawing 0201 table 1 (report 4-15: 2053)", PR[k], k, "per abutment SB02")
 v, k = mx(Z["piles"], lambda p: max(p["SLS"]["Ml"]["abs"], p["SLS"]["Mt"]["abs"])); add("Pile SLS moment (kNm)", 952, "report table 4-14 (with N 2358)", v, k, "critical pile, 3 bridges")

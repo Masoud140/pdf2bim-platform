@@ -14,6 +14,12 @@ gc = json.load(open(os.path.join(run, "girder_checks.json")))
 Z = ca["schedule"]
 rows = []
 
+# ADR-100 / T20: a pile row set against drawing 0201 table 1 must use the HEAD reading. The shared,
+# tested selection refuses rather than falling back to the whole-pile maximum on a run that predates
+# the schedule carrying both readings.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+from pile_row_reading import NoHeadReading, WHOLE, pile_row_N, worst_pile   # noqa: E402
+
 
 def mx(d, f):
     k = max(d, key=lambda k: f(d[k]) if f(d[k]) is not None else float("-inf"))
@@ -34,8 +40,9 @@ if phi:
 v, k = mx(Z["bearings"], lambda b: b["SLS"]["v"]["max"]); add("Bearing SLS N max (kN)", 2015, "report table 4-10", v, k, "all bearings, 3 bridges")
 for s, sls, uls, m in (("A", 3491, 4210, 1771), ("B", 2791, 4210, 1765)):
     P = {k: p for k, p in Z["piles"].items() if k.startswith(s)}
-    v, k = mx(P, lambda p: p["SLS"]["N"]["max"]); add(f"Pile SLS N max, abutment {s}1 (kN)", sls, "drawing 0201 table 1 (report 5-5: 3573 / 3515)", v, k, "per abutment SB01")
-    v, k = mx(P, lambda p: p["ULS"]["N"]["max"]); add(f"Pile ULS N max, abutment {s}1 (kN)", uls, "drawing 0201 table 1 / report 5-5", v, k, "per abutment SB01")
+    for ls_, ref_, src_ in (("SLS", sls, "drawing 0201 table 1 (report 5-5: 3573 / 3515)"), ("ULS", uls, "drawing 0201 table 1 / report 5-5")):
+        k, v, gov = worst_pile(P, ls_)
+        add(f"Pile {ls_} N max, abutment {s}1 (kN)", ref_, src_, v, f"{k} {gov}", "per abutment SB01; PILE HEAD reading (ADR-094 / ADR-100), the location 0201 table 1 is stated at")
     PR = {k: (ca.get("pile_resultants") or {}).get(k, {}).get("resultant_upper") for k in P}
     k = max(PR, key=lambda q: PR[q] or 0); add(f"Pile ULS moment, abutment {s}1 (kNm)", m, "drawing 0201 table 1", PR[k], k, "per abutment SB01")
 

@@ -14,6 +14,12 @@ CA = [json.load(open(os.path.join(r, "combined_actions.json")))["schedule"] for 
 GC = [json.load(open(os.path.join(r, "girder_checks.json"))) for r in runs]
 rows = []
 
+# ADR-100 / T20: a pile row set against drawing 0201 table 1 must use the HEAD reading. The shared,
+# tested selection refuses rather than falling back to the whole-pile maximum on a run that predates
+# the schedule carrying both readings.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+from pile_row_reading import NoHeadReading, WHOLE, pile_row_N, worst_pile   # noqa: E402
+
 
 def add(item, ref, src, val, where, note=""):
     rows.append((item, ref, src, val, where, None if val is None or not ref else 100 * (val - ref) / ref, note))
@@ -46,9 +52,10 @@ P = [{k: v for k, v in Z["piles"].items()} for Z in CA]
 for s, sls, uls in (("A-0", 4686, 6606), ("B-0", 4177, 5840)):
     Q = {k: v for d in P for k, v in d.items() if k.startswith(s)}
     if Q:
-        k1 = max(Q, key=lambda q: Q[q]["SLS"]["N"]["max"]); add(f"Pile SLS N max, abutment {s[0]} (kN)", sls, "0201 table 1 (design max for the abutment)", Q[k1]["SLS"]["N"]["max"], k1,
-                                                                "0201 value covers the whole abutment (SB41 + SB42 piles)" if s == "A-0" else "")
-        k2 = max(Q, key=lambda q: Q[q]["ULS"]["N"]["max"]); add(f"Pile ULS N max, abutment {s[0]} (kN)", uls, "0201 table 1", Q[k2]["ULS"]["N"]["max"], k2)
+        for ls_, ref_, src_ in (("SLS", sls, "0201 table 1 (design max for the abutment)"), ("ULS", uls, "0201 table 1")):
+            kk_, vv_, gov_ = worst_pile(Q, ls_)
+            extra = "0201 value covers the whole abutment (SB41 + SB42 piles); " if (s == "A-0" and ls_ == "SLS") else ""
+            add(f"Pile {ls_} N max, abutment {s[0]} (kN)", ref_, src_, vv_, f"{kk_} {gov_}", extra + "PILE HEAD reading (ADR-094 / ADR-100), the location 0201 table 1 is stated at")
 # pier: both spans + the wall
 A_wall = 12.05 * 1.65 + math.pi * 0.825 ** 2                  # 0406: 7025 + 5025 between the end centres, 1650 thick, R 825 ends
 h_wall = (8.303 + 8.584) / 2 - 1.452                          # 0405 elevation: top RL 8.303 / 8.584, pile tops RL 1.452 (0201)
@@ -60,7 +67,8 @@ for d in P:
     for k, v in d.items():
         if k.startswith("SB42 P1"):
             o = pier.setdefault(k, {"SLS": 0.0, "ULS": 0.0})
-            o["SLS"] += v["SLS"]["N"]["max"]; o["ULS"] += v["ULS"]["N"]["max"]
+            for ls_ in ("SLS", "ULS"):
+                o[ls_] += pile_row_N(v, ls_)[0]            # HEAD reading on both spans, ADR-100
 if pier:
     for kk in pier:
         pier[kk]["SLS"] += W / 3; pier[kk]["ULS"] += 1.2 * W / 3

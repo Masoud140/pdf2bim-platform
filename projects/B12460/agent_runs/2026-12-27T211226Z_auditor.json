@@ -1,0 +1,55 @@
+{
+ "adr": "ADR-113",
+ "allowlist": [
+  "pdf2bim.agents.auditor.audit_report",
+  "pdf2bim.agents.auditor.audit_row",
+  "pdf2bim.agents.auditor.parse_report",
+  "pdf2bim.agents.auditor.report_markdown",
+  "tools/auditor.py"
+ ],
+ "artefacts": [
+  {
+   "path": "projects/B12460/check/2026-12-28_like_for_like_audit.md",
+   "sha256_16": "65e23f57f0e1487d"
+  }
+ ],
+ "calls": [
+  {
+   "raised": null,
+   "s": 0.001,
+   "tool": "pdf2bim.agents.auditor.audit_report"
+  },
+  {
+   "raised": null,
+   "s": 0.0,
+   "tool": "pdf2bim.agents.auditor.report_markdown"
+  }
+ ],
+ "ceiling_s": 600.0,
+ "elapsed_s": 0.001,
+ "forbidden_outputs": [
+  "comparison row edit",
+  "description write",
+  "design production",
+  "engineering number of its own",
+  "gap verdict",
+  "model build",
+  "register clearance",
+  "solver run",
+  "value acceptance"
+ ],
+ "harness": "P9.0",
+ "inputs": [
+  {
+   "path": "projects/B12460/model/COMPARISON_REPORT.md",
+   "sha256_16": "3cc070a47d0eda2a"
+  }
+ ],
+ "note": "This run produced no engineering number of its own. Every figure in its artefact came from a tool on the allowlist above. No description was written, no value accepted, no Query Register entry cleared: the harness has no method that does any of those.",
+ "project": "B12460",
+ "refusals": [],
+ "required_artefact": "projects/<project>/check/<date>_like_for_like_audit.md",
+ "role": "auditor",
+ "state": "done",
+ "when": "2026-12-27T21:12:26+00:00"
+}

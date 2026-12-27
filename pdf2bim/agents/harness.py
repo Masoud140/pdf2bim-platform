@@ -36,7 +36,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Callable, Optional
 
-__all__ = ["Role", "Run", "ForbiddenTool", "ComputeCeiling", "MissingArtefact", "CHECKER",
+__all__ = ["Role", "Run", "ForbiddenTool", "ComputeCeiling", "MissingArtefact", "CHECKER", "AUDITOR",
            "FORBIDDEN_EVERYWHERE", "DEFAULT_CEILING_S"]
 
 
@@ -93,6 +93,22 @@ CHECKER = Role(
     forbids=frozenset({"description write", "value acceptance", "register clearance", "design production",
                        "comparison row edit"}),
     artefact="projects/<project>/check/<date>_<quantity>.md",
+)
+
+
+AUDITOR = Role(
+    name="auditor",
+    # P9.2, the like-for-like auditor. Its allowlist is deliberately the narrowest in the harness: it READS the
+    # record and nothing else. It may not call the Checker, build a model, run the design engine or touch a
+    # description — an auditor that can produce a figure would start comparing figures, and comparing figures is
+    # the thing it exists to question rather than to do.
+    tools=frozenset({"pdf2bim.agents.auditor.parse_report", "pdf2bim.agents.auditor.audit_row",
+                     "pdf2bim.agents.auditor.audit_report", "pdf2bim.agents.auditor.report_markdown",
+                     "tools/auditor.py"}),
+    forbids=frozenset({"description write", "value acceptance", "register clearance", "design production",
+                       "comparison row edit", "engineering number of its own", "model build", "solver run",
+                       "gap verdict"}),
+    artefact="projects/<project>/check/<date>_like_for_like_audit.md",
 )
 
 

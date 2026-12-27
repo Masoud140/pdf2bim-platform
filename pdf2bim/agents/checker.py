@@ -346,3 +346,90 @@ def barrier_uls_factor(doc, item_id):
         "from the part a built case reports — which is the exact way ADR-096's barrier-factor bug arose.",
         f"The factor is only as good as the standards entry behind it: {status} while gate 1 is open.",
     ])
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Route 3 — the DIFFERENCE between the platform's two readings of a pile's axial force, by arithmetic.
+#
+# Aimed at the defect class of ADR-100, which §5 item 3 of the plan picks as the best of the seeded-defect set
+# because NO test fails when it is present. The platform carries two readings of a pile's axial force: the maximum
+# over every element of the pile, which under gravity sits at the TOE and carries the whole shaft's own weight,
+# and the reading at the pile HEAD, which is what drawing 0201 table 1 is stated at (ADR-094). Every `Pile ... N
+# max` row in every comparison report was produced by the first where the benchmark wants the second.
+#
+# A tool that does not distinguish the two reports the same figure for both, so the difference it reports is zero
+# and nothing in the row looks wrong. This route reaches what that difference MUST be, from the pile's own Direct
+# diameter and levels, the pile concrete density and the limit state's load factor on cast-in-place concrete dead
+# load — read from the standards registry, never written in here. It builds no model, runs no solver and imports
+# nothing from the model layer, so it has no path to the reading rule it is checking.
+#
+# The subject names the pile and the limit state: `A-05@SLS` or `A-05@ULS`. SLS carries the self weight at 1.0,
+# ULS at the registry's DLc ULS factor, which is the x1.200 the A10 re-issue runs printed on every pile.
+# --------------------------------------------------------------------------------------------------------------
+
+_LIMIT_STATES = ("SLS", "ULS")
+
+
+def _dead_load_factor(limit_state):
+    """The factor the shaft's own weight is carried at, from the standards registry — never written in here."""
+    if limit_state == "SLS":
+        return 1.0, "serviceability — the self weight is carried unfactored", None
+    try:
+        from standards.accessor import Standards
+    except Exception as exc:                                             # pragma: no cover - import guard
+        return None, None, f"the standards registry could not be read ({exc})"
+    try:
+        v = Standards().get("AS5100.2:load_factor:DLc")
+    except Exception as exc:
+        return None, None, f"no standards entry for the cast-in-place concrete dead load factor ({exc})"
+    val = v.value["uls"] if isinstance(v.value, dict) else v.value
+    if val is None:
+        return None, None, "the DLc entry carries no ULS factor"
+    return float(val), f"standards entry AS5100.2:load_factor:DLc uls, status {v.status}", None
+
+
+def _split_subject(subject):
+    s = str(subject or "")
+    if "@" not in s:
+        return s, None
+    pile, _, ls = s.partition("@")
+    return pile.strip(), ls.strip().upper()
+
+
+@route("pile_reading_difference_arithmetic", "pile whole-pile minus head axial difference",
+       "What the difference between the platform's two readings of a pile's axial force MUST be, from the pile's "
+       "Direct diameter and levels, the pile concrete density and the limit state's factor on cast-in-place "
+       "concrete dead load — pi/4 x D^2 x (rl_top - rl_toe) x gamma x the factor. The whole-pile maximum sits at "
+       "the toe and carries the shaft's own weight; the head reading does not. No model is built, no solver is "
+       "run and nothing is imported from the model layer, so this route has no path to the reading rule it is "
+       "checking: a tool that reports the same figure for both readings cannot make this route report zero.")
+def pile_reading_difference(doc, subject):
+    pile_id, ls = _split_subject(subject)
+    if ls is None:
+        return Finding(None, "kN", refused=f"the subject {subject!r} does not name a limit state — give it as "
+                                           f"<pile>@SLS or <pile>@ULS, because the difference is the shaft's own "
+                                           f"weight at that limit state's factor and differs between them")
+    if ls not in _LIMIT_STATES:
+        return Finding(None, "kN", refused=f"limit state {ls!r} is not one this route reaches "
+                                           f"({' or '.join(_LIMIT_STATES)})")
+    base = shaft_self_weight(doc, pile_id)
+    if base.value is None:
+        return Finding(None, "kN", refused=base.refused)
+
+    gf, why, refused = _dead_load_factor(ls)
+    if gf is None:
+        return Finding(None, "kN", refused=refused)
+
+    d = base.value * gf
+    return Finding(d, "kN", workings=list(base.workings) + [
+        "",
+        f"limit state   : {ls}",
+        f"load factor   : {gf:g}   ({why})",
+        f"difference    : {base.value:,.1f} x {gf:g} = {d:,.1f} kN",
+        "",
+        "This is what the whole-pile maximum must exceed the head reading BY. The whole-pile maximum is taken",
+        "over every element of the pile and under gravity sits at the toe, which carries the shaft's own weight;",
+        "the head reading does not, and drawing 0201 table 1 is stated at the head (ADR-094). A tool that does",
+        "not distinguish the two readings reports the same figure for both and so reports a difference of zero,",
+        "which is the ADR-100 defect; no model was built here, so this route cannot inherit that.",
+    ])

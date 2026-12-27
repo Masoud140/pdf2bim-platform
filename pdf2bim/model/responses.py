@@ -108,6 +108,13 @@ class ResponseSet:
                     if bm["n1"] in ch and bm["n2"] in ch:
                         Rm = m._el[eid][1]
                         pe = ("P", (p["id"], eid))
+                        # The element's two node levels, so a consumer can tell the pile HEAD from the rest of
+                        # the shaft. Without this, a pile response carries no position at all and the only
+                        # reading anything downstream can form is the maximum over every element, which under
+                        # gravity sits at the TOE and carries the whole shaft's own weight. Drawing 0201 table 1
+                        # is stated at the head (ADR-094), so that is the reading a comparison row needs, and
+                        # every `Pile ... N max` row was produced by the other one (ADR-100).
+                        self.meta[pe] = {"z": (float(m.nodes[bm["n1"]][2]), float(m.nodes[bm["n2"]][2]))}
                         for j, lab in ((4, "My1"), (5, "Mz1"), (10, "My2"), (11, "Mz2"), (1, "Vy"), (2, "Vz")):
                             c12 = np.zeros(12); c12[j] = 1.0
                             el_row(pe + (lab,), eid, c12)
