@@ -1,0 +1,81 @@
+{
+ "adr": "ADR-113",
+ "allowlist": [
+  "pdf2bim.agents.checker.check",
+  "pdf2bim.agents.checker.report_markdown",
+  "tools/checker.py",
+  "tools/engineer_load_basis.py --actions-only"
+ ],
+ "artefacts": [
+  {
+   "path": "projects/B12460/check/2026-12-28_sweep_pile_reading_difference.md",
+   "sha256_16": "ffaafb3d3158ed75"
+  }
+ ],
+ "calls": [
+  {
+   "raised": null,
+   "s": 0.0,
+   "tool": "pdf2bim.agents.checker.check"
+  },
+  {
+   "raised": null,
+   "s": 0.001,
+   "tool": "pdf2bim.agents.checker.check"
+  },
+  {
+   "raised": null,
+   "s": 0.0,
+   "tool": "pdf2bim.agents.checker.check"
+  },
+  {
+   "raised": null,
+   "s": 0.001,
+   "tool": "pdf2bim.agents.checker.check"
+  },
+  {
+   "raised": null,
+   "s": 0.0,
+   "tool": "pdf2bim.agents.checker.check"
+  }
+ ],
+ "ceiling_s": 600.0,
+ "elapsed_s": 0.077,
+ "forbidden_outputs": [
+  "comparison row edit",
+  "description write",
+  "design production",
+  "register clearance",
+  "value acceptance"
+ ],
+ "harness": "P9.0",
+ "inputs": [
+  {
+   "path": "projects/B12460-S1/B12460-S1.bridge.0.2.json",
+   "sha256_16": "e760969aa92242be"
+  },
+  {
+   "path": "projects/B12460-S1/B12460-S1.bridge.0.2.json",
+   "sha256_16": "e760969aa92242be"
+  },
+  {
+   "path": "projects/B12460-S4/B12460-S4.bridge.0.2.json",
+   "sha256_16": "486d084c9bbd1a39"
+  },
+  {
+   "path": "projects/B12460-S4/B12460-S4.bridge.0.2.json",
+   "sha256_16": "486d084c9bbd1a39"
+  },
+  {
+   "path": "projects/B12460-S3/B12460-S3.bridge.0.2.json",
+   "sha256_16": "f2ce000eeb79fc23"
+  }
+ ],
+ "note": "This run produced no engineering number of its own. Every figure in its artefact came from a tool on the allowlist above. No description was written, no value accepted, no Query Register entry cleared: the harness has no method that does any of those.",
+ "project": "B12460",
+ "refusals": [],
+ "required_artefact": "projects/<project>/check/<date>_<quantity>.md",
+ "role": "checker",
+ "state": "done",
+ "when": "2026-12-27T22:37:13+00:00"
+}

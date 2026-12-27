@@ -50,19 +50,25 @@ def main():
         audited = run.call("pdf2bim.agents.auditor.audit_report", A.audit_report, path)
         md = run.call("pdf2bim.agents.auditor.report_markdown", A.report_markdown, audited, project)
         flagged = [(r, f) for r, f in audited if f]
+        openrows = [(r, [f for f in fl if f.open]) for r, fl in audited if any(f.open for f in fl)]
         allrows += len(audited)
-        print(f"   {project:<10} {os.path.basename(path):<32} {len(flagged):>2} of {len(audited):>2} rows not "
-              f"like for like")
-        for r, fl in flagged:
+        print(f"   {project:<10} {os.path.basename(path):<32} {len(openrows):>2} OPEN of {len(audited):>2} rows "
+              f"({len(flagged) - len(openrows)} resolved in the record)")
+        for r, fl in openrows:
             print(f"        {r.item[:52]:<52} {', '.join(f.kind for f in fl)}")
             raw.append({"project": project, "report": os.path.relpath(path, ROOT), "line": r.line,
                         "item": r.item, "reference": r.reference, "platform": r.platform, "where": r.where,
                         "difference": r.difference,
-                        "flags": [{"kind": f.kind, "side": f.side, "says": f.says, "evidence": f.evidence}
-                                  for f in fl]})
+                        "flags": [{"kind": f.kind, "side": f.side, "says": f.says, "evidence": f.evidence,
+                                   "resolved_by": f.resolved_by} for f in fl]})
         if a.write and flagged:
+            # A project can hold more than one comparison report (B12459 has the span one and the continuous
+            # one), so the report's own name goes in the filename: otherwise the second audit silently
+            # overwrites the first and only one of the two is ever read.
+            stem = os.path.splitext(os.path.basename(path))[0].lower().replace("comparison_report", "").strip("_")
             out = os.path.join(ROOT, "projects", project, "check",
-                               f"{_dt.date.today().isoformat()}_like_for_like_audit.md")
+                               f"{_dt.date.today().isoformat()}_like_for_like_audit"
+                               + (f"_{stem}" if stem else "") + ".md")
             os.makedirs(os.path.dirname(out), exist_ok=True)
             open(out, "w").write(md)
             run.note_artefact(out).finish()
@@ -75,8 +81,12 @@ def main():
     for r in raw:
         for f in r["flags"]:
             kinds[f["kind"]] = kinds.get(f["kind"], 0) + 1
-    print(f"\n   {len(raw)} of {allrows} rows carry at least one scope flag"
-          + (f"   ({', '.join(f'{k} {v}' for k, v in sorted(kinds.items()))})" if kinds else ""))
+    openflags = sum(1 for r in raw for f in r["flags"] if f["resolved_by"] is None)
+    donefl = sum(1 for r in raw for f in r["flags"] if f["resolved_by"] is not None)
+    print(f"\n   {len(raw)} of {allrows} rows carry a scope flag: {openflags} OPEN, {donefl} resolved in the "
+          f"record" + (f"   ({', '.join(f'{k} {v}' for k, v in sorted(kinds.items()))})" if kinds else ""))
+    print("   Only the OPEN ones are a worklist. A resolved one is classified, not dropped: its note states what "
+          "was done\n   and cites the decision, so the resolution can be checked.")
     print("\n   A flag is NOT a statement that the platform is right or that the gap is not real. It says the\n"
           "   comparison does not yet mean what it appears to mean. No number here is the auditor's own, nothing\n"
           "   is adopted, and whether a difference is acceptable remains the engineer's.")

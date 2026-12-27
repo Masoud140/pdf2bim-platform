@@ -1,50 +1,12 @@
 # Like-for-like audit — B12460 (2026-12-28)
 
-**7 of 16 comparison rows are not like for like on the record's own wording.**  (aggregation 3, location 4)
+**3 of 16 comparison rows carry an OPEN scope mismatch**, and 4 carry one the record itself resolves.  (aggregation 3, location 4)
+
+**The open ones are the worklist.** A row whose own note states what was done about its mismatch, and cites the decision that did it, is listed separately below — classified, not dropped, so the resolution can be checked rather than taken on trust. Being asked is not being answered: a row that says a question has been raised with the designer stays open.
 
 Produced by the Auditor (P9.2) through the P9.0 harness (ADR-113). It asks one question of each row: are the two sides the same quantity, on the same member, at the same location, over the same scope? **It states no engineering number of its own** — every flag carries the verbatim text from the record that produced it, so the derivation can be checked rather than trusted.
 
 A flag is **not** a statement that the platform is right or that the gap is not real. It says the comparison does not yet mean what it appears to mean. Nothing is adopted, no value accepted, no comparison row changed.
-
-## Pile SLS N max, abutment A (kN)
-
-- recorded, benchmark: **3,702** (0201 table 1)
-- recorded, platform: **2,222** at A-12 SLS-S-0067, difference -40.0 %
-- row: `COMPARISON_REPORT.md` line 13
-
-**LOCATION** — the record names more than one location for this quantity. Two readings at different places along a member differ by what lies between them — on a pile, the shaft's own weight — so the comparison only means something once both sides name the same location
-
-> record: '…; re-issued 2026-12-25 on the PILE HEAD reading (ADR-100 / ADR-103, `tools/pile_head_reissue.py`), …' | "…ow used to carry was 2,543 kN at the toe, 321 kN higher, which is the shaft's own weight" | '…201 table 1 is stated at; the whole-pile maximum this row used to carry was 2,543 kN at the toe, 321…'
-
-## Pile ULS N max, abutment A (kN)
-
-- recorded, benchmark: **4,931** (0201 table 1)
-- recorded, platform: **3,137** at A-12 ULS-B-0102, difference -36.4 %
-- row: `COMPARISON_REPORT.md` line 14
-
-**LOCATION** — the record names more than one location for this quantity. Two readings at different places along a member differ by what lies between them — on a pile, the shaft's own weight — so the comparison only means something once both sides name the same location
-
-> record: 're-issued 2026-12-25 on the PILE HEAD reading (ADR-100 / ADR-103, `tools/pile_head_reissue.py`), …' | "…ow used to carry was 3,523 kN at the toe, 386 kN higher, which is the shaft's own weight of 321 kN a…" | '…201 table 1 is stated at; the whole-pile maximum this row used to carry was 3,523 kN at the toe, 386…'
-
-## Pile SLS N max, abutment B (kN)
-
-- recorded, benchmark: **5,189** (0201 table 1)
-- recorded, platform: **3,201** at B-10 SLS-S-0019, difference -38.3 %
-- row: `COMPARISON_REPORT.md` line 15
-
-**LOCATION** — the record names more than one location for this quantity. Two readings at different places along a member differ by what lies between them — on a pile, the shaft's own weight — so the comparison only means something once both sides name the same location
-
-> record: '…; re-issued 2026-12-25 on the PILE HEAD reading (ADR-100 / ADR-103, `tools/pile_head_reissue.py`), …' | "…ow used to carry was 3,558 kN at the toe, 357 kN higher, which is the shaft's own weight" | '…201 table 1 is stated at; the whole-pile maximum this row used to carry was 3,558 kN at the toe, 357…'
-
-## Pile ULS N max, abutment B (kN)
-
-- recorded, benchmark: **7,840** (0201 table 1)
-- recorded, platform: **4,841** at B-10 ULS-B-0081, difference -38.3 %
-- row: `COMPARISON_REPORT.md` line 16
-
-**LOCATION** — the record names more than one location for this quantity. Two readings at different places along a member differ by what lies between them — on a pile, the shaft's own weight — so the comparison only means something once both sides name the same location
-
-> record: 're-issued 2026-12-25 on the PILE HEAD reading (ADR-100 / ADR-103, `tools/pile_head_reissue.py`), …' | "…ow used to carry was 5,269 kN at the toe, 428 kN higher, which is the shaft's own weight of 357 kN a…" | '…201 table 1 is stated at; the whole-pile maximum this row used to carry was 5,269 kN at the toe, 428…'
 
 ## Pier 1 pile SLS N max (kN)
 
@@ -75,6 +37,54 @@ A flag is **not** a statement that the platform is right or that the gap is not 
 **AGGREGATION** — the platform side declares itself an envelope or an upper bound, and the record does not state what the benchmark is an aggregation of — one value per item, or one shared across the group. A per-item envelope is an upper bound by construction, so against a shared value it overstates the platform side and against a per-item value it does not. Which it is decides whether there is a gap here at all, and the record does not say
 
 > record: envelope side: "both spans' envelopes added; wall / columns above the sill not included" | benchmark: '0201 table 1' — no aggregation stated
+
+## Pile SLS N max, abutment A (kN)  — resolved in the record
+
+- recorded, benchmark: **3,702** (0201 table 1)
+- recorded, platform: **2,222** at A-12 SLS-S-0067, difference -40.0 %
+- row: `COMPARISON_REPORT.md` line 13
+
+**LOCATION** — the record names more than one location for this quantity. Two readings at different places along a member differ by what lies between them — on a pile, the shaft's own weight — so the comparison only means something once both sides name the same location
+
+> record: '…; re-issued 2026-12-25 on the PILE HEAD reading (ADR-100 / ADR-103, `tools/pile_head_reissue.py`), …' | "…ow used to carry was 2,543 kN at the toe, 321 kN higher, which is the shaft's own weight" | '…201 table 1 is stated at; the whole-pile maximum this row used to carry was 2,543 kN at the toe, 321…'
+
+**Resolved in the record:** the row's own note states *re-issued — ADR-100, ADR-103*. The mismatch is real; what is recorded is what was done about it.
+
+## Pile ULS N max, abutment A (kN)  — resolved in the record
+
+- recorded, benchmark: **4,931** (0201 table 1)
+- recorded, platform: **3,137** at A-12 ULS-B-0102, difference -36.4 %
+- row: `COMPARISON_REPORT.md` line 14
+
+**LOCATION** — the record names more than one location for this quantity. Two readings at different places along a member differ by what lies between them — on a pile, the shaft's own weight — so the comparison only means something once both sides name the same location
+
+> record: 're-issued 2026-12-25 on the PILE HEAD reading (ADR-100 / ADR-103, `tools/pile_head_reissue.py`), …' | "…ow used to carry was 3,523 kN at the toe, 386 kN higher, which is the shaft's own weight of 321 kN a…" | '…201 table 1 is stated at; the whole-pile maximum this row used to carry was 3,523 kN at the toe, 386…'
+
+**Resolved in the record:** the row's own note states *re-issued — ADR-100, ADR-103*. The mismatch is real; what is recorded is what was done about it.
+
+## Pile SLS N max, abutment B (kN)  — resolved in the record
+
+- recorded, benchmark: **5,189** (0201 table 1)
+- recorded, platform: **3,201** at B-10 SLS-S-0019, difference -38.3 %
+- row: `COMPARISON_REPORT.md` line 15
+
+**LOCATION** — the record names more than one location for this quantity. Two readings at different places along a member differ by what lies between them — on a pile, the shaft's own weight — so the comparison only means something once both sides name the same location
+
+> record: '…; re-issued 2026-12-25 on the PILE HEAD reading (ADR-100 / ADR-103, `tools/pile_head_reissue.py`), …' | "…ow used to carry was 3,558 kN at the toe, 357 kN higher, which is the shaft's own weight" | '…201 table 1 is stated at; the whole-pile maximum this row used to carry was 3,558 kN at the toe, 357…'
+
+**Resolved in the record:** the row's own note states *re-issued — ADR-100, ADR-103*. The mismatch is real; what is recorded is what was done about it.
+
+## Pile ULS N max, abutment B (kN)  — resolved in the record
+
+- recorded, benchmark: **7,840** (0201 table 1)
+- recorded, platform: **4,841** at B-10 ULS-B-0081, difference -38.3 %
+- row: `COMPARISON_REPORT.md` line 16
+
+**LOCATION** — the record names more than one location for this quantity. Two readings at different places along a member differ by what lies between them — on a pile, the shaft's own weight — so the comparison only means something once both sides name the same location
+
+> record: 're-issued 2026-12-25 on the PILE HEAD reading (ADR-100 / ADR-103, `tools/pile_head_reissue.py`), …' | "…ow used to carry was 5,269 kN at the toe, 428 kN higher, which is the shaft's own weight of 357 kN a…" | '…201 table 1 is stated at; the whole-pile maximum this row used to carry was 5,269 kN at the toe, 428…'
+
+**Resolved in the record:** the row's own note states *re-issued — ADR-100, ADR-103*. The mismatch is real; what is recorded is what was done about it.
 
 ## Rows this audit raises nothing about
 

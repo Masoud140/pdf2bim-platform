@@ -1681,3 +1681,59 @@
   acceptable remains the engineer's.
 - **Tests: 24/24, `tests/agents/test_auditor.py`.** Evidence: `projects/*/check/2026-12-28_like_for_like_audit.md`
   and the harness run records beside them.
+
+## ADR-118 T24 / T25: the sweep extended to the girder capacity rows, and P9.2's output made actionable (2026-12-28)
+
+- **Decision (AI, provisional and reversible).** T20's sweep reached one quantity. It now reaches a second — the
+  recorded girder mid-span capacities — by a fourth independent route, and P9.2's 39 flagged rows are reduced to
+  the 12 that actually need someone. Record: `docs/T24_T25_GIRDER_SWEEP_2026-12-28.md`.
+- **The route.** `phimu_approximate_method` reaches φMu by **AS 5100.5 Cl 8.1.8's approximate method** —
+  rectangular stress block in the deck slab, tendon stress at ultimate from the closed form, φ from Table 2.3.2 —
+  against the platform's strain-compatibility figure. It imports no section library, builds no model and runs no
+  solver. `tools/phimu_hand_check.py` did this once by hand on SB42; `check_doc` makes it callable on a
+  description the Checker already holds, with the path-based `check` unchanged.
+- **THE VERDICT IS WITHHELD ON EVERY ONE OF THESE ROWS, and that is the substance of this decision.** Two
+  different **methods** are being compared, not one quantity reproduced, and what counts as agreement between
+  them is an engineering judgement. `Claim.tolerance_pct` may now be `None`, meaning **no agreement band has been
+  set** — the difference is computed and printed and no AGREE or DISAGREE is stated. `VERIFICATION_STRATEGY.md`
+  §4 already holds that a tolerance is a gate only once a person has reviewed it, and ADR-005 that an AI may not
+  accept its own assumption. **Choosing a band so that a check passes is the same defect as changing a number to
+  suit a report.** A band set by a person still works exactly as before; withholding is not the new default.
+- **What the route will not do.** It needs an effective deck width and **no description in this set records one**
+  (`top_flange_width` Missing-Flagged throughout), so it takes the **girder spacing** from the description's own
+  line offsets — ADR-021's grillage idealisation — and **prints that it has done so**, because that makes it not
+  independent of the platform's flange idealisation. On an **edge** girder it **refuses**: the effective flange
+  there is half the spacing plus the deck overhang, and the overhang needs `edge_flange_setback`, Missing-Flagged
+  on all five bridges.
+- **Result: 1 of 6 recorded capacities is reachable at all.** SB01 **G01-02: platform 14,486, approximate method
+  14,793 kNm, +2.12 %** — no band, so no verdict. The other five refuse: SB02 G02-02 records no haunch, and
+  **41B-S1-09, 41A-S3-04 and 42-S1-05 are each the EDGE girder of their bridge.** Four of the six benchmarked
+  girders are edge girders, which is the pattern worth seeing.
+- **What the refusals do NOT say, stated because it would be easy to overclaim:** they do not say the platform's
+  φMu for those four is wrong. The platform builds an edge girder's flange from the deck edge geometry in P1, a
+  different path from this route's. **Whether that path ultimately rests on a proposed value for
+  `edge_flange_setback` is a separate question this sweep does not answer**, and it is the named next step rather
+  than a finding.
+- **T25 — P9.2's output made actionable: 39 flags → 12 open, 23 resolved in the record.** Two refinements, each
+  with a negative test beside it so neither becomes a rubber stamp:
+  - **Resolution is classified, never suppressed.** A row whose own note states what was done about its mismatch
+    **and cites a decision by number** is listed as resolved, with the resolution attached so it can be checked.
+    A word of resolution alone does not qualify, a citation alone does not, and **"raised with the designer as
+    Q1" does not — being asked is not being answered.**
+  - **A preamble exception the row satisfies cancels the flag.** SB02's preamble reads *"the critical element
+    over the three bridges unless marked per abutment"* and its pile rows are marked per abutment; flagging them
+    was crying wolf. The exception counts only where a content word of it appears in the row's own item, so a
+    vague "unless stated otherwise" cancels nothing.
+- **The 12 open flags are three questions, not twelve.** Five SB01 rows on the set-wide population, where
+  **ADR-092 already settled the ULS M\* one** but SB01's rows cite no decision while SB02's does, and the other
+  four carry the same question for tables 4-4, 4-6 shear and 4-10 where it has never been measured; two SB41 WB
+  rows where the benchmark names 41B-S1-09 and the platform row is 41B-S1-01, answered in the report **body**
+  (a 3.9 m overhang that does not exist) but not on the row; and five pier rows, which are **Q1 / A23** and
+  already question 1 of the unsent query letter.
+- **No comparison report was changed.** Two of the three groups would close with a cross-reference on a published
+  row, and editing a published benchmark row is a deliberate act rather than a tidy-up, so it is left as the one
+  recommendation for the engineer. It would change no number.
+- **A bug fixed in passing:** two comparison reports in one project (B12459's span and continuous) wrote their
+  audits to the same filename, so the second silently replaced the first. The report's own name is now in the
+  artefact filename.
+- **Tests: `tests/agents/test_checker.py` 57 → 73, `tests/agents/test_auditor.py` 24 → 35.**

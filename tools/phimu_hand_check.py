@@ -16,7 +16,13 @@ def val(rec):
 
 
 def check(desc, width, haunch):
-    d = json.load(open(desc))
+    """As check_doc, but given a path. Kept so existing callers and the CLI are unchanged."""
+    return check_doc(json.load(open(desc)), width, haunch)
+
+
+def check_doc(d, width, haunch):
+    """The same hand check on an already-loaded description, so a caller that holds the document (the P9.1
+    Checker, which is handed the description and never a file path) can use it without re-reading from disk."""
     T = d["superstructure"]["supert_types"][0]
     D = float(val(T["depth"]))
     st = [r["cells"] for r in T["strand_pattern"]["rows"] if r["cells"].get("on", True) and r["cells"]["y"] < D / 2]

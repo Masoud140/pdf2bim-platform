@@ -27,6 +27,7 @@ The auditor states no engineering number of its own; the last block pins that to
 """
 import glob
 import os
+import re as _re2
 import sys
 
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -184,6 +185,65 @@ def _digits(text):
 unsourced = sorted(_digits(md) - _digits(rowtext) - BOILERPLATE)
 t("every figure in the written audit traces to the row it came from",
   not unsourced, ", ".join(unsourced[:6]) if unsourced else "none")
+
+# --- T25: the record's own resolutions, and the record's own exceptions -------------------------------------
+# 39 flagged rows nobody can act on is not a worklist, so two refinements, each of which must be checkable:
+#   1. a row whose note already states what was done about its mismatch is classified RESOLVED, never suppressed;
+#   2. a preamble clause carrying its own EXCEPTION does not flag a row that satisfies the exception.
+# Both are places where an auditor could quietly become a rubber stamp, so each has a negative beside it.
+
+OPEN = [(p, r, [f for f in fl if f.open]) for p, r, fl in ALL if any(f.open for f in fl)]
+DONE = [(p, r, [f for f in fl if not f.open]) for p, r, fl in ALL if any(not f.open for f in fl)]
+t("the audit now separates open mismatches from ones the record itself resolves",
+  OPEN and DONE, f"{sum(len(f) for _, _, f in OPEN)} open, {sum(len(f) for _, _, f in DONE)} resolved")
+t("a resolved flag is CLASSIFIED, not dropped — it is still in the audit, with its resolution attached",
+  all(f.resolved_by for _, _, fl in DONE for f in fl)
+  and all(f.evidence for _, _, fl in DONE for f in fl))
+t("and every resolution names the decision that made it, by number",
+  all(_re2.search(r'ADR-\d{3}', f.resolved_by) for _, _, fl in DONE for f in fl),
+  next((f.resolved_by for _, _, fl in DONE for f in fl), ""))
+
+# The bar is two-part: a word of resolution AND a decision cited. Each half alone must NOT resolve anything.
+base = dict(item="Pile SLS N max, abutment A (kN)", reference="4,686",
+            source="0201 table 1 (design max for the abutment)", platform="2,868",
+            where="A-03 SLS-S-0091", difference="-38.8 %", preamble="Run runS1.")
+word_only = A.Row(note="withdrawn as a gap; the platform's envelope is an upper bound", **base)
+adr_only = A.Row(note="see ADR-094 for the basis of this envelope; upper bound for traffic", **base)
+both = A.Row(note="NOT A GAP (ADR-094): the benchmark is a shared pier-line value; upper bound envelope", **base)
+t("a resolution WORD with no decision cited does not resolve the flag",
+  all(f.open for f in A.audit_row(word_only)), f"{[f.resolved_by for f in A.audit_row(word_only)]}")
+t("a decision cited with no word of resolution does not resolve it either",
+  all(f.open for f in A.audit_row(adr_only)))
+t("both together do", all(not f.open for f in A.audit_row(both)) and A.audit_row(both),
+  A.audit_row(both)[0].resolved_by if A.audit_row(both) else "")
+t("'the designer has been asked' is NOT a resolution — being asked is not being answered",
+  all(f.open for f in A.audit_row(A.Row(note="raised with the designer as Q1 (ADR-094); upper bound envelope",
+                                        **base))))
+
+# The exception. SB02's preamble carries one and its pile rows satisfy it; nothing should flag there.
+sb02_piles = [(p, r) for p, r, f in ALL
+              if project(p) == "B12453" and "Pile" in r.item and any(x.kind == "population" for x in f)]
+t("a preamble clause with an exception the row satisfies does NOT flag it (SB02's 'unless marked per abutment')",
+  not sb02_piles, f"{len(sb02_piles)} SB02 pile rows flagged for population (want 0)")
+
+exc_pre = ("Report girder values are the critical element over the three bridges unless marked per abutment.")
+t("the exception is honoured for a row it covers",
+  not [f for f in A.audit_row(A.Row(item="Pile SLS N max, abutment A2 (kN)", reference="2,713",
+                                    source="0201 table 1", platform="2,335", where="A-01 SLS-S-0089",
+                                    difference="-13.9 %", note="", preamble=exc_pre))
+       if f.kind == "population"])
+t("and NOT honoured for a row it does not cover — the girder rows still flag on the same preamble",
+  [f for f in A.audit_row(A.Row(item="Girder ULS sagging moment M* (kNm)", reference="15,924",
+                                source="report table 4-6", platform="15,588", where="G01-01 ULS-B-0156",
+                                difference="-2.1 %", note="", preamble=exc_pre))
+   if f.kind == "population"])
+t("a vague exception cancels nothing — it must share a word with the row's own item",
+  [f for f in A.audit_row(A.Row(item="Girder ULS sagging moment M* (kNm)", reference="15,924",
+                                source="report table 4-6", platform="15,588", where="G01-01 ULS-B-0156",
+                                difference="-2.1 %", note="",
+                                preamble="Report girder values are the critical element over the three "
+                                         "bridges unless stated otherwise."))
+   if f.kind == "population"])
 
 print(f"\n{sum(res)}/{len(res)} passed")
 sys.exit(0 if all(res) else 1)

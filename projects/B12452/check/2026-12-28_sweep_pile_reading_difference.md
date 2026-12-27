@@ -12,6 +12,14 @@ Nothing is adopted. No description is written, no comparison row is touched and 
 | Pile ULS N max, abutment A1 (kN) | A01-11 | ULS | 488 kN | 488.5 kN | +0.11 % | **AGREE** | consistent |
 | Pile SLS N max, abutment B1 (kN) | B01-11 | SLS | 465 kN | 464.9 kN | -0.02 % | **AGREE** | consistent |
 | Pile ULS N max, abutment B1 (kN) | B01-11 | ULS | 558 kN | 557.9 kN | -0.02 % | **AGREE** | consistent |
+## Girder mid-span capacity — the verdict is WITHHELD on every row
+
+AS 5100.5 Cl 8.1.8's approximate method against the platform's strain-compatibility figure. **Two different methods are being compared, not one quantity reproduced**, so the claim carries no agreement band: the difference is computed and printed and no verdict is stated. What counts as agreement between the two methods is an engineering judgement (ADR-005; `VERIFICATION_STRATEGY.md` §4 — a tolerance is a gate only once a person has reviewed it). Choosing a band so that a check passes is the same defect as changing a number to suit a report.
+
+| girder | platform, recorded | approximate method | difference | |
+|---|---|---|---|---|
+| G01-02 | 14,486 kNm | 14,793 kNm | +2.12 % | no band set — verdict withheld |
+
 
 **The last column is not an independent check.** It is arithmetic on the row's own three figures — whole-pile minus head against the difference the note states — so it catches a row that disagrees with itself and nothing more. Only the verdict column is the Checker's own route.
 

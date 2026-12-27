@@ -12,6 +12,16 @@ Nothing is adopted. No description is written, no comparison row is touched and 
 | Pile ULS N max, abutment A (kN) | A-04 | ULS | 369 kN | 368.3 kN | -0.18 % | **AGREE** | consistent |
 | Pile SLS N max, abutment B (kN) | B-02 | SLS | 424 kN | 424.7 kN | +0.17 % | **AGREE** | consistent |
 | Pile ULS N max, abutment B (kN) | B-02 | ULS | 510 kN | 509.7 kN | -0.06 % | **AGREE** | consistent |
+## Girder mid-span capacity — the verdict is WITHHELD on every row
+
+AS 5100.5 Cl 8.1.8's approximate method against the platform's strain-compatibility figure. **Two different methods are being compared, not one quantity reproduced**, so the claim carries no agreement band: the difference is computed and printed and no verdict is stated. What counts as agreement between the two methods is an engineering judgement (ADR-005; `VERIFICATION_STRATEGY.md` §4 — a tolerance is a gate only once a person has reviewed it). Choosing a band so that a check passes is the same defect as changing a number to suit a report.
+
+| girder | platform, recorded | approximate method | difference | |
+|---|---|---|---|---|
+| 42-S1-05 | 13,484 kNm | refused | — | not reachable |
+
+**42-S1-05 — not reachable.** 42-S1-05 is an EDGE girder (last of 5). Its effective flange is half the spacing plus the deck overhang, and the overhang needs superstructure.edge_flange_setback, which is Missing-Flagged in this set. The Checker does not supply a dimension it was not given
+
 
 **The last column is not an independent check.** It is arithmetic on the row's own three figures — whole-pile minus head against the difference the note states — so it catches a row that disagrees with itself and nothing more. Only the verdict column is the Checker's own route.
 

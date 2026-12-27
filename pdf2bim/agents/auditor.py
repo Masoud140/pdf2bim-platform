@@ -81,12 +81,17 @@ class Flag:
     says: str
     evidence: str
     side: str = "both"
+    resolved_by: Optional[str] = None     # the decision the row's own note cites as resolving this mismatch
 
     def __post_init__(self):
         if self.kind not in CLASSES:
             raise ValueError(f"{self.kind!r} is not one of the auditor's classes {CLASSES}")
         if not self.evidence:
             raise ValueError("a flag without the record text that produced it is an opinion, not a finding")
+
+    @property
+    def open(self) -> bool:
+        return self.resolved_by is None
 
 
 def _low(*parts):
@@ -125,8 +130,35 @@ def _subjects(item):
     return [w for w in SUBJECTS if w in t]
 
 
+# A preamble clause can carry its own EXCEPTION — SB02's reads "...the critical element over the three bridges
+# unless marked per abutment", and its pile rows ARE marked per abutment. Flagging those is crying wolf, which is
+# the one failure that makes an auditor worth ignoring. So an exception the row satisfies cancels the flag.
+RE_EXCEPT = re.compile(r"\b(?:unless|except|other than|apart from)\b(.*)$", re.I)
+_STOP = {"the", "a", "an", "is", "are", "as", "of", "for", "and", "or", "in", "on", "to", "marked", "where",
+         "which", "that", "it", "its", "be", "been", "has", "have", "with", "by", "at", "per", "only", "value",
+         "values"}
+
+
+def _exception_applies(clause, item) -> Optional[str]:
+    """The exception text, where the clause carries one and this row satisfies it. Otherwise None.
+
+    Conservative on purpose: the exception counts only where a content word of it appears in the row's own item,
+    so a general 'unless stated otherwise' cancels nothing.
+    """
+    m = RE_EXCEPT.search(clause or "")
+    if not m:
+        return None
+    tail = m.group(1)
+    words = [w for w in re.findall(r"[a-z]+", tail.lower()) if w not in _STOP and len(w) > 2]
+    it = (item or "").lower()
+    if any(w in it for w in words):
+        return tail.strip()
+    return None
+
+
 def _preamble_population(row) -> tuple:
-    """A population statement in the report preamble, but ONLY from a clause that names this row's own subject.
+    """A population statement in the report preamble, but ONLY from a clause that names this row's own subject
+    and whose own exception this row does not satisfy.
 
     The preamble is one sentence covering the whole report, so taken whole it would flag every row alike. Split
     into clauses, it says different things about different subjects — and a clause that does not name this row's
@@ -138,8 +170,33 @@ def _preamble_population(row) -> tuple:
     for clause in re.split(r"[;.]", row.preamble or ""):
         w = _first(clause, POPULATION_WORDS)
         if w and any(sub in clause.lower() for sub in subs):
+            if _exception_applies(clause, row.item):
+                continue
             return w, clause.strip()
     return None, ""
+
+
+# A row whose note already states what was done about its scope mismatch is a DIFFERENT thing from one that does
+# not, and the difference is the whole value of the audit: 39 flagged rows nobody can act on is not a worklist.
+#
+# The bar is deliberately two-part, because "resolved" must not become a rubber stamp. The note must BOTH use a
+# word of resolution AND cite a decision by number. A note that merely explains a difference, or that says a
+# designer has been asked, is NOT resolved — being asked is not being answered.
+RESOLUTION_WORDS = ("not a gap", "resolved", "withdrawn", "ruled out", "closed as", "no longer flagged",
+                    "re-issued", "settled", "superseded")
+RE_DECISION = re.compile(r"\bADR-\d{3}\b")
+
+
+def _resolution(row) -> Optional[str]:
+    """The decision the row's own note cites as resolving its scope, or None. Reading only — no judgement."""
+    note = row.note or ""
+    w = _first(note, RESOLUTION_WORDS)
+    if not w:
+        return None
+    adrs = RE_DECISION.findall(note)
+    if not adrs:
+        return None
+    return f"{w} — {', '.join(sorted(set(adrs)))}"
 
 
 def audit_row(row: Row) -> list:
@@ -228,6 +285,12 @@ def audit_row(row: Row) -> list:
                   "envelope of several is not a like-for-like demand, whatever either number is"),
             evidence=f"{_quote(row.note + ' ' + row.source, 'alone')!r}"))
 
+    # Classify, never suppress. A resolved flag stays in the audit with the decision that resolved it attached,
+    # so a reader can check the resolution rather than take the auditor's word that there is one.
+    res = _resolution(row)
+    if res:
+        for f in flags:
+            f.resolved_by = res
     return flags
 
 
@@ -265,9 +328,16 @@ def report_markdown(audited: list, project: str, when: Optional[str] = None) -> 
     for _, fl in audited:
         for f in fl:
             counts[f.kind] = counts.get(f.kind, 0) + 1
+    openf = [(r, [f for f in fl if f.open]) for r, fl in audited if any(f.open for f in fl)]
+    donef = [(r, [f for f in fl if not f.open]) for r, fl in audited if any(not f.open for f in fl)]
     L = [f"# Like-for-like audit — {project} ({when})", "",
-         f"**{len(flagged)} of {len(audited)} comparison rows are not like for like on the record's own wording.**"
+         f"**{len(openf)} of {len(audited)} comparison rows carry an OPEN scope mismatch**"
+         + (f", and {len(donef)} carry one the record itself resolves." if donef else ".")
          + (f"  ({', '.join(f'{k} {v}' for k, v in sorted(counts.items()))})" if counts else ""), "",
+         "**The open ones are the worklist.** A row whose own note states what was done about its mismatch, and "
+         "cites the decision that did it, is listed separately below — classified, not dropped, so the "
+         "resolution can be checked rather than taken on trust. Being asked is not being answered: a row that "
+         "says a question has been raised with the designer stays open.", "",
          "Produced by the Auditor (P9.2) through the P9.0 harness (ADR-113). It asks one question of each row: "
          "are the two sides the same quantity, on the same member, at the same location, over the same scope? "
          "**It states no engineering number of its own** — every flag carries the verbatim text from the record "
@@ -275,13 +345,16 @@ def report_markdown(audited: list, project: str, when: Optional[str] = None) -> 
          "A flag is **not** a statement that the platform is right or that the gap is not real. It says the "
          "comparison does not yet mean what it appears to mean. Nothing is adopted, no value accepted, no "
          "comparison row changed.", ""]
-    for r, fl in flagged:
-        L += [f"## {r.item}", "",
+    for r, fl in (openf + donef):
+        L += [f"## {r.item}" + ("" if fl[0].open else "  — resolved in the record"), "",
               f"- recorded, benchmark: **{r.reference}** ({r.source})",
               f"- recorded, platform: **{r.platform}** at {r.where}, difference {r.difference}",
               f"- row: `{os.path.basename(r.report)}` line {r.line}", ""]
         for f in fl:
             L += [f"**{f.kind.upper()}** — {f.says}", "", f"> record: {f.evidence}", ""]
+            if f.resolved_by:
+                L += [f"**Resolved in the record:** the row's own note states *{f.resolved_by}*. The mismatch is "
+                      f"real; what is recorded is what was done about it.", ""]
     clean = [r for r, f in audited if not f]
     if clean:
         L += ["## Rows this audit raises nothing about", "",

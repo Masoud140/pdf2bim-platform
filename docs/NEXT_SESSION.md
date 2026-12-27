@@ -1,16 +1,79 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-28, after T20, T21 and T22 — all three of ours, on the owner's *"Do all"*. Branch
-`p4-verification` head is **the commit that carries these notes**; today's chain is `115f5b4` (notes corrected
-against the repository) → `05858e0` (T20 + T21 + P9.2) → this. `main` untouched at `dfbcb30`. Tree clean.
-**Suite 879 PASS / 1 FAIL** (47 python suites, every `*_t` JS suite green; the one failure is the font-blocked
-`mct writer P3b`). That is **812 plus exactly the 67 new assertions**, so nothing regressed. **Run
-`git fetch --unshallow` and `./build.sh` before the suite in a fresh clone** — both were needed again today.
+**Last updated:** 2026-12-28, second session, after T24 and T25 on the owner's *"Do it"*. Branch
+`p4-verification` head is **the commit that carries these notes**; today's chain is `115f5b4` → `05858e0`
+(T20 + T21 + P9.2) → `3722929` (handover) → `9905ca7` (the standing reading rule) → `<the T24/T25 commit>` → this.
+`main` untouched at `dfbcb30`. Tree clean. **Suite 906 PASS / 1 FAIL** (47 python suites, every `*_t` JS suite
+green; the one failure is the font-blocked `mct writer P3b`). That is **879 plus exactly the 27 new assertions**,
+so nothing regressed. **Run `git fetch --unshallow` and `./build.sh` before the suite in a fresh clone.**
 Check the head with `git log -1`, not from this line.
 
-*(Wording fixed deliberately: naming a hash here is what produced the same "notes record the previous commit"
-correction on 19, 20, 23, 24, 26 and 28 Dec — the notes are always written before the commit that carries them,
-so the hash cannot be known when they are written.)*
+## What happened in the second session of 28 December (ADR-118, `docs/T24_T25_GIRDER_SWEEP_2026-12-28.md`)
+
+**T24 — the sweep reaches a second quantity, and WITHHOLDS the verdict on every row of it.** The new route
+`phimu_approximate_method` reaches φMu by AS 5100.5 Cl 8.1.8's **approximate method** against the platform's
+strain-compatibility figure, importing no section library and building no model. **Two different METHODS are
+compared, not one quantity reproduced**, so the claim carries **no agreement band**: the difference is computed
+and printed and no AGREE or DISAGREE is stated, because what counts as agreement between two methods is an
+engineering judgement (ADR-005; `VERIFICATION_STRATEGY.md` §4). **Choosing a band so that a check passes is the
+same defect as changing a number to suit a report.** `Claim.tolerance_pct` may now be `None` to mean exactly
+that; a band set by a person still works as before.
+
+**Result: 1 of 6 recorded girder capacities is reachable at all.** SB01 **G01-02: platform 14,486, approximate
+method 14,793 kNm, +2.12 %** — no verdict. The other five refuse, and the refusals are the finding: SB02 G02-02
+records no haunch, and **41B-S1-09, 41A-S3-04 and 42-S1-05 are each the EDGE girder of their bridge**, whose
+effective flange needs `edge_flange_setback` — Missing-Flagged on all five bridges. **Four of the six benchmarked
+girders are edge girders.**
+
+**DO NOT read that as a defect in the platform.** It says the independent route cannot reach those four rows. The
+platform builds an edge girder's flange from the deck edge geometry in P1, a different path from this route's.
+**Whether that path rests on a proposed value for `edge_flange_setback` is a separate question this sweep does
+not answer** — it is item 1 below, and it is a question, not a finding.
+
+**T25 — P9.2's 39 flags became 12 open and 23 resolved in the record.** Two refinements, each with a negative test
+so neither becomes a rubber stamp: a row whose note states what was done **and cites a decision by number** is
+classified resolved, never suppressed, with the resolution attached so it can be checked — and **"raised with the
+designer as Q1" does NOT qualify, because being asked is not being answered**; and a preamble exception the row
+satisfies cancels the flag (SB02's *"unless marked per abutment"*, whose pile rows are marked per abutment —
+flagging those was crying wolf).
+
+**The 12 open flags are three questions, not twelve:**
+
+| rows | class | the question |
+|---|---|---|
+| 5 — SB01 girder M\*, SLS moment, shear, φMu, bearing | `population` | **ADR-092 already settled the ULS M\* one**, but SB01's rows cite no decision while SB02's does. The other four carry the same question for tables 4-4, 4-6 shear and 4-10, where it has never been measured. |
+| 2 — SB41 WB "largest of the bridge" | `member` | Benchmark names 41B-S1-09, platform row is 41B-S1-01. Answered in the report **body** (a 3.9 m overhang that does not exist) but not on the row. |
+| 5 — the pier rows | `aggregation` | Per-pile or shared: **Q1 / A23**, already question 1 of the unsent query letter. |
+
+**No comparison report was changed.** Two of those groups would close with a cross-reference on a published row,
+and editing a published benchmark row is a deliberate act rather than a tidy-up. **That is the one recommendation
+left for the owner, and it changes no number.**
+
+## Next on our side, and nothing here is blocked
+
+1. **Settle what the platform's edge-girder flange actually rests on.** `edge_flange_setback` is Missing-Flagged
+   on all five bridges and `pdf2bim/extract/propose_missing.py` offers an Assumed **40 mm** for it. Four of the
+   six benchmarked girders are edge girders, so if their recorded φMu depends on that proposal, four published
+   capacity rows rest on an Assumed input. **Establish it before saying anything about it** — `pdf2bim/geometry/
+   bridge.py` line 288 is where the value enters, and `rd.value(..., required=True)` would raise on `None`, so
+   either a proposal was applied at run time or that path is not reached. This is the single most useful thing
+   left on our side.
+2. **Routes for the quantities still unswept** — girder M\*, V\*, SLS stresses, bearing reactions, pile moments.
+   M\* and V\* need a model, which the 600 s ceiling will not admit by design; the SLS decomposition in
+   `tools/sls_stress_split.py` reproduces the platform's figure exactly and so is **not** independent of it. The
+   bearing reactions are the most likely next reachable one.
+3. **The three remaining seeded-defect fixtures** — `age_deck_cast` (ADR-097), the wrong critical member
+   (ADR-092), the per-pile-versus-shared comparison (ADR-094 → ADR-101). The last two now have an auditor that
+   re-derives them, so the fixture question is whether a **seeded** version is still caught.
+4. **NOT P8.3 and NOT P9.4.** ADR-114 holds both. Unchanged.
+
+**Still nobody's but the owner's, and only by his own choice:** the AS 5100 folder, the geotechnical report,
+P8.3's acceptance test, **sending the query letter (still UNSENT)**, and now the cross-reference recommendation
+above. All reopen on one sentence.
+
+**Carried forward from the first session and still true: no bridge has been re-run** against the pile-row reading
+fix. The first run that regenerates any of the five comparison reports must have its pile rows checked against
+`docs/A10_SHARED_ABUTMENT_GROUP.md` before they are read or quoted.
 
 ## What happened on 28 December, and the one thing to read if you read nothing else
 

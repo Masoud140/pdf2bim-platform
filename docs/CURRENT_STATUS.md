@@ -1,6 +1,48 @@
 # Current status — 2026-12-28
 
-## 2026-12-28 — T20's sweep found a LIVE ADR-100-class defect in what produces the pile rows; T21 and P9.2 done (ADR-115, ADR-116, ADR-117)
+## 2026-12-28 (second session) — the sweep extended to the girder rows, and P9.2's 39 flags reduced to 12 (ADR-118)
+
+- **Owner instruction:** *"Do it"* — extend the sweep to the girder rows. Done, together with T25, acting on
+  P9.2's own output.
+- **State:** `p4-verification` advanced `9905ca7` → this commit, **pushed**; `main` untouched at `dfbcb30`; tree
+  clean. **Suite executed on the finished work: 906 PASS / 1 FAIL across 47 python suites, every `*_t` JS suite
+  green — 879 plus exactly the 27 new assertions (checker 57 → 73, auditor 24 → 35), so nothing regressed. The
+  one failure is still the font-blocked `mct writer P3b`.**
+- **T24 — a fourth independent route, and the verdict is WITHHELD on every row it reaches.**
+  `phimu_approximate_method` reaches φMu by AS 5100.5 Cl 8.1.8's **approximate method** against the platform's
+  strain-compatibility figure, importing no section library and building no model. **Two different METHODS are
+  being compared, not one quantity reproduced, so the claim carries no agreement band:** the difference is
+  computed and printed and **no AGREE or DISAGREE is stated**, because what counts as agreement between two
+  methods is an engineering judgement (ADR-005; `VERIFICATION_STRATEGY.md` §4). Choosing a band so that a check
+  passes is the same defect as changing a number to suit a report. A band set by a person still works as before.
+- **Result: 1 of 6 recorded girder capacities is reachable at all, and the refusals are the finding.** SB01
+  **G01-02: platform 14,486, approximate method 14,793 kNm, +2.12 %**, no verdict. The other five refuse — SB02
+  G02-02 records no haunch, and **41B-S1-09, 41A-S3-04 and 42-S1-05 are each the EDGE girder of their bridge**,
+  whose effective flange needs `edge_flange_setback`, Missing-Flagged on all five bridges. **Four of the six
+  benchmarked girders are edge girders.**
+- **What that does NOT say:** it does not say the platform's φMu for those four is wrong. The platform builds an
+  edge girder's flange from the deck edge geometry in P1, a different path from this route's. **Whether that path
+  rests on a proposed value for `edge_flange_setback` is a separate question this sweep does not answer** — it is
+  the named next step, not a finding.
+- **T25 — P9.2's output made actionable: 39 flags → 12 open, 23 resolved in the record.** Two refinements, each
+  with a negative test so neither becomes a rubber stamp: a row whose note states what was done **and cites a
+  decision by number** is classified resolved (never suppressed, and **"raised with the designer" does not count
+  — being asked is not being answered**); and a preamble exception the row satisfies cancels the flag (SB02's
+  *"unless marked per abutment"*, whose pile rows are marked per abutment — flagging them was crying wolf).
+- **The 12 open flags are three questions, not twelve.** Five SB01 rows on the set-wide population, where
+  **ADR-092 already settled the ULS M\* one** but SB01's rows cite no decision while SB02's does; two SB41 WB
+  rows where the benchmark names 41B-S1-09 and the platform row is 41B-S1-01, answered in the report **body** but
+  not on the row; and five pier rows, which are **Q1 / A23** and already question 1 of the unsent query letter.
+- **No comparison report was changed.** Two of the three groups would close with a cross-reference on a published
+  row; editing a published benchmark row is a deliberate act, so it is left as **the one recommendation for the
+  engineer**. It would change no number.
+- **Fixed in passing:** B12459's two comparison reports wrote their audits to the same filename, so the second
+  silently replaced the first. The report's own name is now in the artefact filename.
+- **Unchanged:** §6's design gate is met on **no bridge in this set**; SB41 EB **u = 1.07** and SB42 SLS **7.13**
+  against **3.16 MPa** still do not pass with **no test corresponding to either**; gate 1 means **no compliance
+  claim** is possible; the query letter is still **UNSENT**.
+
+## 2026-12-28 (first session) — T20's sweep found a LIVE ADR-100-class defect in what produces the pile rows; T21 and P9.2 done (ADR-115, ADR-116, ADR-117)
 
 - **Owner instruction, 2026-12-28:** *"Do all."* All three of ours — T20, T21, T22 — are done. T23 (send the
   query letter), T6 (the AS 5100 folder) and T17 (P8.3) are his and remain open; none of them is ours to do.

@@ -28,6 +28,19 @@ things:
     This is arithmetic on the record, NOT an independent route, and it is labelled as such everywhere it appears.
     It catches a row edited by hand into disagreeing with itself, which a route cannot see.
 
+**The girder capacity rows (T24, added 2026-12-28).** Every recorded `phiMu at mid-span` row is swept too, by
+`phimu_approximate_method` — AS 5100.5 Cl 8.1.8's approximate method against the platform's strain-compatibility
+figure. Two things differ from the pile rows and both are reported rather than smoothed over:
+
+  * **The verdict is WITHHELD on these rows.** Two different methods legitimately differ by more than an
+    arithmetic reproduction does, and what counts as agreement between them is an engineering judgement. The
+    claim therefore carries no agreement band: the difference is computed and printed, and no AGREE or DISAGREE
+    is stated. Choosing a band so that a check passes is the same defect as changing a number to suit a report.
+  * **Most of these rows cannot be reached at all**, and the refusals are the finding. The approximate method
+    needs an effective deck width, no description in this set records one (`top_flange_width` is
+    Missing-Flagged), and an edge girder would need the deck overhang (`edge_flange_setback`, also
+    Missing-Flagged). The route refuses rather than supplying either.
+
 The sweep adopts nothing, writes no description, changes no comparison row and accepts no value. A disagreement
 it finds is a finding for the Query Register and for a person, exactly as a single check's is.
 """
@@ -51,7 +64,9 @@ RE_DIFF = re.compile(r"whole-pile maximum this row used to carry was ([\d,]+) kN
                      r"([\d,]+) kN higher")
 RE_LS = re.compile(r"Pile (SLS|ULS) N max")
 # The Where column names the governing pile and the load case: "A-03 SLS-S-0091".
-RE_WHERE = re.compile(r"^\s*([A-Za-z0-9][\w\-]*)\s")
+# The Where column names the governing pile or girder, sometimes with a load case after it ("A-03
+# SLS-S-0091") and sometimes alone ("G01-02"), so the separator must be whitespace OR the end of the cell.
+RE_WHERE = re.compile(r"^\s*([A-Za-z0-9][\w\-]*)(?:\s|$)")
 
 
 def _num(s):
@@ -97,6 +112,42 @@ def harvest(report_path):
     return out
 
 
+# "| Girder ULS capacity phiMu at midspan (kNm) | 17,057 | report table 4-6 | 14,486 | G01-02 | -15.1 % |" and
+# "| 42-S1-05 phiMu at mid-span (kNm) | 15,726 | ... | 13,484 | t = 0.50, ... |". The PLATFORM figure is the
+# claim — the platform's own recorded result — not the report's, exactly as for the pile rows.
+RE_PHIMU = re.compile("(?:\u03c6Mu|phiMu)\\s*(?:at\\s*)?mid-?span", re.I)
+
+
+def harvest_girders(report_path):
+    """Every recorded girder mid-span capacity row of one report. Nothing is computed here."""
+    out = []
+    for n, line in enumerate(open(report_path), 1):
+        if not line.startswith("|") or not RE_PHIMU.search(line):
+            continue
+        c = _cells(line)
+        if len(c) < 5:
+            continue
+        try:
+            platform = _num(c[3])
+        except ValueError:
+            continue                                    # an em dash: the row records no platform figure
+        # The girder is named either in the Where column (G01-02) or at the start of the Item (42-S1-05 phiMu...).
+        g = RE_WHERE.match(c[4])
+        gid = g.group(1) if g and not c[4].lstrip().startswith("t =") else None
+        if gid is None:
+            m = re.match(r"\s*([A-Za-z0-9][\w\-]*)(?:\s|$)", c[0])
+            gid = m.group(1) if m else None
+        if gid is None or gid.lower() in ("girder", "run"):
+            continue
+        out.append({
+            "report": os.path.relpath(report_path, ROOT).replace(os.sep, "/"),
+            "line": n, "item": c[0], "kind": "girder_phimu", "girder": gid,
+            "platform_recorded": platform,
+            "reference": c[1],
+        })
+    return out
+
+
 def descriptions():
     """Every description in the repository, and which pile ids it holds. Built by reading, not by a naming rule,
     because a report's project (B12459) and the description that holds its piles (B12459-S1) are not the same
@@ -138,9 +189,14 @@ def sweep(claims, docs, ceiling, write, root=ROOT):
         run = H.Run(role=H.CHECKER, project=project, ceiling_s=ceiling, root=root)
         lines = []
         for c in rows:
-            paths = locate(c["pile"], project, docs)
             rec = dict(c)
             rec["project"] = project
+            paths = locate(c["pile"], project, docs) if "pile" in c else []
+
+            if c.get("kind") == "girder_phimu":
+                results.append(_sweep_girder(run, c, project, root))
+                lines.append(results[-1])
+                continue
 
             # (a) the record-consistency check — arithmetic on the row's own numbers, NOT an independent route.
             if c["head_recorded"] is None:
@@ -191,7 +247,55 @@ def sweep(claims, docs, ceiling, write, root=ROOT):
     return results, runs
 
 
-def project_report(project, rows):
+def _girder_descriptions(girder_id, project, docs_dir=None):
+    """Descriptions holding this girder line, found by reading the members, not by a naming rule."""
+    out = []
+    for p in sorted(glob.glob(os.path.join(ROOT, "projects", "*", "*.bridge.0.2.json"))):
+        try:
+            doc = json.load(open(p))
+        except Exception:
+            continue
+        mem = (doc.get("superstructure") or {}).get("members") or {}
+        for r in (mem.get("rows") if isinstance(mem, dict) else mem) or []:
+            i = r.get("id")
+            if (i.get("value") if isinstance(i, dict) else i) == girder_id:
+                out.append(p)
+                break
+    near = [p for p in out if os.path.basename(os.path.dirname(p)).startswith(project)]
+    return near or out
+
+
+def _sweep_girder(run, c, project, root):
+    """One recorded girder mid-span capacity, put to the approximate method. THE VERDICT IS WITHHELD: the claim
+    carries no agreement band, because what counts as agreement between two different METHODS is an engineering
+    judgement and not the Checker's to make."""
+    rec = dict(c)
+    rec["project"] = project
+    paths = _girder_descriptions(c["girder"], project)
+    if not paths:
+        rec["verdict"] = C.CANNOT_EVALUATE
+        rec["reason"] = (f"girder {c['girder']!r} is in no description in this repository, so no independent "
+                         f"route can reach it")
+        return rec
+    path = paths[0]
+    run.note_input(path)
+    doc = json.load(open(path))
+    claim = C.Claim(quantity="girder phiMu at mid-span", recorded=c["platform_recorded"], unit="kNm",
+                    source=f"{c['report']} line {c['line']}, the row's own Platform column",
+                    subject=c["girder"], tolerance_pct=None)
+    rt = C.ROUTES["phimu_approximate_method"]
+    out = run.call("pdf2bim.agents.checker.check", C.check, claim, rt, doc)
+    rec["verdict"] = out["verdict"]
+    rec["route_value"] = out["finding"].value
+    rec["difference_pct"] = out["difference_pct"]
+    rec["reason"] = out["finding"].refused or out["reason"]
+    rec["description"] = os.path.relpath(path, root).replace(os.sep, "/")
+    rec["band"] = "none set"
+    return rec
+
+
+def project_report(project, allrows):
+    rows = [r for r in allrows if r.get("kind") != "girder_phimu"]
     agree = sum(1 for r in rows if r["verdict"] == C.AGREE)
     dis = sum(1 for r in rows if r["verdict"] == C.DISAGREE)
     cant = sum(1 for r in rows if r["verdict"] == C.CANNOT_EVALUATE)
@@ -212,6 +316,28 @@ def project_report(project, rows):
         dp = "—" if r.get("difference_pct") is None else f"{r['difference_pct']:+.2f} %"
         L.append(f"| {r['item']} | {r['pile']} | {r['limit_state']} | {r['difference_recorded']:,.0f} kN | "
                  f"{rv} kN | {dp} | **{r['verdict']}** | {r.get('record_check', '—')} |")
+    g = [r for r in allrows if r.get("kind") == "girder_phimu"]
+    if g:
+        L += ["## Girder mid-span capacity — the verdict is WITHHELD on every row", "",
+              "AS 5100.5 Cl 8.1.8's approximate method against the platform's strain-compatibility figure. **Two "
+              "different methods are being compared, not one quantity reproduced**, so the claim carries no "
+              "agreement band: the difference is computed and printed and no verdict is stated. What counts as "
+              "agreement between the two methods is an engineering judgement (ADR-005; "
+              "`VERIFICATION_STRATEGY.md` §4 — a tolerance is a gate only once a person has reviewed it). "
+              "Choosing a band so that a check passes is the same defect as changing a number to suit a report.",
+              "",
+              "| girder | platform, recorded | approximate method | difference | |",
+              "|---|---|---|---|---|"]
+        for r in g:
+            rv = "refused" if r.get("route_value") is None else f"{r['route_value']:,.0f} kNm"
+            dp = "—" if r.get("difference_pct") is None else f"{r['difference_pct']:+.2f} %"
+            L.append(f"| {r['girder']} | {r['platform_recorded']:,.0f} kNm | {rv} | {dp} | "
+                     f"{'no band set — verdict withheld' if r.get('route_value') is not None else 'not reachable'} |")
+        L.append("")
+        for r in g:
+            if r.get("route_value") is None and r.get("reason"):
+                L += [f"**{r['girder']} — not reachable.** {r['reason']}", ""]
+
     L += ["", "**The last column is not an independent check.** It is arithmetic on the row's own three figures — "
               "whole-pile minus head against the difference the note states — so it catches a row that disagrees "
               "with itself and nothing more. Only the verdict column is the Checker's own route.", "",
@@ -230,7 +356,7 @@ def main():
     a = ap.parse_args()
 
     reports = sorted(glob.glob(os.path.join(ROOT, "projects", "*", "model", "COMPARISON_REPORT*.md")))
-    claims = [c for p in reports for c in harvest(p)]
+    claims = [c for p in reports for c in harvest(p)] + [c for p in reports for c in harvest_girders(p)]
     if a.project:
         claims = [c for c in claims if c["report"].split("/")[1] == a.project]
     if not claims:
@@ -239,23 +365,48 @@ def main():
     docs = descriptions()
     results, runs = sweep(claims, docs, a.ceiling, a.write)
 
-    print(f"\nSWEEP — recorded pile reading differences, {len(results)} rows from "
-          f"{len({r['report'] for r in results})} comparison reports\n")
+    piles = [r for r in results if r.get("kind") != "girder_phimu"]
+    girders = [r for r in results if r.get("kind") == "girder_phimu"]
+
+    print(f"\nSWEEP — {len(results)} recorded rows from {len({r['report'] for r in results})} comparison "
+          f"reports: {len(piles)} pile reading differences, {len(girders)} girder mid-span capacities\n")
+    print("   PILE READING DIFFERENCES — an independent route, with an agreement band\n")
     print("   project      row pile / LS     recorded   this check      diff   verdict          row's own numbers")
-    for r in results:
+    for r in piles:
         rv = "   refused" if r.get("route_value") is None else f"{r['route_value']:9,.1f}"
         dp = "       —" if r.get("difference_pct") is None else f"{r['difference_pct']:+7.2f}%"
         print(f"   {r['project']:<12} {r['pile']:>7} {r['limit_state']:<4} {r['difference_recorded']:9,.0f}  "
               f"{rv}  {dp}   {r['verdict']:<16} {r.get('record_check', '-')}")
-    ag = sum(1 for r in results if r["verdict"] == C.AGREE)
-    di = sum(1 for r in results if r["verdict"] == C.DISAGREE)
-    ce = sum(1 for r in results if r["verdict"] == C.CANNOT_EVALUATE)
-    bad = [r for r in results if str(r.get("record_check", "")).startswith("INCONSISTENT")]
+    ag = sum(1 for r in piles if r["verdict"] == C.AGREE)
+    di = sum(1 for r in piles if r["verdict"] == C.DISAGREE)
+    ce = sum(1 for r in piles if r["verdict"] == C.CANNOT_EVALUATE)
+    bad = [r for r in piles if str(r.get("record_check", "")).startswith("INCONSISTENT")]
     print(f"\n   {ag} AGREE, {di} DISAGREE, {ce} CANNOT EVALUATE"
-          f"   |   record consistency: {len(results) - len(bad)} consistent, {len(bad)} not")
-    for r in results:
+          f"   |   record consistency: {len(piles) - len(bad)} consistent, {len(bad)} not")
+    for r in piles:
         if r["verdict"] != C.AGREE and r.get("reason"):
             print(f"      {r['pile']}@{r['limit_state']}: {r['reason']}")
+
+    if girders:
+        print("\n   GIRDER MID-SPAN CAPACITY — AS 5100.5 Cl 8.1.8 approximate method against the platform's")
+        print("   strain-compatibility figure. THE VERDICT IS WITHHELD ON EVERY ROW: two different methods")
+        print("   legitimately differ, and what counts as agreement between them is an engineering judgement.\n")
+        print("   project      girder        platform   this check      diff   verdict")
+        for r in girders:
+            rv = "   refused" if r.get("route_value") is None else f"{r['route_value']:9,.0f}"
+            dp = "       —" if r.get("difference_pct") is None else f"{r['difference_pct']:+7.2f}%"
+            print(f"   {r['project']:<12} {r['girder']:<12} {r['platform_recorded']:9,.0f}  {rv}  {dp}   "
+                  f"{r['verdict']}")
+        reach = [r for r in girders if r.get("route_value") is not None]
+        print(f"\n   {len(reach)} of {len(girders)} reachable by an independent route at all; "
+              f"{len(girders) - len(reach)} refused. THE REFUSALS ARE THE FINDING:")
+        for r in girders:
+            if r.get("route_value") is None and r.get("reason"):
+                print(f"      {r['girder']}: {r['reason']}")
+        for r in reach:
+            print(f"      {r['girder']}: platform {r['platform_recorded']:,.0f}, approximate method "
+                  f"{r['route_value']:,.0f} kNm, {r['difference_pct']:+.2f} % — NO BAND SET, so no verdict. What "
+                  f"band counts as agreement between the two methods is the engineer's to state.")
     print("\n   Nothing adopted, no description written, no comparison row touched. A disagreement is a finding "
           "for the\n   Query Register and for a person, not a correction this tool is allowed to make.")
     for project, art, rec in runs:

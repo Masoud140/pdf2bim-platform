@@ -1,6 +1,8 @@
 # Like-for-like audit — B12452 (2026-12-28)
 
-**5 of 11 comparison rows are not like for like on the record's own wording.**  (population 5)
+**5 of 11 comparison rows carry an OPEN scope mismatch**.  (population 5)
+
+**The open ones are the worklist.** A row whose own note states what was done about its mismatch, and cites the decision that did it, is listed separately below — classified, not dropped, so the resolution can be checked rather than taken on trust. Being asked is not being answered: a row that says a question has been raised with the designer stays open.
 
 Produced by the Auditor (P9.2) through the P9.0 harness (ADR-113). It asks one question of each row: are the two sides the same quantity, on the same member, at the same location, over the same scope? **It states no engineering number of its own** — every flag carries the verbatim text from the record that produced it, so the derivation can be checked rather than trusted.
 

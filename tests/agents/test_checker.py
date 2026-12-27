@@ -313,5 +313,75 @@ C.check(dclaim(999.0, "A-05@SLS"), _DSPY, ddoc())
 t("route 3 is handed the description and the subject only — the claim's recorded figure never reaches it",
   dseen["subject"] == "A-05@SLS" and "recorded" not in str(dseen["doc"]))
 
+# --- 9. route 4, the girder capacity by the approximate method, and the WITHHELD verdict (T24) -------------------
+# Two different METHODS are being compared here, not one quantity reproduced, so the claim carries NO agreement
+# band and the Checker reports the difference without a verdict. That is the point: choosing a band so that a
+# check passes is the same defect as changing a number to suit a report.
+
+PRT = C.ROUTES["phimu_approximate_method"]
+PQ = "girder phiMu at mid-span"
+t("route 4 is registered and reaches its own quantity", PRT.quantity == PQ)
+t("and its description says it is NOT independent of the flange idealisation",
+  "idealisation" in PRT.describes.lower() and "refuses" in PRT.describes.lower())
+
+
+def gdoc(ids=("G-1", "G-2", "G-3"), offsets=(0.0, 2.33, 4.66), haunch=18.0, strands=True):
+    """A description with a girder line-up, so the route can reach a spacing. Section inputs are the SB01 ones."""
+    members = {"rows": [{"id": {"value": i}, "line_offset_A": {"value": o}, "line_offset_B": {"value": o}}
+                        for i, o in zip(ids, offsets)]}
+    T = {"id": {"value": "T1"}, "depth": {"value": 1515.0, "tag": "Direct"},
+         "haunch": ({"value": haunch} if haunch is not None else {"value": None, "tag": "Missing-Flagged"}),
+         "strand_pattern": {"rows": [{"cells": {"y": 60.0 + 50 * k, "on": True}} for k in range(20)]}
+         if strands else {"rows": []}}
+    return {"superstructure": {"members": members, "supert_types": [T]},
+            "materials": {"strand": {"rows": [{"cells": {"area": 150.0, "fpb": 1860.0}}]},
+                          "concrete": {"rows": [{"cells": {"element": "deck", "fc": 40.0}}]}},
+            "deck": {"slab_thickness": {"value": 200.0}}}
+
+
+mid = PRT.fn(gdoc(), "G-2")
+t("an INTERIOR girder is reached, with the width taken from the description's own line offsets",
+  mid.value is not None and mid.value > 0, f"{mid.value:,.0f} kNm" if mid.value else (mid.refused or "")[:60])
+t("and the workings say the width is the platform's flange idealisation, not a recorded input",
+  any("Missing-Flagged" in w or "idealisation" in w for w in mid.workings))
+t("the width used is the mean spacing to the two neighbours",
+  any("2.3300" in w or "2.330" in w for w in mid.workings),
+  next((w.strip() for w in mid.workings if "effective width" in w), ""))
+
+# The refusals, which on the real set are the finding.
+for gid, want in (("G-1", "EDGE"), ("G-3", "EDGE")):
+    f_ = PRT.fn(gdoc(), gid)
+    t(f"an EDGE girder ({gid}) is REFUSED, naming the overhang input it would need",
+      f_.value is None and "edge_flange_setback" in (f_.refused or ""), want)
+t("a girder absent from the description is refused by name",
+  PRT.fn(gdoc(), "G-99").value is None and "not in this description" in (PRT.fn(gdoc(), "G-99").refused or ""))
+t("no haunch means refused, not a substituted haunch",
+  PRT.fn(gdoc(haunch=None), "G-2").value is None
+  and "haunch" in (PRT.fn(gdoc(haunch=None), "G-2").refused or ""))
+t("a description missing an input the method needs is refused, with the input named",
+  PRT.fn(gdoc(strands=False), "G-2").value is None)
+
+# THE WITHHELD VERDICT.
+nb = C.Claim(quantity=PQ, recorded=14486.0, unit="kNm", subject="G-2", tolerance_pct=None,
+             source="projects/B12452/model/COMPARISON_REPORT.md, the row's own Platform column")
+out_nb = C.check(nb, PRT, gdoc())
+t("with NO agreement band the verdict is WITHHELD, not guessed",
+  out_nb["verdict"] == C.CANNOT_EVALUATE, out_nb["verdict"])
+t("but the difference IS computed and reported — withholding a verdict is not withholding the arithmetic",
+  out_nb["difference"] is not None and out_nb["difference_pct"] is not None,
+  f"{out_nb['difference_pct']:+.2f} %")
+t("and the reason says whose judgement the band is",
+  "engineering judgement" in (out_nb["reason"] or ""))
+t("the written report marks the band as unset rather than printing a tolerance",
+  "no agreement band set" in C.report_markdown(out_nb, "B12452"))
+
+# A band, once a person sets one, still works exactly as before — withholding is not a new default.
+band = C.Claim(quantity=PQ, recorded=14486.0, unit="kNm", subject="G-2", tolerance_pct=5.0,
+               source="a band set by a person")
+t("with a band set by a person the same claim gets a verdict again",
+  C.check(band, PRT, gdoc())["verdict"] in (C.AGREE, C.DISAGREE))
+t("a zero or negative band is still rejected at construction",
+  _try(lambda: C.Claim(quantity=PQ, recorded=1.0, unit="kNm", source="x", tolerance_pct=0.0)))
+
 print(f"\n{sum(res)}/{len(res)} passed")
 sys.exit(0 if all(res) else 1)

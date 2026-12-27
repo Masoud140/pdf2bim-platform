@@ -46,12 +46,19 @@ class Claim:
     unit: str
     source: str
     subject: str = ""
-    tolerance_pct: float = 1.0
+    tolerance_pct: Optional[float] = 1.0
 
     def __post_init__(self):
         if not self.quantity or not self.source:
             raise ValueError("a claim must name its quantity and where the recorded figure came from")
-        if self.tolerance_pct <= 0:
+        # `None` means NO AGREEMENT BAND HAS BEEN SET for this quantity, which is different from a wide one. A
+        # cross-METHOD check — the approximate method against strain compatibility, say — legitimately differs by
+        # more than an arithmetic reproduction does, and how much counts as agreement is an engineering
+        # judgement. The platform's own rule is that a tolerance becomes a gate only after a person has reviewed
+        # it (VERIFICATION_STRATEGY.md §4), and ADR-005 is that an AI may not accept its own assumption. So the
+        # Checker reports the difference and withholds the VERDICT rather than inventing a band to pass or fail
+        # against. Widening a band until a check passes is the same defect as changing a number to suit a report.
+        if self.tolerance_pct is not None and self.tolerance_pct <= 0:
             raise ValueError("tolerance must be positive — a tolerance of zero or less cannot be met")
 
 
@@ -119,6 +126,14 @@ def check(claim: Claim, rt: Route, doc: dict, subject: Optional[str] = None) -> 
     out["difference"] = d
     if claim.recorded != 0:
         out["difference_pct"] = 100.0 * d / claim.recorded
+    if claim.tolerance_pct is None:
+        out["reason"] = ("no agreement band has been set for this quantity, so the difference is reported and "
+                         "the verdict is withheld. Both figures and the difference between them are above; what "
+                         "counts as agreement between two different METHODS is an engineering judgement and the "
+                         "Checker does not make it (ADR-005, and VERIFICATION_STRATEGY.md §4 — a tolerance is a "
+                         "gate only once a person has reviewed it)")
+        return out
+    if claim.recorded != 0:
         out["verdict"] = AGREE if abs(out["difference_pct"]) <= claim.tolerance_pct else DISAGREE
     else:
         out["verdict"] = AGREE if d == 0 else DISAGREE
@@ -147,7 +162,8 @@ def report_markdown(out: dict, project: str, when: Optional[str] = None) -> str:
     if out["difference"] is not None:
         L += [f"| difference | {out['difference']:+,.3f} {c.unit}"
               + (f" ({out['difference_pct']:+.3f} %)" if out["difference_pct"] is not None else "")
-              + f" | tolerance ±{c.tolerance_pct:g} % |"]
+              + (f" | tolerance ±{c.tolerance_pct:g} % |" if c.tolerance_pct is not None
+                 else " | **no agreement band set — verdict withheld** |")]
     L += ["", f"**The independent route.** {rt.describes}", ""]
     if f.workings:
         L += ["```"] + list(f.workings) + ["```", ""]
@@ -432,4 +448,125 @@ def pile_reading_difference(doc, subject):
         "the head reading does not, and drawing 0201 table 1 is stated at the head (ADR-094). A tool that does",
         "not distinguish the two readings reports the same figure for both and so reports a difference of zero,",
         "which is the ADR-100 defect; no model was built here, so this route cannot inherit that.",
+    ])
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Route 4 — a girder's mid-span flexural capacity by the AS 5100.5 APPROXIMATE method (T24).
+#
+# The platform's phiMu comes from a strain-compatibility engine over the section library. This route reaches the
+# same quantity by Cl 8.1.8's approximate method — a rectangular stress block in the deck slab and the tendon
+# stress at ultimate from a closed form — reading the strand pattern, girder depth, slab thickness, deck f'c,
+# strand area and fpb from the description. It imports no section library, builds no model and runs no solver,
+# so it shares neither code nor method with the figure it checks. `tools/phimu_hand_check.py` already did exactly
+# this once, by hand, on SB42 42-S1-05; this route is that check made repeatable so a sweep can run it.
+#
+# TWO THINGS IT IS NOT, both stated rather than hidden:
+#
+#   1. **It is not independent of the platform's flange idealisation.** The approximate method needs an effective
+#      deck width, and no description in this set records one — `top_flange_width` is Missing-Flagged throughout.
+#      The route therefore takes the GIRDER SPACING from the description's own line offsets, which is the
+#      grillage idealisation of ADR-021 (composite flange on the P1 deck width), and prints that it has done so.
+#      A route that invented a width would be worse, and one that refused everywhere would check nothing.
+#   2. **It refuses on an EDGE girder.** There the effective flange is half the spacing plus the overhang, and
+#      the overhang needs `edge_flange_setback`, which is Missing-Flagged. The Checker does not supply a
+#      dimension it was not given, so an edge girder gets no figure and a stated reason.
+#
+# Its coefficients are the platform's transcription of AS 5100.5 and are unverified while gate 1 is open, so a
+# disagreement here can be the transcription as easily as the engine.
+# --------------------------------------------------------------------------------------------------------------
+
+def _girder_rows(doc):
+    return _rows((doc.get("superstructure") or {}).get("members"))
+
+
+def _offset(row):
+    """A girder line's offset from the setout line: the mean of its two end offsets where both are given."""
+    a, b = _v(row.get("line_offset_A")), _v(row.get("line_offset_B"))
+    vals = [float(x) for x in (a, b) if x is not None]
+    return sum(vals) / len(vals) if vals else None
+
+
+def _effective_width_m(doc, girder_id):
+    """(width in m, how it was reached) or (None, why not). Never a width the description did not give."""
+    rows = _girder_rows(doc)
+    if not rows:
+        return None, "this description records no girder members, so no girder spacing can be reached"
+    ids = [_v(r.get("id")) for r in rows]
+    if girder_id not in ids:
+        return None, f"girder {girder_id!r} is not in this description (it has: {', '.join(str(i) for i in ids)})"
+    i = ids.index(girder_id)
+    if i == 0 or i == len(ids) - 1:
+        return None, (f"{girder_id} is an EDGE girder ({'first' if i == 0 else 'last'} of {len(ids)}). Its "
+                      f"effective flange is half the spacing plus the deck overhang, and the overhang needs "
+                      f"superstructure.edge_flange_setback, which is Missing-Flagged in this set. The Checker "
+                      f"does not supply a dimension it was not given")
+    here, left, right = _offset(rows[i]), _offset(rows[i - 1]), _offset(rows[i + 1])
+    if None in (here, left, right):
+        return None, (f"a girder line offset next to {girder_id} is absent from the description, so the spacing "
+                      f"cannot be computed from the description's own values")
+    sl, sr = abs(here - left), abs(right - here)
+    w = (sl + sr) / 2.0
+    return w, (f"girder spacing from the description's own line offsets: {sl:.4f} m to {ids[i - 1]}, "
+               f"{sr:.4f} m to {ids[i + 1]}, mean {w:.4f} m")
+
+
+@route("phimu_approximate_method", "girder phiMu at mid-span",
+       "A girder's mid-span flexural capacity by AS 5100.5 Cl 8.1.8's APPROXIMATE method — rectangular stress "
+       "block in the deck slab, tendon stress at ultimate from the closed form, phi from Table 2.3.2 — reading "
+       "the strand pattern, girder depth, slab thickness, deck f'c, strand area and fpb from the description. No "
+       "section library is imported, no model is built and no solver is run, so it shares neither code nor "
+       "method with the strain-compatibility figure it checks. It is NOT independent of the platform's flange "
+       "idealisation: no description here records an effective deck width, so the route takes the girder spacing "
+       "from the description's own line offsets (ADR-021's idealisation) and prints that it has. It REFUSES on "
+       "an edge girder, where the overhang would be needed and is Missing-Flagged.")
+def phimu_approximate(doc, girder_id):
+    w, why = _effective_width_m(doc, girder_id)
+    if w is None:
+        return Finding(None, "kNm", refused=why)
+
+    T = ((doc.get("superstructure") or {}).get("supert_types") or [{}])[0]
+    h = _v(T.get("haunch"))
+    if h is None:
+        return Finding(None, "kNm", refused="the description records no haunch for this girder type, and the "
+                                            "approximate method needs the depth to the strand centroid — the "
+                                            "Checker does not substitute one")
+    try:
+        import sys as _sys
+        _root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+        if os.path.join(_root, "tools") not in _sys.path:
+            _sys.path.insert(0, os.path.join(_root, "tools"))
+        from phimu_hand_check import check_doc
+    except Exception as exc:                                             # pragma: no cover - import guard
+        return Finding(None, "kNm", refused=f"the approximate-method check could not be loaded ({exc})")
+    try:
+        out = check_doc(doc, w, [float(h)])[0]
+    except (KeyError, IndexError, TypeError, ValueError, StopIteration, ArithmeticError) as exc:
+        # ArithmeticError covers an empty bonded-strand set, which divides by zero at the strand centroid: a
+        # description with no bonded bottom strands gives no figure, rather than one from an empty pattern.
+        return Finding(None, "kNm",
+                       refused=f"the description does not carry an input the approximate method needs "
+                               f"({type(exc).__name__}: {exc}) — no value is substituted for it")
+
+    return Finding(float(out["phiMu"]), "kNm", workings=[
+        f"girder             : {girder_id}",
+        f"effective width  b : {w:.4f} m",
+        f"                     {why}",
+        f"                     NOT a recorded width: top_flange_width is Missing-Flagged in this set, so this is",
+        f"                     the platform's own flange idealisation (ADR-021) and not an independent input.",
+        f"haunch             : {float(h):.0f} mm      (from the description)",
+        f"bonded bottom strands: {out['n']}   Apt {out['Apt']:,.0f} mm2",
+        f"dp                 : {out['dp']:,.0f} mm    (depth to the strand centroid)",
+        f"sigma_pu           : {out['sigma_pu']:,.0f} MPa   (Cl 8.1.8 closed form)",
+        f"dn                 : {out['dn']:,.1f} mm    stress block "
+        + ("INSIDE the slab" if out["block_in_slab"] else "BELOW the slab — the rectangular-block assumption is "
+                                                          "then approximate"),
+        f"kuo                : {out['kuo']:.3f}",
+        f"Mu  (nominal)      : {out['Mu']:,.0f} kNm",
+        f"phi                : {out['phi']:.3f}   (Table 2.3.2)",
+        f"phiMu              : {out['phiMu']:,.0f} kNm",
+        "",
+        "No section library was imported, no model built and no solver run. The coefficients are the platform's",
+        "transcription of AS 5100.5 and are UNVERIFIED while gate 1 is open, so a disagreement here can be the",
+        "transcription as easily as the engine.",
     ])
