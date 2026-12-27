@@ -1,24 +1,75 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-27, after P9.0 + P9.1's acceptance test + the owner's queue closure. Branch
-`p4-verification` head is **the commit that carries these notes**; today's chain is `9da0ce2` (T14) → `ea93e64`
-(T15, ADR-112) → `a393771` (ADR-113 + ADR-114) → this. `main` untouched at `dfbcb30`. Tree clean. **Suite 812 PASS / 1 FAIL** (44 python suites, every `*_t`
-JS suite green; the one failure is the font-blocked `mct writer P3b`). **Run `git fetch --unshallow`
-and `./build.sh` before the suite in a fresh clone** — both were needed today and both are covered below.
+**Last updated:** 2026-12-28, after T20, T21 and T22 — all three of ours, on the owner's *"Do all"*. Branch
+`p4-verification` head is **the commit that carries these notes**; today's chain is `115f5b4` (notes corrected
+against the repository) → `05858e0` (T20 + T21 + P9.2) → this. `main` untouched at `dfbcb30`. Tree clean.
+**Suite 879 PASS / 1 FAIL** (47 python suites, every `*_t` JS suite green; the one failure is the font-blocked
+`mct writer P3b`). That is **812 plus exactly the 67 new assertions**, so nothing regressed. **Run
+`git fetch --unshallow` and `./build.sh` before the suite in a fresh clone** — both were needed again today.
 Check the head with `git log -1`, not from this line.
 
-**Correction, 2026-12-28 (checked against the repository, not against these notes).** One commit was made
-*after* the handover above and is not described by it: `docs/P9_AGENT_IMPLEMENTATION_PLAN.md` only — §7 items 1
-and 2 written up as answered and §3's departure recorded as taken. **Docs only; no code, no test and no
-engineering number changed**, so the suite result and every position below stand unaltered. The `stages` and
-`today` datasets named the handover commit as the head; both are refreshed today. Nothing else in these notes
-disagreed with the repository: branch `p4-verification`, tree clean, `main` untouched at `dfbcb30`, and the work
-queue below still reads correctly (T20, T21, T22 open on our side; all four of the owner's items closed in the
-queue and each reopening on one sentence).
-
 *(Wording fixed deliberately: naming a hash here is what produced the same "notes record the previous commit"
-correction on 19, 20, 23, 24 and 26 Dec — the notes are always written before the commit that carries them, so the
-hash cannot be known when they are written.)*
+correction on 19, 20, 23, 24, 26 and 28 Dec — the notes are always written before the commit that carries them,
+so the hash cannot be known when they are written.)*
+
+## What happened on 28 December, and the one thing to read if you read nothing else
+
+**The sweep found nothing wrong with the figures and a live defect in what produces them.** Both halves matter.
+
+**T20, the sweep (ADR-115, `docs/T20_SWEEP_2026-12-28.md`).** `tools/checker_sweep.py` put every re-issued pile
+row of every committed comparison report to the Checker through the harness, **nobody choosing the rows** — which
+is the gap NEXT_SESSION carried as the residual risk. **28 of 28 AGREE**, worst 0.23 %, all 28 internally
+consistent to the kilonewton. Expected, and still the first bulk check of any published comparison row.
+
+**Then it looked at what produced them, and this is the result of the day.**
+`pdf2bim.model.combinations.schedule` recorded **only** the whole-pile maximum — at the **toe** under gravity.
+**No head reading existed in the schedule at all**, so none of the five `projects/*/compare_report.py` writers
+could select one, and **all five still read the toe figure**. The 28 committed rows are right **only because a
+human re-issued them by hand** (ADR-103). **Re-running any writer would have silently regenerated ADR-100's
+defect under the re-issue note, and no test would have failed** — no test runs those writers, and the unit tests
+on `pile_head_axial` and `head_element` pin functions they never call. **This is ADR-096's shape: the defect at
+the selection no test asserts, while the arithmetic several tests do assert stays right.** It is the second time
+this month that the thing nobody checked was the thing that was wrong.
+
+**Fixed, and no published number moves:** pile element node levels recorded in `responses.py`; `schedule` carries
+**both** readings (`max` unchanged, plus `head_max` / `head_z` / `head_gmax` / `head_element`) and leaves the head
+reading **absent** rather than defaulting; `tools/pile_row_reading.py` is the one place the choice is made and
+**refuses** rather than falling back. Tests 13/13 and 17/17 with a **repository-level guard** that no writer reads
+`["N"]["max"]` for a pile row again.
+
+**DO NOT read a re-run's pile rows without checking them first.** No bridge was re-run today. The fix is pinned
+at unit level on synthetic input only, and **what a re-run now produces for a pile row is not confirmed against
+the A10 runs**. The first run that regenerates one of those reports must be checked against
+`docs/A10_SHARED_ABUTMENT_GROUP.md` before its rows are read or quoted.
+
+**T21 (ADR-116).** §5 item 3's second fixture, the head-versus-toe reading, via the new route
+`pile_reading_difference_arithmetic`: against a recorded zero it DISAGREES by the whole shaft weight, against the
+correct difference it AGREES. **Correction recorded:** seeding it in `pile_head_axial` *today* would fail two
+suites written after ADR-100, so the class is invisible only at a consumer's selection — and a **live** instance
+was found rather than a seeded one. **Two of five fixtures done**; the `age_deck_cast` trap (ADR-097), the wrong
+critical member (ADR-092) and the per-pile-versus-shared comparison (ADR-094 → ADR-101) are not.
+
+**T22, P9.2 (ADR-117).** The like-for-like auditor, **acceptance test MET**: ADR-092 and ADR-094 both re-derived
+from the record without being told the answer, ADR-100's class found unprompted on 20 rows. It states **no
+engineering number of its own** (two tests pin it) and its harness allowlist is the narrowest in the platform. A
+control and a negative make the test failable and **the control caught the first version**, which flagged every
+row of SB01 until the preamble was read clause by clause. **39 of 86 rows carry a scope flag.**
+
+## Next on our side, and nothing here is blocked
+
+1. **Extend the sweep beyond pile reading differences.** It covers one quantity. Girder M\*, V\*, φMu, SLS
+   stresses, bearing reactions and pile moments are untouched and **each needs its own independent route**. The
+   girder rows are the obvious next set, because P9.2 has just flagged 12 of them for population and 2 for member.
+2. **The three remaining seeded-defect fixtures** — `age_deck_cast` (ADR-097), the wrong critical member
+   (ADR-092), the per-pile-versus-shared comparison (ADR-094 → ADR-101). The last two now have an auditor that
+   re-derives them, so the fixture question is whether a **seeded** version is still caught.
+3. **Act on P9.2's own output.** 39 flagged rows are a worklist, not a result: each one needs a person or a run to
+   say whether the comparison can be made like for like. The 12 `population` flags on SB01 / SB02 girders are
+   A05's own question and may close it.
+4. **NOT P8.3 and NOT P9.4.** ADR-114 holds both. Unchanged.
+
+**Still nobody's but the owner's, and only by his own choice:** the AS 5100 folder, the geotechnical report,
+P8.3's acceptance test, and **sending the query letter, still UNSENT**. All four reopen on one sentence.
 
 ## What happened on 27 December, and what it does and does not mean
 

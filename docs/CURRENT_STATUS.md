@@ -1,4 +1,63 @@
-# Current status — 2026-12-27
+# Current status — 2026-12-28
+
+## 2026-12-28 — T20's sweep found a LIVE ADR-100-class defect in what produces the pile rows; T21 and P9.2 done (ADR-115, ADR-116, ADR-117)
+
+- **Owner instruction, 2026-12-28:** *"Do all."* All three of ours — T20, T21, T22 — are done. T23 (send the
+  query letter), T6 (the AS 5100 folder) and T17 (P8.3) are his and remain open; none of them is ours to do.
+- **State:** `p4-verification` advanced `40e83f7` → `115f5b4` (notes corrected) → `05858e0` (the work) → this
+  commit, **pushed**; `main` untouched at `dfbcb30`; tree clean. **Suite executed on the finished work after
+  `git fetch --unshallow` and `./build.sh`: 879 PASS / 1 FAIL across 47 python suites, every `*_t` JS suite
+  green — that is 812 plus exactly the 67 new assertions (checker 44 → 57, pile schedule head 13, pile row
+  reading 17, auditor 24), so nothing regressed. The one failure is still the deliberately unfixed font-blocked
+  `mct writer P3b`.**
+- **T20 — THE SWEEP IS RUN, AND ON THE FIGURES IT FOUND NOTHING (ADR-115).** `tools/checker_sweep.py` harvests
+  every re-issued pile row from every committed comparison report and puts each recorded difference to the
+  Checker through the harness, **with nobody choosing which rows**. **28 of 28 AGREE**, worst 0.23 %, and all 28
+  are internally consistent to the kilonewton. The re-issue's arithmetic holds on every row of every bridge,
+  reached without a model. That was the expected outcome and it is the first bulk check of any published
+  comparison row.
+- **AND THEN IT FOUND A DEFECT, WHICH IS THE RESULT OF THE DAY.** Having checked the rows, the sweep looked at
+  what produced them. `pdf2bim.model.combinations.schedule` recorded **only** `piles[<id>][<ls>]["N"]["max"]` —
+  the whole-pile maximum, which under gravity is at the **toe**. **There was no head reading in the schedule at
+  all**, so not one of the five `projects/*/compare_report.py` writers *could* select one, and **every one of
+  them still read it**. The 28 committed rows are right **only because a human re-issued them by hand** on
+  25 December (ADR-103). **Re-running any of those five writers would have silently regenerated ADR-100's
+  defect** — the toe figure, printed under the re-issue note saying the row is on the head reading — **and no
+  test would have failed**, because no test runs them and the unit tests on `pile_head_axial` and `head_element`
+  pin functions the writers never call. ADR-096's shape exactly: the defect at the **selection** no test asserts.
+- **Fixed by engineering means, and no published number changes.** `responses.py` records each pile element's
+  node levels; `schedule` records **both** readings side by side (`max` unchanged, plus `head_max`, `head_z`,
+  `head_gmax`, `head_element`) and leaves the head reading **absent** rather than defaulting where no level
+  exists; `tools/pile_row_reading.py` is the one place the choice is made and **refuses** rather than falling
+  back on a pre-fix run. All five writers go through it. **Tests 13/13 and 17/17, including a repository-level
+  guard that no writer reads `["N"]["max"]` for a pile row again** — the guard is the part that would have caught
+  this a month ago.
+- **NOT VERIFIED, and carry this forward: no bridge was re-run.** The fix is pinned at unit level on synthetic
+  input. The committed reports are untouched, so nothing published moves. **What a re-run now produces for a pile
+  row is not confirmed against the A10 runs** — the first run that regenerates one of those reports must be
+  checked against `docs/A10_SHARED_ABUTMENT_GROUP.md` before its rows are read.
+- **T21 — §5 item 3's second fixture, and a correction to how it was expected to run (ADR-116).** The new route
+  `pile_reading_difference_arithmetic` reaches the difference the two readings must differ by, from Direct values
+  and the registry's DLc factor, building no model. Against a recorded **zero** — what a tool that reports the
+  toe for both readings produces — it **DISAGREES by the whole shaft weight**; against the correct difference on
+  the same description it **AGREES**. **The correction:** seeding this in `pile_head_axial` today *would* fail
+  two suites written after ADR-100, so the class is invisible only at a **consumer's selection** — and a **live**
+  instance was found instead of a seeded one, which is stronger evidence. **Two of five fixtures done.**
+- **T22 — P9.2 BUILT AND §4's ACCEPTANCE TEST MET (ADR-117).** The like-for-like auditor re-derives **ADR-092**
+  (SB01 / SB02 girder rows: the benchmark is the critical element over three bridges, the platform side is one
+  run) and **ADR-094** (pier rows: the platform side declares an upper bound and the record never states what the
+  benchmark aggregates) **from the record, without being told the answer**, and finds ADR-100's class unprompted
+  on 20 rows. **It states no engineering number of its own** and every flag quotes the record verbatim; two tests
+  pin that. A control and a negative make the test failable and **the first version did fail the control** — it
+  flagged every row of SB01 until the preamble was read clause by clause. **39 of 86 rows carry a scope flag**
+  (location 20, population 12, aggregation 7, member 2). A flag is **not** a statement that the platform is right
+  or that a gap is not real.
+- **Unchanged by any of this:** §6's design gate is met on **no bridge in this set**; SB41 EB 41A-S3-04 transfer
+  compression **u = 1.07** still FAILS on drawing 0700's own f'cp 35; SB42 42-S1-05 SLS soffit tension **7.13**
+  against **3.16 MPa** is still unexplained; **no test failure corresponds to either**; gate 1 means **no
+  compliance claim is possible** about any of the five bridges; the query letter is still **UNSENT**.
+
+## 2026-12-27
 
 ## 2026-12-27 — P9.1's acceptance test MET, P9.0 built, and the owner's three items closed as a queue (ADR-112, ADR-113, ADR-114)
 
