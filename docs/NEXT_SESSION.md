@@ -7,6 +7,15 @@ JS suite green; the one failure is the font-blocked `mct writer P3b`). **Run `gi
 and `./build.sh` before the suite in a fresh clone** — both were needed today and both are covered below.
 Check the head with `git log -1`, not from this line.
 
+**Correction, 2026-12-28 (checked against the repository, not against these notes).** One commit was made
+*after* the handover above and is not described by it: `docs/P9_AGENT_IMPLEMENTATION_PLAN.md` only — §7 items 1
+and 2 written up as answered and §3's departure recorded as taken. **Docs only; no code, no test and no
+engineering number changed**, so the suite result and every position below stand unaltered. The `stages` and
+`today` datasets named the handover commit as the head; both are refreshed today. Nothing else in these notes
+disagreed with the repository: branch `p4-verification`, tree clean, `main` untouched at `dfbcb30`, and the work
+queue below still reads correctly (T20, T21, T22 open on our side; all four of the owner's items closed in the
+queue and each reopening on one sentence).
+
 *(Wording fixed deliberately: naming a hash here is what produced the same "notes record the previous commit"
 correction on 19, 20, 23, 24 and 26 Dec — the notes are always written before the commit that carries them, so the
 hash cannot be known when they are written.)*
