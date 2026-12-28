@@ -1,5 +1,27 @@
 # Current status — 2026-12-28
 
+## 2026-12-28 (fourth) — T26 settled: the runs DO rest on an unapproved 40 mm, and it is worth almost nothing (ADR-120)
+
+- **Answer: yes, and it is immaterial.** Both halves matter and neither should be reported without the other.
+- **That the runs rest on it is measured, not inferred.** `edge_flange_setback` is **Missing-Flagged on all
+  eleven benchmark descriptions**, each carrying a **proposed, AI-authored, unapproved 40 mm, tag Assumed,
+  decision D-1**. With `allow_proposed=False` `build_geometry` **raises** on that field — **the geometry cannot be
+  built at all without it**. So every benchmarked run used it, and an edge girder's outer flange, composite
+  section and φMu rest on it. Four of the six benchmarked capacity rows are edge girders.
+- **What it is worth** (`tools/edge_flange_sensitivity.py`, SB42 42-S1-05 mid-span, varied at source over
+  0 / 40 / 100 mm, nothing adopted): the soffit section modulus **Zb moves +0.14 % to −0.22 %**; Ix +0.48 % to
+  −0.73 %; the outer deck half-width +2.3 % to −3.4 %. **Against SB42's 3.97 MPa SLS exceedance and the set's
+  13–16 % capacity differences it explains nothing**, and it does not undermine the four edge-girder rows.
+  **Recorded so nobody spends a day on it again.**
+- **What IS a finding, about the record rather than the engineering:** the comparison reports declare their D-1
+  dependence as *"soil springs, bearing elastomer, temperatures, wind, losses"* — and **none of the five names
+  the edge flange setback**, though no run could have started without it. The list is **incomplete, not wrong**.
+  Amending a published preamble is the owner's, exactly as T27 is, and no number changes either way.
+- **Not done deliberately:** the band is measured on **SB42 42-S1-05 only**. The other three edge girders are not
+  measured; 0.14 % makes a material difference unlikely, but **unlikely is not measured**.
+- **Tests: 8/8** on the tool, pinning that it never touches the description on disk and never varies anything but
+  a **proposed** override — an approved one is a decided value and is refused.
+
 ## 2026-12-28 (third) — the owner's four items closed as a QUEUE (ADR-119)
 
 - **Owner instruction:** *"Close all of mine."* All four are closed **as a queue, not as engineering**, following

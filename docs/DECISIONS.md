@@ -1765,3 +1765,42 @@
 - **Nothing is now waiting on anyone**, which is a statement about the **queue** and not about the work. On the
   platform's own side T26 is open and needs nobody: establish whether the recorded φMu of the four benchmarked
   **edge** girders rests on a proposed `edge_flange_setback`.
+
+## ADR-120 T26: the benchmarked runs rest on an unapproved 40 mm edge flange setback, and what it is worth (2026-12-28)
+
+- **Decision (AI, provisional and reversible).** The question T24 raised is settled by measurement rather than
+  left as a suspicion. **Answer: yes, every benchmarked run rests on it — and it is worth almost nothing.** Both
+  halves matter and neither should be reported without the other.
+- **That the runs rest on it is not an inference.** `superstructure.edge_flange_setback` is **Missing-Flagged on
+  all eleven benchmark descriptions**, and each carries a **proposed, AI-authored, unapproved override of 40 mm,
+  tag Assumed, decision D-1**. With `allow_proposed=False`, `build_geometry` **raises**
+  `superstructure.edge_flange_setback: value missing (tag Missing-Flagged)` — the geometry **cannot be built at
+  all** without it. With `allow_proposed=True` it builds and lists that field as provisional. So every
+  benchmarked run necessarily used the 40 mm, and an edge girder's outer flange, its composite section and its
+  φMu rest on it. **Four of the six benchmarked girder capacity rows are edge girders** (ADR-118).
+- **What it is worth, measured as a band and nothing adopted** (`tools/edge_flange_sensitivity.py`, SB42
+  42-S1-05 mid-span, setback varied at source over 0 / 40 / 100 mm with the proposal in the middle):
+
+  | setback | outer deck half-width | A transformed | Ix | yc | Zb = Ix/yc |
+  |---|---|---|---|---|---|
+  | 0 mm | +2.297 % | +0.928 % | +0.478 % | +0.334 % | **+0.143 %** |
+  | **40 mm (proposed)** | — | — | — | — | — |
+  | 100 mm | −3.446 % | −1.392 % | −0.732 % | −0.513 % | **−0.220 %** |
+
+- **So the assumption is real and immaterial.** Over a 100 mm range the soffit section modulus — the property the
+  SLS stress reads — moves **+0.14 % to −0.22 %**. Against SB42's recorded SLS exceedance of **3.97 MPa** and the
+  set's **13 to 16 %** capacity differences it explains nothing, and it does not undermine the four edge-girder
+  rows. **It is not a candidate for any open gap**, and it is recorded here so nobody spends a day on it again.
+- **What IS a finding, and it is about the record rather than the engineering:** the comparison reports declare
+  their D-1 dependence as *"the generic proposals D-1 (soil springs, bearing elastomer, temperatures, wind,
+  losses)"* — and **none of the five names the edge flange setback**, though every run depended on it so
+  completely that it could not have started without it. **A proposed input the whole geometry rests on was
+  invisible in the reports' own statement of what they rest on.** The list is incomplete, not wrong. Whether to
+  amend the published preambles is the owner's, exactly as T27 is, and no number changes either way.
+- **Not done, deliberately:** the band is measured on **SB42 42-S1-05 only**. The other three edge girders
+  (41B-S1-09 twice, 41A-S3-04) are not measured, and each needs its own 2-minute-per-point section build. The
+  0.14 % result makes it unlikely any of them differs materially, but **unlikely is not measured** and the rows
+  stay as they are.
+- **Tests: `tests/design/test_edge_flange_sensitivity.py` 8/8**, pinning the two things the tool must never do —
+  touch the description on disk, or vary anything other than a **proposed** override. An approved override is a
+  decided value and is refused; a description with no proposal is refused rather than given a band over nothing.
