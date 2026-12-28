@@ -1737,3 +1737,31 @@
   audits to the same filename, so the second silently replaced the first. The report's own name is now in the
   artefact filename.
 - **Tests: `tests/agents/test_checker.py` 57 → 73, `tests/agents/test_auditor.py` 24 → 35.**
+
+## ADR-119 The owner's four items closed as a QUEUE on his instruction of 2026-12-28, and what each closure did (2026-12-28)
+
+- **Decision (AI, provisional and reversible), on the owner's instruction of 2026-12-28** — *"Close all of mine."*
+  All four of his open items are closed **as a queue**. This follows ADR-110 and ADR-114 exactly, and the same
+  warning applies first: **a reader who takes "closed" to mean "resolved" will get all four wrong.** Nothing is
+  adopted. No value is accepted, no clause assumed, no comparison row changed, no number moved.
+- **The one thing this closure must not be read as.** T27 was a question *from the platform to the owner* asking
+  permission. **An instruction to close a question is not an answer to it.** Reading "close all of mine" as a
+  "yes" to a permission request would turn a queue closure into an approval, which is the exact failure ADR-005
+  exists to prevent. So T27 closes as **declined by default**, which is the only conservative direction for an
+  unanswered "may I".
+
+| Item | Closed as | What it actually means |
+|---|---|---|
+| **T27** the cross-reference on two published benchmark rows | **DECLINED BY DEFAULT — not done** | The SB01 ULS M\* row still cites no decision while SB02's cites ADR-092, and the SB41 WB row still carries its answer in the report body rather than on the row. **7 of P9.2's 12 open scope flags therefore stay open**, and they stay open as a *record* inconsistency, not as an engineering gap: ADR-092's measurement is unaffected and no figure changes either way. One word from the owner reopens it and it is 10 minutes' work. |
+| **T23** sending the query letter | **STAYS UNSENT** | `docs/QUERY_LETTER_2026-12-26.md` is written and unsent since 26 December. **The platform cannot send it** — it is correspondence to an external designer and not an action an agent takes on the owner's behalf, whatever the queue says. All six designer queries therefore stay **closed unanswered** and every one reopens the moment he answers. **Q6 alone still decides whether SB01 has a residual gap at all**; Q5 is still a straight pass/fail on the SB41 EB u = 1.07 transfer check; Q4 still carries the whole SB42 SLS row; **Q1 is now reached independently by P9.2 from the record on five pier rows across three bridges** (ADR-118) and is still unanswered. |
+| **T6** gate 1, the AS 5100 folder | **Already closed unanswered (ADR-114); unchanged** | The limitation is permanent and load-bearing, pinned by four assertions in `tests/standards/test_standards.py`. **No compliance claim is possible about any of the five bridges** or any decision P8.2 binds. Two further places it bites were found this week and both stand: the ULS half of T20's pile sweep reads the DLc factor from a `code-extracted-unverified` entry, and T24's girder route uses the platform's own transcription of Cl 8.1.8 — so on **both** routes a disagreement could be the transcription rather than the engine. |
+| **T17** P8.3's acceptance test | **Already HELD (ADR-114); unchanged** | Holding remains the only conservative direction, because the alternative relaxes a check to admit designs that fail one (ADR-090). **P8.3 is blocked and P9.4 stays gated behind it.** No AI has restated the acceptance test and none will. |
+- **The engineering is untouched by all four closures**, and that is the point of recording them this way. §6's
+  design gate is met on **no bridge in this set**. SB41 EB 41A-S3-04 transfer compression **u = 1.07** still FAILS
+  on drawing 0700's own f'cp 35. SB42 42-S1-05 SLS soffit tension **7.13** against **3.16 MPa** is still
+  unexplained. **No test failure corresponds to either.** The **+2 %** flexural capacity overstatement of ADR-110
+  still stands on every capacity comparison. No bridge has been re-run against the pile-row reading fix of
+  ADR-115.
+- **Nothing is now waiting on anyone**, which is a statement about the **queue** and not about the work. On the
+  platform's own side T26 is open and needs nobody: establish whether the recorded φMu of the four benchmarked
+  **edge** girders rests on a proposed `edge_flange_setback`.

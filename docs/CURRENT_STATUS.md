@@ -1,5 +1,33 @@
 # Current status — 2026-12-28
 
+## 2026-12-28 (third) — the owner's four items closed as a QUEUE (ADR-119)
+
+- **Owner instruction:** *"Close all of mine."* All four are closed **as a queue, not as engineering**, following
+  ADR-110 and ADR-114. **A reader who takes "closed" to mean "resolved" will get all four wrong.**
+- **T27 — DECLINED BY DEFAULT, not done.** T27 was a question *from the platform asking the owner's permission*.
+  **An instruction to close a question is not an answer to it**, and reading it as a "yes" would turn a queue
+  closure into an approval — the exact failure ADR-005 exists to prevent. So the two published benchmark rows are
+  **untouched**: SB01's ULS M\* row still cites no decision while SB02's cites ADR-092, and the SB41 WB row still
+  carries its answer in the report body rather than on the row. **7 of P9.2's 12 open scope flags stay open**, as
+  a record inconsistency rather than an engineering gap. One word reopens it; it is 10 minutes' work.
+- **T23 — the query letter STAYS UNSENT.** The platform **cannot** send it: it is correspondence to an external
+  designer, not an action an agent takes on the owner's behalf, whatever the queue says. All six designer queries
+  stay **closed unanswered** and reopen the moment he answers. **Q6 alone still decides whether SB01 has a
+  residual gap at all.** Q1 is now reached independently by P9.2 from the record, on five pier rows across three
+  bridges (ADR-118), and is still unanswered.
+- **T6 and T17 — already closed by ADR-114; unchanged.** Gate 1's limitation is permanent and load-bearing, so
+  **no compliance claim is possible about any of the five bridges**; two more places it bites were found this
+  week and both stand (the pile sweep's DLc factor and the girder route's Cl 8.1.8 coefficients are both the
+  platform's own unverified transcription, so on either route a disagreement could be the transcription rather
+  than the engine). P8.3 stays **HELD** and P9.4 stays gated behind it.
+- **The engineering is untouched by all four closures.** §6's design gate is met on **no bridge in this set**;
+  SB41 EB **u = 1.07** and SB42 SLS **7.13** against **3.16 MPa** still do not pass, with **no test corresponding
+  to either**; ADR-110's **+2 %** capacity overstatement still stands on every capacity comparison; **no bridge
+  has been re-run** against ADR-115's pile-row reading fix.
+- **Nothing is waiting on anyone — a statement about the queue, not the work.** On our side **T26** is open and
+  needs nobody: establish whether the recorded φMu of the four benchmarked **edge** girders rests on a proposed
+  `edge_flange_setback`.
+
 ## 2026-12-28 (second session) — the sweep extended to the girder rows, and P9.2's 39 flags reduced to 12 (ADR-118)
 
 - **Owner instruction:** *"Do it"* — extend the sweep to the girder rows. Done, together with T25, acting on

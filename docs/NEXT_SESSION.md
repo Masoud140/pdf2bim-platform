@@ -67,9 +67,25 @@ left for the owner, and it changes no number.**
    re-derives them, so the fixture question is whether a **seeded** version is still caught.
 4. **NOT P8.3 and NOT P9.4.** ADR-114 holds both. Unchanged.
 
-**Still nobody's but the owner's, and only by his own choice:** the AS 5100 folder, the geotechnical report,
-P8.3's acceptance test, **sending the query letter (still UNSENT)**, and now the cross-reference recommendation
-above. All reopen on one sentence.
+## The owner's four items are CLOSED AS A QUEUE (2026-12-28, ADR-119) — read what that did
+
+On *"Close all of mine"* all four were closed as a **queue, not as engineering**. **Nothing is waiting on anyone,
+and nothing is resolved.**
+
+- **T27 is DECLINED BY DEFAULT, not done.** It was a question *asking his permission*, and **an instruction to
+  close a question is not an answer to it** — reading it as a "yes" would turn a closure into an approval, which
+  is the failure ADR-005 exists to prevent. The two published benchmark rows are **untouched** and **7 of the 12
+  open scope flags stay open**, as a record inconsistency rather than an engineering gap. One word reopens it;
+  10 minutes' work.
+- **T23: the query letter STAYS UNSENT, and the platform cannot send it** — correspondence to an external
+  designer is not an agent's to send, whatever the queue says. All six queries stay closed unanswered. **Q6 alone
+  still decides whether SB01 has a residual gap at all.**
+- **T6 and T17 unchanged from ADR-114.** No compliance claim is possible about any of the five bridges; P8.3 is
+  HELD and P9.4 stays behind it.
+
+**Do not treat any of the four as settled.** Each reopens on one sentence, and the engineering did not move: §6's
+design gate is met on no bridge in this set, SB41 EB u = 1.07 and SB42 SLS 7.13 against 3.16 MPa still do not
+pass with no test corresponding to either, and no bridge has been re-run against ADR-115's pile-row fix.
 
 **Carried forward from the first session and still true: no bridge has been re-run** against the pile-row reading
 fix. The first run that regenerates any of the five comparison reports must have its pile rows checked against
