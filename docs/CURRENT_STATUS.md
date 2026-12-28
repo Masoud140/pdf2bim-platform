@@ -1,4 +1,40 @@
-# Current status — 2026-12-28
+# Current status — 2026-12-29
+
+## 2026-12-29 (morning) — position verified against the repository, today's list issued, one stale dataset row corrected
+
+- **Nothing has moved since 28 Dec.** `p4-verification` head is **`6ae68d4`** (T26, 28 Dec 12:13), which is also
+  the commit carrying the 28 Dec notes; `main` untouched at **`dfbcb30`**; working tree clean; remote agrees;
+  **no commits on 29 Dec** before the one carrying this entry. The **914 PASS / 1 FAIL** record of 28 Dec
+  therefore stands as the current one — the suite was **not** re-executed because no code has changed, and the
+  single failure is still the deliberately unfixed font-blocked `mct writer P3b`. A fresh clone still needs
+  `git fetch --unshallow` and `./build.sh` first.
+- **Two corrections to `NEXT_SESSION.md`'s header.** It carried an unresolved placeholder, `<T26>`, in its commit
+  chain, and implied the notes sat on a commit *after* T26. **T26 and the notes are the same commit, `6ae68d4`.**
+  The body of the notes was correct; only the header was wrong. It now states the verified position and when it
+  was verified.
+- **One stale dashboard row corrected, and it is not new work.** The `actions` dataset still read **A14** as
+  *Ours — can run now / Part done*. **A14 left our side on 25 December** (ADR-104, `docs/A14_HOG_BAND.md`,
+  `tests/design/test_hog_stack_bound.py` 15/15): after the single-input band (ADR-097) the combined bound was
+  measured **exhaustively**, 432 runs per girder, and the unknown inputs **cannot reach drawing 109201 Table 1's
+  hog even all at once** — baseline transfer 48.4 against 41 mm (+17.9 %), 28 d 89.5 against 53 (+68.8 %), 90 d
+  106.5 against 60 (+77.5 %). The row should read *Needs the designer*, and the question left is which creep and
+  shrinkage model his 60 mm was computed on. The dataset row was never rebuilt after 25 Dec; its note now
+  governs.
+- **Today's list (dashboard `today` v56), issued and not yet worked — three mine, three his.** Mine, none needing
+  anyone: **T29** re-run one bridge on the fixed pile-row reading and check its rows against
+  `docs/A10_SHARED_ABUTMENT_GROUP.md` before any is read — **new, and first, because no bridge has been re-run
+  against ADR-115 and that caveat is now in its third session**; **T28** the bearing-reaction route, carried over
+  unchanged; **T30** the per-pile-versus-shared and wrong-critical-member seeded fixtures. His, all three closed
+  in the queue on 28 Dec (ADR-119) and unanswered, listed so the cost of each closure stays visible: **T5** (A23,
+  two minutes, still the best value), **T7** (Q4b, ninth day, carries the whole SB42 SLS row), **T27** (record
+  only, now also carrying ADR-120's unnamed `edge_flange_setback` in the five D-1 preambles).
+- **The engineering is where 28 Dec left it, and nothing below was touched today.** §6's design gate is met on
+  **no bridge in this set**; **SB41 EB u = 1.07** and **SB42 SLS 7.13 against 3.16 MPa** still do not pass with
+  **no test corresponding to either**; ADR-110's **+2 %** capacity overstatement still stands on every capacity
+  comparison; gate 1 still means **no compliance claim is possible** about any of the five bridges; and **no gap
+  action is runnable on our side** without a drawing, a clause, a report figure or a definition. **Nothing was
+  adopted, no description changed, no value accepted, and no engineering number moved to suit a report.**
+
 
 ## 2026-12-28 (fourth) — T26 settled: the runs DO rest on an unapproved 40 mm, and it is worth almost nothing (ADR-120)
 

@@ -1,10 +1,68 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-28, fourth update, after T26. Branch `p4-verification` head is **the commit that carries
-these notes**; today's chain is `115f5b4` → `05858e0` (T20 + T21 + P9.2) → `3722929` → `9905ca7` → `8713ac9`
-(T24 + T25) → `a055c2d` → `2ad76e0` (the owner's queue closed) → `<T26>` → this. `main` untouched at `dfbcb30`.
-Tree clean. **Run `git fetch --unshallow` and `./build.sh` before the suite in a fresh clone.** Check the head
-with `git log -1`, not from this line.
+**Last updated:** 2026-12-29 morning, position verified against the repository before anything was written.
+Branch `p4-verification` head is **`6ae68d4` (T26, 28 Dec 12:13)**, which is the commit that carries the 28 Dec
+notes — **two corrections to the 28 Dec header, which is kept below only as the record of what it claimed:** its
+chain ended `… → `2ad76e0` → `<T26>` → this`, with an unresolved placeholder, and it implied the notes sat on a
+commit *after* T26. They do not: **T26 and the notes are the same commit**, and the chain is `115f5b4` →
+`05858e0` (T20 + T21 + P9.2) → `3722929` → `9905ca7` → `8713ac9` (T24 + T25) → `a055c2d` → `2ad76e0` (the
+owner's queue closed) → **`6ae68d4`** (T26 + these notes) → this. `main` untouched at `dfbcb30`. Tree clean,
+remote agrees, **no commits were made on 29 December before this one**. The suite was **not** re-executed this
+morning because no code has changed since 28 Dec, so that **914 PASS / 1 FAIL** record stands as the current one.
+**Run `git fetch --unshallow` and `./build.sh` before the suite in a fresh clone.** Check the head with
+`git log -1`, not from this line.
+
+## Today's list — 2026-12-29 (dashboard `today` v56), issued and not yet worked
+
+**Three are mine and need nobody. Three are Masoud's, and all three were closed in the queue on 28 December
+(ADR-119) — closed, not resolved.** They are listed so the cost of each closure stays visible, and each reopens
+on one word.
+
+**Mine, in order:**
+
+1. **T29 (A10) — NEW, and at the top because it is the oldest carried-forward risk on this branch.** Re-run
+   **one** bridge end to end on the fixed pile-row reading and check its abutment rows against
+   `docs/A10_SHARED_ABUTMENT_GROUP.md` **before any row is read or quoted**. ADR-115 fixed the five comparison
+   writers that would otherwise have silently regenerated ADR-100's toe-reading defect under the re-issue note,
+   with no test failing — but **the fix is pinned at unit level on synthetic input only and no bridge has been
+   re-run**, so what a re-run now produces for a pile row is still not confirmed against the A10 runs. This
+   caveat has now been carried through three sessions. The 28 committed rows are right **only because a human
+   re-issued them by hand** (ADR-103), and the bulk sweep's 28-of-28 agreement checked **those hand-issued
+   figures, not what the fixed code now emits**. About 10 to 50 minutes of compute for one bridge. It closes no
+   gap: it confirms the platform can reproduce its own published pile rows.
+2. **T28 (P9) — carried over from 28 December unchanged.** An independent route for the **bearing reactions**,
+   the most likely next quantity the sweep can reach: girder M\* and V\* need a model the 600 s ceiling will not
+   admit by design, and `tools/sls_stress_split.py` reproduces the platform's own SLS figure exactly and so is
+   **not** independent of it. The bearing reactions come from tributary areas and Direct deck geometry with no
+   solver — the same shape as the pile shaft route that worked.
+3. **T30 (A23, A05)** — the **per-pile-versus-shared** seeded fixture (ADR-094 → ADR-101), then the **wrong
+   critical member** (ADR-092). P9.2 now re-derives both classes from the record unprompted, so the open question
+   is whether a **seeded** instance is still caught, which is the only form of the test that can fail. Two of the
+   five fixtures are done; `age_deck_cast` (ADR-097) is the third.
+
+**Masoud's, all three closed in the queue on 28 December and unanswered:**
+
+4. **T5 (A23), about two minutes, and still the best value on the list.** One word on whether drawing 0201
+   table 1 is per-pile at the **pier** too. On a shared reading the permanent 5,096 plus a shared live part gives
+   **5,883 to 6,731 kN against the drawing's 6,223** (−5.5 to +8.2 %); on worst-pile, **8,543 to 9,307**
+   (+37 to +50 %). The rows stay on the conservative worst-pile reading until he says. **A shared answer makes
+   the pier pile overshoot ours to fix.** P9.2 has since reached the same question independently from the record,
+   on five pier rows across three bridges.
+5. **T7 (A08) — Q4b, ninth day, and the whole SB42 SLS row rests on it alone.** Every modelling candidate is
+   measured and exhausted; the exceedance is **3.966 MPa** with nothing left to carry it, while every other row
+   on the bridge agrees within a few per cent. Either A08 has been comparing the wrong quantity throughout, or
+   the gap has no explanation at all. **No platform number changes either way.**
+6. **T27 (A05, A01) — record only, no figure moves, about ten minutes, two amendments.** The two published
+   benchmark rows' decision cross-reference, which alone closes **7 of P9.2's 12 open scope flags**; and, new
+   from T26 (ADR-120), that **none of the five comparison reports names the 40 mm `edge_flange_setback` in its
+   D-1 list** though no run could have been built without it — **incomplete, not wrong**, and the setback is
+   worth +0.14 % to −0.22 % on the soffit section modulus, so it explains none of the open gaps.
+
+**One dataset correction made this morning, not new work.** The `actions` dataset still carried **A14** as
+*Ours — can run now / Part done*. It is neither: **A14 left our side on 25 December** (ADR-104,
+`docs/A14_HOG_BAND.md`, `test_hog_stack_bound.py` 15/15), bounded **exhaustively** at 432 runs per girder, and
+the question left is which creep and shrinkage model the drawing's 60 mm was computed on. The row was simply
+never rebuilt after 25 Dec; the dataset note now governs it.
 
 ## T26 is settled, and the answer has two halves (ADR-120)
 
