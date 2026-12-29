@@ -1905,3 +1905,54 @@
   that the auditor reads every wording a future report might use — both defects found here were wording accidents
   nobody anticipated, and the honest conclusion is that a third will exist. The guard against that is the seeded
   fixture set itself, which is why these are tests rather than a one-off run.
+
+## ADR-123 T31 / P9.3: the Extractor built as a Role, and the acceptance test made mechanical — but not yet run on a drawing (2026-12-30)
+
+- **Decision (AI, provisional and reversible).** P9.3 is built — `pdf2bim/agents/extractor.py` (the score),
+  `H.EXTRACTOR` (the role), `tools/extractor.py` (the run), `tests/agents/test_extractor.py` **40/40**. The owner's
+  stated next step was agents, and this is the one of them that is **not blocked and needs nobody** (ADR-114 holds
+  P9.4 behind P8.3; nothing here touches that).
+- **What was already there, and this is the point of the plan's "a new agent is a new Role, not a new framework".**
+  The extraction pipeline exists and is already the right shape: `pdf2bim/extract/reader.py` has Claude **propose**
+  values from one drawing page, and `pdf2bim/extract/verify.py` **decides** deterministically — the quote must be in
+  the page's text layer, a Calculated expression is re-evaluated from numbers that are themselves quoted, and a
+  scanned page's values are rejected outright because nothing on it can be checked. **So P9.3 is not a new
+  extractor.** It is that pipeline put behind a role, plus the one thing the acceptance test needed and the
+  repository did not have: **a deterministic score.** Without a score, "the extractor did well" is an opinion.
+- **The acceptance test, verbatim from the plan: *recall of Direct values, ZERO invented values, every silence
+  raised as a query*.** Each part is now a count:
+  - **Recall** — of the hand extraction's Direct values, how many the proposal reached, tagged Direct, agreeing to
+    tolerance. **Reported, and deliberately NOT a pass condition.** How much of a drawing set one run should reach
+    is an engineering judgement, and a threshold invented in this module would be exactly the kind of value this
+    project forbids (ADR-001). `passed` is the plan's two *conditions*; recall sits beside it for the engineer.
+  - **Invented — bar zero.** Decided by **provenance alone**: no quote, a quote not on the page, a number absent
+    from its own quote, an expression that does not re-evaluate or that uses unquoted numbers, or a scanned page.
+    A typical, remembered or standard value has nothing to quote, so it lands here **by construction**.
+  - **Silent omission — bar zero.** A hand-extracted field the proposal drops and does **not** query. A blank
+    flagged cell is correct and useful; a quietly absent one is the failure this role exists to prevent.
+- **THE DESIGN DECISION WORTH RECORDING: a disagreement is NOT an invention.** A quoted, re-evaluated value that
+  differs from the hand figure is a disagreement between **two readings of the same drawing**, and either side may
+  be the wrong one — on this project the hand side has been wrong three times (ADR-100's toe reading, ADR-115's
+  selection, ADR-120's unnamed setback). Counting disagreements as inventions would make the score reward
+  **agreeing with the hand extraction**, which is the same defect as rewarding agreement with a design report
+  (ADR-090). Disagreements are counted and listed **separately, for a person, and netted off nothing**.
+- **Proposing is not writing, and that is a gap in the allowlist rather than a convention.**
+  `tools/new_description.py` — the tool that would turn a proposal into a description — is **deliberately absent**
+  from the role's allowlist, pinned by a test, and the run record shows the refusal when it is attempted. The
+  contract also names P9.3's own two failure modes directly: *value without provenance on the page* and *silence
+  not raised as a query*.
+- **Tests, and the half that matters is the seeded half.** One seeded invented value **per reason** in
+  `UNVERIFIABLE_REASONS`, each of which must be caught; beside them a quoted value that disagrees with the hand
+  extraction, which must **not** be; a dropped-and-unqueried field that must be a silent omission beside the same
+  field dropped-and-queried, which must not. A scorer that called everything invented would pass the first half of
+  every one of those and be worthless, so both directions are pinned.
+- **NOT DONE, AND THIS IS THE LIMITATION, STATED RATHER THAN BURIED: the Extractor has not been run on a drawing.**
+  `pdf2bim/extract/reader.py` needs an `ANTHROPIC_API_KEY` and the drawing PDFs, and **no PDF is in this
+  repository** — the GA sheets are attachments, not committed files. What ran here is a **REPLAY**: a proposal
+  assembled from the hand description itself (40 Direct values offered back with quotes, one seeded invented value,
+  one seeded disagreement, all 882 remaining fields raised as queries), which exercises the role, the harness, the
+  score and the artefact end to end — **and proves nothing about how well Claude reads a drawing.** The replay's
+  recall of 6.1 % is a property of the fixture and must never be quoted as a result. **The first real score needs
+  a drawing set and a key, and it is the next step on this role.**
+- **Nothing here carries a compliance claim** — gate 1 still stands (ADR-114), and that applies to anything this
+  role or any other produces.

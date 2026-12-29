@@ -37,7 +37,7 @@ from dataclasses import dataclass, field
 from typing import Callable, Optional
 
 __all__ = ["Role", "Run", "ForbiddenTool", "ComputeCeiling", "MissingArtefact", "CHECKER", "AUDITOR",
-           "FORBIDDEN_EVERYWHERE", "DEFAULT_CEILING_S"]
+           "EXTRACTOR", "FORBIDDEN_EVERYWHERE", "DEFAULT_CEILING_S"]
 
 
 class ForbiddenTool(PermissionError):
@@ -109,6 +109,32 @@ AUDITOR = Role(
                        "comparison row edit", "engineering number of its own", "model build", "solver run",
                        "gap verdict"}),
     artefact="projects/<project>/check/<date>_like_for_like_audit.md",
+)
+
+
+EXTRACTOR = Role(
+    name="extractor",
+    # P9.3. The allowlist is the EXISTING, tested extraction pipeline plus the score — Claude proposes through
+    # `reader`, deterministic code decides through `verify`, and `extractor.score_extraction` counts. The role
+    # may read a page and propose; it may not write the description that a proposal would become, which is
+    # `tools/new_description.py` and is deliberately absent from this list. The gap between proposing and
+    # writing is where a person stands (ADR-005), and it is a gap in the allowlist rather than a convention.
+    tools=frozenset({"pdf2bim.extract.pages.page_text", "pdf2bim.extract.pages.page_png",
+                     "pdf2bim.extract.pages.page_count", "pdf2bim.extract.reader.read_page",
+                     "pdf2bim.extract.verify.verify_page", "pdf2bim.extract.catalogue.lines",
+                     "pdf2bim.extract.catalogue.spec_of",
+                     "pdf2bim.agents.extractor.flatten_description",
+                     "pdf2bim.agents.extractor.classify",
+                     "pdf2bim.agents.extractor.score_extraction",
+                     "pdf2bim.agents.extractor.report_markdown",
+                     "tools/extractor.py"}),
+    forbids=frozenset({"description write", "value acceptance", "register clearance", "design production",
+                       "comparison row edit", "engineering number of its own", "model build", "solver run",
+                       # P9.3's own two, from the plan's acceptance test. A value with nothing to quote and a
+                       # field dropped without a query are the two ways an extractor fails quietly, so they are
+                       # named in the contract and counted in the score rather than left to inspection.
+                       "value without provenance on the page", "silence not raised as a query"}),
+    artefact="projects/<project>/check/<date>_extraction_score.md",
 )
 
 
