@@ -1,8 +1,47 @@
 # Next session — resume here
 
-**Last updated:** 2026-12-29, after T28. Branch `p4-verification` head is **the commit that carries these
-notes**; `main` untouched at `dfbcb30`; tree clean. **Run `git fetch --unshallow` and `./build.sh` before the
-suite in a fresh clone.** Check the head with `git log -1`, not from this line.
+**Last updated:** 2026-12-30 morning, position verified against the repository before anything was written.
+Branch `p4-verification` head is **`3aa69d9` (T28, ADR-121)**, which is the commit carrying the 29 Dec notes;
+`main` untouched at **`dfbcb30`**; working tree clean; remote agrees; **no commits on 30 December** before the
+one carrying this entry. Nothing in the engineering has moved since T28, so the suite was **not** re-executed and
+T28's **930 PASS / 1 FAIL** record stands as the current one. **Run `git fetch --unshallow` and `./build.sh`
+before the suite in a fresh clone.** Check the head with `git log -1`, not from this line.
+
+## Today's list — 2026-12-30 (dashboard `today` v58), issued and not yet worked
+
+**All six are carried over: the 29 Dec list was issued late and none of it was worked.** Three are mine and need
+nobody; three are Masoud's.
+
+**Mine, in order:**
+
+1. **T29 (A10) — first for the fourth session running.** Re-run **one** bridge end to end on the fixed pile-row
+   reading and check its abutment rows against `docs/A10_SHARED_ABUTMENT_GROUP.md` **before any row is read or
+   quoted**. ADR-115's fix is pinned at unit level on synthetic input only and **no bridge has been re-run**, so
+   every pile row read from today onward rests on it. 10 to 50 minutes of compute. Closes no gap.
+2. **T31 (P9.3, the Extractor) — the agent half of what starts now, and it needs nobody.** Verified in the tree
+   this morning rather than taken from these notes: `pdf2bim/agents/` holds `harness.py`, `checker.py` and
+   `auditor.py` and **no extractor**, so it is genuinely unbuilt and genuinely unblocked. A new `Role` on the
+   existing P9.0 harness; acceptance test already written — **recall of Direct values, zero invented values,
+   every silence raised as a query**.
+3. **T30 (A23, A05)** — the three remaining seeded-defect fixtures: per-pile-versus-shared (ADR-094 → ADR-101),
+   the wrong critical member (ADR-092), then `age_deck_cast` (ADR-097). P9.2 re-derives the first two classes
+   unprompted, so the only form of the test that can fail is the **seeded** one.
+
+**Masoud's:**
+
+4. **T32 — one sentence, and it gates the design half.** Restate P8.3's acceptance test: as written (*the
+   engineers' own design must land inside the feasible set on each Super-T bridge*) it **cannot be met**, because
+   after ADR-110 the engineers' own girders fail a platform check on two of the five. ADR-114 holds P8.3 and
+   therefore P9.4 until he restates it. No AI will do this and no platform number moves.
+5. **T5 (A23) — about two minutes, still the best value.** Shared or worst-pile at the pier. Shared gives
+   **5,883–6,731 kN** against the drawing's **6,223** (−5.5 to +8.2 %); worst-pile **8,543–9,307** (+37 to +50 %).
+6. **T7 (A08) — tenth day, and the whole SB42 SLS row rests on it alone.** Exceedance **3.966 MPa** with every
+   modelling candidate measured and exhausted. After T28 this row can **never** be checked independently, because
+   `tools/sls_stress_split.py` reproduces the platform's own figure exactly.
+
+**Held over, not dropped: T27** (A05/A01, record only, about ten minutes — the two benchmark rows' decision
+cross-reference, which alone closes 7 of P9.2's 12 scope flags, and ADR-120's unnamed 40 mm
+`edge_flange_setback` in the five D-1 preambles). Off today's six only to keep the list short; no figure moves.
 
 ## READ THIS FIRST IF YOU ARE STARTING THE AGENT / DESIGN APPROACH
 
@@ -37,6 +76,12 @@ Two harness facts worth knowing before designing any role: **acceptance is unrea
 construction** — no role may even *name* `accept_decision`, refused at `Role` construction — and the **600 s
 ceiling will not admit an envelope run**, so an unattended agent cannot start one by itself. Both are deliberate
 (ADR-113) and neither should be loosened to make an agent more capable.
+
+## Superseded — the 29 Dec header, kept whole as the record of what was issued
+
+**Last updated:** 2026-12-29, after T28. Branch `p4-verification` head is **the commit that carries these
+notes**; `main` untouched at `dfbcb30`; tree clean. **Run `git fetch --unshallow` and `./build.sh` before the
+suite in a fresh clone.** Check the head with `git log -1`, not from this line.
 
 ## T28 is done, and its plan was wrong in an instructive way (ADR-121)
 

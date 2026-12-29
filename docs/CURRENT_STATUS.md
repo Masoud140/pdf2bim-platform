@@ -1,4 +1,31 @@
-# Current status — 2026-12-29
+# Current status — 2026-12-30
+
+## 2026-12-30 (morning) — position verified against the repository, today's list issued, three dashboard notes refreshed
+
+- **Nothing in the engineering has moved since T28.** `p4-verification` head is **`3aa69d9`** (T28, ADR-121),
+  which is the commit carrying the 29 Dec notes; `main` untouched at **`dfbcb30`**; working tree clean; remote
+  agrees; **no commits on 30 Dec** before the one carrying this entry. The suite was **not** re-executed because
+  no code has changed, so T28's **930 PASS / 1 FAIL** across 49 python suites with every JS suite green stands as
+  the current record — the single failure still the deliberately unfixed font-blocked `mct writer P3b`. A fresh
+  clone still needs `git fetch --unshallow` and `./build.sh` first.
+- **Today's list (dashboard `today` v58) — all six carried over, because the 29 Dec list was issued late and none
+  of it was worked.** Mine, none needing anyone: **T29** re-run one bridge on the fixed pile-row reading and check
+  its rows against `docs/A10_SHARED_ABUTMENT_GROUP.md` before any is read — **first for the fourth session
+  running**; **T31** P9.3 the Extractor; **T30** the three remaining seeded-defect fixtures. His: **T32** restate
+  P8.3's acceptance test (one sentence, gates P9.4), **T5** (two minutes, still the best value), **T7** (Q4b,
+  tenth day, carries the whole SB42 SLS row). **T27 held over, not dropped.**
+- **One thing verified in the tree rather than read from the notes:** `pdf2bim/agents/` holds `harness.py`,
+  `checker.py` and `auditor.py` and **no extractor**. P9.3 is therefore genuinely unbuilt and genuinely
+  unblocked, and it is the one piece of the owner's agent direction that needs nobody. **T29 still sits ahead of
+  it**: ADR-115's pile-row fix is pinned on synthetic input only, so any pile row read today rests on a fix no
+  bridge has exercised.
+- **Three dashboard notes refreshed, no row data changed.** `stages` carried head **`6ae68d4`**, one commit
+  stale — corrected to `3aa69d9`, and T28's envelope bound added. `actions` re-checked: **no gap action has
+  moved**, A14's 29 Dec correction still governs as the one stale row, and T28's bound is now recorded there too
+  — of the 67 distinct comparison-row items almost everything still unswept is an **SLS envelope**, out of reach
+  **by construction** under the 600 s ceiling, and **A08 can never be checked independently of the platform**
+  because `tools/sls_stress_split.py` reproduces its own soffit figure exactly. That is why T7 has reached a tenth
+  day and why no further independent route appears on today's list.
 
 ## 2026-12-29 — T28 done, and its plan was wrong in an instructive way (ADR-121)
 
