@@ -156,6 +156,15 @@ def _exception_applies(clause, item) -> Optional[str]:
     return None
 
 
+# A note that only defers to the row above ("as above", "ditto") states the SAME scope as that row and
+# nothing of its own. Pure deferral only: a note that defers AND adds its own text is read as written.
+RE_DEFERS = re.compile(r"^\s*(?:as\s+above|as\s+per\s+above|ditto|same\s+as\s+above|\u2033|\")\s*[.;]?\s*$", re.I)
+
+
+def _defers(note) -> bool:
+    return bool(RE_DEFERS.match(note or ""))
+
+
 def _preamble_population(row) -> tuple:
     """A population statement in the report preamble, but ONLY from a clause that names this row's own subject
     and whose own exception this row does not satisfy.
@@ -169,10 +178,23 @@ def _preamble_population(row) -> tuple:
         return None, ""
     for clause in re.split(r"[;.]", row.preamble or ""):
         w = _first(clause, POPULATION_WORDS)
-        if w and any(sub in clause.lower() for sub in subs):
-            if _exception_applies(clause, row.item):
-                continue
-            return w, clause.strip()
+        if not w:
+            continue
+        # A clause that names a subject speaks about THAT subject (scoped, as before). A clause that names
+        # NO subject at all was written about the whole report, so it speaks about every row - T30 / ADR-122:
+        # SB02's record as written (337523d) said "report values are the critical element over the three
+        # bridges unless marked per abutment", named no subject, and therefore reached no row, so ADR-092's
+        # own defect passed the auditor clean. Requiring a subject let a blanket statement apply to nothing.
+        # The subjects a clause NAMES are the ones in its statement, not the ones in its exception: SB02's
+        # clause names none and excepts "per abutment", and reading the exception's own word as the clause's
+        # subject was what made the blanket statement apply to nothing at all.
+        stated = RE_EXCEPT.sub("", clause).lower()
+        named = [sub for sub in SUBJECTS if sub in stated]
+        if named and not any(sub in clause.lower() for sub in subs):
+            continue
+        if _exception_applies(clause, row.item):
+            continue
+        return w, clause.strip()
     return None, ""
 
 
@@ -310,6 +332,13 @@ def parse_report(path: str) -> list:
         if len(cells) < 6 or cells[0].lower() == "item":
             continue
         note = cells[6] if len(cells) > 6 else ""
+        if _defers(note) and rows:
+            # T30 / ADR-122: a note that only says "as above" carries the PRECEDING row's scope, and the
+            # auditor reads rows one at a time. On the SB41 EB record as written (662861d) the three pier
+            # pile SLS rows were flagged and their ULS twins - the same defect, same table, same drawing
+            # value - were silent, because their note abbreviated to two words. Resolving the deferral is
+            # reading the record as a person reads it; it invents nothing.
+            note = f"{note} [resolved from the row above: {rows[-1].note}]" if rows[-1].note else note
         rows.append(Row(item=cells[0], reference=cells[1], source=cells[2], platform=cells[3],
                         where=cells[4], difference=cells[5], note=note,
                         report=path, line=n, preamble=" ".join(pre)))

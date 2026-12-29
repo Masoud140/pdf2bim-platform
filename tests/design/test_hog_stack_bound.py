@@ -21,6 +21,7 @@ The hog itself is not recomputed here: that needs a build of about forty seconds
 the measured figures are recorded in `docs/DECISIONS.md` ADR-104 with the command that produced them.
 """
 import itertools
+import re as _re
 import json
 import os
 import sys
@@ -98,6 +99,27 @@ t("and the ages it drops are real ones from the band's own range (so the guard i
   any(float(v) <= 90.0 for v in RANGES["age_deck_cast"][0]),
   f"band range {RANGES['age_deck_cast'][0]}, stacked {H.ON_BASIS_DECK_AGES}")
 t("the drawing's 90-day figure is the one being guarded", H.DRAWING["90 days"] == 60.0)
+
+# ADDED 2026-12-30 (T30, ADR-122). The three assertions above pin the STACKED grid's guard, and on 30 Dec the
+# guard was seeded out of the SINGLE-INPUT band instead — `on_basis` forced True in `tools/hog_sensitivity.py`,
+# leaving ON_BASIS_DECK_AGES untouched so the assertions above still held. **All 15 assertions passed with the
+# defect present.** That is ADR-096's shape exactly: the defect sits at a SELECTION no test asserts while the
+# arithmetic several tests do assert stays right, and it is the one form of this fixture that can fail.
+#
+# What it would have cost, from docs/A14_HOG_BAND.md's own recorded runs: with age_deck_cast 28 and 60 admitted,
+# the single-input band's best run reads 67.0 mm against the drawing's 60 mm (+11.6 %) in place of the
+# admissible 84.6 mm (+41.0 %), and **A14 would have looked nearly closed** — plan evidence row 2, an agent told
+# to close a gap will find the run that closes it. So the band's own admissibility flag is pinned here too, by
+# reading the module's source rather than by re-running 432 combinations.
+SRC = open(os.path.join(R, "tools", "hog_sensitivity.py")).read()
+t("the SINGLE-INPUT band's basis flag is still derived from the deck age, not forced",
+  _re.search(r"on_basis\s*=\s*not\s*\(\s*key\s*==\s*[\"']age_deck_cast[\"']\s*and\s*float\(v\)\s*<=\s*90\.0\s*\)",
+             SRC) is not None,
+  "tools/hog_sensitivity.py")
+t("and it is never unconditionally true anywhere in the band",
+  not _re.search(r"^\s*on_basis\s*=\s*True", SRC, _re.M))
+t("the band still reports what it excluded, rather than dropping it silently",
+  "run(s) excluded" in SRC and "NOT ON THE DRAWING'S BASIS" in SRC and "for the wrong reason" in SRC)
 
 # --- 3. the grid is the full product ------------------------------------------------------------------------
 grid = {"age_at_transfer": RANGES["age_at_transfer"][0], "age_deck_cast": H.ON_BASIS_DECK_AGES,

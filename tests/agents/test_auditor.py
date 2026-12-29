@@ -220,11 +220,30 @@ t("'the designer has been asked' is NOT a resolution — being asked is not bein
   all(f.open for f in A.audit_row(A.Row(note="raised with the designer as Q1 (ADR-094); upper bound envelope",
                                         **base))))
 
-# The exception. SB02's preamble carries one and its pile rows satisfy it; nothing should flag there.
-sb02_piles = [(p, r) for p, r, f in ALL
+# The exception. SB02's preamble carries one — "unless marked per abutment" — and the SIX pile rows that are so
+# marked satisfy it, so none of those flags.
+#
+# CORRECTED 2026-12-30 (T30, ADR-122). This assertion read `not sb02_piles` — zero SB02 pile rows flagged — and
+# it passed for the wrong reason: SB02's preamble clause names no subject of its own ("report values are …"), so
+# before ADR-122 it reached no row of that report at all and zero was trivially true. It asserted the exception
+# was being honoured while in fact nothing was being tested. With the clause now reaching every row, the
+# exception is tested for real, and the record says the expected count is ONE, not zero:
+#
+#   * six rows are marked per abutment ("Pile SLS N max, abutment A2", … ) AND cite drawing 0201 table 1 — the
+#     exception covers them and they correctly do not flag;
+#   * `Pile SLS moment (kNm)` names no abutment and its Source is **report table 4-14**, not the drawing. By the
+#     preamble's own words it is therefore a report value and so "the critical element over the three bridges",
+#     and the exception does not reach it. Flagging it is correct, and it is a finding on the live record: that
+#     row's -29.3 % is set against a set-wide critical value and nothing in the record said so.
+#
+# The assertion below is tightened rather than loosened: it names which rows must not flag and which must.
+sb02_piles = [r.item for p, r, f in ALL
               if project(p) == "B12453" and "Pile" in r.item and any(x.kind == "population" for x in f)]
-t("a preamble clause with an exception the row satisfies does NOT flag it (SB02's 'unless marked per abutment')",
-  not sb02_piles, f"{len(sb02_piles)} SB02 pile rows flagged for population (want 0)")
+t("the exception covers every SB02 pile row that is marked per abutment — none of those flags",
+  not [i for i in sb02_piles if "abutment" in i.lower()],
+  f"flagged: {sb02_piles}")
+t("and it does NOT reach the one pile row that is not so marked and cites a report table instead",
+  sb02_piles == ["Pile SLS moment (kNm)"], f"{sb02_piles}")
 
 exc_pre = ("Report girder values are the critical element over the three bridges unless marked per abutment.")
 t("the exception is honoured for a row it covers",

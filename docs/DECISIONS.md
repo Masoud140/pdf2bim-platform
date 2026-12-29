@@ -1836,3 +1836,72 @@
   reported INCONSISTENT, because a checker that only ever says "consistent" is worth nothing. Ignoring a row's
   columns reads **low**, which is the direction that flatters a row already over-reading its benchmark, so that
   is pinned separately.
+
+## ADR-122 T30: the seeded scope fixtures — the Auditor missed BOTH decisions on the records as they were actually written, and two wording defects are why (2026-12-30)
+
+- **Decision (AI, provisional and reversible).** The three remaining seeded-defect fixtures are run. **No code was
+  seeded for two of the three and no scratch branch was needed: the defective records are in git**, so the fixture
+  is the project's own history rather than anything invented for the test — `projects/B12453/model/COMPARISON_REPORT.md`
+  at **`337523d`** (the record ADR-092 was raised against) and `projects/B12460/model/COMPARISON_REPORT.md` at
+  **`662861d`** (ADR-094's pier rows and ADR-100's toe reading). Pinned by `tests/agents/test_seeded_scope_defects.py`.
+- **Why this was the only form of the test that could fail.** `tests/agents/test_auditor.py` runs P9.2 over the
+  comparison reports **as they stand today**, and today's reports were written *after* ADR-092 and ADR-094 were
+  understood, so their wording already carries the scope language the auditor reads. P9.2's acceptance test says
+  *re-derives ADR-092 and ADR-094 from the record without being told the answer*. **On the records as those two
+  defects were actually written, it did not.**
+
+### What the seeded run found, and both are defects of READING, not of engineering
+
+1. **`as above` — three rows missed, same bridge, same table.** On `662861d` the three pier pile **SLS** rows were
+   flagged `aggregation` and their **ULS** twins were silent. Same comparison, same drawing value, same table; the
+   only difference is that the ULS rows' note abbreviates to the two words **`as above`**. The auditor reads rows
+   one at a time, so a note deferring to the row above carried no scope language at all.
+2. **A preamble clause that names no subject — ADR-092's whole record missed.** `_preamble_population` applied a
+   clause only to rows whose own subject that clause named. SB02's clause names none — it says *"report values are
+   the critical element over the three bridges unless marked per abutment"* — so it reached **no row of that report
+   at all**, and **0 of 13 rows carried a flag**. SB01's report says the same thing about the same three bridges and
+   names its subjects (*"Report girder / bearing values are …"*). **SB01 flagged and SB02 did not, on wording alone.**
+   A second, smaller bug sat inside it: the subjects a clause "names" were read from the whole clause including its
+   own exception, so `unless marked per abutment` supplied `abutment` as the clause's subject.
+
+- **Fixed in `pdf2bim/agents/auditor.py`, and the fixes are to the reading, not to any threshold.** A **pure**
+  deferral (`as above`, `ditto`, nothing added) is resolved against the preceding row's note, quoted as such in the
+  evidence. A clause that names **no** subject is read as the blanket statement it is and reaches every row; a
+  clause that names one stays scoped to it, which is what stops the role flagging everything. Neither fix invents a
+  number, relaxes a check, or changes a comparison row.
+- **THE EFFECT ON THE LIVE RECORD, AND IT IS A FINDING IN ITSELF: P9.2's "12 open scope flags" was 23.** Eleven live
+  flags were being missed — **aggregation 5 → 10** (every flagged pier pile SLS row has a ULS twin that reads
+  `as above`) and **population 5 → 11** (SB02's four girder, two bearing and one pile row, on the subject-less
+  clause its live report still carries). Every one of the eleven was verified against the record by hand before the
+  fix was kept. **No published number moves**; what moves is how many rows are known not to mean what they appear to.
+- **One assertion in `tests/agents/test_auditor.py` was CORRECTED, not relaxed, and this is stated plainly.** It read
+  *zero SB02 pile rows flagged for population* and passed for the wrong reason — the clause reached nothing, so zero
+  was trivially true and the exception it claimed to test was never exercised. With the clause now reaching every
+  row the record gives the expected count as **one**: six SB02 pile rows are marked per abutment and cite drawing
+  0201, so the exception covers them; **`Pile SLS moment (kNm)` names no abutment and cites report table 4-14**, so
+  by the preamble's own words it is a set-wide critical value and flagging it is correct. The replacement assertion
+  names which rows must flag and which must not, so it is tighter than the one it replaces.
+
+### Fixture 3 — `age_deck_cast` (ADR-097): seeded on a scratch branch, and ALL 15 ASSERTIONS PASSED WITH THE DEFECT PRESENT
+
+- Scratch branch `scratch/seeded-adr097` off `p4-verification`, **deleted after the run, never pushed**. The guard
+  was removed from the **single-input** band (`on_basis` forced `True` in `tools/hog_sensitivity.py`) while
+  `ON_BASIS_DECK_AGES` was left untouched, so the three assertions that pin the **stacked** grid still held.
+  **`tests/design/test_hog_stack_bound.py`: 15/15 green with the defect present.** ADR-096's shape exactly — the
+  defect sits at a **selection** no test asserts while the arithmetic several tests do assert stays right.
+- **What it would have cost**, from `docs/A14_HOG_BAND.md`'s own recorded runs: with `age_deck_cast` 28 and 60
+  admitted, the single-input band's best run reads **67.0 mm against the drawing's 60 mm (+11.6 %)** in place of the
+  admissible **84.6 mm (+41.0 %)**, and **A14 would have looked nearly closed**. This is plan evidence row 2 — *an
+  agent told to close a gap will find the run that closes it* — and it is the reason the objective function can
+  never be agreement with the report.
+- **Fixed by pinning the gap the tests left:** three assertions now read `tools/hog_sensitivity.py`'s source and
+  require that the single-input basis flag is still *derived* from the deck age, is never unconditionally true
+  anywhere in the band, and that the band still reports what it excluded rather than dropping it silently. Pinning
+  it by source rather than by re-running 432 combinations keeps it inside the suite's time budget.
+- **Tests: `tests/agents/test_seeded_scope_defects.py` 18/18, `tests/agents/test_auditor.py` 36/36 (was 35),
+  `tests/design/test_hog_stack_bound.py` 18/18 (was 15).**
+- **Limitation, stated rather than buried.** Two of the five fixtures were already done (ADR-096's barrier factor,
+  and the live instance ADR-115 found); with these three, **all five are now run**. What this does NOT establish is
+  that the auditor reads every wording a future report might use — both defects found here were wording accidents
+  nobody anticipated, and the honest conclusion is that a third will exist. The guard against that is the seeded
+  fixture set itself, which is why these are tests rather than a one-off run.
