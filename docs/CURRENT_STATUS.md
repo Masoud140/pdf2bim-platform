@@ -1,5 +1,55 @@
 # Current status — 2026-12-30
 
+## 2026-12-30 — all three of mine are DONE; the three that are the designer's are untouched and still his (ADR-122, ADR-123, ADR-124)
+
+- **Suite: 992 PASS / 1 FAIL across 51 python suites**, every JS suite green. That is 930 plus exactly the 62 new
+  assertions (18 seeded-scope + 40 extractor + 1 auditor + 3 hog), so **nothing regressed**. The single failure is
+  still the deliberately unfixed font-blocked `mct writer P3b`. The two new agent suites are registered in
+  `tools/run_suite.py`, because a test the suite does not run is the defect class this project keeps finding.
+- **T29 done (ADR-124) — the oldest carried risk on this branch is closed.** B12459 (SB41 WB) re-run end to end on
+  the current code, abutment rows checked against `docs/A10_SHARED_ABUTMENT_GROUP.md` before any was read.
+  **10 of 10 piles reproduce the published figure to the kilonewton** (largest difference on twenty figures:
+  0.5 kN) and **all six published comparison rows come back identical, governing combination names included.** A
+  confirmation nobody looked for fell out of the same run: whole-pile minus head is constant per abutment
+  (294.2 / 321.3 / 334.3 kN) and its ULS-to-SLS ratio is **exactly 1.200** on every pile — the two readings differ
+  by precisely what the published notes say they differ by.
+- **T30 done (ADR-122) — and it found two real defects, which is what a seeded fixture is for.** On the records as
+  the defects were actually written (`337523d`, `662861d`), P9.2 missed **both** decisions its acceptance test
+  names: `as above` notes carried no scope, so three pier ULS rows were silent while their SLS twins flagged; and
+  a preamble clause naming no subject reached no row, so **0 of 13 rows flagged on the record ADR-092 was raised
+  against**. SB01 flagged and SB02 did not, on wording alone. Both fixed in the *reading*, no threshold touched.
+  **Effect on the live record: P9.2's "12 open scope flags" was 23** — eleven were missed, each verified by hand
+  before the fix was kept. **No published number moves.** Fixture 3 (`age_deck_cast`) passed **15/15 with the
+  defect present** — ADR-096's shape again — and is now pinned.
+- **T31 done (ADR-123) — P9.3, the Extractor, built as a Role on the existing harness.** The extraction pipeline
+  was already the right shape (reader proposes, verify decides); what was missing was a **deterministic score**,
+  and without one "the extractor did well" is an opinion. Recorded design decision: **a quoted value that
+  disagrees with the hand extraction is a disagreement, not an invention** — counting it as one would make the
+  score reward agreeing with the hand extraction, the same defect as rewarding agreement with a design report
+  (ADR-090), and the hand side has been wrong three times here. **NOT run on a drawing**: `reader.py` needs an API
+  key and the PDFs, and no PDF is in this repository. What ran is a replay off the hand description; its 6.1 %
+  recall is a property of the fixture and **is not a result**.
+- **THREE FINDINGS FROM T29 THAT WERE NOT ASKED FOR**, set out in full in ADR-124:
+  1. **The SB41 WB SLS soffit row is stale.** Committed table and preamble both say **9.72 MPa (+217.8 %)**; the
+     re-run gives **7.23 (+136.3 %)** on the same girder, same combination row, same unchanged Ms\*. The φMu row on
+     that same girder *was* re-run and recorded by hand, and the re-run reproduces that hand figure exactly — so
+     the change was carried into the record for capacity and not for the SLS stress beside it. **Cause not
+     attributed**: which of the bars, the development-length cap or ADR-115 moves it has not been isolated.
+  2. **The two pier pile rows were never re-issued on the head reading** — ADR-103 covered the 28 abutment rows
+     only. The re-run puts them on the head with the A12 wall in the table and the arithmetic reconciles to the
+     kilonewton (8,660.3 + 1,013.0 = 9,674; 13,043.1 + 1,215.6 = 14,259) against the committed 9,498 / 14,132.
+     Whether they should be re-issued is **A23's question and the designer's** (T5, open). No row changed.
+  3. **Re-running a writer in place DESTROYS the record** — 32 lines against the committed 196, every hand-added
+     update section gone. **ADR-115 made the writers emit the right figure; it did not make them emit the right
+     report**, and nothing said so. The committed file was restored immediately and the re-run kept outside the
+     repository. **No published row was changed by this run.**
+- **MASOUD'S THREE ARE UNTOUCHED AND REMAIN HIS.** T5, T7 and T32 were put to him in this session and no answer was
+  given. **No AI answered them and none will**: `tools/query_register.py` refuses AI acceptance, and ADR-101 is the
+  evidence for why that gate exists — an inference that looked reasonable was later shown to be the opposite, and
+  adopting it would have made three bridges of pile rows wrong invisibly. **T32 is the one that blocks the design
+  half of the agent work**: P9.4 sits behind P8.3, whose acceptance test cannot be met as written, and restating it
+  is one sentence from him.
+
 ## 2026-12-30 (morning) — position verified against the repository, today's list issued, three dashboard notes refreshed
 
 - **Nothing in the engineering has moved since T28.** `p4-verification` head is **`3aa69d9`** (T28, ADR-121),

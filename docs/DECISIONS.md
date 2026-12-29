@@ -1956,3 +1956,67 @@
   a drawing set and a key, and it is the next step on this role.**
 - **Nothing here carries a compliance claim** — gate 1 still stands (ADR-114), and that applies to anything this
   role or any other produces.
+
+## ADR-124 T29: one bridge re-run end to end on the fixed pile-row reading — the rows reproduce exactly, and three things the re-run turned up (2026-12-30)
+
+- **Decision (AI, provisional and reversible).** B12459 (SB41 WB), both spans, re-run end to end on the current
+  code: `combined_actions.py` → `girder_checks.py` → `projects/B12459/compare_report.py`. Chosen because it holds
+  abutment piles **A-05 … A-10 and B-05 … B-08**, all of which `docs/A10_SHARED_ABUTMENT_GROUP.md` publishes, so
+  its rows are directly checkable. **The abutment rows were checked against that file before any row was read or
+  quoted**, as the caveat required.
+- **THE ANSWER, AND IT CLOSES THE CAVEAT: the fixed writers reproduce the published pile rows EXACTLY.** ADR-115's
+  fix was pinned at unit level on synthetic input only and no bridge had been re-run; that has now been carried
+  through three sessions as the oldest risk on this branch. It is closed.
+  - **10 of 10 individual piles** reproduce the A10 figure **to the kilonewton** — A-05 1499.2 vs 1,499; A-06
+    2890.0 vs 2,890; A-07 3034.3 vs 3,034; A-08 3088.5 vs 3,089; A-09 2914.3 vs 2,914; A-10 2060.1 vs 2,060;
+    B-05 3709.6 vs 3,710; B-06 3376.9 vs 3,377; B-07 3282.9 vs 3,283; B-08 3358.2 vs 3,358, and the ULS column
+    likewise, the largest difference on any of the twenty figures being **0.5 kN**.
+  - **All six published comparison rows come back identical**, governing combination row names included —
+    3,089 / 4,499 (A-08 SLS-S-0067 / ULS-B-0108), 2,914 / 4,260 (A-09), 3,710 / 5,833 (B-05 SLS-S-0379 /
+    ULS-B-0162). The 28 hand-issued rows (ADR-103) are what the fixed code now emits by itself.
+  - **A second confirmation falls out of the same run and was not looked for:** whole-pile minus head is constant
+    per abutment — **294.2 / 321.3 / 334.3 kN** — and the ULS-to-SLS ratio of that difference is **exactly 1.200**
+    on every one of the ten piles. That is the shaft's own weight at the permanent-load factor, which is precisely
+    what the published notes state the difference is. The two readings differ by what the record says they differ
+    by.
+- **The schedule carries both readings on a real run**, not only on the synthetic fixture: every pile's `N` holds
+  `max`, `head_max`, `head_z` and `head_element` side by side, so the choice is auditable from the schedule alone
+  and `tools/pile_row_reading.py` is the single place it is made.
+
+### Three things the re-run turned up that T29 did not ask for
+
+**1. The SB41 WB SLS soffit row is stale in the published record, and nothing recorded that it had moved.** The
+committed table and the preamble both carry **9.72 MPa, +217.8 %**. The re-run gives **7.23 MPa, +136.3 %** on the
+same girder, the same combination row (SLS-S-0073) and the same **Ms\* 7,036 kNm, unchanged**. The φMu row on that
+same girder *was* re-run and recorded by hand on 2026-12-16 (*mid-span φMu 17,019 vs 17,720, −4.0 %, Muo 21,407*)
+— and **the re-run reproduces that hand figure exactly, to the kilonewton-metre**. So the bars change was carried
+into the published record for the capacity row and **not** for the SLS stress row on the same girder.
+**The cause is NOT attributed here**: several things have changed since that run (the bars, the development-length
+cap, ADR-115) and which of them moves the soffit stress has not been isolated. What is established is that **the
+published row does not match what the current code and the current description produce, and the difference is
+2.49 MPa on a row whose benchmark is 3.06.**
+
+**2. The two pier pile rows in the committed table were never re-issued on the head reading.** ADR-103's re-issue
+covered the 28 **abutment** rows; the pier rows were not in it, and the committed table carries them on the
+whole-pile basis with the A12 wall excluded and added by hand in a section below. The re-run puts them on the head
+reading with the wall in the table, and the arithmetic reconciles to the kilonewton: **SLS 8,660.3 + 1,013.0 =
+9,673.3 → 9,674** and **ULS 13,043.1 + 1,215.6 = 14,258.7 → 14,259**, against the committed 9,498 and 14,132.
+Whether the pier rows should be re-issued is **A23's question and therefore the designer's** (T5, still open) — no
+row is changed here.
+
+**3. A PROCESS FINDING, and it is the one worth carrying forward: re-running a writer in place DESTROYS the
+record.** The regenerated file is **32 lines against the committed 196**. Every hand-added update section is gone
+— the 2026-12-16 bars re-run, the A12 blade-wall derivation with its full arithmetic, the A11 live-load trace, the
+A23 shared-versus-worst-pile measurement — and the generated re-issue notes are one short sentence where the
+hand-written ones carry ADR-106's resolution in full. **ADR-115 fixed the writers so they emit the right figure;
+it did not make them emit the right report**, and nothing in the repository said so. The committed file was
+restored immediately (`git checkout --`) and the re-run kept outside the repository; **no published row was
+changed by this run.** Anyone re-running one of the five writers must expect to lose the appended record, and the
+honest fix is for the writers to stop owning a file that is half hand-written — not attempted here.
+
+- **Tests: none added by T29** — it ran existing tested tools and compared their output against a published file.
+  That is deliberate: T29 closes no gap and verifies no engineering quantity. **It confirms the platform can
+  reproduce its own published pile rows, which is exactly what it was for**, and every pile row read from today
+  onward now rests on a fix a real bridge has exercised.
+- **Compute: about 33 minutes of model time** for the two spans (combined actions ~13 and ~3 min, girder checks
+  ~6 and ~3 min), inside the 10-to-50-minute estimate the list carried.

@@ -1,5 +1,60 @@
 # Next session — resume here
 
+**Last updated:** 2026-12-30 evening, after T29, T30 and T31. Branch `p4-verification` head is **the commit that
+carries these notes**; `main` untouched at **`dfbcb30`**; tree clean. **Suite 992 PASS / 1 FAIL across 51 python
+suites**, every JS suite green — 930 plus exactly the 62 new assertions, so nothing regressed; the one failure is
+still the font-blocked `mct writer P3b`. **Run `git fetch --unshallow` and `./build.sh` before the suite in a
+fresh clone.** Check the head with `git log -1`, not from this line.
+
+## ALL THREE OF OUR ITEMS ARE DONE. WHAT IS LEFT ON THIS BRANCH IS THE DESIGNER'S, AND ONE OF IT BLOCKS P9.4
+
+**Do not start by looking for work of ours that is waiting.** T29, T30 and T31 closed on 30 December
+(ADR-124, ADR-122, ADR-123). **T5, T7 and T32 are Masoud's, were put to him on 30 December, and were not
+answered.** No AI will answer them — `tools/query_register.py` refuses AI acceptance and ADR-101 is the evidence
+for why that gate exists.
+
+**T32 is the one that matters most and it is one sentence.** P9.4, the design agent, sits behind P8.3, whose
+acceptance test reads *the engineers' own design must land inside the feasible set on each Super-T bridge* and
+**cannot be met as written**: after ADR-110 the engineers' own girders fail a platform check on two of the five.
+Until he restates it, a design run would either declare the built bridges infeasible or be relaxed until it
+accepts them, and relaxing is the one thing the design engine must never do (ADR-090). **ADR-114 holds.**
+
+## What is genuinely next on our side, in order
+
+1. **The first REAL Extractor score (P9.3, ADR-123).** The role, the harness wiring, the score and the artefact
+   are built and tested 40/40, and **it has never been run on a drawing**: `pdf2bim/extract/reader.py` needs an
+   `ANTHROPIC_API_KEY` and the drawing PDFs, and **no PDF is in this repository**. What has run is a replay off
+   the hand description, and its 6.1 % recall is a property of that fixture — **never quote it as a result.**
+   Getting one GA sheet and a key in front of this role is the single highest-value next step on the agent work.
+2. **The SB41 WB SLS soffit row (ADR-124 finding 1).** The published row says **9.72 MPa (+217.8 %)**; the current
+   code and the current description give **7.23 (+136.3 %)**, same girder, same combination row, same unchanged
+   Ms\*. The φMu row beside it was re-run and recorded by hand and the re-run reproduces that exactly, so the
+   change reached the record for capacity and not for the stress. **Which input moved it has not been isolated** —
+   bars, development-length cap or ADR-115 — and that isolation is ours and needs nobody.
+3. **The writers own a file that is half hand-written (ADR-124 finding 3).** Re-running any of the five
+   regenerates the table and **deletes every appended update section** — 32 lines against 196 on B12459. ADR-115
+   made them emit the right figure, not the right report. The honest fix is to stop having a generated table and a
+   hand-written record in one file; not attempted, and worth doing before the next re-run.
+4. **NOT P8.3 and NOT P9.4.** ADR-114 holds both, for the reason above.
+
+## What T29, T30 and T31 settled, so nobody re-opens them
+
+- **T29 (ADR-124): the fixed writers reproduce the published pile rows EXACTLY.** 10 of 10 piles to the kilonewton
+  on B12459, all six comparison rows identical with their governing combination names, and the head-to-toe
+  difference constant per abutment at a ULS/SLS ratio of **exactly 1.200**. **The ADR-115 caveat is closed** — it
+  is no longer pinned on synthetic input only, and every pile row read from now on rests on a fix a real bridge
+  has exercised. T29 closed no gap and verified no engineering quantity; that was always what it was for.
+- **T30 (ADR-122): P9.2 missed BOTH its acceptance decisions on the records as written, and two wording defects
+  were why.** `as above` notes carried no scope; a preamble clause naming no subject reached no row. Fixed in the
+  reading, no threshold touched. **P9.2's "12 open scope flags" was 23.** Fixture 3 passed **15/15 with the defect
+  present** and is now pinned by source. **All five seeded fixtures are now run.**
+- **T31 (ADR-123): P9.3 exists as a Role, not a framework.** The one design decision to know: **a quoted value
+  that disagrees with the hand extraction is a disagreement, not an invention.** `tools/new_description.py` is
+  deliberately off its allowlist — proposing is not writing, and that is a gap in the allowlist rather than a
+  convention.
+
+## Superseded — the 30 December morning header and list, kept as the record of what was issued
+
 **Last updated:** 2026-12-30 morning, position verified against the repository before anything was written.
 Branch `p4-verification` head is **`3aa69d9` (T28, ADR-121)**, which is the commit carrying the 29 Dec notes;
 `main` untouched at **`dfbcb30`**; working tree clean; remote agrees; **no commits on 30 December** before the
@@ -42,6 +97,7 @@ nobody; three are Masoud's.
 **Held over, not dropped: T27** (A05/A01, record only, about ten minutes — the two benchmark rows' decision
 cross-reference, which alone closes 7 of P9.2's 12 scope flags, and ADR-120's unnamed 40 mm
 `edge_flange_setback` in the five D-1 preambles). Off today's six only to keep the list short; no figure moves.
+
 
 ## READ THIS FIRST IF YOU ARE STARTING THE AGENT / DESIGN APPROACH
 
