@@ -1,5 +1,35 @@
 # Current status — 2026-12-29
 
+## 2026-12-29 — T28 done, and its plan was wrong in an instructive way (ADR-121)
+
+- **T28's plan was a route for the bearing reactions; there are three bearing rows and all three are SLS
+  envelopes**, which include live load and need a model the 600 s ceiling will not admit. Recorded as wrong
+  rather than quietly swapped.
+- **That bounds the whole sweep:** of the 67 distinct comparison-row items, almost everything still unswept is an
+  **envelope** — girder M\*/V\*, pile N, bearing N — out of reach **by construction, not by omission**. The SLS
+  soffit stress is different: `tools/sls_stress_split.py` reproduces the platform's figure *exactly*, so it is
+  not independent of it and never will be.
+- **What was reachable and was checked: the pier-stack weight**, whose derivation the reports write out in full.
+  **3 of 3 consistent** — P1 2,285.4 vs 2,286; P2 2,249.3 vs 2,249; P3 941.2 vs 941 with its two Ø1.200 columns
+  counted — and all three divisions reproduce the stated per-pile figures. It belongs to **A12**, which added that
+  stack to every pier pile row and moved every one **further** from drawing 0201, so a slip would have read as an
+  engineering finding rather than a mistake.
+- **Not an independent route and not reported as one:** the dimensions come from the row, only the concrete
+  density from the description. **Tests 16/16**, and the half that matters is the **seeded slips** — wrong
+  density, wrong division, wrong pile count, mistyped total, each planted and each caught, because a checker that
+  only ever says "consistent" is worth nothing.
+- **For the agent / design approach the owner starts next:** the harness already exists (P9.0) with two roles on
+  it that have met their acceptance tests; **a design agent (P9.4) is blocked behind P8.3, which ADR-114 holds for
+  a substantive reason** — the engineers' own girders fail a platform check on two of five bridges, so a design
+  run would either declare the built bridges infeasible or be relaxed until it accepts them; **nothing an agent
+  designs can carry a compliance claim** while gate 1 stands; and **P9.3, the Extractor, is the agent that is not
+  blocked and needs nobody.** Set out in full at the top of `docs/NEXT_SESSION.md`.
+- **A correction to this morning's list, which issued T28 as *"the bearing reactions come from tributary areas
+  and Direct deck geometry with no solver — the same shape as the pile shaft route that worked"*. That premise
+  was wrong.** The bearing rows are **envelopes**, so tributary areas reach only their permanent part, and no
+  permanent bearing figure is recorded in any row to check against. The list was right that the bearings were the
+  next thing to try and wrong about why they would work; recorded here rather than quietly swapped.
+
 ## 2026-12-29 (morning) — position verified against the repository, today's list issued, one stale dataset row corrected
 
 - **Nothing has moved since 28 Dec.** `p4-verification` head is **`6ae68d4`** (T26, 28 Dec 12:13), which is also

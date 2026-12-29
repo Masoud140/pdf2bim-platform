@@ -1804,3 +1804,35 @@
 - **Tests: `tests/design/test_edge_flange_sensitivity.py` 8/8**, pinning the two things the tool must never do —
   touch the description on disk, or vary anything other than a **proposed** override. An approved override is a
   decided value and is refused; a description with no proposal is refused rather than given a band over nothing.
+
+## ADR-121 T28: the bearings turned out not to be reachable, so the pier-stack arithmetic was checked instead (2026-12-29)
+
+- **Decision (AI, provisional and reversible).** T28's plan was an independent route for the **bearing
+  reactions**. **The plan was wrong and is recorded as wrong rather than quietly replaced:** the comparison
+  reports carry exactly **three** bearing rows and all three are **SLS envelopes** (`N max`, `N min`), which
+  include live load and cannot be reached without building a model — and the 600 s ceiling deliberately will not
+  admit one (ADR-113). A tributary-weights route reaches the permanent part only, and no permanent bearing figure
+  is recorded in any row to check it against.
+- **What the sweep can and cannot ever reach, now established rather than assumed.** Of the 67 distinct
+  comparison-row items across the five bridges, almost everything still unswept is an **envelope** — girder
+  `M*` / `V*`, pier and abutment pile `N`, bearing `N` — so it is out of reach by construction, not by omission.
+  The SLS soffit stress is a different case: `tools/sls_stress_split.py` reproduces the platform's figure
+  **exactly**, so it is not independent of it and never will be.
+- **What IS reachable, and was checked: the pier-stack weight.** The reports write its derivation out in full —
+  *P1 blade wall 1.650 × 10.700 × 5.178 m → 2,286 kN → 762 kN per pile (3 piles)* — volume × density, then a
+  division, with every input printed beside its answer. **Nothing had ever re-done that arithmetic.** It belongs
+  to **A12**, which added the stack to every pier pile row and moved every one of them **further** from drawing
+  0201, so a slip in it would have been read as an engineering finding rather than a mistake.
+- **Result: 3 of 3 consistent.** SB41 EB P1 2,285.4 against the stated 2,286; P2 2,249.3 against 2,249; P3
+  941.2 against 941 **with its two Ø1.200 columns counted** — and all three divisions reproduce the stated
+  per-pile figures. `tools/stack_arithmetic_check.py`,
+  `projects/B12460/check/2026-12-29_pier_stack_arithmetic.md`.
+- **This is NOT an independent route and is not reported as one.** The dimensions come from the row itself, so it
+  is **arithmetic on the record**: it catches a transcription slip, a wrong density, a bad division or a wrong
+  pile count, and nothing else. The only input from outside the row is the **concrete density**, read from the
+  description's own schedule — so a row using a density the description does not carry is caught too.
+- **Tests: `tests/model/test_stack_arithmetic.py` 16/16**, and the half that matters is the **seeded slips**: a
+  wrong density, a wrong division, a wrong pile count and a mistyped total are each planted and each must be
+  reported INCONSISTENT, because a checker that only ever says "consistent" is worth nothing. Ignoring a row's
+  columns reads **low**, which is the direction that flatters a row already over-reading its benchmark, so that
+  is pinned separately.

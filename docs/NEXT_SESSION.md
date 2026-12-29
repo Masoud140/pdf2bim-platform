@@ -1,5 +1,85 @@
 # Next session — resume here
 
+**Last updated:** 2026-12-29, after T28. Branch `p4-verification` head is **the commit that carries these
+notes**; `main` untouched at `dfbcb30`; tree clean. **Run `git fetch --unshallow` and `./build.sh` before the
+suite in a fresh clone.** Check the head with `git log -1`, not from this line.
+
+## READ THIS FIRST IF YOU ARE STARTING THE AGENT / DESIGN APPROACH
+
+The owner's stated next step is **agents that work on and design the bridge**. Four things are already true and
+will shape that whole session, so start from them rather than rediscovering them.
+
+**1. You are not starting from nothing. The harness exists.** `pdf2bim/agents/harness.py` (P9.0, ADR-113): a
+**role** is a tool allowlist + a forbidden-output contract + a required artefact, and a **run** is the only way a
+role calls anything. Two roles are built on it and both have met their acceptance test — **P9.1 the Checker**
+(ADR-111 / ADR-112) and **P9.2 the Auditor** (ADR-117). A new agent is a new `Role`, not a new framework.
+
+**2. A DESIGN agent is the one thing that is blocked, and the block is real, not administrative.** P9.4 is gated
+behind **P8.3**, which **ADR-114 holds**. P8.3's acceptance test reads *the engineers' own design must land
+inside the feasible set on each Super-T bridge* — and after ADR-110 **the engineers' own girders fail a platform
+check on two of the five**: SB41 EB 41A-S3-04 transfer compression **u = 1.07** on drawing 0700's own f'cp 35,
+and SB42 42-S1-05 SLS soffit tension **7.13** against the **3.16 MPa** limit. A design run would therefore either
+**declare the built bridges infeasible** or be **relaxed until it accepts them**, and relaxing a check to make a
+benchmark pass is the one thing the design engine must never do (ADR-090). **Restating that acceptance test is
+the owner's and no AI will do it.**
+
+**3. Nothing an agent designs can carry a compliance claim.** Gate 1 is closed as permanently unanswered
+(ADR-114): no shipped standards entry is approved or checked, pinned by four assertions in
+`tests/standards/test_standards.py`. **No compliance claim is possible about any of the five bridges or about
+any decision the P8.2 constraint model binds**, and that applies to anything a design agent produces.
+
+**4. The agent that is NOT blocked and needs nobody is P9.3, the Extractor** — run it on a bridge already
+extracted by hand and score it against that. Its acceptance test is already written in the plan: **recall of
+Direct values, ZERO invented values, every silence raised as a query.** That is the natural next role, and it
+sits squarely in what this project is for.
+
+Two harness facts worth knowing before designing any role: **acceptance is unreachable to every role by
+construction** — no role may even *name* `accept_decision`, refused at `Role` construction — and the **600 s
+ceiling will not admit an envelope run**, so an unattended agent cannot start one by itself. Both are deliberate
+(ADR-113) and neither should be loosened to make an agent more capable.
+
+## T28 is done, and its plan was wrong in an instructive way (ADR-121)
+
+**The plan was a route for the bearing reactions. There are three bearing rows and all three are SLS envelopes**,
+which include live load and need a model the ceiling will not admit. Recorded as wrong rather than quietly
+swapped.
+
+**What that established, and it bounds the whole sweep:** of the 67 distinct comparison-row items, almost
+everything still unswept is an **envelope** — girder M\*/V\*, pile N, bearing N — so it is out of reach **by
+construction, not by omission**. The SLS soffit stress is different: `tools/sls_stress_split.py` reproduces the
+platform's figure *exactly*, so it is not independent of it and never will be.
+
+**What was reachable and was checked: the pier-stack weight**, whose derivation the reports write out in full
+(*P1 blade wall 1.650 × 10.700 × 5.178 m → 2,286 kN → 762 kN per pile*). **3 of 3 consistent**, columns counted,
+divisions reproduced. It belongs to **A12**, which added that stack to every pier pile row and moved every one
+**further** from drawing 0201 — so a slip would have read as an engineering finding. **Not an independent
+route**: the dimensions come from the row, only the density from the description. Tests 16/16, and the half that
+matters is the **seeded slips** — wrong density, wrong division, wrong pile count, mistyped total, each planted
+and each caught.
+
+## Next on our side, and nothing here is blocked
+
+1. **T29 — re-run ONE bridge on the fixed pile-row reading and check its abutment rows against
+   `docs/A10_SHARED_ABUTMENT_GROUP.md` before any row is read or quoted.** Added by this morning's list and it is
+   right to put it first: ADR-115's fix is pinned at **unit level on synthetic input only**, no bridge has been
+   re-run, and the caveat is now in its third session. The bulk sweep's 28-of-28 agreement checked the
+   **hand-issued** figures, not what the fixed code now emits. 10 to 50 minutes of compute for one bridge. It
+   closes no gap — it confirms the platform can reproduce its own published pile rows.
+2. **P9.3, the Extractor** — see item 4 of the briefing above. The natural next role and it needs nobody.
+3. **The three remaining seeded-defect fixtures** — `age_deck_cast` (ADR-097), the wrong critical member
+   (ADR-092), the per-pile-versus-shared comparison (ADR-094 → ADR-101). The last two now have an auditor that
+   re-derives them, so the open question is whether a **seeded** version is still caught. This morning's list
+   carries them as **T30**.
+4. **NOT P8.3 and NOT P9.4.** ADR-114 holds both, for the reason in item 2 of the briefing above.
+
+**Carried forward and still true: no bridge has been re-run** against ADR-115's pile-row reading fix. The first
+run that regenerates any of the five comparison reports must have its pile rows checked against
+`docs/A10_SHARED_ABUTMENT_GROUP.md` before they are read or quoted.
+
+## Superseded — this morning's header and list, kept whole as the record of what was issued
+
+*Its position statement was correct when written and its two corrections to the 28 Dec header stand. Its T28 entry is struck through below, because that item is now done and its premise was wrong.*
+
 **Last updated:** 2026-12-29 morning, position verified against the repository before anything was written.
 Branch `p4-verification` head is **`6ae68d4` (T26, 28 Dec 12:13)**, which is the commit that carries the 28 Dec
 notes — **two corrections to the 28 Dec header, which is kept below only as the record of what it claimed:** its
@@ -30,11 +110,13 @@ on one word.
    re-issued them by hand** (ADR-103), and the bulk sweep's 28-of-28 agreement checked **those hand-issued
    figures, not what the fixed code now emits**. About 10 to 50 minutes of compute for one bridge. It closes no
    gap: it confirms the platform can reproduce its own published pile rows.
-2. **T28 (P9) — carried over from 28 December unchanged.** An independent route for the **bearing reactions**,
-   the most likely next quantity the sweep can reach: girder M\* and V\* need a model the 600 s ceiling will not
-   admit by design, and `tools/sls_stress_split.py` reproduces the platform's own SLS figure exactly and so is
-   **not** independent of it. The bearing reactions come from tributary areas and Direct deck geometry with no
-   solver — the same shape as the pile shaft route that worked.
+2. ~~**T28 (P9) — carried over from 28 December unchanged.** An independent route for the **bearing
+   reactions**.~~ **DONE, and this entry's premise was wrong (ADR-121, above).** It said the bearing reactions
+   *"come from tributary areas and Direct deck geometry with no solver — the same shape as the pile shaft route
+   that worked"*. They do not: the three bearing rows are all **SLS envelopes**, so tributary areas reach only
+   their permanent part and no permanent bearing figure is recorded to check against. The list was right that
+   the bearings were the next thing to try and wrong about why they would work. The **pier-stack arithmetic**
+   was checked instead — 3 of 3 consistent.
 3. **T30 (A23, A05)** — the **per-pile-versus-shared** seeded fixture (ADR-094 → ADR-101), then the **wrong
    critical member** (ADR-092). P9.2 now re-derives both classes from the record unprompted, so the open question
    is whether a **seeded** instance is still caught, which is the only form of the test that can fail. Two of the
