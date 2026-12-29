@@ -167,3 +167,72 @@ platform, and **one of §5 item 3's five fixtures is done**. §7 items 1 and 2 a
 The rest of this plan remains **PROVISIONAL and written by AI**. P9.2, P9.3 and P9.5 to P9.7 are unbuilt, **P9.4
 stays gated behind P8.3, which ADR-114 holds**, and nothing here has ever changed an engineering number, a role
 definition or a gate.
+
+---
+
+## Status and plan, updated 2026-12-30 — four of the eight stages are built, and exactly one thing blocks the rest
+
+**Built and with their acceptance tests met: P9.0 (ADR-113), P9.1 (ADR-111 / ADR-112), P9.2 (ADR-117, and see the
+correction below), P9.3 (ADR-123).** §4 said *P9.0 to P9.3 need nothing from the owner and no gated stage*, and
+that has now been carried out in full: **the first half of the useful work was not blocked by anything, and it is
+done.** Everything below is still **PROVISIONAL and written by AI**; no gate, role definition or engineering
+number has ever been changed by this plan.
+
+### The correction to P9.2 that matters more than its acceptance (T30, ADR-122)
+
+P9.2's acceptance test — *re-derives ADR-092 and ADR-094 from the record without being told the answer* — was met
+against the comparison reports **as they stand today**, and that was the half that could not fail: today's reports
+were written *after* both decisions were understood, so their wording already carries the scope language the
+auditor reads. **Run against the records as those two defects were ACTUALLY written, P9.2 missed both.** Two
+wording accidents were why — a note abbreviating to `as above`, and a preamble clause naming no subject — and
+neither was anticipated by anybody. **The honest conclusion is that a third wording accident exists.**
+
+**So §5 item 3 is not a box that gets ticked.** All five seeded fixtures are now run, and the lesson is not "the
+team catches five of five"; it is that **an acceptance test run only against the current record measures the
+record's wording, not the agent.** Every role from here gets its acceptance test run against the project's own
+history as well as its present, and that is now the cheapest defect-finding instrument the project has: it needs
+no model, no compute and no owner.
+
+### What is NOT blocked, in the order it should be done
+
+1. **The first REAL Extractor score.** P9.3 is built, tested 40/40, and **has never seen a drawing.** The role,
+   the score and the artefact are exercised only by a replay assembled from a hand description; its **6.1 %
+   recall is a property of that fixture and must never be quoted as a result.** What is needed is one GA sheet
+   and an `ANTHROPIC_API_KEY` — **no PDF is in this repository.** This is the highest-value next step on the
+   agent work and the only one that tests whether an agent can read a drawing at all.
+2. **Run the acceptance tests of P9.1 and P9.2 against the project's own history**, as T30 did for the two scope
+   decisions. The fixtures are free: every defective record this project has ever had is in git.
+3. **P9.5, the Estimator** — gated on *owner rate data* per §4 and therefore **not** startable without him, but
+   the quantities half (does every quantity tie to a recorded run id?) is ours and needs nothing.
+4. **P9.6, the Drafter** — gated on Revit / DXF conventions. Its acceptance (*geometry byte-identical to the
+   description*) is mechanical and could be built against the existing DXF path now.
+5. **P9.7, the Project manager / Query keeper** — §4 says *only when coordination costs more than an agent*. With
+   four roles built and run by hand in a few minutes, **it does not yet.** Not started, deliberately.
+
+### What IS blocked, and it is one sentence from the owner
+
+**P9.4, the design engineer, is the only stage held, and the block is real rather than administrative.** It sits
+behind **P8.3**, whose acceptance test reads *the engineers' own design must land inside the feasible set on each
+Super-T bridge* and **cannot be met as written**: after ADR-110 the engineers' own girders fail a platform check
+on two of the five bridges — SB41 EB 41A-S3-04 transfer compression **u = 1.07** on drawing 0700's own f'cp 35,
+and SB42 42-S1-05 SLS soffit tension **7.13** against the **3.16 MPa** limit. A design run on that test would
+either **declare the built bridges infeasible** or be **relaxed until it accepts them**, and relaxing a check to
+make a benchmark pass is the one thing the design engine must never do (ADR-090). **ADR-114 holds it, and
+restating the acceptance test is the owner's.** Three readings have been put to him (T32): test *conservatism*
+rather than membership, keep membership with the two failing checks as named exceptions, or keep it held.
+
+**Separately and unchanged: nothing any agent designs can carry a compliance claim while gate 1 stands** (ADR-114
+— no shipped standards entry is approved or checked, pinned by four assertions). A design agent is buildable; a
+design agent whose output *means* anything is not, until one of those two moves.
+
+### The two constraints that shape every role, restated because they are load-bearing
+
+- **Acceptance is unreachable, not merely refused.** No role may even *name* `accept_decision`, refused at `Role`
+  construction. ADR-101 is the evidence for why: an AI inference that looked entirely reasonable was later shown
+  by measurement to be the opposite, and had it been adopted when it looked right, **three bridges of pile rows
+  would now be wrong and the error would have been invisible.** The gate is not bureaucracy; it is the thing that
+  saved the pile programme.
+- **The 600 s ceiling will not admit an envelope run**, so no unattended role starts one. T28 showed how far that
+  reaches: of the 67 distinct comparison-row items, almost everything still unswept is an SLS envelope, **out of
+  reach by construction**. An agent team on this project is therefore a team of readers, checkers and auditors —
+  not a team that runs models — and that is a deliberate shape, not a limitation to engineer around.
