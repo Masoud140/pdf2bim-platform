@@ -1,5 +1,57 @@
 # Next session — resume here
 
+## CORRECTION AND POSITION, 2026-12-31 morning — read this before the 30 Dec header below
+
+**The 30 December header below is one commit stale and says so of itself.** It reads *"Branch `p4-verification`
+head is the commit that carries these notes"*, which is **`8787cb6`** (T29, ADR-124). The actual head is
+**`0c6bcb2`**, which adds `docs/P9_AGENT_IMPLEMENTATION_PLAN.md` and nothing else. **No code changed, no stage
+moved, and no test result changes.** `main` untouched at **`dfbcb30`**; working tree clean; remote agrees. The
+dashboard's `stages`, `actions` and `today` notes carried the same stale head and were corrected this morning.
+
+**The suite was NOT re-executed today**, because nothing in the engineering has moved since T29/T30/T31. The 30 Dec
+record — **992 PASS / 1 FAIL across 51 python suites**, every JS suite green, the one failure the deliberately
+unfixed font-blocked `mct writer P3b` — stands as the current one. A fresh clone still needs
+`git fetch --unshallow` and `./build.sh`. Check the head with `git log -1`, not from any line in this file.
+
+## Today's list — 2026-12-31 (dashboard `today` v60)
+
+**Two are ours and need nobody; four are the designer's.** That split is the state of the branch, not a short list.
+T29, T30 and T31 closed on 30 December and are off the list.
+
+**Ours, in order:**
+
+1. **T33 (A08) — isolate what moved the SB41 WB SLS soffit row.** Published table and preamble both read
+   **9.72 MPa (+217.8 %)**; the current code on the current description gives **7.23 (+136.3 %)** — same girder,
+   same combination row, same unchanged Ms\* 7,036 kNm. That is 2.49 MPa and 81 percentage points on a **published**
+   row. Three candidates, no evidence yet which: the A17 girder bars, the development-length cap, or ADR-115's
+   selection fix. The outcome is an **attribution**, then a corrected row with its cause named — no number is
+   changed to suit anything. ADR-124 finding 1.
+2. **T34 (A10) — stop the writers destroying the record, before T33's re-runs rather than after them.** Re-running
+   any of the five comparison writers in place leaves **32 lines against the committed 196** on B12459, every
+   appended update section gone. Emit the generated table to its own file and have the record reference it. **No
+   engineering number moves.** ADR-124 finding 3.
+
+**The designer's:**
+
+3. **T32 — one sentence, second day, and still the only thing blocking the design half.** Restate P8.3's acceptance
+   test; the three options of 30 December stand unchanged. **ADR-114 holds.**
+4. **T35 — NEW, about five minutes, and the highest-value step left on the agent work.** P9.3 is built, is a Role on
+   the existing harness, tested **40/40**, and **has never been run on a drawing**: `reader.py` needs an
+   `ANTHROPIC_API_KEY` and at least one GA sheet, and **no PDF is in this repository**. Needed: one GA sheet of a
+   bridge **that already has a committed hand description** (so the score has something to measure against), plus a
+   key. Whether `BR13A_GA_Rev02.pdf` in the project folder is such a bridge is itself part of the question.
+5. **T5 (A23) — about two minutes, second day, still the best value per minute.** Shared or worst-pile at the pier.
+6. **T7 (A08) — twelfth day**, and the whole SB42 SLS row still rests on it alone.
+
+**Held over again, not dropped: T27** (A05/A01, record only, about ten minutes — the two benchmark rows' decision
+cross-reference, which alone closes 7 of P9.2's scope flags, **now 23 and not 12** after T30, plus ADR-120's unnamed
+40 mm `edge_flange_setback` in the five D-1 preambles). No figure moves.
+
+---
+
+## Superseded — the 30 December evening header and list, kept whole as the record of what was issued
+
+
 **Last updated:** 2026-12-30 evening, after T29, T30 and T31. Branch `p4-verification` head is **the commit that
 carries these notes**; `main` untouched at **`dfbcb30`**; tree clean. **Suite 992 PASS / 1 FAIL across 51 python
 suites**, every JS suite green — 930 plus exactly the 62 new assertions, so nothing regressed; the one failure is

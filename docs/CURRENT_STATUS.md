@@ -1,4 +1,26 @@
-# Current status — 2026-12-30
+# Current status — 2026-12-31
+
+## 2026-12-31 (morning) — position verified, one stale head corrected, today's list issued; no engineering moved
+
+- **Head correction.** `p4-verification` head is **`0c6bcb2`**, not `8787cb6` as yesterday's `NEXT_SESSION.md`
+  header and the dashboard's `stages` / `actions` / `today` notes all said. `0c6bcb2` adds
+  `docs/P9_AGENT_IMPLEMENTATION_PLAN.md` and nothing else — **no code changed, no stage moved, no test result
+  changes.** `main` untouched at **`dfbcb30`**; tree clean; remote agrees. All four notes corrected this morning.
+- **Suite not re-executed**, because nothing in the engineering has moved since T29/T30/T31. The 30 Dec record —
+  **992 PASS / 1 FAIL across 51 python suites**, every JS suite green, the single failure the deliberately unfixed
+  font-blocked `mct writer P3b` — stands as the current one.
+- **Today's six (dashboard `today` v60): two are ours, four are the designer's.** Ours: **T33** isolates what moved
+  the SB41 WB SLS soffit row (published 9.72 MPa / +217.8 % against 7.23 / +136.3 % from the current code, same
+  girder, same combination row, same unchanged Ms\*; cause not attributed between the A17 bars, the
+  development-length cap and ADR-115) and **T34** stops the five comparison writers destroying the record when
+  re-run in place, which is worth doing **before** T33's re-runs. The designer's: **T32** (one sentence, 2nd day,
+  blocks P9.4), **T35** (new — one GA sheet of an already hand-extracted bridge plus an API key, without which
+  P9.3 stays built, 40/40 and never run on a drawing), **T5** (2 min, 2nd day), **T7** (12th day). **T27** held
+  over again.
+- **Nothing was assumed, and no figure was changed to suit a report figure.** No Query Register entry was accepted;
+  `tools/query_register.py` refuses AI acceptance and that gate stands.
+
+## 2026-12-30
 
 ## 2026-12-30 — all three of mine are DONE; the three that are the designer's are untouched and still his (ADR-122, ADR-123, ADR-124)
 
