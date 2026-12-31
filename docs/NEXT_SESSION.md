@@ -1,5 +1,104 @@
 # Next session — resume here
 
+## 2026-12-31 evening — P8.3 AND P9.4 ARE BUILT AND HAVE RUN. Start from the finding, not from the stage list
+
+**Last updated:** 2026-12-31 evening, after ADR-125, ADR-126 and ADR-127. `main` untouched at **`dfbcb30`**;
+branch `p4-verification`; tree clean. **Check the head with `git log -1`, not from this line** — yesterday's
+header claimed a head that was already one commit stale and that is why this sentence is written this way.
+**Run `git fetch --unshallow` and `./build.sh` before the suite in a fresh clone.**
+
+### Do not start by looking for the block. There isn't one any more.
+
+P8.3 was held by ADR-114 behind one sentence from the owner. On 31 December he instructed: *close all items and
+move on the agents.* **ADR-125 restated P8.3's acceptance test provisionally** — *no less conservative than the
+engineers' on every check the platform can evaluate*, in place of membership — because it is the only option of
+the three that relaxes nothing. **P8.3 and P9.4 are built on it, tested, and have run on SB01 at tier 2.**
+T32's register entry **stays open**: confirming the restatement is still his, and every output says so.
+
+Three previous "close all items" instructions were honoured by closing a **queue** and building nothing. That was
+the circle. It is fixed in two places: the stage was unblocked, and `docs/STANDING_DESIGNER_REGISTER.md`
+(ADR-127) now holds the items only he can settle so the daily list stops re-issuing them.
+
+### THE ONE THING TO READ BEFORE ANYTHING ELSE — A26
+
+**The first real design run returned an EMPTY feasible set, and the reason is a single check.** On SB01 G01-01's
+as-drawn 48 strands, **transfer compression u = 1.090 is the only failure**: SLS stress 0.679, SLS with thermal
+0.079, ULS bending 0.887, cover 0.836, minimum strength ok, debonding ok, development ok, shear not evaluated.
+
+The same check exceeds on **40 of 45 girders across four of the five bridges** — SB01 1.09, SB02 1.10, SB41 WB
+**1.23**, SB41 EB 1.07, SB42 0.97 — where every statement of this for five days said *two of the five* and named
+SB41 EB, which is the mildest of the four. **SB41 WB at 1.23 has never appeared in any decision record.**
+
+A check a whole fleet of built girders fails, while every other check on those girders passes, is far more likely
+to be a **platform-side modelling or input question** than a fleet of overstressed girders. Candidates, none
+tested, none adopted: the f'cp used at transfer against the drawing's own; the k interpolation between 0.5 and
+0.6 on the face-stress ratio; the transfer support positions; ADR-110's +2 % capacity overstatement.
+
+**A26 is the highest-value engineering item on the platform's side and it needs nobody.** Nothing has been moved
+toward it.
+
+## What is genuinely next, in order
+
+1. **A26 — why the transfer compression check exceeds on 40 of 45 built girders.** Above. Needs nobody. Until it
+   is settled, P8.3 cannot produce a design on four of the five bridges, so this is the stage's critical path and
+   not a side question.
+2. **`aggregate_size` — one Direct value from the drawings.** Shear is **not evaluated** on every candidate
+   because `design.girder_options.aggregate_size` is absent, so a design that passes everything else still has an
+   unchecked check and 11 queries on its artefact. This is the cheapest item on the whole list.
+3. **P8.3 v2 — design the debonding with the strand count (ADR-126 finding 2).** Measured, not guessed: **no
+   prefix of the fill order is detailable on SB01 G01-01**, because the drawing's debonding is attached to
+   particular positions, and the sweep is non-monotone in five checks as a result. A prefix sweep cannot be
+   expected to contain a feasible design on a girder whose drawn scheme debonds. Note a bisection over strand
+   count was **considered and rejected** — it assumes the monotonicity the data contradicts.
+4. **T33 (A27) — the stale SB41 WB SLS soffit row**, published 9.72 MPa / +217.8 % against 7.23 / +136.3 % from
+   the current code. **Not attempted on 31 December**: isolating which of the bars, the development-length cap or
+   ADR-115 moved it needs the comparison re-run at three commits, which is three envelopes.
+5. **T34 — the writers destroy the record when re-run in place** (32 lines against the committed 196). Not
+   attempted. Worth doing **before** item 4, which re-runs writers.
+6. **NOT P8.4 or P8.5.** P8.4 mines the catalogue for rules and P8.5 optimises; both rest on P8.3 producing a
+   design, and on four of the five bridges it cannot until A26 is settled.
+
+## What was settled on 31 December, so nobody re-opens it
+
+- **ADR-125: P8.3's acceptance test is conservatism, provisionally.** Membership was not merely hard — it was
+  unmeetable on four bridges, not two. The restatement relaxes nothing: a candidate failing any evaluated check
+  is still never feasible, and `conservatism()` returns verdicts that do fail.
+- **ADR-125 finding 1, and this is the one to understand before touching the engine: the test is GAMEABLE on
+  tier 1.** Every tier-1 check improves as prestress is removed, so the cheapest tier-1-feasible candidate on
+  SB01 G01-01 is **8 of the drawing's 48 strands** and beats the engineer on all four compared checks while
+  failing serviceability and strength unevaluated. `conservatism()` refuses at tier 1 and `designer.design()`
+  refuses the artefact. **Do not "fix" either refusal.** Three assertions pin it.
+- **ADR-126: P9.4 is a Role, not a framework.** Its allowlist names the engine and nothing else — no solver, no
+  `combined_actions`, no `new_description`, no `query_register`. The frozen actions set is an input it is handed.
+- **ADR-127: the standing register.** Items only the designer can settle live in one file with their
+  measurements. The platform does not block on any of them.
+- **A full step-2 sweep is ~800 s against the 600 s ceiling.** `DESIGNER_CEILING_S` stays at 600; raise it per
+  run, explicitly, as ADR-113 requires.
+
+## How to run it
+
+```bash
+# 1. the envelope, once per bridge (622 s on SB01) - the engine does NOT run one
+python3 tools/combined_actions.py projects/B12452/B12452.bridge.0.2.json --allow-proposed --out /tmp/ca.md
+
+# 2. the sweep, tier 1 (no actions): prints the candidates and REFUSES to give a verdict
+python3 tools/design_engine.py projects/B12452/B12452.bridge.0.2.json --girder G01-01 --allow-proposed \
+    --sections /tmp/S_B12452.pkl
+
+# 3. the agent, tier 2: writes the artefact and the run record
+python3 tools/designer.py projects/B12452/B12452.bridge.0.2.json --girder G01-01 \
+    --actions /tmp/ca.pkl --sections /tmp/S_B12452.pkl --project B12452 --allow-proposed
+```
+
+`build_sections` is 63 s and **invariant to the strand pattern**, so cache it. `combined_actions` is tens of
+minutes and also invariant to it — that is why the engine takes a frozen set rather than rebuilding one per
+candidate.
+
+---
+
+## Superseded — the 31 December morning header and list, kept as the record of what was issued
+
+
 ## CORRECTION AND POSITION, 2026-12-31 morning — read this before the 30 Dec header below
 
 **The 30 December header below is one commit stale and says so of itself.** It reads *"Branch `p4-verification`

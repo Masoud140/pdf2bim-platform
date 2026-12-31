@@ -1,0 +1,59 @@
+{
+ "adr": "ADR-113",
+ "allowlist": [
+  "pdf2bim.agents.designer.queries",
+  "pdf2bim.agents.designer.report_markdown",
+  "pdf2bim.design.engine.as_drawn",
+  "pdf2bim.design.engine.candidate",
+  "pdf2bim.design.engine.candidate_counts",
+  "pdf2bim.design.engine.conservatism",
+  "pdf2bim.design.engine.evaluate",
+  "pdf2bim.design.engine.feasible_set",
+  "pdf2bim.design.engine.pattern_rows",
+  "tools/design_engine.py",
+  "tools/designer.py"
+ ],
+ "artefacts": [
+  {
+   "path": "projects/B12452/check/2026-12-31_design_G01-01.md",
+   "sha256_16": "0631d64fdb7c2d90"
+  }
+ ],
+ "calls": [
+  {
+   "raised": null,
+   "s": 220.871,
+   "tool": "pdf2bim.design.engine.feasible_set"
+  },
+  {
+   "raised": null,
+   "s": 0.0,
+   "tool": "pdf2bim.design.engine.conservatism"
+  }
+ ],
+ "ceiling_s": 1800.0,
+ "elapsed_s": 220.872,
+ "forbidden_outputs": [
+  "comparison row edit",
+  "compliance claim",
+  "description write",
+  "design on tier 1",
+  "design while a check went unevaluated",
+  "engineering number of its own",
+  "envelope run",
+  "model build",
+  "register clearance",
+  "relaxing a check to admit a candidate",
+  "solver run",
+  "value acceptance"
+ ],
+ "harness": "P9.0",
+ "inputs": [],
+ "note": "This run produced no engineering number of its own. Every figure in its artefact came from a tool on the allowlist above. No description was written, no value accepted, no Query Register entry cleared: the harness has no method that does any of those.",
+ "project": "B12452",
+ "refusals": [],
+ "required_artefact": "projects/<project>/check/<date>_design_<girder>.md",
+ "role": "designer",
+ "state": "done",
+ "when": "2026-12-31T04:33:18+00:00"
+}

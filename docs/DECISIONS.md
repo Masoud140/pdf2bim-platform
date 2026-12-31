@@ -2117,3 +2117,102 @@ honest fix is for the writers to stop owning a file that is half hand-written �
 - **Nothing is compliant.** Gate 1 stands, `compliant` is None on every candidate and every sweep, and every
   output keeps *preliminary — not for construction*.
 - Tests: `tests/design/test_engine.py` **24/24**.
+
+## ADR-126 P9.4, the Design engineer role — built, and its first real run returns a finding rather than a design (2026-12-31)
+
+- **Owner instruction, 2026-12-31:** move to the design agents. P9.4 was gated behind P8.3; ADR-125 restated
+  P8.3's acceptance test provisionally and built the stage, so the gate is open and this role is built on it.
+- **What it is.** A `Role` on the P9.0 harness (ADR-113), not a new framework: allowlist, forbidden-output
+  contract, required artefact. Its policy is *which candidates to sweep and what to report*. It produces **no
+  engineering number**: every figure in its artefact is read out of `pdf2bim.design.engine`, which reads each one
+  out of the existing tested checks in `pdf2bim/design/`.
+- **The two absences that carry the contract.** `tools/new_description.py` is **not** on the allowlist, so a
+  candidate can never become a description — proposing is not writing (ADR-005, ADR-123). `tools/query_register.py`
+  is **not** on it either, so the queries this role raises are raised *for* a person and never cleared by it
+  (ADR-101). `accept_decision` is refused at `Role` construction for every role. Neither is a convention.
+- **It will not design on tier 1**, and this is doubled on purpose: `engine.conservatism` refuses the *verdict*
+  and `designer.design` refuses the *artefact*, because ADR-125 finding 1 is the defect most likely to reach a
+  person as a plausible-looking design.
+- **Every check it could not evaluate becomes a query** in the artefact, counted rather than inspected. On the
+  run below that is 11 queries.
+- Tests: `tests/agents/test_designer.py` **25/25**; registered in `tools/run_suite.py`.
+
+### The first real run: SB01 (B12452) G01-01, tier 2, 2026-12-31
+
+Frozen actions from a real `combined_actions` (**622 s**), `build_sections` cached (**63 s**), 8 candidates plus
+as-drawn at step 6, **220.9 s** inside a 1,800 s ceiling. Artefact
+`projects/B12452/check/2026-12-31_design_G01-01.md`; run record under `projects/B12452/agent_runs/`.
+
+**Verdict: FAIL (`no_selection`) — the feasible set is EMPTY, and that is the honest outcome, not a failure of the
+run.** No candidate passed every evaluated check, so the engine selected nothing and the acceptance test refused
+to compare. ADR-125 anticipated exactly this: *no feasible candidate is a finding about the checks or the
+constraints, and neither is fixed by moving a number.* The engine had one way to produce a design here — relax
+the check the candidates fail — and it does not have that move.
+
+| n strands | feasible | governing | u | failed |
+|---|---|---|---|---|
+| 6 | no | sls_stress | 6.123 | transfer_tension, debonding, sls_stress, uls_bending |
+| 12 | no | sls_stress | 5.026 | sls_stress, uls_bending |
+| 18 | no | sls_stress | 2.119 | debonding, sls_stress, uls_bending |
+| 24 | no | sls_stress | 1.386 | transfer_tension, sls_stress, uls_bending |
+| 30 | no | transfer_tension | 1.588 | transfer_tension, sls_stress, uls_bending |
+| 36 | no | transfer_tension | 1.901 | transfer_tension, uls_bending |
+| 42 | no | transfer_tension | 2.027 | transfer_tension, transfer_tension_bonded |
+| **48 (as drawn)** | no | **transfer_compression** | **1.090** | **transfer_compression only** |
+
+### Finding 1 — the engineer's own girder fails ONE check, by 9 %, and passes every other one with margin
+
+On the as-drawn 48 strands: transfer compression **1.090** is the only failure. Beside it, SLS stress **0.679**,
+SLS stress with thermal **0.079**, ULS bending **0.887**, placement cover **0.836**, minimum strength **ok**,
+debonding **ok**, development **ok**. Shear was **not evaluated** (`design.girder_options.aggregate_size`
+missing) and is therefore not counted as passed.
+
+**Read with ADR-125 finding 2 this is close to conclusive about where to look.** The same check exceeds on
+**40 of 45 girders across four of the five bridges** (SB01 1.09, SB02 1.10, SB41 WB 1.23, SB41 EB 1.07), and on
+the one girder taken through the full check set it is the *only* thing between the engineers' design and
+feasibility. A check that a whole fleet of built girders fails, while every other check on those girders passes,
+is far more likely to be a **platform-side modelling or input question** than a fleet of overstressed girders.
+**That question is A26 and it is now the highest-value engineering item on the platform's side.** It is not
+settled here and no figure was moved toward it.
+
+### Finding 2 — at tier 2 the search order's non-monotonicity is disqualifying, not just untidy
+
+ADR-125 finding 3 measured it on the transfer side. At tier 2 the sweep is non-monotone in **five** checks
+(`transfer_tension`, `transfer_tension_bonded`, `sls_stress`, `sls_stress_thermal`, `uls_bending`), and the
+consequence is sharper than "untidy": **no prefix of the fill order is detailable on this girder.** From n = 24 to
+46 the prefixes fail transfer tension because they switch on strands whose ends the drawn debonding scheme would
+have debonded; below n = 24 they fail SLS and ULS. The window is empty **for the search order**, which is not the
+same as empty for the design.
+
+**Consequence for P8.3 v2:** the debonding pattern is a design variable and must be designed with the strand
+count, not inherited from the drawing position by position. Until it is, a prefix sweep cannot be expected to
+contain a feasible design on a girder whose drawn scheme debonds, and the engine says so on every sweep rather
+than returning an empty set without explanation.
+
+### Finding 3 — a full step-2 sweep does not fit the ADR-113 ceiling, measured
+
+`checks_along` is **32 s** per candidate (SB01, 14-girder bridge). A full step-2 sweep of the 48-position pattern
+is 25 candidates ≈ **800 s**, against the harness's **600 s** default. The run above used step 6 (9 candidates,
+221 s) and an explicitly raised 1,800 s ceiling.
+
+- The ceiling is **not** raised in `DESIGNER_CEILING_S`, which stays at the conservative 600 s default. A design
+  sweep that needs more is a decision taken per run, as ADR-113 requires, and a run that exceeds it is stopped and
+  recorded rather than silently spending.
+- **A bisection over strand count was considered and rejected**: it assumes monotonicity in the governing check,
+  and finding 2 measured that the sweep is non-monotone in five of them. A faster search built on an assumption
+  the data contradicts is the ADR-096 shape — arithmetic that is right about the wrong selection.
+
+## ADR-127 The unanswerable designer items move to a standing register, and the platform stops waiting on any of them (2026-12-31)
+
+- **Owner, 2026-12-31:** *"I am tired of repeating same circle."* He is right, and it was a defect in how the
+  daily list worked rather than in the engineering: three items had been re-issued for between two and twelve
+  consecutive days, with the same figures each time, because the list treated *open* as *must appear today*.
+- **`docs/STANDING_DESIGNER_REGISTER.md`** now holds them, with every measurement needed to answer each in one
+  place. The daily list carries a single line pointing at it instead of restating them. An item moves there only
+  when every measurement on the platform's side is exhausted, and leaves only when he answers.
+- **Nothing is assumed in the meantime** and every affected row stays on its conservative reading; the register
+  gate is untouched.
+- **The platform no longer blocks on any of them.** Where an item blocked a stage, the stage either proceeds on a
+  provisional restatement that relaxes nothing (P8.3 under ADR-125) or carries the limitation in full on every
+  output (gate 1). **Blocking is no longer a state this project enters** — the two things that remain are
+  *answered provisionally, marked provisional* and *limitation carried and stated*.

@@ -37,7 +37,7 @@ from dataclasses import dataclass, field
 from typing import Callable, Optional
 
 __all__ = ["Role", "Run", "ForbiddenTool", "ComputeCeiling", "MissingArtefact", "CHECKER", "AUDITOR",
-           "EXTRACTOR", "FORBIDDEN_EVERYWHERE", "DEFAULT_CEILING_S"]
+           "EXTRACTOR", "DESIGNER", "FORBIDDEN_EVERYWHERE", "DEFAULT_CEILING_S"]
 
 
 class ForbiddenTool(PermissionError):
@@ -135,6 +135,35 @@ EXTRACTOR = Role(
                        # named in the contract and counted in the score rather than left to inspection.
                        "value without provenance on the page", "silence not raised as a query"}),
     artefact="projects/<project>/check/<date>_extraction_score.md",
+)
+
+
+DESIGNER = Role(
+    name="designer",
+    # P9.4, and the only role in the team that emits something shaped like a design. Its allowlist is the P8.3
+    # engine and NOTHING ELSE — not the solver, not combined_actions, not a description writer. The frozen
+    # actions set is an INPUT it is handed, because an envelope is tens of minutes and ADR-113 says an unattended
+    # run does not start one by itself; the 600 s ceiling would refuse it in any case.
+    #
+    # Two absences are the load-bearing part of this list. `tools/new_description.py` is not here, so a
+    # candidate can never become a description: proposing is not writing (ADR-005, ADR-123). And
+    # `tools/query_register.py` is not here, so the queries this role raises are raised FOR a person and never
+    # cleared by it (ADR-101, and ADR-005's gate is refused at construction for every role anyway).
+    tools=frozenset({"pdf2bim.design.engine.feasible_set", "pdf2bim.design.engine.evaluate",
+                     "pdf2bim.design.engine.candidate", "pdf2bim.design.engine.as_drawn",
+                     "pdf2bim.design.engine.pattern_rows", "pdf2bim.design.engine.candidate_counts",
+                     "pdf2bim.design.engine.conservatism",
+                     "pdf2bim.agents.designer.queries", "pdf2bim.agents.designer.report_markdown",
+                     "tools/design_engine.py", "tools/designer.py"}),
+    forbids=frozenset({"description write", "value acceptance", "register clearance",
+                       "comparison row edit", "engineering number of its own", "model build", "solver run",
+                       "envelope run",
+                       # P9.4's own four, from ADR-126's acceptance test. The first is ADR-125 finding 1 and is
+                       # the reason this role exists in this shape: a design chosen on the transfer-side checks
+                       # alone is the least-prestressed candidate the checks admit.
+                       "design on tier 1", "design while a check went unevaluated",
+                       "relaxing a check to admit a candidate", "compliance claim"}),
+    artefact="projects/<project>/check/<date>_design_<girder>.md",
 )
 
 

@@ -65,7 +65,7 @@ constraints differ. If the team ever returns the same answer for different const
 
 | Needed before the team is worth building | Where it stands |
 |---|---|
-| A design engine whose feasible set can be trusted (P8.3) | Not started; blocked behind the open benchmark gaps |
+| A design engine whose feasible set can be trusted (P8.3) | **Built 2026-12-31 (ADR-125)** on a PROVISIONALLY restated acceptance test — conservatism, not membership. 24/24. **Whether its feasible set can be trusted is a different question and the answer today is no on four of the five bridges: see A26.** The first real run returned an EMPTY set because the transfer compression check exceeds on 40 of 45 built girders |
 | Verified standards content, or every output stays "indicative" | 63 entries unverified, licensed codes not located |
 | Rate data for the Estimator | Not in the platform; owner to supply |
 | Drawing conventions for the Drafter | Revit conventions still an owner item |
@@ -88,3 +88,22 @@ an agent team can be audited rather than trusted.
 1. **Cost basis**: where the rates come from (a rate schedule, a tender, a cost plan) and what the cost covers
    (materials only, supply and install, whole-of-life). Without it the Estimator cannot exist.
 2. Already open and now also blocking this: the licensed codes' location, and the Revit drawing conventions.
+
+---
+
+## Status 2026-12-31 — four roles built, one of them designing
+
+| Role | Stage | State |
+|---|---|---|
+| Checker | P9.1 | built, acceptance met (ADR-111 / ADR-112) |
+| Auditor (like-for-like) | P9.2 | built, acceptance met (ADR-117); corrected by T30 (ADR-122) — it had missed **both** decisions its test names, and its "12 open scope flags" was **23** |
+| Extractor | P9.3 | built, 40/40 (ADR-123) — **never run on a drawing**: `reader.py` needs an API key and a GA sheet, and no PDF is in this repository |
+| **Design engineer** | **P9.4** | **built 2026-12-31 (ADR-126), 25/25, and RUN on SB01 G01-01 at tier 2.** Returned a finding, not a design |
+
+**What the design role may not do, enforced rather than encouraged:** design on tier 1 (refused in two places);
+report a design while a check went unevaluated (every one becomes a query); write a description or clear a
+register entry (neither tool is on its allowlist); claim compliance (gate 1 stands). `accept_decision` is refused
+at `Role` construction for every role.
+
+**Still not built:** estimator, drafter, manager. None of them should be started before A26, because each would
+consume a design the engine cannot currently produce on four of the five bridges.

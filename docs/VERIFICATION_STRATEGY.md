@@ -260,3 +260,22 @@ by a person restores the verdict).
 figure. The one row where both are reachable differs by **+2.12 %** (SB01 G01-02: platform 14,486, approximate
 method 14,793 kNm). The single hand check already in the record — SB42 42-S1-05, `b` 2.4 m — read **2.4 % the
 other way**. Neither is a verdict, and the band is not the platform's to choose.
+
+## P8.3 / P9.4 — what a design run does and does not establish (added 2026-12-31, ADR-125 / ADR-126)
+
+**A design run is not a verification of anything.** It reports what the existing checks said about candidates the
+engine generated. Read it with these four limits in front of you:
+
+1. **Nothing is compliant.** Gate 1 stands: no shipped standards entry is approved or checked, so `compliant` is
+   None on every candidate and every sweep, and every artefact carries *preliminary — not for construction*.
+2. **The acceptance test is PROVISIONAL and is conservatism, not correctness.** It says the platform does not
+   under-design relative to the engineers **on what it can check**. It does not say the platform would reproduce
+   their design, and it is silent on every check that was not evaluated.
+3. **A check that was not evaluated is never counted as passed.** It is reported as `not evaluated` and raised as
+   a query. On the first real run, 11 of them — shear among them, because `aggregate_size` is absent.
+4. **A tier-1 result is not a design at all.** Every tier-1 check improves as prestress is removed, so the
+   cheapest tier-1-feasible candidate is the least-prestressed one the checks admit. Both the verdict and the
+   artefact are refused at tier 1 (ADR-125 finding 1).
+
+**An empty feasible set is evidence, and on SB01 it is the strongest evidence this project currently holds about
+where its own checks need work** — see A26. It is not a statement that the bridge is unbuildable.

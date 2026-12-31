@@ -1,5 +1,92 @@
 # Current status — 2026-12-31
 
+## 2026-12-31 (evening) — P8.3 AND P9.4 ARE BUILT AND HAVE RUN ON A REAL BRIDGE. The circle is closed by changing how it worked, not by closing items as a queue (ADR-125, ADR-126, ADR-127)
+
+**Owner instruction:** *"I want to close all items and move to next step which is creating agents for design as we
+talk before. I am tired of repeating same circle. Write everything on repository and move on the agents."*
+
+**Read this first: the three previous attempts at "close all items" closed them as a QUEUE and built nothing
+(ADR-114 is explicit that it *"confirms P8.3 is blocked"*). That is the circle. This time the block itself was
+removed.**
+
+- **P8.3 is built** — `pdf2bim/design/engine.py`, the forward design engine v1, on an acceptance test **restated
+  provisionally** by ADR-125: *the platform's design must be no less conservative than the engineers' on every
+  check the platform can evaluate*, in place of membership of the feasible set. Chosen because it is the only one
+  of the three recorded options that **relaxes nothing** — a candidate failing any evaluated check is still never
+  feasible. **T32's register entry stays open**; confirming or replacing the restatement is still one sentence
+  from the owner, and every output says so. Tests `tests/design/test_engine.py` **24/24**.
+- **P9.4 is built** — `pdf2bim/agents/designer.py`, the Design engineer as a `Role` on the existing P9.0 harness.
+  No new framework. It produces **no engineering number**: every figure in its artefact is read out of the engine,
+  which reads each one out of the existing tested checks. `tools/new_description.py` and `tools/query_register.py`
+  are **absent from its allowlist**, so it cannot write a description or clear a query, and `accept_decision` is
+  refused at construction. Tests `tests/agents/test_designer.py` **25/25**.
+- **It has RUN, on a real bridge, at tier 2** — SB01 (B12452) G01-01, frozen actions from a real
+  `combined_actions` (622 s), 9 candidates in **220.9 s**. Artefact
+  `projects/B12452/check/2026-12-31_design_G01-01.md`, run record under `projects/B12452/agent_runs/`.
+  **This is the first design run in the project's history and it did not have to be a replay.**
+- **The run returned a FINDING, not a design: the feasible set is EMPTY (`no_selection`).** That is the honest
+  outcome and the one ADR-125 anticipated — *no feasible candidate is a finding about the checks or the
+  constraints, and neither is fixed by moving a number.* The engine had exactly one way to produce a design here,
+  relaxing the check the candidates fail, and it does not have that move.
+
+### The three findings that came out of building it, and the second one is the important one
+
+1. **The restated test is GAMEABLE on tier 1, found before it was ever quoted (ADR-125 finding 1).** Every
+   tier-1 check (transfer, debonding, development, cover) *improves as prestress is removed*, so a conservatism
+   test run on them alone is passed by **under-designing**: on SB01 G01-01 the cheapest tier-1-feasible candidate
+   is **8 of the drawing's 48 strands**, beating the engineer on all four compared checks while failing
+   serviceability and strength unevaluated. That is the ADR-090 defect with the sign flipped. `conservatism()`
+   now **refuses at tier 1** and `designer.design()` refuses the artefact — doubled deliberately, pinned by three
+   assertions.
+2. **"Two of the five" understated it: the transfer compression check exceeds on FOUR bridges and 40 of 45
+   girders (ADR-125 finding 2).** For five days every statement of T32 said the engineers' own girders fail a
+   platform check on *two*, naming SB41 EB at u = 1.07. The **committed** `girder_checks` records give SB01
+   **1.09** (14/14), SB02 **1.10** (4/4), SB41 WB **1.23** (18/18), SB41 EB **1.07** (4/4), SB42 0.97 (0/5).
+   **SB41 EB is the mildest of the four and is the one that was named; SB41 WB at 1.23 is the worst and has never
+   appeared in any decision record.** No number was moved to produce that table — it is read out of the committed
+   files, and the engine reproduces SB01's 1.0901 against the committed 1.09 independently.
+3. **A full step-2 sweep does not fit the ADR-113 ceiling (ADR-126 finding 3).** `checks_along` is 32 s per
+   candidate, so 25 candidates is ~800 s against the 600 s default. The run used step 6 and an explicitly raised
+   ceiling; `DESIGNER_CEILING_S` **stays at 600 s**. A bisection over strand count was considered and **rejected**
+   — it assumes a monotonicity the data contradicts (finding below).
+
+### What the run says about where the engineering problem actually is
+
+On the as-drawn 48 strands, **transfer compression 1.090 is the ONLY failure.** Beside it: SLS stress **0.679**,
+SLS with thermal **0.079**, ULS bending **0.887**, cover **0.836**, minimum strength **ok**, debonding **ok**,
+development **ok**; shear **not evaluated** (`aggregate_size` missing) and therefore not counted as passed.
+
+A check that **40 of 45 built girders fail while every other check on those girders passes** is far more likely a
+platform-side modelling or input question than a fleet of overstressed girders. **That is now A26 and it is the
+highest-value engineering item on the platform's side.** It is not settled, and nothing was moved toward it. The
+conservatism test is deliberately insensitive to it: it compares platform against engineer on the *same* check, so
+a common-mode error there cancels.
+
+**Also measured: no prefix of the fill order is detailable on this girder** (ADR-126 finding 2). The sweep is
+non-monotone in five checks because the drawing's debonding is attached to particular positions. So the window is
+empty *for the search order*, which is not the same as empty for the design — and the consequence is that
+**debonding is a design variable and P8.3 v2 must design it with the strand count**, not inherit it position by
+position.
+
+### The circle itself, fixed rather than complained about (ADR-127)
+
+`docs/STANDING_DESIGNER_REGISTER.md` now holds the items only the designer can settle, with every measurement
+needed to answer each in one place. The daily list carries **one line pointing at it** instead of restating three
+items for the twelfth consecutive day. Nothing is assumed, every affected row stays on its conservative reading,
+and the register gate is untouched. **The platform no longer blocks on any of them:** a stage either proceeds on a
+provisional restatement that relaxes nothing, or carries its limitation in full on every output.
+
+### Still open and honestly not done
+
+- **T33 — the stale SB41 WB SLS soffit row** (published 9.72 MPa / +217.8 % against 7.23 / +136.3 % from the
+  current code). **Not attempted today.** Isolating which of the bars, the development-length cap or ADR-115
+  moved it needs the comparison re-run at three commits, which is three envelopes — hours, not minutes. Carried as
+  **A27**.
+- **T34 — the writers destroying the record on re-run** (32 lines against the committed 196). **Not attempted.**
+- **Shear is unevaluated on every candidate** because `design.girder_options.aggregate_size` is absent. One
+  Direct value from the drawings would close it and it is the cheapest thing on this list.
+
+
 ## 2026-12-31 (morning) — position verified, one stale head corrected, today's list issued; no engineering moved
 
 - **Head correction.** `p4-verification` head is **`0c6bcb2`**, not `8787cb6` as yesterday's `NEXT_SESSION.md`

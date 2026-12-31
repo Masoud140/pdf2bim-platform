@@ -2,6 +2,28 @@
 
 Meaningful project changes, newest first. Details are in the linked documents and commits.
 
+## 2026-12-31 — P8.3 and P9.4 built; the design half of the project starts running
+
+- **P8.3, the forward design engine** (`pdf2bim/design/engine.py`), on an acceptance test **restated provisionally**
+  by ADR-125: *no less conservative than the engineers' on every check the platform can evaluate*, in place of
+  membership of the feasible set. Membership could not be met without relaxing a check (ADR-090). 24/24.
+- **P9.4, the Design engineer** (`pdf2bim/agents/designer.py`), a `Role` on the existing P9.0 harness. 25/25.
+  **Four of the four unblocked agent stages are now built, and this one has run on a real bridge at tier 2.**
+- **First real design run, SB01 G01-01: the feasible set is EMPTY** and the acceptance test returns
+  `no_selection`. That is the designed outcome, not a failure — the only way to produce a design there was to
+  relax the check the candidates fail, and the engine does not have that move.
+- **Three findings, and the second is the one that matters:**
+  1. the restated test is **gameable on tier 1** (every tier-1 check improves as prestress is removed; the
+     cheapest tier-1-feasible candidate is 8 of the drawing's 48 strands) — refused in two places;
+  2. **"two of the five" understated it** — the transfer compression check exceeds on **four** bridges and
+     **40 of 45 girders**, the named bridge is the mildest of them, and the worst (SB41 WB, 1.23) had never
+     been named. Now **A26**, the highest-value item on the platform's side;
+  3. a full step-2 sweep is ~800 s against the 600 s harness ceiling; a bisection was considered and rejected
+     because the sweep is non-monotone in five checks.
+- **ADR-127: the standing designer register.** The items only the designer can settle move to
+  `docs/STANDING_DESIGNER_REGISTER.md`; the daily list stops re-issuing them. The platform no longer blocks on
+  any of them.
+
 ## 2026-12-26 (later still) — P9.1 stage 1: the Checker exists, and it demonstrably disagrees (ADR-111)
 - **Why this and not P8.3.** The owner asked to move to the next stage. **P8.3 could not be started honestly** — ADR-110 broke its acceptance test (*the engineers' own design must land inside the feasible set*), because their own girders now fail a platform check on SB41 EB and exceed at SLS on SB42; a run would either declare the built bridges infeasible or be relaxed until it accepts them, and restating an acceptance test is the owner's decision. **P9.1 needs no clause, no drawing and no answer from anyone.**
 - **`pdf2bim/agents/checker.py` + `tools/checker.py`.** A description plus **one recorded figure** in, an **independent route** to the same quantity, AGREE / DISAGREE / CANNOT EVALUATE out with both figures and the workings. **Two parts of the contract are enforced in code:** a route is handed the description only and **never the claim**, so it cannot read the answer; and every figure carries provenance, with `check()` **rejecting outright** a route that returns the recorded figure as its own — the passthrough failure mode.
