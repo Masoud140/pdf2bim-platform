@@ -1,4 +1,21 @@
-# Current status — 2026-12-31
+# Current status — 2027-01-01
+
+## 2027-01-01 — nothing moved overnight; T36 re-framed by measurement and parked as S-7 (ADR-128)
+
+- **Repository state verified, notes found accurate.** Branch `p4-verification` head **`31f7c01`**, `main`
+  untouched at **`dfbcb30`**, tree clean, remote agrees. Nothing has moved since 31 December evening, so neither
+  this file's 31 December entry nor `NEXT_SESSION.md` needed correcting. **Suite not re-executed** — no
+  engineering changed — so **1041 PASS / 1 FAIL across 53 python suites** stands.
+- **T36 is not an extraction item (ADR-128).** `design.girder_options.aggregate_size` is **Missing — Flagged**
+  on the five SB bridges with drawing 0700 naming TfNSW D&C B80 instead of a number, **absent entirely on
+  B12452 (SB01)**, and present only on two other bridges that do not transfer. Moved to the standing register as
+  **S-7**. **Shear and torsion stay *not evaluated* on every design candidate until the designer answers**, which
+  is now stated on every output. No number was read out of a standard and none was copied between bridges.
+- **A26 remains the critical path and is untouched.** Transfer compression exceeds on **40 of 45 built girders**
+  across four of the five bridges, and on SB01 G01-01 it is the only failing check. Until it is settled P8.3
+  returns an empty feasible set on four of the five bridges.
+
+---
 
 ## 2026-12-31 (evening) — P8.3 AND P9.4 ARE BUILT AND HAVE RUN ON A REAL BRIDGE. The circle is closed by changing how it worked, not by closing items as a queue (ADR-125, ADR-126, ADR-127)
 

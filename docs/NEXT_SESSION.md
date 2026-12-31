@@ -1,5 +1,51 @@
 # Next session — resume here
 
+## 2027-01-01 — nothing has moved since 31 December evening; T36 was re-framed by measurement and is now S-7
+
+**Repository checked before the list was written, as the notes below demand.** Branch `p4-verification` head is
+**`31f7c01`** (the 31 Dec evening suite-count fix), `main` untouched at **`dfbcb30`**, working tree clean, remote
+agrees. **Nothing has moved since 31 December evening**, so the 31 December header below is accurate as written
+and **no correction was needed to it or to `CURRENT_STATUS.md`**. The suite was **not** re-executed today — no
+engineering changed — so **1041 PASS / 1 FAIL across 53 python suites** stands as the current record.
+
+**Every item on the 31 December list is still open.** All five of ours are carried. **One is re-framed, and it is
+the one that was called the cheapest on the whole list.**
+
+### T36 — the aggregate size is not on the drawings (ADR-128, now S-7)
+
+T36 read *"one Direct value from the drawings, 30 minutes."* All nine committed descriptions were read:
+
+- **B12459-S1, B12459-S2, B12460-S1, S2, S3, S4** — `design.girder_options.aggregate_size` **Missing — Flagged**,
+  drawing 0700 naming **TfNSW D&C B80** in place of a number.
+- **B12452 (SB01)** — **no entry at all**, not even a flag, on the bridge the first design run was made on.
+- **B12626** 14 mm Direct and **BR13A** 20 mm Assumed — other bridges; neither transfers.
+
+So the extraction is exhausted. Reading a size out of B80 and calling it extracted, or copying the 14 mm across,
+are both forbidden and neither was done. **Moved to the standing register as S-7**; **shear and torsion stay
+*not evaluated* on every design candidate of every design run** until he answers, stated on every output. About
+20 minutes stays ours: record B12452's absent entry as Missing — Flagged against 0700, so the design artefact's
+query points at a sheet rather than at nothing. **No engineering number moved.**
+
+### Today's list — 2027-01-01 (dashboard `today` v62)
+
+**Five are ours, one line is his.** In order: **T36** (20 min, above) · **A26** (the critical path, untouched on
+31 December) · **T34** (1 h, before T33 because T33 re-runs writers) · **T33** (3–4 h) · **T37** (1 day) ·
+**S-ALL** (his register line, now carrying S-7).
+
+**Start with A26 once T36's 20 minutes is done.** Nothing was moved toward A26 on 31 December and until it is
+settled P8.3 returns an empty feasible set on four of the five bridges.
+
+### Known stale and deliberately not refreshed
+
+The dashboard's **`actions`** dataset still has **no A26 or A27 row** and still reads kind *Ours — can run now*
+for **A14**, seventh day. The repository has not moved, so no refresh was due under the standing rule, and
+`docs/GAP_REGISTER_ADDENDUM.md` stays **authoritative** for those three. The real fix is still the one that file
+names: **generate `actions` from a source committed in this repository**, so a stale row is a diff and not a note.
+
+---
+
+## Superseded — the 31 December evening header, kept as the record of what was issued
+
 ## 2026-12-31 evening — P8.3 AND P9.4 ARE BUILT AND HAVE RUN. Start from the finding, not from the stage list
 
 **Last updated:** 2026-12-31 evening, after ADR-125, ADR-126 and ADR-127. `main` untouched at **`dfbcb30`**;

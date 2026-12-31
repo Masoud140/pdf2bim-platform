@@ -121,6 +121,33 @@ defect present** — it would have read 67.0 mm against the drawing's 60 (+11.6 
 
 ---
 
+## S-7 — the girder aggregate size: the drawings name a specification, not a number (action A26, was T36)
+
+**State: open, new 2027-01-01, and the extraction is exhausted on the platform's side.**
+
+T36 had been carried as *"the cheapest item on the whole list — one Direct value from the drawings, 30 minutes"*.
+**It is not on the drawings.** All nine committed descriptions were read on 1 January:
+
+| Project | `design.girder_options.aggregate_size` |
+|---|---|
+| B12459-S1, B12459-S2 | **Missing — Flagged**, note *"0700 refers to TfNSW B80; no number on the drawings"* |
+| B12460-S1, S2, S3, S4 | **Missing — Flagged**, note *"0700: 'MINIMUM AGGREGATE SIZE IN ACCORDANCE WITH TfNSW SPECIFICATION D&C B80' — no number on the drawings (shear / torsion needs it)"* |
+| **B12452 (SB01)** | **no entry at all** — not even a flag, on the one bridge the first design run was made on |
+| B12626 | 14 mm, **Direct** — a different bridge |
+| BR13A | 20 mm, **Assumed** — a different bridge |
+
+- Drawing 0700 names **TfNSW D&C B80**. Reading a number out of that specification and recording it as extracted
+  is exactly what the project's extraction rule forbids, and copying B12626's 14 mm across is the cross-project
+  reuse the same rule forbids. **Neither will be done.**
+- **Consequence, carried in full on every output:** the shear and torsion check is reported
+  *not evaluated* on **every** design candidate of **every** design run, so a candidate that passes everything
+  else still has an unchecked check. It is one of the 11 queries on the first design artefact.
+- **What is his:** the aggregate size, or the B80 clause it comes from. One value.
+- **What stayed ours and is done separately:** recording B12452's absent entry as Missing — Flagged against 0700,
+  so the artefact's query points at a sheet rather than at nothing.
+
+---
+
 ## What the platform does while these are open
 
 | Item | What it blocked | What happens now instead |
@@ -131,3 +158,4 @@ defect present** — it would have read 67.0 mm against the drawing's 60 (+11.6 
 | S-4 | every compliance claim | the limitation is stated on every output, permanently |
 | S-5 | nothing | the drawings' values are carried |
 | S-6 | nothing | the band is published and the drawing's figure sits outside it |
+| S-7 | nothing | shear and torsion reported **not evaluated** on every design candidate, stated on every output |

@@ -2216,3 +2216,20 @@ is 25 candidates ≈ **800 s**, against the harness's **600 s** default. The run
   provisional restatement that relaxes nothing (P8.3 under ADR-125) or carries the limitation in full on every
   output (gate 1). **Blocking is no longer a state this project enters** — the two things that remain are
   *answered provisionally, marked provisional* and *limitation carried and stated*.
+
+## ADR-128 The girder aggregate size is a designer item, not an extraction item (2027-01-01)
+
+- **T36 had been listed as the cheapest item on the whole list** — *one Direct value from the drawings, 30
+  minutes.* It was measured on 1 January rather than attempted, and **it is not on the drawings on any bridge in
+  this set.** The five SB bridges carry `design.girder_options.aggregate_size` as **Missing — Flagged** with
+  drawing 0700 naming **TfNSW D&C B80** in place of a number; **B12452 (SB01) has no entry at all**, on the one
+  bridge the first design run was made on; B12626's 14 mm Direct and BR13A's 20 mm Assumed are other bridges.
+- **Moved to `docs/STANDING_DESIGNER_REGISTER.md` as S-7** under ADR-127's rule: every measurement on the
+  platform's side is exhausted and what is left is one value that is the designer's.
+- **Not done, and not to be done later either:** reading a size out of B80 and recording it as extracted
+  (external-standard lookup presented as extraction), or copying B12626's 14 mm across (cross-project reuse).
+- **Consequence carried in full:** the shear and torsion check stays *not evaluated* on **every** design candidate
+  of every design run until he answers. A design that passes everything else still has an unchecked check, and
+  every artefact says so.
+- **Still ours:** recording B12452's absent entry as Missing — Flagged against 0700, so the artefact's query
+  points at a sheet rather than at nothing. **No engineering number moves.**
