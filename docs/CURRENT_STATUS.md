@@ -5,6 +5,18 @@
 **Owner instruction:** *"I want to close all items and move to next step which is creating agents for design as we
 talk before. I am tired of repeating same circle. Write everything on repository and move on the agents."*
 
+- **Suite re-executed in full: 1041 PASS / 1 FAIL across 53 python suites**, every JS suite green. That is 992
+  plus exactly the 49 new assertions (24 design engine + 25 designer), so **nothing regressed**. The single
+  failure is still the deliberately unfixed font-blocked `mct writer P3b`. Both new suites are registered in
+  `tools/run_suite.py`.
+- **One defect in the new tests, found by the suite and fixed before this entry was written.** They were first
+  written as `unittest` files, which the suite reported as **0 PASS / 0 FAIL** — they ran, but the runner counts
+  `^PASS` / `^FAIL` lines and saw none, so a future failure would have shown only as a non-zero exit. *A test the
+  suite does not run is the defect class this project keeps finding, and a test the suite runs but does not
+  count is the same defect wearing a different hat.* Both files now emit the repository's PASS/FAIL convention.
+  **One assertion in the engine suite is cache-gated** (`P83_SECTIONS_PICKLE`) because `build_sections` is 63 s;
+  without the cache it prints SKIP and the suite reads 23, not 24.
+
 **Read this first: the three previous attempts at "close all items" closed them as a QUEUE and built nothing
 (ADR-114 is explicit that it *"confirms P8.3 is blocked"*). That is the circle. This time the block itself was
 removed.**

@@ -7,6 +7,10 @@ branch `p4-verification`; tree clean. **Check the head with `git log -1`, not fr
 header claimed a head that was already one commit stale and that is why this sentence is written this way.
 **Run `git fetch --unshallow` and `./build.sh` before the suite in a fresh clone.**
 
+**Suite 1041 PASS / 1 FAIL across 53 python suites**, every JS suite green — 992 plus exactly the 49 new
+assertions, so nothing regressed; the one failure is still the font-blocked `mct writer P3b`. One engine
+assertion is cache-gated on `P83_SECTIONS_PICKLE` and prints SKIP without it, so a fresh clone reads 23 there.
+
 ### Do not start by looking for the block. There isn't one any more.
 
 P8.3 was held by ADR-114 behind one sentence from the owner. On 31 December he instructed: *close all items and

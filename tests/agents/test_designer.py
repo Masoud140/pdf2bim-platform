@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """P9.4 — the Design engineer role (pdf2bim/agents/designer.py), ADR-126.
 
 The acceptance test, each clause mechanical:
@@ -16,11 +17,59 @@ import os
 import sys
 import unittest
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-sys.path.insert(0, ROOT)
+R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, R)
+
+res = []
+
+
+def t(name, ok, info=""):
+    res.append(bool(ok))
+    print(("PASS " if ok else "FAIL ") + name + (f"  [{info}]" if info else ""))
+
+
+class _Report(unittest.TextTestResult):
+    """Bridges unittest to this repository's PASS/FAIL line convention, which tools/run_suite.py counts.
+
+    Without this the suite reported 0 PASS / 0 FAIL for these files - they ran, and a failure would have shown
+    only as a non-zero exit. "A test the suite does not run is the defect class this project keeps finding", and
+    a test the suite runs but does not COUNT is the same defect wearing a different hat.
+    """
+
+    def addSuccess(self, test):
+        super().addSuccess(test)
+        t(self._name(test), True)
+
+    def addFailure(self, test, err):
+        super().addFailure(test, err)
+        t(self._name(test), False, str(err[1])[:160].replace("\n", " "))
+
+    def addError(self, test, err):
+        super().addError(test, err)
+        t(self._name(test), False, f"{err[0].__name__}: {str(err[1])[:140]}".replace("\n", " "))
+
+    def addSkip(self, test, reason):
+        super().addSkip(test, reason)
+        print("SKIP " + self._name(test) + f"  [{reason}]")
+
+    @staticmethod
+    def _name(test):
+        return test.id().split(".", 1)[-1].replace("test_", "").replace("_", " ")
+
+
+def _main():
+    loader = unittest.TestLoader()
+    suite = loader.loadTestsFromModule(sys.modules[__name__])
+    runner = unittest.TextTestRunner(stream=open(os.devnull, "w"), resultclass=_Report)
+    r = runner.run(suite)
+    print(f"\n{sum(res)}/{len(res)} passed")
+    sys.exit(0 if r.wasSuccessful() else 1)
+
 
 from pdf2bim.agents import designer                                                    # noqa: E402
 from pdf2bim.agents.harness import (DESIGNER, ForbiddenTool, Role, Run,                # noqa: E402
+
+
                                     FORBIDDEN_EVERYWHERE)
 
 
@@ -141,14 +190,14 @@ class ReportsWhateverTheVerdictSays(unittest.TestCase):
 
 class ProducesNoNumberOfItsOwn(unittest.TestCase):
     def test_the_module_never_computes_a_utilisation(self):
-        src = open(os.path.join(ROOT, "pdf2bim", "agents", "designer.py")).read()
+        src = open(os.path.join(R, "pdf2bim", "agents", "designer.py")).read()
         body = "\n".join(l for l in src.splitlines() if not l.strip().startswith("#"))
         for op in (' / ', ' * ', 'sqrt', 'math.'):
             self.assertNotIn(op, body.split('def report_markdown')[0].split('"""')[-1],
                              f"arithmetic {op!r} in the policy half of the role")
 
     def test_the_module_cannot_reach_acceptance_a_description_or_the_register(self):
-        src = open(os.path.join(ROOT, "pdf2bim", "agents", "designer.py")).read()
+        src = open(os.path.join(R, "pdf2bim", "agents", "designer.py")).read()
         for forbidden in ("accept_decision", "new_description", "query_register"):
             self.assertNotIn(forbidden + "(", src)
 
@@ -206,4 +255,4 @@ class TheRoleItself(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main(verbosity=2)
+    _main()

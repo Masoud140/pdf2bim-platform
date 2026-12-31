@@ -1,6 +1,6 @@
-# Test run record — 2026-12-29T09:50:56+00:00
+# Test run record — 2026-12-31T05:13:57+00:00
 
-- Commit: `6ae68d4e5c0ddf8dce6ce66eebb9f9c19b38b2bf`
+- Commit: `2c346f9e43fa3bff3390be9f76489e5d235363a4`
 - Dashboard: `dist/BR13A_grillage_dashboard.html`
 - Command: `python3 tools/run_suite.py`
 
@@ -8,47 +8,47 @@
 
 | Script | Command | Type | Exit | Time (s) | JS errors | Outcome |
 |---|---|---|---|---|---|---|
-| sub_t | `node tests/sub_t.js` | prints | 0 | 16 | 0 | ran, no JS errors; 1 environment error(s): external resource blocked by sandbox |
-| sl_t | `node tests/sl_t.js` | prints | 0 | 13 | 0 | ran, no JS errors |
-| soil_t | `node tests/soil_t.js` | prints | 0 | 21 | 0 | ran, no JS errors; 1 environment error(s): external resource blocked by sandbox |
-| tm_t | `node tests/tm_t.js` | prints | 0 | 49 | 0 | ran, no JS errors; 1 environment error(s): external resource blocked by sandbox |
-| tg_t | `node tests/tg_t.js` | prints | 0 | 94 | 0 | ran, no JS errors |
-| wd_t | `node tests/wd_t.js` | prints | 0 | 19 | 0 | ran, no JS errors; 1 environment error(s): external resource blocked by sandbox |
-| eq_t | `node tests/eq_t.js` | prints | 0 | 57 | 0 | ran, no JS errors; 1 environment error(s): external resource blocked by sandbox |
-| rx_t | `node tests/rx_t.js` | prints | 0 | 68 | 0 | ran, no JS errors; 1 environment error(s): external resource blocked by sandbox |
-| x_t | `node tests/x_t.js` | prints | 0 | 93 | 0 | ran, no JS errors |
-| gw_t | `node tests/gw_t.js` | prints | 0 | 56 | 0 | ran, no JS errors |
-| dg36_t | `node tests/dg36_t.js` | prints | 0 | 77 | 0 | ran, no JS errors |
-| dgxl_t | `node tests/dgxl_t.js` | prints | 0 | 60 | 0 | ran, no JS errors |
-| dgdoc_t | `node tests/dgdoc_t.js` | prints | 0 | 54 | 0 | ran, no JS errors |
+| sub_t | `node tests/sub_t.js` | prints | 0 | 13 | 0 | ran, no JS errors; 1 environment error(s): external resource blocked by sandbox |
+| sl_t | `node tests/sl_t.js` | prints | 0 | 9 | 0 | ran, no JS errors |
+| soil_t | `node tests/soil_t.js` | prints | 0 | 13 | 0 | ran, no JS errors; 1 environment error(s): external resource blocked by sandbox |
+| tm_t | `node tests/tm_t.js` | prints | 0 | 43 | 0 | ran, no JS errors; 1 environment error(s): external resource blocked by sandbox |
+| tg_t | `node tests/tg_t.js` | prints | 0 | 63 | 0 | ran, no JS errors |
+| wd_t | `node tests/wd_t.js` | prints | 0 | 15 | 0 | ran, no JS errors; 1 environment error(s): external resource blocked by sandbox |
+| eq_t | `node tests/eq_t.js` | prints | 0 | 34 | 0 | ran, no JS errors; 1 environment error(s): external resource blocked by sandbox |
+| rx_t | `node tests/rx_t.js` | prints | 0 | 39 | 0 | ran, no JS errors; 1 environment error(s): external resource blocked by sandbox |
+| x_t | `node tests/x_t.js` | prints | 0 | 57 | 0 | ran, no JS errors |
+| gw_t | `node tests/gw_t.js` | prints | 0 | 36 | 0 | ran, no JS errors |
+| dg36_t | `node tests/dg36_t.js` | prints | 0 | 52 | 0 | ran, no JS errors |
+| dgxl_t | `node tests/dgxl_t.js` | prints | 0 | 37 | 0 | ran, no JS errors |
+| dgdoc_t | `node tests/dgdoc_t.js` | prints | 0 | 34 | 0 | ran, no JS errors |
 | dsg_test | `node tests/engine/dsg_test.js` | prints | 0 | 0 | - | ran, no JS errors |
 | dsg_t2 | `node tests/engine/dsg_t2.js` | prints | 0 | 0 | - | ran, no JS errors |
 | dsg_t3 | `node tests/engine/dsg_t3.js` | prints | 0 | 0 | - | ran, no JS errors |
 | dsg_t4 | `node tests/engine/dsg_t4.js` | prints | 0 | 0 | - | ran, no JS errors |
 | dsg_t5 | `node tests/engine/dsg_t5.js` | prints | 0 | 0 | - | ran, no JS errors |
 | schema | `python3 tests/schema/test_schema.py` | asserts | 0 | 0 | - | 17 PASS / 0 FAIL |
-| format 0.2 | `python3 tests/schema/test_format_0_2.py` | asserts | 0 | 2 | - | 48 PASS / 0 FAIL |
+| format 0.2 | `python3 tests/schema/test_format_0_2.py` | asserts | 0 | 1 | - | 48 PASS / 0 FAIL |
 | standards data | `python3 tests/standards/test_standards.py` | asserts | 0 | 1 | - | 34 PASS / 0 FAIL |
 | geometry P1 | `python3 tests/geometry/test_geometry.py` | asserts | 0 | 0 | - | 38 PASS / 0 FAIL |
-| sections P2 | `python3 tests/sections/test_sections.py` | asserts | 0 | 22 | - | 26 PASS / 0 FAIL |
+| sections P2 | `python3 tests/sections/test_sections.py` | asserts | 0 | 15 | - | 26 PASS / 0 FAIL |
 | solver P3 | `python3 tests/model/test_solver.py` | asserts | 0 | 0 | - | 13 PASS / 0 FAIL |
-| model builder P3 | `python3 tests/model/test_builder.py` | asserts | 0 | 50 | - | 20 PASS / 0 FAIL |
-| substructure P3b | `python3 tests/model/test_substructure.py` | asserts | 0 | 51 | - | 39 PASS / 0 FAIL |
-| loads P3b | `python3 tests/model/test_loads.py` | asserts | 0 | 39 | - | 25 PASS / 0 FAIL |
-| mct writer P3b | `python3 tests/model/test_mct.py` | asserts | 1 | 86 | - | 21 PASS / 1 FAIL (exit 1) |
-| modes P3b | `python3 tests/model/test_modes.py` | asserts | 0 | 1 | - | 10 PASS / 0 FAIL |
-| traffic P3c | `python3 tests/model/test_traffic.py` | asserts | 0 | 64 | - | 29 PASS / 0 FAIL |
-| thermal P3c | `python3 tests/model/test_thermal.py` | asserts | 0 | 26 | - | 20 PASS / 0 FAIL |
-| horizontal P3c | `python3 tests/model/test_horizontal.py` | asserts | 0 | 25 | - | 22 PASS / 0 FAIL |
-| wind P3c | `python3 tests/model/test_wind.py` | asserts | 0 | 27 | - | 14 PASS / 0 FAIL |
-| earthquake P3c | `python3 tests/model/test_earthquake.py` | asserts | 0 | 1 | - | 16 PASS / 0 FAIL |
-| combinations P3c | `python3 tests/model/test_combinations.py` | asserts | 0 | 25 | - | 35 PASS / 0 FAIL |
-| concurrent P4.1-P4.3 | `python3 tests/model/test_concurrent.py` | asserts | 0 | 89 | - | 17 PASS / 0 FAIL |
-| MIDAS compare P4.4 | `python3 tests/model/test_midas_compare.py` | asserts | 0 | 28 | - | 10 PASS / 0 FAIL |
-| run records P5.1 | `python3 tests/schema/test_runrecord.py` | asserts | 0 | 3 | - | 12 PASS / 0 FAIL |
+| model builder P3 | `python3 tests/model/test_builder.py` | asserts | 0 | 37 | - | 20 PASS / 0 FAIL |
+| substructure P3b | `python3 tests/model/test_substructure.py` | asserts | 0 | 36 | - | 39 PASS / 0 FAIL |
+| loads P3b | `python3 tests/model/test_loads.py` | asserts | 0 | 28 | - | 25 PASS / 0 FAIL |
+| mct writer P3b | `python3 tests/model/test_mct.py` | asserts | 1 | 52 | - | 21 PASS / 1 FAIL (exit 1) |
+| modes P3b | `python3 tests/model/test_modes.py` | asserts | 0 | 0 | - | 10 PASS / 0 FAIL |
+| traffic P3c | `python3 tests/model/test_traffic.py` | asserts | 0 | 42 | - | 29 PASS / 0 FAIL |
+| thermal P3c | `python3 tests/model/test_thermal.py` | asserts | 0 | 20 | - | 20 PASS / 0 FAIL |
+| horizontal P3c | `python3 tests/model/test_horizontal.py` | asserts | 0 | 20 | - | 22 PASS / 0 FAIL |
+| wind P3c | `python3 tests/model/test_wind.py` | asserts | 0 | 18 | - | 14 PASS / 0 FAIL |
+| earthquake P3c | `python3 tests/model/test_earthquake.py` | asserts | 0 | 0 | - | 16 PASS / 0 FAIL |
+| combinations P3c | `python3 tests/model/test_combinations.py` | asserts | 0 | 18 | - | 35 PASS / 0 FAIL |
+| concurrent P4.1-P4.3 | `python3 tests/model/test_concurrent.py` | asserts | 0 | 51 | - | 17 PASS / 0 FAIL |
+| MIDAS compare P4.4 | `python3 tests/model/test_midas_compare.py` | asserts | 0 | 18 | - | 10 PASS / 0 FAIL |
+| run records P5.1 | `python3 tests/schema/test_runrecord.py` | asserts | 0 | 2 | - | 12 PASS / 0 FAIL |
 | query register P5.2 | `python3 tests/schema/test_register.py` | asserts | 0 | 0 | - | 8 PASS / 0 FAIL |
 | takeoff import P5.3 | `python3 tests/schema/test_takeoff.py` | asserts | 0 | 1 | - | 10 PASS / 0 FAIL |
-| decisions P5.4 | `python3 tests/schema/test_accept.py` | asserts | 0 | 3 | - | 11 PASS / 0 FAIL |
+| decisions P5.4 | `python3 tests/schema/test_accept.py` | asserts | 0 | 2 | - | 11 PASS / 0 FAIL |
 | ADR ids | `python3 tests/schema/test_adr_ids.py` | asserts | 0 | 0 | - | 8 PASS / 0 FAIL |
 | pile readings | `python3 tests/model/test_pile_reading_definitions.py` | asserts | 0 | 0 | - | 7 PASS / 0 FAIL |
 | pile head re-issue | `python3 tests/model/test_pile_head_reissue.py` | asserts | 0 | 0 | - | 22 PASS / 0 FAIL |
@@ -59,21 +59,25 @@
 | benchmark ratio T10 | `python3 tests/model/test_benchmark_ratio_check.py` | asserts | 0 | 0 | - | 20 PASS / 0 FAIL |
 | harness P9.0 | `python3 tests/agents/test_harness.py` | asserts | 0 | 0 | - | 43 PASS / 0 FAIL |
 | checker P9.1 | `python3 tests/agents/test_checker.py` | asserts | 0 | 0 | - | 73 PASS / 0 FAIL |
-| auditor P9.2 | `python3 tests/agents/test_auditor.py` | asserts | 0 | 0 | - | 35 PASS / 0 FAIL |
+| auditor P9.2 | `python3 tests/agents/test_auditor.py` | asserts | 0 | 0 | - | 36 PASS / 0 FAIL |
+| seeded scope defects T30 | `python3 tests/agents/test_seeded_scope_defects.py` | asserts | 0 | 0 | - | 18 PASS / 0 FAIL |
+| extractor P9.3 | `python3 tests/agents/test_extractor.py` | asserts | 0 | 0 | - | 40 PASS / 0 FAIL |
+| designer P9.4 | `python3 tests/agents/test_designer.py` | asserts | 0 | 0 | - | 25 PASS / 0 FAIL |
 | flexure P4.5 | `python3 tests/design/test_flexure.py` | asserts | 0 | 0 | - | 13 PASS / 0 FAIL |
 | SLS + N-M P4.5 | `python3 tests/design/test_sls_nm.py` | asserts | 0 | 0 | - | 13 PASS / 0 FAIL |
 | shear P4.5 | `python3 tests/design/test_shear.py` | asserts | 0 | 0 | - | 11 PASS / 0 FAIL |
-| design benchmark P4.5 | `python3 tests/design/test_benchmark.py` | asserts | 0 | 1 | - | 4 PASS / 0 FAIL |
-| design stations P4.5 | `python3 tests/design/test_stations.py` | asserts | 0 | 73 | - | 11 PASS / 0 FAIL |
-| prestress losses P4.5 | `python3 tests/design/test_prestress.py` | asserts | 0 | 2 | - | 13 PASS / 0 FAIL |
-| prestress inputs P4.5 | `python3 tests/design/test_prestress_inputs.py` | asserts | 0 | 49 | - | 12 PASS / 0 FAIL |
-| girder flexure P4.5 | `python3 tests/design/test_girder_flexure.py` | asserts | 0 | 26 | - | 8 PASS / 0 FAIL |
-| girder SLS P4.5 | `python3 tests/design/test_girder_sls.py` | asserts | 0 | 40 | - | 11 PASS / 0 FAIL |
-| girder checks P4.5 | `python3 tests/design/test_girder_checks.py` | asserts | 0 | 29 | - | 10 PASS / 0 FAIL |
+| design benchmark P4.5 | `python3 tests/design/test_benchmark.py` | asserts | 0 | 0 | - | 4 PASS / 0 FAIL |
+| design stations P4.5 | `python3 tests/design/test_stations.py` | asserts | 0 | 53 | - | 11 PASS / 0 FAIL |
+| prestress losses P4.5 | `python3 tests/design/test_prestress.py` | asserts | 0 | 1 | - | 13 PASS / 0 FAIL |
+| prestress inputs P4.5 | `python3 tests/design/test_prestress_inputs.py` | asserts | 0 | 36 | - | 12 PASS / 0 FAIL |
+| girder flexure P4.5 | `python3 tests/design/test_girder_flexure.py` | asserts | 0 | 18 | - | 8 PASS / 0 FAIL |
+| girder SLS P4.5 | `python3 tests/design/test_girder_sls.py` | asserts | 0 | 27 | - | 11 PASS / 0 FAIL |
+| girder checks P4.5 | `python3 tests/design/test_girder_checks.py` | asserts | 0 | 20 | - | 10 PASS / 0 FAIL |
 | girder shear P4.5 | `python3 tests/design/test_girder_shear.py` | asserts | 0 | 0 | - | 5 PASS / 0 FAIL |
-| hog stacked bound A14 | `python3 tests/design/test_hog_stack_bound.py` | asserts | 0 | 0 | - | 15 PASS / 0 FAIL |
-| edge flange band T26 | `python3 tests/design/test_edge_flange_sensitivity.py` | asserts | 0 | 1 | - | 8 PASS / 0 FAIL |
+| hog stacked bound A14 | `python3 tests/design/test_hog_stack_bound.py` | asserts | 0 | 0 | - | 18 PASS / 0 FAIL |
+| edge flange band T26 | `python3 tests/design/test_edge_flange_sensitivity.py` | asserts | 0 | 0 | - | 8 PASS / 0 FAIL |
 | constraint model P8.2 | `python3 tests/design/test_constraints.py` | asserts | 0 | 0 | - | 20 PASS / 0 FAIL |
+| design engine P8.3 | `python3 tests/design/test_engine.py` | asserts | 0 | 4 | - | 24 PASS / 0 FAIL |
 | baseline (fast) | `python3 tests/baseline/test_baseline.py` | asserts | 0 | 0 | - | 8 PASS / 0 FAIL |
 
 ## Last output lines
@@ -109,7 +113,7 @@ errors ["c:Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"]
 ### tm_t
 
 ```
-6547ms [{"id":"TU+","nH":513,"brg":[["A",-407.7,635.9,-0.04,0.06],["A",-131.6,194.2,-0.01,0.02],["A",106.7,-186,0.01,-0.02],["A",425.1,-639.2,0.04,-0.06],["B",0,59.6,-8.67,0.01],["B",0,13.9,-7.62,0],["B",0,-12.5,-6.55,0],["B",0,-70.7,-5.51,-0.01]],"hc":[[29.03,7.26,7.29],[28.95,7.24,7.23],[28.87,7.22,7.2],[28.79,7.2,7.18]],"pm":[182,60,72,192,91,30,23,84],"spr":[0,0],"gN":["-83","76"]},{"id":"TU−","nH":513,"brg":[["A",244.6,-381.6,0.02,-0.04],["A",79,-116.5,0.01,-0.01],["A",-64,111.6,-0.01,0.01],["A",-255.1,383.5,-0.03,0.04],["B",0,-35.8,5.2,0],["B",0,-8.3,4.57,0],["B",0,7.5,3.93,0],["B",0,42.4,3.31,0]],"hc":[[29.03,-4.35,-4.38],[28.95,-4.34,-4.34],[28.87,-4.33,-4.32],[28.79,-4.32,-4.31]],"pm":[109,36,43,115,55,18,14,50],"spr":[0,0],"gN":["-46","50"]}]
+3998ms [{"id":"TU+","nH":513,"brg":[["A",-407.7,635.9,-0.04,0.06],["A",-131.6,194.2,-0.01,0.02],["A",106.7,-186,0.01,-0.02],["A",425.1,-639.2,0.04,-0.06],["B",0,59.6,-8.67,0.01],["B",0,13.9,-7.62,0],["B",0,-12.5,-6.55,0],["B",0,-70.7,-5.51,-0.01]],"hc":[[29.03,7.26,7.29],[28.95,7.24,7.23],[28.87,7.22,7.2],[28.79,7.2,7.18]],"pm":[182,60,72,192,91,30,23,84],"spr":[0,0],"gN":["-83","76"]},{"id":"TU−","nH":513,"brg":[["A",244.6,-381.6,0.02,-0.04],["A",79,-116.5,0.01,-0.01],["A",-64,111.6,-0.01,0.01],["A",-255.1,383.5,-0.03,0.04],["B",0,-35.8,5.2,0],["B",0,-8.3,4.57,0],["B",0,7.5,3.93,0],["B",0,42.4,3.31,0]],"hc":[[29.03,-4.35,-4.38],[28.95,-4.34,-4.34],[28.87,-4.33,-4.32],[28.79,-4.32,-4.31]],"pm":[109,36,43,115,55,18,14,50],"spr":[0,0],"gN":["-46","50"]}]
 [[290,44,"Brg_AbutA_fixed"],[300,101,"Brg_AbutA_fixed"],[319,157,"Brg_AbutA_fixed"],[329,212,"Brg_AbutA_fixed"],[340,55,"Brg_AbutB_freeLong"],[350,112,"Brg_AbutB_freeLong"],[369,168,"Brg_AbutB_freeLong"],[379,223,"Brg_AbutB_freeLong"]]
 view:v3d,mesh,h,v,abA,abB,dk,pl,nr | bnd:bd | stage:cs | prop:mat,srf,props | load:cb,ld,sl,tm,wd,eq,tr | an:an,hog,pr,stf | des:rx,dg,bb
 errors ["c:Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"]
@@ -119,9 +123,9 @@ errors ["c:Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"]
 
 ```
 {"temp":{"alpha":10,"pos":"0:32.00, 100:20.71, 200:12.86, 300:7.59, 400:4.21, 500:2.16, 600:1.00, 700:0.40, 800:0.13, 900:0.03, 1000:0.00, 1100:0.00, 1200:0.00","neg":"0:-16.00, 100:-10.36, 200:-6.43, 300:-3.80, 400:-2.11, 500:-1.08, 600:-0.50, 700:-0.20, 800:-0.07, 900:-0.02, 1000:-0.00, 1100:-0.00, 1200:0.00","auto":true},"fp":{"e0":0.00010688478283150398,"phi":0.0001445416978604964,"yc":616.5969230230096,"EA":35698453564.24459,"EI":13285077892505760,"N":3815621.4566348125,"M":-1920247714.7917278},"fn":{"e0":-0.000053459646330103225,"phi":-0.00007228827298061668,"yc":616.5969230230096,"EA":35698453564.24459,"EI":13285077892505760,"N":-1908426.7020761287,"M":960355337.262212}}
-Solved 20:28:48 [["TGP","13.88",[["A","-55.5","-0.01"],["A","5.8","0.00"],["A","36.1","0.00"],["A","12.9","0.00"],["B","0.0","0.23"],["B","0.0","0.25"],["B","0.0","0.32"],["B","0.0","0.42"]]],["TGN","-6.94",[["A","27.7","0.00"],["A","-2.9","-0.00"],["A","-18.0","-0.00"],["A","-6.5","-0.00"],["B","0.0","-0.11"],["B","0.0","-0.13"],["B","0.0","-0.16"],["B","0.0","-0.21"]]],["SCR","1.24",[["A","489.3","0.05"],["A","157.9","0.02"],["A","-128.1","-0.01"],["A","-510.1","-0.05"],["B","0.0","10.40"],["B","0.0","9.14"],["B","0.0","7.86"],["B","0.0","6.62"]]]]
+Solved 15:59:15 [["TGP","13.88",[["A","-55.5","-0.01"],["A","5.8","0.00"],["A","36.1","0.00"],["A","12.9","0.00"],["B","0.0","0.23"],["B","0.0","0.25"],["B","0.0","0.32"],["B","0.0","0.42"]]],["TGN","-6.94",[["A","27.7","0.00"],["A","-2.9","-0.00"],["A","-18.0","-0.00"],["A","-6.5","-0.00"],["B","0.0","-0.11"],["B","0.0","-0.13"],["B","0.0","-0.16"],["B","0.0","-0.21"]]],["SCR","1.24",[["A","489.3","0.05"],["A","157.9","0.02"],["A","-128.1","-0.01"],["A","-510.1","-0.05"],["B","0.0","10.40"],["B","0.0","9.14"],["B","0.0","7.86"],["B","0.0","6.62"]]]]
 Positive gradient lifts the span (camber up) and lengthens it; the fixed bearings at A and the piles restrain only the end rotation offset and the elongation, so the forces are small. Hand check of the camber of a simply supported span: φL²/8 with L = mean bearing-to-bearing chord = 144.5×10⁻⁶ × 28.91² / 8 = 15.10 mm (model 13.88 mm).
-Done in 48 s — 512 ULS and 803 SLS combinations from the Combos tab miss {"PED":1142}
+Done in 34 s — 512 ULS and 803 SLS combinations from the Combos tab miss {"PED":1142}
 B L5 SLS -33.1 to -3.4 TGP 0.23 SCR 10.40
 B L6 SLS -34.2 to -5.6 TGP 0.25 SCR 9.14
 B L7 SLS -35.4 to -7.8 TGP 0.32 SCR 7.86
@@ -160,7 +164,7 @@ errors ["c:Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"]
 meff L 0.879 T 0.883
 L S 1681.7,919.6,0.0 brgLonA 231.4,415.5,436.9,345.4 brgTr 68.1,193.6,179.4,121.1,91.6,87.5,112.3,112.1 pileM 1231,1213,1206,1198,345,329,321,322 dlonB 25.0,25.3,25.6,25.9
 T S 1126.5,2839.5,0.0 brgLonA 87.5,256.0,293.5,145.1 brgTr 126.8,433.8,395.8,83.6,287.6,501.7,488.9,107.8 pileM 885,905,903,874,923,969,1002,993 dlonB 19.5,19.9,20.2,20.4
-Solved 20:31:25 in 22.4 s on the integrated model
+Solved 16:00:58 in 15.1 s on the integrated model
 errors ["c:Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"]
 ```
 
@@ -217,7 +221,7 @@ pre reinf [ false, 965 ]
 pre fit [ false, 1607 ]
 Ld 1500
 run [ 1, '18326', '0.383' ]
-tD 220 [ 220, '18600' ] Design checks re-run 20:35:59.
+tD 220 [ 220, '18600' ] Design checks re-run 16:03:48.
 errors []
 ```
 
@@ -691,9 +695,9 @@ Applied: 1 proposal(s) under D-98 (status proposed).
 PASS the girder-check record (layers incl. design.supert) is now stale, the geometry record is not  [r15 D-42 affects ['design.supert']]
 PASS the Query Register drops the accepted proposals (D-42 rows no longer 'proposed')
 PASS a decision already accepted cannot be decided again
-PASS accept D-34 (override proposal): the override becomes current (value, tag), approval recorded, rules pass  [/tmp/tmpbq23mgfo/BR13A.bridge.0.2.json: revision 16: D-34 accepted by Test Engineer (2 override(s), 0 record(s)); previous kept at ../../../tmp/tmpbq23mgfo/history/BR13A.bridge.0.2.r15.json
+PASS accept D-34 (override proposal): the override becomes current (value, tag), approval recorded, rules pass  [/tmp/tmp613c5vy3/BR13A.bridge.0.2.json: revision 16: D-34 accepted by Test Engineer (2 override(s), 0 record(s)); previous kept at ../../../tmp/tmp613c5vy3/history/BR13A.bridge.0.2.r15.json
 ]
-PASS reject D-39: approval rejected, current value unchanged, log entry rejected  [/tmp/tmpbq23mgfo/BR13A.bridge.0.2.json: revision 17: D-39 rejected by Test Engineer (0 override(s), 8 record(s)); previous kept at ../../../tmp/tmpbq23mgfo/history/BR13A.bridge.0.2.r16.json
+PASS reject D-39: approval rejected, current value unchanged, log entry rejected  [/tmp/tmp613c5vy3/BR13A.bridge.0.2.json: revision 17: D-39 rejected by Test Engineer (0 override(s), 8 record(s)); previous kept at ../../../tmp/tmp613c5vy3/history/BR13A.bridge.0.2.r16.json
 ]
 PASS register after the decisions: no item proposed under D-34 / D-39 / D-42
 PASS history keeps every previous revision
@@ -705,10 +709,10 @@ PASS decision review page: lists the proposed decisions with their values and ac
 ### ADR ids
 
 ```
-PASS the decision log has headings at all  [121 found]
+PASS the decision log has headings at all  [127 found]
 PASS no ADR id is used twice  [all unique]
 PASS every ADR heading is ADR-nnn  [all well formed]
-PASS every ADR cited in the repository exists in the decision log  [121 distinct ids cited, all resolve]
+PASS every ADR cited in the repository exists in the decision log  [127 distinct ids cited, all resolve]
 PASS ADR-090 is the one decision it should be  [Design engine and optimisation: the example bridges are vali]
 PASS ADR-091 is the one decision it should be  [Agent team: roles are defined by what each agent may not dec]
 PASS ADR-098 is the one decision it should be  [Barrier load case selectable; ADR-048 stays the default (202]
@@ -870,18 +874,69 @@ PASS a zero or negative band is still rejected at construction
 ### auditor P9.2
 
 ```
-PASS a resolved flag is CLASSIFIED, not dropped — it is still in the audit, with its resolution attached
 PASS and every resolution names the decision that made it, by number  [not a gap — ADR-092]
 PASS a resolution WORD with no decision cited does not resolve the flag  [[None]]
 PASS a decision cited with no word of resolution does not resolve it either
 PASS both together do  [not a gap — ADR-094]
 PASS 'the designer has been asked' is NOT a resolution — being asked is not being answered
-PASS a preamble clause with an exception the row satisfies does NOT flag it (SB02's 'unless marked per abutment')  [0 SB02 pile rows flagged for population (want 0)]
+PASS the exception covers every SB02 pile row that is marked per abutment — none of those flags  [flagged: ['Pile SLS moment (kNm)']]
+PASS and it does NOT reach the one pile row that is not so marked and cites a report table instead  [['Pile SLS moment (kNm)']]
 PASS the exception is honoured for a row it covers
 PASS and NOT honoured for a row it does not cover — the girder rows still flag on the same preamble
 PASS a vague exception cancels nothing — it must share a word with the row's own item
 
-35/35 passed
+36/36 passed
+```
+
+### seeded scope defects T30
+
+```
+PASS and it carries the `as above` notes the second defect turned on
+PASS ADR-094 IS re-derived — every pier pile row flags aggregation, SLS and ULS alike  [6 pier rows flagged]
+PASS specifically, the ULS twins are no longer silent (defect 1 of this run)
+PASS a pure deferral is recognised
+PASS and a note that defers AND adds its own text is read as written, not resolved
+PASS CONTROL — `as above` after a CLEAN row inherits a clean scope and raises nothing  [[]]
+PASS CONTROL — a clause that NAMES its subject stays scoped to it: the pile row does not flag on the girder clause
+PASS and the girder row on that same preamble does flag
+PASS a subject-less clause reaches a row of ANY subject — the blanket statement it is
+PASS no flag states a number of the auditor's own  [13 flag statements checked]
+
+18/18 passed
+```
+
+### extractor P9.3
+
+```
+PASS new_description.py is NOT on the allowlist — proposing is not writing  [['pdf2bim.agents.extractor.classify', 'pdf2bim.agents.extractor.flatten_description', 'pdf2bim.agents.extractor.report_markdown', 'pdf2bim.agents.extractor.score_extraction', 'pdf2bim.extract.catalogue.lines', 'pdf2bim.extract.catalogue.spec_of', 'pdf2bim.extract.pages.page_count', 'pdf2bim.extract.pages.page_png', 'pdf2bim.extract.pages.page_text', 'pdf2bim.extract.reader.read_page', 'pdf2bim.extract.verify.verify_page', 'tools/extractor.py']]
+PASS the forbidden-output contract names P9.3's own two failure modes
+PASS …and the refusal is in the run record, not only raised  [[{'tool': 'tools/new_description.py', 'at': 0.0, 'why': "not on this role's allowlist"}]]
+PASS the artefact reports the acceptance verdict
+PASS it lists the invented value with the reason it has no provenance
+PASS a score carrying a disagreement renders its own section  [[('deck.width', 12.9, 12.4)]]
+PASS and it says plainly that disagreements are not netted off anything
+PASS that section names BOTH readings and judges neither
+PASS no engineering unit appears in the artefact — every figure in it is a count  [kN / kNm / MPa]
+PASS the score is deterministic — same inputs, same artefact
+
+40/40 passed
+```
+
+### designer P9.4
+
+```
+PASS ReportsWhateverTheVerdictSays.the artefact says the engineers design need not be feasible
+PASS ReportsWhateverTheVerdictSays.the query count in the artefact matches the queries
+PASS TheRoleItself.a forbidden tool is recorded before it is refused
+PASS TheRoleItself.acceptance is not on the allowlist and cannot be put there
+PASS TheRoleItself.no description writer and no register tool on the allowlist
+PASS TheRoleItself.no solver or envelope tool on the allowlist
+PASS TheRoleItself.the ceiling is the conservative default and not raised
+PASS TheRoleItself.the contract forbids designing on tier 1 and claiming compliance
+PASS TheRoleItself.the role requires an artefact and names it
+PASS TheRoleItself.the run record states that no number was produced
+
+25/25 passed
 ```
 
 ### flexure P4.5
@@ -1067,18 +1122,18 @@ PASS BR13A record: every open station has a shear / torsion result, u = max(uCr,
 ### hog stacked bound A14
 
 ```
-PASS _patch_many applied meth = 0  [now 0.0, was 1.0]
-PASS _patch_many changed MORE THAN ONE input (a single-input bound in disguise would fail here)  [6 of 6 differ from baseline]
-PASS _patch_many does not mutate the description it was given  [the original is unchanged]
 PASS _patch_many is independent of the order the inputs are applied in
 PASS the stacked grid admits no deck age at or before 90 days  [[100, 180]]
 PASS and the ages it drops are real ones from the band's own range (so the guard is doing work)  [band range [28, 60, 100, 180], stacked [100, 180]]
 PASS the drawing's 90-day figure is the one being guarded
+PASS the SINGLE-INPUT band's basis flag is still derived from the deck age, not forced  [tools/hog_sensitivity.py]
+PASS and it is never unconditionally true anywhere in the band
+PASS the band still reports what it excluded, rather than dropping it silently
 PASS the grid is the full product of the ranges  [432 combinations]
 PASS every combination is distinct
 PASS both creep methods are in the grid (chi only bites under the simplified one)
 
-15/15 passed
+18/18 passed
 ```
 
 ### edge flange band T26
@@ -1111,6 +1166,23 @@ PASS every catalogue GROUP is either bounded or named in UNBOUNDED  [bounded gro
 PASS UNBOUNDED gives a reason for every entry, not just a name
 
 20/20 passed
+```
+
+### design engine P8.3
+
+```
+PASS NotEvaluatedIsNotPassed.tier 2 checks are marked not evaluated without actions
+PASS Pattern.a position without coordinates is refused not placed
+PASS Pattern.as drawn is returned unchanged and says whether the search can reach it
+PASS Pattern.candidate cannot ask for more strands than the drawing shows
+PASS Pattern.candidate does not mutate the description it came from
+PASS Pattern.candidate says the selection is the engines not the drawings
+PASS Pattern.candidate switches on exactly n of the drawings positions
+PASS Pattern.fill order is total and deterministic
+PASS Pattern.fill order takes the lowest row first
+PASS Pattern.positions come from the description and are complete
+
+24/24 passed
 ```
 
 ### baseline (fast)

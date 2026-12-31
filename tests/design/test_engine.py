@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """P8.3 — the forward design engine (pdf2bim/design/engine.py), ADR-125.
 
 What these assertions are for, in order of what they protect:
@@ -18,16 +19,64 @@ single `combined_actions` is tens of minutes (measured: B12452), so the suite do
 import copy
 import json
 import os
+import pickle
 import sys
 import unittest
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-sys.path.insert(0, ROOT)
+R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, R)
+
+res = []
+
+
+def t(name, ok, info=""):
+    res.append(bool(ok))
+    print(("PASS " if ok else "FAIL ") + name + (f"  [{info}]" if info else ""))
+
+
+class _Report(unittest.TextTestResult):
+    """Bridges unittest to this repository's PASS/FAIL line convention, which tools/run_suite.py counts.
+
+    Without this the suite reported 0 PASS / 0 FAIL for these files - they ran, and a failure would have shown
+    only as a non-zero exit. "A test the suite does not run is the defect class this project keeps finding", and
+    a test the suite runs but does not COUNT is the same defect wearing a different hat.
+    """
+
+    def addSuccess(self, test):
+        super().addSuccess(test)
+        t(self._name(test), True)
+
+    def addFailure(self, test, err):
+        super().addFailure(test, err)
+        t(self._name(test), False, str(err[1])[:160].replace("\n", " "))
+
+    def addError(self, test, err):
+        super().addError(test, err)
+        t(self._name(test), False, f"{err[0].__name__}: {str(err[1])[:140]}".replace("\n", " "))
+
+    def addSkip(self, test, reason):
+        super().addSkip(test, reason)
+        print("SKIP " + self._name(test) + f"  [{reason}]")
+
+    @staticmethod
+    def _name(test):
+        return test.id().split(".", 1)[-1].replace("test_", "").replace("_", " ")
+
+
+def _main():
+    loader = unittest.TestLoader()
+    suite = loader.loadTestsFromModule(sys.modules[__name__])
+    runner = unittest.TextTestRunner(stream=open(os.devnull, "w"), resultclass=_Report)
+    r = runner.run(suite)
+    print(f"\n{sum(res)}/{len(res)} passed")
+    sys.exit(0 if r.wasSuccessful() else 1)
+
 
 from pdf2bim.design import engine                                                      # noqa: E402
 from pdf2bim.description import MissingInput                                           # noqa: E402
 
-DESC = os.path.join(ROOT, "projects", "B12452", "B12452.bridge.0.2.json")
+
+DESC = os.path.join(R, "projects", "B12452", "B12452.bridge.0.2.json")
 
 
 def _doc():
@@ -219,16 +268,16 @@ class NotEvaluatedIsNotPassed(unittest.TestCase):
 
 class ClaimsNothing(unittest.TestCase):
     def test_the_module_has_no_path_to_acceptance_or_to_writing_a_description(self):
-        src = open(os.path.join(ROOT, "pdf2bim", "design", "engine.py")).read()
+        src = open(os.path.join(R, "pdf2bim", "design", "engine.py")).read()
         for forbidden in ("accept_decision", "new_description", "query_register"):
             self.assertNotIn(forbidden + "(", src)
         self.assertNotIn("import tools", src)
 
     def test_nothing_is_written_to_disk_by_the_module(self):
-        src = open(os.path.join(ROOT, "pdf2bim", "design", "engine.py")).read()
+        src = open(os.path.join(R, "pdf2bim", "design", "engine.py")).read()
         self.assertNotIn("open(", src.replace("# ", ""))
         self.assertNotIn("json.dump", src)
 
 
 if __name__ == "__main__":
-    unittest.main(verbosity=2)
+    _main()
