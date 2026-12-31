@@ -2020,3 +2020,100 @@ honest fix is for the writers to stop owning a file that is half hand-written �
   onward now rests on a fix a real bridge has exercised.
 - **Compute: about 33 minutes of model time** for the two spans (combined actions ~13 and ~3 min, girder checks
   ~6 and ~3 min), inside the 10-to-50-minute estimate the list carried.
+
+## ADR-125 P8.3's acceptance test restated as conservatism, PROVISIONALLY, and P8.3 built on it (2026-12-31)
+
+- **Owner instruction, 2026-12-31:** *"I want to close all items and move to next step which is creating agents
+  for design as we talk before. I am tired of repeating same circle. Write everything on repository and move on
+  the agents."* ADR-114 recorded that reopening T17 was *"one sentence from him"*; this is the instruction to
+  reopen it and to stop holding the stage. It is **not itself a restatement of the test**, so the restatement
+  below is the AI's and is recorded as **PROVISIONAL**, pending his confirmation. The Query Register entry for
+  T32 **stays open** — nothing here accepts it.
+
+### The restatement
+
+> **As written (held by ADR-114):** the engineers' own design must land inside the feasible set on each Super-T
+> bridge.
+>
+> **As restated (provisional):** the platform's design must be **no less conservative than the engineers'** on
+> every check the platform can evaluate, on each Super-T bridge.
+
+- **Why this one of the three options on the table.** Option (b), membership with the failing checks as named
+  exceptions, writes holes into the acceptance test and admits designs that fail a platform check into the
+  feasible set — ADR-090's defect exactly. Option (c), keeping it held, is what the owner has now instructed
+  against. Option (a) **relaxes nothing**: a candidate that fails any evaluated check is still never feasible,
+  the limits are untouched, and the test stays falsifiable — `pdf2bim/design/engine.py::conservatism` returns
+  a verdict that can and does fail.
+- **What it costs.** Conservatism is a weaker claim than membership. It says the platform does not under-design
+  relative to the engineers on what it can check; it does **not** say the platform would reproduce their design,
+  and it is silent on every check the platform cannot evaluate. That is stated on the face of every result.
+- **Reversible.** One sentence from the owner changes the test and the engine re-runs; nothing is baked into a
+  description, a row or a standards entry.
+
+### Finding 1 — the restated test is GAMEABLE on tier 1, found before it was ever quoted
+
+- The engine evaluates in two tiers because the cost forces it to: `build_sections` is **63 s** and
+  `combined_actions` **tens of minutes** (measured on B12452; the T29 record gives ~13 min for one span), and
+  **both are invariant to the strand pattern**. Tier 1 is transfer, debonding, development and cover, and needs
+  no actions. Tier 2 is the staged SLS stresses, minimum strength, ULS bending and shear, and needs a frozen
+  actions set.
+- **Every check on tier 1 improves as prestress is removed.** So a conservatism test run on tier 1 alone is
+  passed by **under-designing**: on SB01 G01-01 the engine's cheapest tier-1-feasible candidate is **8 of the
+  drawing's 48 strands**, which beats the engineer on all four compared checks (transfer compression 0.296
+  against 1.090) and would fail serviceability and strength by a wide margin — unevaluated.
+- Passing that would be **the ADR-090 defect with the sign flipped**: a design that looks better because a check
+  was not evaluated. So `conservatism()` **refuses at tier 1** and says why, pinned by three assertions in
+  `tests/design/test_engine.py`. A check that was not evaluated is reported as `not evaluated` and is never
+  counted as passed.
+
+### Finding 2 — "two of the five" understates it: the transfer compression check exceeds on FOUR, and the worst bridge was never named
+
+- ADR-110, ADR-114's T17 and every restatement of T32 since have said *the engineers' own girders fail a platform
+  check on **two** of the five*, naming SB41 EB 41A-S3-04 at **u = 1.07** and SB42's SLS soffit. Reading the
+  **committed** `girder_checks` records rather than that sentence gives, on the transfer compression check alone:
+
+  | Bridge | file | girders with a transfer row | u_C > 1 | worst u_C |
+  |---|---|---|---|---|
+  | SB01 | `B12452.girder_checks.md` | 14 | **14** | 1.09 |
+  | SB02 | `B12453.girder_checks.md` | 4 | **4** | 1.10 |
+  | SB41 WB | `B12459-cont.girder_checks.md` | 18 | **18** | **1.23** |
+  | SB41 EB | `B12460-S3.girder_checks.md` | 4 | **4** | 1.07 |
+  | SB42 | `B12461-S1.girder_checks.md` | 5 | 0 | 0.97 |
+
+- **40 of the 45 girders, on four of the five bridges.** SB41 EB at 1.07 is the *mildest* of the four and is the
+  one that was named; **SB41 WB at 1.23 is the worst and has never been named in any decision record.** SB42,
+  named as one of the two, is the one bridge that **passes** transfer — its failure is the SLS soffit, which is
+  a different check. Adding that, the engineers' own design fails a platform check the platform can evaluate on
+  **all five**.
+- **No number moved to produce this table.** It is read out of the committed records, and the engine reproduces
+  SB01's 1.0901 against the committed 1.09 independently.
+- **What it changes:** membership was not merely hard to meet, it was unmeetable on four bridges rather than two,
+  and the figure quoted to the owner for five days understated both the count and the severity. It does not
+  change the restatement — it removes the last reading on which holding the stage could have been temporary.
+- **What it does NOT establish.** Whether those girders are actually overstressed at transfer is **not** settled
+  here: a platform check exceeding on 40 of 45 built girders is at least as likely to be a platform-side
+  modelling or input question (f'cp at transfer, the k interpolation, the transfer support positions, ADR-110's
+  +2 % capacity overstatement) as a fleet of overstressed girders. **That question is open and is recorded as
+  A26**, and the conservatism test is deliberately insensitive to it: it compares the platform against the
+  engineer on the *same* check, so a common-mode error on that check cancels.
+
+### Finding 3 — the fill order is not monotone, and that is a property of the search and not of the girder
+
+- Candidates are prefixes of a stated fill order (lowest row first, outermost pair first). On SB01 G01-01 the
+  transfer tension utilisation **rises** from 0.65 at n = 8 to 2.22 at n = 46 and then **falls to 0.94** at the
+  drawn 48, because the drawing's debonding is attached to particular positions: a prefix switches on strands
+  whose ends the drawn scheme would have debonded. Reported as `monotone_in` on every sweep.
+- Consequence: a prefix sweep is **a starting point, not a design space**. Designing the debonding is not in
+  v1, and v1 says so rather than producing patterns no one would detail.
+
+### Scope of P8.3 v1, stated as a limitation rather than an approximation
+
+- **Varied:** which of the drawing's own strand positions are active. **No position, row, spacing or section is
+  invented** — every coordinate is the Direct value already in the description and the engine contributes only
+  the selection, stamped on every candidate.
+- **Held fixed:** member type, depth, girder lines, spacing, deck. Changing any of them changes the load
+  distribution and therefore the actions, which is an envelope per candidate; the P9.0 ceiling deliberately will
+  not admit one (ADR-113). That is **P8.3 v2**.
+- **Nothing is compliant.** Gate 1 stands, `compliant` is None on every candidate and every sweep, and every
+  output keeps *preliminary — not for construction*.
+- Tests: `tests/design/test_engine.py` **24/24**.
