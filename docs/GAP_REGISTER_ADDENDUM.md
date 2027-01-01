@@ -111,3 +111,27 @@ then:
 | A14 | kind → *Needs the designer*; status → *Open — bounded exhaustively, waiting on the designer* |
 | A26 | **add**, as above |
 | A27 | **add**, as above |
+
+---
+
+## DISCHARGED 2027-01-02 — the `actions` dataset now has a committed source
+
+The fix this file named is done. The register's source is committed at **`docs/gap_register/actions.csv`**
+(27 rows, the six columns the dashboard reads) and the dashboard `actions` dataset is regenerated from it, so a
+stale row is now a **diff** rather than a note.
+
+The three outstanding corrections in the table above are applied in that file:
+
+| Entry | Applied |
+|---|---|
+| A14 | kind → *Needs the designer*; status → *Open — bounded exhaustively. Waiting on the designer* |
+| A26 | **added**, with the 40-of-45 reading per bridge and the four untested candidates |
+| A27 | **added**, with the 9.72 / 7.23 MPa discrepancy and the three unattributed causes |
+
+A08, A18 and A23 additionally now name their standing-register items (**S-3**, **S-5**, **S-2**), so every
+designer-side row points at `docs/STANDING_DESIGNER_REGISTER.md`.
+
+**No engineering number was changed.** Every figure in every carried row is the figure that was already there;
+the two new rows carry figures read out of committed `girder_checks` records and committed comparison files. The
+entries above are kept as the record of what was wrong and for how long — A14 read the wrong kind for **eight
+days** with a note beside it saying so, which is the failure mode a committed source removes.

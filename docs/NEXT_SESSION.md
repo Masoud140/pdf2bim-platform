@@ -1,5 +1,59 @@
 # Next session — resume here
 
+## 2027-01-02 — nothing has moved since 1 January; the head claimed below was two commits stale and is corrected here; A26 is now FIRST on the list
+
+**Repository checked before the list was written, as the notes below demand — and this time the check found an
+error.** Branch `p4-verification` head is **`884d3cc`** (`docs/AGENT_TEAM_START_PROMPT.md`, committed 1 January
+07:21), **not `31f7c01`** as the 1 January header below and `CURRENT_STATUS.md` both claim. Both intervening
+commits — `f7783c9` (the 1 January daily position) and `884d3cc` — are **docs-only**: **no code changed, no stage
+moved, and no test result changes.** `main` untouched at **`dfbcb30`**, working tree clean, remote agrees. Both
+files are corrected today. *The 1 January header made exactly the mistake its own predecessor warned about —
+quoting a head from a line written before the day's last commit. Check the head with `git log -1`, never from a
+line in this file.*
+
+**The suite was not re-executed** — no engineering has moved since 31 December evening — so **1041 PASS / 1 FAIL
+across 53 python suites** stands as the current record.
+
+**Every item on the 1 January list is still open.** All five of ours are carried. **Nothing was moved toward any
+of them on 1 January.**
+
+### The one real change today: A26 is first, not second
+
+A26 has now been carried **three days** with nothing moved toward it, while cheaper items were taken ahead of it
+each day. On four of the five bridges P8.3 cannot produce a design until it is settled, so it is not a side
+question that waits behind a 20-minute record entry. **Start with A26.**
+
+### T36 — the measurement is committed; only the record entry is left (about 20 minutes)
+
+ADR-128 and register item **S-7** landed on 1 January. What did **not** land was the B12452 entry, and that was
+checked in the repository this morning rather than taken from yesterday's note:
+`projects/B12452/B12452.bridge.0.2.json` still carries `design.girder_options` with **`rows` only and no
+`aggregate_size` key at all** — not even a flag — on the one bridge the first design run was made on. Record it
+as **Missing — Flagged** with the 0700 provenance (0700 names **TfNSW D&C B80**, not a number), so the design
+artefact's query points at a sheet rather than at nothing. No number is read out of a standard, and B12626's
+14 mm and BR13A's 20 mm are not copied across. Shear and torsion stay **not evaluated** on every design
+candidate until the designer answers S-7.
+
+### Today's list — 2027-01-02 (dashboard `today` v63)
+
+**Five are ours, one line is his.** In order: **A26** (half a day, the critical path) · **T36** (20 min) ·
+**T34** (1 h, before T33 because T33 re-runs writers) · **T33** (3–4 h) · **T37** (1 day) · **S-ALL** (his
+register line, S-1 to S-7).
+
+### The `actions` dataset now has a committed source — that complaint is discharged
+
+`docs/GAP_REGISTER_ADDENDUM.md` had asked since 31 December for `actions` to be **generated from a source
+committed in this repository, so that a stale row is a diff rather than a note.** That source now exists at
+**`docs/gap_register/actions.csv`** (27 rows) and the dashboard dataset is regenerated from it. The addendum's
+three outstanding corrections are applied in it: **A26 added**, **A27 added**, and **A14 corrected** after eight
+days to *Needs the designer* / *Open — bounded exhaustively. Waiting on the designer*. A08, A18 and A23 now name
+their standing-register items (S-3, S-5, S-2). **No engineering number was changed in the regeneration**: every
+figure in every row is the figure that was there, and the new rows carry figures read out of committed records.
+
+---
+
+## Superseded — the 1 January header, kept as the record of what was issued. ITS HEAD CLAIM OF `31f7c01` IS WRONG; the head on 1 January evening was `884d3cc`
+
 ## 2027-01-01 — nothing has moved since 31 December evening; T36 was re-framed by measurement and is now S-7
 
 **Repository checked before the list was written, as the notes below demand.** Branch `p4-verification` head is

@@ -1,4 +1,24 @@
-# Current status — 2027-01-01
+# Current status — 2027-01-02
+
+## 2027-01-02 — nothing moved on 1 January; the recorded head was two commits stale and is corrected; A26 promoted to first
+
+- **Repository state verified and a note CORRECTED.** Branch `p4-verification` head is **`884d3cc`**
+  (`docs/AGENT_TEAM_START_PROMPT.md`, 1 Jan 07:21), **not `31f7c01`** as the 1 January entry below claims. Both
+  intervening commits are **docs-only** — no code changed, no stage moved, no test result changes. `main`
+  untouched at **`dfbcb30`**, tree clean, remote agrees. **Suite not re-executed** — no engineering changed — so
+  **1041 PASS / 1 FAIL across 53 python suites** stands.
+- **A26 is now first on the daily list.** Third day carried, nothing moved toward it, and until it is settled
+  P8.3 returns an empty feasible set on four of the five bridges. Transfer compression exceeds on **40 of 45
+  built girders**; on SB01 G01-01 it is the only failing check.
+- **T36's record entry is still open and was verified in the repository, not taken from the note.**
+  `projects/B12452/B12452.bridge.0.2.json` carries `design.girder_options` with `rows` only — **no
+  `aggregate_size` key at all**. ADR-128 and S-7 are committed; the Missing — Flagged entry is not. Shear and
+  torsion stay *not evaluated* on every design candidate.
+- **The `actions` register now has a committed source**, `docs/gap_register/actions.csv` (27 rows), which is what
+  `docs/GAP_REGISTER_ADDENDUM.md` had asked for since 31 December. **A26 added, A27 added, A14 corrected** after
+  eight days to *Needs the designer*. **No engineering number changed.**
+
+---
 
 ## 2027-01-01 — nothing moved overnight; T36 re-framed by measurement and parked as S-7 (ADR-128)
 
