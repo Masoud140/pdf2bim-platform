@@ -1,5 +1,55 @@
 # Next session — resume here
 
+## 2027-01-03 — nothing moved on 2 January; the head recorded below is the commit that carries this note; A26 is on its fourth carried day
+
+**Repository checked before the list was written, as the notes below demand.** Branch `p4-verification` head at
+the start of today was **`bd3706e`** (the 2 January daily position, committed 2 Jan 07:09). The 2 January header
+below records the head as **`884d3cc`** — it was written *before* the commit that carries it, which is the
+**third consecutive day** the recorded head has been one or two commits behind for exactly that reason. The fix
+is structural, not another correction: **from today a daily header records the head as the commit carrying that
+header**, and anyone resuming reads the head from `git log -1`, never from a line in this file. `bd3706e` is
+**docs-only** — no code changed, no stage moved, no test result changed. `main` untouched at **`dfbcb30`**,
+working tree clean, remote agrees.
+
+**The suite was not re-executed** — no engineering has moved since 31 December evening — so **1041 PASS / 1 FAIL
+across 53 python suites** stands as the current record.
+
+**Every item on the 2 January list is still open.** All five of ours are carried. **Nothing was moved toward any
+of them on 2 January.**
+
+### A26 is on its fourth carried day, and promoting it to first did not move it
+
+A26 was promoted to first on 2 January precisely because cheaper items kept being taken ahead of it. It was then
+**not attempted**. On four of the five bridges P8.3 cannot produce a design until it is settled, so it stays
+first. What would close it is unchanged: **two independent routes to the same transfer stress on one girder**.
+What must not close it is unchanged: **adjusting the limit, the k interpolation or f'cp so the built girders
+pass.**
+
+### T36 — re-verified in the repository this morning, still only the record entry
+
+`projects/B12452/B12452.bridge.0.2.json` still carries `design.girder_options` with **`rows` only and no
+`aggregate_size` key at all** — checked today, not taken from yesterday's note. ADR-128 and register item **S-7**
+are committed; the Missing — Flagged entry against drawing 0700 (which names **TfNSW D&C B80**, not a number) is
+not. Shear and torsion stay **not evaluated** on every design candidate until the designer answers S-7.
+
+### Today's list — 2027-01-03 (dashboard `today` v64)
+
+**Five are ours, one line is his.** Unchanged in order from 2 January, because nothing moved: **A26** (half a
+day, the critical path, fourth day) · **T36** (20 min, third day) · **T34** (1 h, before T33 because T33 re-runs
+writers) · **T33** (3–4 h, third day) · **T37** (1 day) · **S-ALL** (his register line, S-1 to S-7).
+
+The list as issued is committed at `docs/gap_register/today_2027-01-03.csv`.
+
+### `actions` and `stages` needed no regeneration
+
+`docs/gap_register/actions.csv` is unchanged at **27 rows** and agrees with the dashboard `actions` dataset. No
+stage moved, so `stages` stands as published on 31 December. **No engineering number was changed today, nothing
+was accepted, no description was written, and no number was read out of a standard.**
+
+---
+
+## Superseded — the 2 January header. ITS HEAD CLAIM OF `884d3cc` IS THE HEAD IT WAS WRITTEN AGAINST; the head on 2 January evening was `bd3706e`
+
 ## 2027-01-02 — nothing has moved since 1 January; the head claimed below was two commits stale and is corrected here; A26 is now FIRST on the list
 
 **Repository checked before the list was written, as the notes below demand — and this time the check found an

@@ -1,4 +1,28 @@
-# Current status — 2027-01-02
+# Current status — 2027-01-03
+
+## 2027-01-03 — nothing moved on 2 January; the head-recording method is fixed rather than corrected again; A26 on its fourth carried day
+
+- **Repository state verified.** Branch `p4-verification` head at the start of today was **`bd3706e`** (the
+  2 January daily position, 2 Jan 07:09). The 2 January entry below records **`884d3cc`** because it was written
+  before the commit carrying it — the **third consecutive day** of that error. **From today a daily entry records
+  the head as the commit that carries it**, and the head is read from `git log -1`, never from a line in this
+  file. `bd3706e` is **docs-only** — no code changed, no stage moved, no test result changed. `main` untouched at
+  **`dfbcb30`**, tree clean, remote agrees. **Suite not re-executed** — no engineering changed — so **1041 PASS /
+  1 FAIL across 53 python suites** stands.
+- **A26 stays first and is on its fourth carried day.** Promoting it to first on 2 January did not move it.
+  Transfer compression exceeds on **40 of 45 built girders**; on SB01 G01-01 it is the only failing check, and
+  until it is settled P8.3 returns an empty feasible set on four of the five bridges.
+- **T36's record entry is still open and was re-verified in the repository, not taken from the note.**
+  `projects/B12452/B12452.bridge.0.2.json` carries `design.girder_options` with `rows` only — **no
+  `aggregate_size` key at all**. ADR-128 and S-7 are committed; the Missing — Flagged entry is not. Shear and
+  torsion stay *not evaluated* on every design candidate.
+- **`actions` and `stages` needed no regeneration.** `docs/gap_register/actions.csv` unchanged at **27 rows** and
+  in agreement with the dashboard. Today's list as issued is committed at
+  `docs/gap_register/today_2027-01-03.csv`. **No engineering number changed.**
+
+---
+
+## Superseded — the 2 January entry, kept as the record of what was issued. ITS HEAD CLAIM OF `884d3cc` WAS THE HEAD IT WAS WRITTEN AGAINST; the head on 2 January evening was `bd3706e`
 
 ## 2027-01-02 — nothing moved on 1 January; the recorded head was two commits stale and is corrected; A26 promoted to first
 
